@@ -18,9 +18,30 @@ test('unknown phone with an unissued OTP is refused without crashing', async (t)
   t.mock.method(OtpModel, 'findOne', async () => null);
   const res = mockRes();
   let nextErr;
-  await AuthController.verifyOtp({ body: { phone: '9000000001', otp: '123456', role: 'student' } }, res, (e) => { nextErr = e; });
+  await AuthController.verifyOtp({ body: { phone: '9000000001', otp: '123456', role: 'teacher' } }, res, (e) => { nextErr = e; });
   assert.equal(nextErr, undefined, 'no exception reaches the error handler');
   assert.equal(res.statusCode, 400);
+});
+
+test('123456 does not sign a student in; only the OTP that was sent works', async (t) => {
+  const OtpModel = require('../../models/otp.model');
+  t.mock.method(User, 'findOne', async () => ({ _id: 'u1', role: 'student', phone: '9000000001', metadata: {} }));
+  t.mock.method(OtpModel, 'findOne', async () => null); // no such OTP was sent
+  const updates = t.mock.method(User, 'updateOne', async () => ({}));
+  const res = mockRes();
+  await AuthController.verifyOtp({ body: { phone: '9000000001', otp: '123456', role: 'student' } }, res, () => {});
+  assert.equal(res.statusCode, 400);
+  assert.match(res.body.message, /Invalid or expired OTP/);
+  assert.equal(updates.mock.callCount(), 0, 'no session was created');
+});
+
+test('123456 does not work for a student email OTP either', async (t) => {
+  const OtpModel = require('../../models/otp.model');
+  t.mock.method(User, 'findOne', async () => ({ _id: 'u1', role: 'student', email: 's@example.com' }));
+  t.mock.method(OtpModel, 'findOne', async () => null);
+  const res = mockRes();
+  await AuthController.verifyEmailOtp({ body: { email: 's@example.com', otp: '123456', role: 'student' } }, res, () => {});
+  assert.equal(res.statusCode, 401);
 });
 
 test('refresh issues a new 30-day token that keeps the same session', async () => {

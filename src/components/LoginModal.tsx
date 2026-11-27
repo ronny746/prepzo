@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
   ArrowRight,
+  ArrowLeft,
   Pencil,
   Sparkles,
   Stethoscope,
@@ -29,10 +30,18 @@ interface LoginModalProps {
   onClose: () => void;
   onSwitchToSignup?: () => void;
   redirectOnSuccess?: boolean | string;
+  // "course": short details form (name, surname, class, state, city, PIN)
+  // used when a student signs in from a course page.
+  variant?: "default" | "course";
+  // Target exam to store for the course form (NEET / IIT-JEE / ...).
+  courseGoal?: string;
+  // Called with the signed-in user after login (and details) finish.
+  onSuccess?: (user: PortalUser | null) => void;
 }
 
-type PortalUser = {
+export type PortalUser = {
   firstName?: string;
+  phone?: string;
   lastName?: string;
   email?: string;
   role?: string;
@@ -85,15 +94,42 @@ const CLASSES = [
   { id: "Dropper", label: "12th Pass / Dropper" }
 ];
 
+// Course-page form: students preparing for a 2027 exam are in Class 12 or
+// have passed it ("Class 13" = 12th pass / dropper).
+const COURSE_CLASSES = [
+  { id: "Class 12", label: "Class 12" },
+  { id: "Dropper", label: "Class 13 (12th Pass / Dropper)" }
+];
+const OTHER_CITY = "__other__";
+
+const FIELD_LABEL = "block text-[11px] font-bold text-[#0B132B] uppercase tracking-wider mb-1";
+const FIELD_INPUT = "w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 focus:border-[#0B132B] focus:outline-none text-sm font-bold text-[#0B132B] placeholder-gray-400 bg-gray-50/50 transition-all";
+
+const isPlaceholderName = (v?: string) => !v || !v.trim() || v.trim() === "Student" || v.trim() === ".";
+
+// The course form asks only for what is still missing.
+const courseDetailsMissing = (user: PortalUser) => {
+  const m = (user.metadata || {}) as Record<string, unknown>;
+  return (
+    isPlaceholderName(user.firstName) ||
+    isPlaceholderName(user.lastName) ||
+    !m.studentClass ||
+    !m.state ||
+    !m.city ||
+    !/^\d{6}$/.test(String(m.pincode || ""))
+  );
+};
+
 const MEDIUMS = [
   { id: "Hinglish", label: "Hinglish (Hindi + English)" },
   { id: "English", label: "English" },
   { id: "Hindi", label: "Hindi" }
 ];
 
-export function LoginModal({ isOpen, onClose, redirectOnSuccess = true }: LoginModalProps) {
+export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant = "default", courseGoal, onSuccess }: LoginModalProps) {
   // Step: 1 = registered mobile number, 2 = mobile OTP, 3 = student profile details.
-  const [step, setStep] = useState<1 | 2 | 3>(1);
+  // 4 = forgot / set password (Roll No + password login only).
+  const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
 
   // Auth States
   const [phone, setPhone] = useState("");
@@ -112,6 +148,38 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true }: LoginM
   const [selectedClass, setSelectedClass] = useState("Class 11");
   const [selectedMedium, setSelectedMedium] = useState("Hinglish");
 
+  // Course-form fields
+  const [firstNameInput, setFirstNameInput] = useState("");
+  const [lastNameInput, setLastNameInput] = useState("");
+  const [courseClass, setCourseClass] = useState("");
+  const [stateName, setStateName] = useState("");
+  const [cityName, setCityName] = useState("");
+  const [otherCity, setOtherCity] = useState("");
+  const [pincode, setPincode] = useState("");
+  const [citiesByState, setCitiesByState] = useState<Record<string, string[]> | null>(null);
+
+  // Load the state -> city list only when the course form is shown.
+  useEffect(() => {
+    if (variant !== "course" || step !== 3 || citiesByState) return;
+    fetch("/data/india-states-cities.json")
+      .then((r) => r.json())
+      .then((d) => setCitiesByState(d))
+      .catch(() => setCitiesByState({}));
+  }, [variant, step, citiesByState]);
+
+  // Roll No + password login (admin setting) and forgot password
+  const [passwordLoginOn, setPasswordLoginOn] = useState(false);
+  const [loginMode, setLoginMode] = useState<"otp" | "password">("otp");
+  const [identifier, setIdentifier] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [fpStage, setFpStage] = useState<"request" | "reset">("request");
+  const [fpOtp, setFpOtp] = useState("");
+  const [fpPassword, setFpPassword] = useState("");
+  const [fpConfirm, setFpConfirm] = useState("");
+  const [maskedPhone, setMaskedPhone] = useState("");
+  const [resendIn, setResendIn] = useState(0);
+
   // Reset state on modal open
   useEffect(() => {
     if (isOpen) {
@@ -120,9 +188,105 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true }: LoginM
         setPhone("");
         setOtp("");
         setEmail("");
+        setLoginMode("otp");
+        setPassword("");
+        setShowPassword(false);
       });
+      fetch("/api/v1/public-settings")
+        .then((r) => r.json())
+        .then((d) => setPasswordLoginOn(d?.data?.enableStudentPasswordLogin === true))
+        .catch(() => setPasswordLoginOn(false));
     }
   }, [isOpen]);
+
+  useEffect(() => {
+    if (resendIn <= 0) return;
+    const t = setTimeout(() => setResendIn((n) => n - 1), 1000);
+    return () => clearTimeout(t);
+  }, [resendIn]);
+
+  const showPasswordLogin = passwordLoginOn && role === "student";
+
+  const passwordSignIn = async (id: string, pass: string, message?: string) => {
+    const res = await fetch("/api/v1/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: id.trim(), password: pass, role: "student" })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.success) {
+      throw new Error(res.status === 401 ? "Wrong Roll No or password." : data.message || "Sign in failed.");
+    }
+    completeAuthenticatedLogin({ data: { token: data.data.token, user: data.data.user }, message }, "Welcome! Please complete your profile details.");
+  };
+
+  const handlePasswordLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!identifier.trim()) return void toast.error("Enter your Roll No or mobile number.");
+    if (!password) return void toast.error("Enter your password.");
+    setIsLoading(true);
+    try {
+      await passwordSignIn(identifier, password, "Welcome back!");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Sign in failed.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const openForgotPassword = () => {
+    setFpStage("request");
+    setFpOtp("");
+    setFpPassword("");
+    setFpConfirm("");
+    setStep(4);
+  };
+
+  const requestResetOtp = async (e?: React.FormEvent) => {
+    e?.preventDefault();
+    if (!identifier.trim()) return void toast.error("Enter your Roll No or mobile number.");
+    setIsLoading(true);
+    try {
+      const res = await fetch("/api/v1/auth/forgot-password/request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ identifier: identifier.trim() })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) throw new Error(data.message || "OTP could not be sent.");
+      setMaskedPhone(data.data?.maskedPhone || "");
+      setFpStage("reset");
+      setResendIn(30);
+      toast.success(data.message || "OTP sent.");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "OTP could not be sent.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleResetPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!/^\d{6}$/.test(fpOtp)) return void toast.error("Enter the 6-digit OTP.");
+    if (fpPassword.length < 6) return void toast.error("Password must be at least 6 characters.");
+    if (fpPassword !== fpConfirm) return void toast.error("Passwords do not match.");
+    setIsLoading(true);
+    try {
+      const res = await fetch("/api/v1/auth/forgot-password/reset", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ identifier: identifier.trim(), otp: fpOtp, newPassword: fpPassword })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) throw new Error(data.message || "Password could not be updated.");
+      toast.success("Password set. Signing you in...");
+      await passwordSignIn(identifier, fpPassword, "Password updated. Welcome!");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Password could not be updated.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const handleContinue = (targetIdentifier = phone) => {
     const identifier = targetIdentifier.trim();
@@ -196,12 +360,24 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true }: LoginM
     if (typeof user.metadata?.targetExam === "string") setSelectedGoal(user.metadata.targetExam);
     if (typeof user.metadata?.studentClass === "string") setSelectedClass(user.metadata.studentClass);
     if (typeof user.metadata?.medium === "string") setSelectedMedium(user.metadata.medium);
+    if (variant === "course") {
+      const m = (user.metadata || {}) as Record<string, unknown>;
+      setFirstNameInput(isPlaceholderName(user.firstName) ? "" : String(user.firstName));
+      setLastNameInput(isPlaceholderName(user.lastName) ? "" : String(user.lastName));
+      setCourseClass(COURSE_CLASSES.some((c) => c.id === m.studentClass) ? String(m.studentClass) : "");
+      setStateName(typeof m.state === "string" ? m.state : "");
+      setCityName(typeof m.city === "string" ? m.city : "");
+      setOtherCity("");
+      setPincode(/^\d{6}$/.test(String(m.pincode || "")) ? String(m.pincode) : "");
+    }
 
     // Parents are linked and managed by the institute. They should enter the
     // parent portal immediately after a successful OTP sign-in, not be sent
     // through a student-course preference form.
     const needsDetails = user.role === "student" && (
-      isNewUser || !user.firstName || user.firstName === "Student" || isDummyEmail || !user.metadata?.targetExam || user.metadata?.isProfileIncomplete === true
+      variant === "course"
+        ? isNewUser || courseDetailsMissing(user)
+        : isNewUser || !user.firstName || user.firstName === "Student" || isDummyEmail || !user.metadata?.targetExam || user.metadata?.isProfileIncomplete === true
     );
     if (needsDetails) {
       setStep(3);
@@ -274,8 +450,54 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true }: LoginM
     }
   };
 
+  // Course-page details: name, surname, class, state, city, PIN.
+  const handleSaveCourseDetails = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const city = cityName === OTHER_CITY ? otherCity.trim() : cityName;
+    if (!firstNameInput.trim()) return void toast.error("Please enter your name.");
+    if (!lastNameInput.trim()) return void toast.error("Please enter your surname.");
+    if (!courseClass) return void toast.error("Please select your class.");
+    if (!stateName) return void toast.error("Please select your state.");
+    if (!city) return void toast.error("Please select your city.");
+    if (!/^\d{6}$/.test(pincode)) return void toast.error("Please enter a valid 6-digit PIN code.");
+
+    setIsLoading(true);
+    const firstName = firstNameInput.trim();
+    const lastName = lastNameInput.trim();
+    const metadata = {
+      ...(loggedInUser?.metadata || {}),
+      ...(courseGoal ? { targetExam: courseGoal } : {}),
+      studentClass: courseClass,
+      state: stateName,
+      city,
+      pincode,
+      isProfileIncomplete: false
+    };
+    try {
+      const res = await fetch("/api/v1/users/me", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${authToken || localStorage.getItem("token")}`
+        },
+        body: JSON.stringify({ firstName, lastName, metadata })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === false) throw new Error(data.message || "Could not save your details.");
+      const finalUser = { ...(loggedInUser || {}), firstName, lastName, metadata };
+      localStorage.setItem("user", JSON.stringify(finalUser));
+      toast.success(`Welcome, ${firstName}!`);
+      finalizeLogin(finalUser);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not save your details.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const finalizeLogin = (user: PortalUser | null) => {
     onClose();
+    onSuccess?.(user);
     if (redirectOnSuccess) {
       if (typeof redirectOnSuccess === "string") {
         window.location.href = redirectOnSuccess;
@@ -389,7 +611,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true }: LoginM
                       </div>
                       <h4 className="text-2xl font-black text-[#005C42] tracking-tight">Sign in to Prepzo</h4>
                       <p className="text-gray-500 text-xs mt-1">
-                        Use your registered mobile number and a one-time password.
+                        {showPasswordLogin && loginMode === "password" ? "Use your Roll No (or mobile number) and password." : "Use your registered mobile number and a one-time password."}
                       </p>
                     </div>
 
@@ -419,7 +641,50 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true }: LoginM
                       </button>
                     </div>
 
-                    {/* Account identifier form */}
+                    {showPasswordLogin && (
+                      <div className="flex items-center justify-center gap-1 mb-5 text-xs font-bold" role="tablist" aria-label="Sign-in method">
+                        {([["otp", "Mobile OTP"], ["password", "Roll No & Password"]] as const).map(([mode, label]) => (
+                          <button
+                            key={mode}
+                            type="button"
+                            role="tab"
+                            aria-selected={loginMode === mode}
+                            onClick={() => setLoginMode(mode)}
+                            className={`px-3 py-1.5 rounded-full border transition-all ${loginMode === mode ? "border-[#0B132B] bg-[#0B132B] text-[#C99A2E]" : "border-gray-200 text-gray-600 hover:border-gray-300"}`}
+                          >
+                            {label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+
+                    {showPasswordLogin && loginMode === "password" ? (
+                      <form noValidate onSubmit={handlePasswordLogin} className="space-y-4">
+                        <div>
+                          <label htmlFor="pw-identifier" className="block text-xs font-bold text-[#0B132B] uppercase tracking-wider mb-1.5">Roll No or mobile number</label>
+                          <input id="pw-identifier" type="text" autoComplete="username" autoFocus value={identifier} onChange={(e) => setIdentifier(e.target.value)} placeholder="e.g. 482913" className="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-[#0B132B] focus:outline-none text-base font-bold text-[#0B132B] placeholder-gray-400 bg-gray-50/50 transition-all" />
+                        </div>
+                        <div>
+                          <div className="flex items-center justify-between mb-1.5">
+                            <label htmlFor="pw-password" className="block text-xs font-bold text-[#0B132B] uppercase tracking-wider">Password</label>
+                            <button type="button" onClick={openForgotPassword} className="text-xs font-bold text-[#9A6E1C] hover:text-[#0B132B]">Forgot password?</button>
+                          </div>
+                          <div className="relative">
+                            <input id="pw-password" type={showPassword ? "text" : "password"} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Enter password" className="w-full pl-4 pr-16 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-[#0B132B] focus:outline-none text-base font-bold text-[#0B132B] placeholder-gray-400 bg-gray-50/50 transition-all" />
+                            <button type="button" onClick={() => setShowPassword((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-gray-500 hover:text-[#0B132B]">{showPassword ? "Hide" : "Show"}</button>
+                          </div>
+                        </div>
+                        <button
+                          type="submit"
+                          disabled={isLoading}
+                          className="w-full py-4 rounded-2xl font-black text-white text-sm transition-all hover:opacity-95 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed shadow-xl shadow-blue-950/20 flex items-center justify-center gap-2"
+                          style={{ background: "linear-gradient(135deg, #0B132B 0%, #1A2752 60%, #C99A2E 100%)" }}
+                        >
+                          {isLoading ? <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /><span>Signing in...</span></> : <><span>Login</span><ArrowRight className="w-4 h-4" /></>}
+                        </button>
+                        <p className="text-center text-xs text-gray-500">First time? Tap &quot;Forgot password?&quot; to set one using an OTP on your registered mobile.</p>
+                      </form>
+                    ) : (
                     <form
                       noValidate
                       onSubmit={(e) => {
@@ -459,7 +724,69 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true }: LoginM
                         {isLoading ? <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /><span>Sending OTP...</span></> : <><span>Send OTP</span><ArrowRight className="w-4 h-4" /></>}
                       </button>
                       <p className="text-center text-xs text-gray-500">Use the mobile number registered with Prepzo. New student accounts complete registration after OTP verification.</p>
+                      {showPasswordLogin && (
+                        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 pt-1 text-xs font-bold">
+                          <button type="button" onClick={() => setLoginMode("password")} className="text-[#0B132B] hover:text-[#9A6E1C]">Login with Roll No &amp; Password</button>
+                          <span className="text-gray-300" aria-hidden="true">|</span>
+                          <button type="button" onClick={openForgotPassword} className="text-[#9A6E1C] hover:text-[#0B132B]">Forgot password?</button>
+                        </div>
+                      )}
                     </form>
+                    )}
+                  </motion.div>
+                )}
+
+                {step === 4 && (
+                  <motion.div
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -20 }}
+                  >
+                    <button type="button" onClick={() => setStep(1)} className="flex items-center gap-1 text-xs font-bold text-gray-500 hover:text-[#0B132B] mb-3">
+                      <ArrowLeft className="w-3.5 h-3.5" /> Back to login
+                    </button>
+                    <h4 className="text-2xl font-black text-[#0B132B] tracking-tight">{fpStage === "request" ? "Forgot password" : "Set a new password"}</h4>
+                    <p className="text-gray-500 text-xs mt-1 mb-5">
+                      {fpStage === "request"
+                        ? "Enter your Roll No or mobile number. We will send an OTP to your registered mobile."
+                        : `OTP sent to ${maskedPhone || "your registered mobile"}.`}
+                    </p>
+
+                    {fpStage === "request" ? (
+                      <form noValidate onSubmit={requestResetOtp} className="space-y-4">
+                        <div>
+                          <label htmlFor="fp-identifier" className="block text-xs font-bold text-[#0B132B] uppercase tracking-wider mb-1.5">Roll No or mobile number</label>
+                          <input id="fp-identifier" type="text" autoFocus value={identifier} onChange={(e) => setIdentifier(e.target.value)} placeholder="e.g. 482913" className="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-[#0B132B] focus:outline-none text-base font-bold text-[#0B132B] placeholder-gray-400 bg-gray-50/50 transition-all" />
+                        </div>
+                        <button type="submit" disabled={isLoading} className="w-full py-4 rounded-2xl font-black text-white text-sm disabled:opacity-50 flex items-center justify-center gap-2" style={{ background: "linear-gradient(135deg, #0B132B 0%, #1A2752 60%, #C99A2E 100%)" }}>
+                          {isLoading ? <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /><span>Sending OTP...</span></> : <><span>Send OTP</span><ArrowRight className="w-4 h-4" /></>}
+                        </button>
+                      </form>
+                    ) : (
+                      <form noValidate onSubmit={handleResetPassword} className="space-y-4">
+                        <div>
+                          <label htmlFor="fp-otp" className="block text-xs font-bold text-[#0B132B] uppercase tracking-wider mb-1.5">6-digit OTP</label>
+                          <input id="fp-otp" type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} autoFocus value={fpOtp} onChange={(e) => setFpOtp(e.target.value.replace(/\D/g, ""))} placeholder="Enter OTP" className="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-[#0B132B] focus:outline-none text-base font-bold text-[#0B132B] placeholder-gray-400 bg-gray-50/50 tracking-[0.35em]" />
+                          <button type="button" disabled={isLoading || resendIn > 0} onClick={() => void requestResetOtp()} className="mt-2 text-xs font-bold text-[#0B132B] hover:text-[#9A6E1C] disabled:text-gray-400">
+                            {resendIn > 0 ? `Resend OTP in ${resendIn}s` : "Resend OTP"}
+                          </button>
+                        </div>
+                        <div>
+                          <label htmlFor="fp-new" className="block text-xs font-bold text-[#0B132B] uppercase tracking-wider mb-1.5">New password</label>
+                          <input id="fp-new" type={showPassword ? "text" : "password"} autoComplete="new-password" value={fpPassword} onChange={(e) => setFpPassword(e.target.value)} placeholder="At least 6 characters" className="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-[#0B132B] focus:outline-none text-base font-bold text-[#0B132B] placeholder-gray-400 bg-gray-50/50" />
+                        </div>
+                        <div>
+                          <label htmlFor="fp-confirm" className="block text-xs font-bold text-[#0B132B] uppercase tracking-wider mb-1.5">Confirm password</label>
+                          <input id="fp-confirm" type={showPassword ? "text" : "password"} autoComplete="new-password" value={fpConfirm} onChange={(e) => setFpConfirm(e.target.value)} placeholder="Type it again" className="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-[#0B132B] focus:outline-none text-base font-bold text-[#0B132B] placeholder-gray-400 bg-gray-50/50" />
+                          <label className="mt-2 flex items-center gap-2 text-xs font-semibold text-gray-600">
+                            <input type="checkbox" checked={showPassword} onChange={(e) => setShowPassword(e.target.checked)} /> Show passwords
+                          </label>
+                        </div>
+                        <button type="submit" disabled={isLoading} className="w-full py-4 rounded-2xl font-black text-white text-sm disabled:opacity-50 flex items-center justify-center gap-2" style={{ background: "linear-gradient(135deg, #0B132B 0%, #1A2752 60%, #C99A2E 100%)" }}>
+                          {isLoading ? <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /><span>Saving...</span></> : <><span>Set password &amp; login</span><ArrowRight className="w-4 h-4" /></>}
+                        </button>
+                      </form>
+                    )}
                   </motion.div>
                 )}
 
@@ -524,7 +851,87 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true }: LoginM
                 {/* ═══════════════════════════════════════════════════════════════
                     STEP 3: PROVIDE DETAILS (Full Name + Gmail + Exam Preferences)
                    ═══════════════════════════════════════════════════════════════ */}
-                {step === 3 && (
+                {step === 3 && variant === "course" && (
+                  <motion.div
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -20 }}
+                  >
+                    <div className="mb-5">
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C99A2E]/15 border border-[#C99A2E]/30 text-[#9A6E1C] text-[11px] font-bold uppercase tracking-wider mb-1.5">
+                        <Sparkles className="w-3.5 h-3.5 text-[#C99A2E]" />
+                        One last step
+                      </div>
+                      <h4 className="text-2xl font-black text-[#0B132B] tracking-tight">Your details</h4>
+                      <p className="text-gray-500 text-xs mt-0.5">Fill these once to start your tests.</p>
+                    </div>
+
+                    <form noValidate onSubmit={handleSaveCourseDetails} className="space-y-3.5">
+                      <div className="grid grid-cols-2 gap-3">
+                        <div>
+                          <label htmlFor="cd-first" className={FIELD_LABEL}>Name <span className="text-red-500">*</span></label>
+                          <input id="cd-first" type="text" autoComplete="given-name" autoFocus value={firstNameInput} onChange={(e) => setFirstNameInput(e.target.value)} placeholder="e.g. Aryan" className={FIELD_INPUT} />
+                        </div>
+                        <div>
+                          <label htmlFor="cd-last" className={FIELD_LABEL}>Surname <span className="text-red-500">*</span></label>
+                          <input id="cd-last" type="text" autoComplete="family-name" value={lastNameInput} onChange={(e) => setLastNameInput(e.target.value)} placeholder="e.g. Sharma" className={FIELD_INPUT} />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label htmlFor="cd-class" className={FIELD_LABEL}>Class <span className="text-red-500">*</span></label>
+                        <select id="cd-class" value={courseClass} onChange={(e) => setCourseClass(e.target.value)} className={FIELD_INPUT}>
+                          <option value="">Select class</option>
+                          {COURSE_CLASSES.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
+                        </select>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label htmlFor="cd-state" className={FIELD_LABEL}>State <span className="text-red-500">*</span></label>
+                          <select id="cd-state" value={stateName} onChange={(e) => { setStateName(e.target.value); setCityName(""); setOtherCity(""); }} className={FIELD_INPUT}>
+                            <option value="">{citiesByState ? "Select state" : "Loading..."}</option>
+                            {Object.keys(citiesByState || {}).map((s) => <option key={s} value={s}>{s}</option>)}
+                          </select>
+                        </div>
+                        <div>
+                          <label htmlFor="cd-city" className={FIELD_LABEL}>City <span className="text-red-500">*</span></label>
+                          <select id="cd-city" value={cityName} disabled={!stateName} onChange={(e) => setCityName(e.target.value)} className={`${FIELD_INPUT} disabled:opacity-60`}>
+                            <option value="">{stateName ? "Select city" : "Select state first"}</option>
+                            {cityName && cityName !== OTHER_CITY && !(citiesByState?.[stateName] || []).includes(cityName) && (
+                              <option value={cityName}>{cityName}</option>
+                            )}
+                            {(citiesByState?.[stateName] || []).map((c) => <option key={c} value={c}>{c}</option>)}
+                            {stateName && <option value={OTHER_CITY}>Other (type your city)</option>}
+                          </select>
+                        </div>
+                      </div>
+                      {cityName === OTHER_CITY && (
+                        <input aria-label="Your city" type="text" autoComplete="address-level2" value={otherCity} onChange={(e) => setOtherCity(e.target.value)} placeholder="Type your city" className={FIELD_INPUT} />
+                      )}
+
+                      <div>
+                        <label htmlFor="cd-pin" className={FIELD_LABEL}>PIN code <span className="text-red-500">*</span></label>
+                        <input id="cd-pin" type="text" inputMode="numeric" autoComplete="postal-code" maxLength={6} value={pincode} onChange={(e) => setPincode(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="6-digit PIN code" className={`${FIELD_INPUT} tracking-wider`} />
+                      </div>
+
+                      <button
+                        type="submit"
+                        disabled={isLoading}
+                        className="w-full py-3.5 rounded-xl font-black text-white text-sm transition-all hover:opacity-95 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed shadow-md flex items-center justify-center gap-2 mt-2"
+                        style={{ background: "linear-gradient(135deg, #0B132B 0%, #1A2752 50%, #C99A2E 100%)" }}
+                      >
+                        {isLoading ? (
+                          <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /><span>Saving...</span></>
+                        ) : (
+                          <><span>Save &amp; Continue</span><ArrowRight className="w-4 h-4" /></>
+                        )}
+                      </button>
+                    </form>
+                  </motion.div>
+                )}
+
+                {step === 3 && variant !== "course" && (
                   <motion.div
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
