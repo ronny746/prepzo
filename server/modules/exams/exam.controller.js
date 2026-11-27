@@ -4,7 +4,7 @@ const ExamService = require('./exam.service');
 const { getTopicFlag } = require('../prepzo-portal/portal.rules');
 const FlagService = require('../performance-flags/performance-flags.service');
 const { createRemedialSessions } = require('../prepzo-portal/remedial.service');
-const { gradeAnswer, findStudentAnswer } = require('./answer-grading');
+const { gradeAnswer, findStudentAnswer, answerHasValue } = require('./answer-grading');
 
 // questionImageUrl (set by the Prepzo paper import) was never shown by the app
 // or the web player, so graph/diagram questions had no picture. Put it into
@@ -915,6 +915,37 @@ const normalizeAnswerPayload = (body = {}) => {
 };
 exports.normalizeAnswerPayload = normalizeAnswerPayload;
 
+const applyMissingAnswers = (submission, answers) => {
+  if (!Array.isArray(submission.answers)) submission.answers = [];
+  answers.slice(0, 500).forEach((raw) => {
+    if (!raw || typeof raw !== 'object') return;
+    const a = normalizeAnswerPayload(raw);
+    if (!a.questionId) return;
+    const incoming = {
+      selectedOptionId: a.selectedOptionId,
+      selectedOptionIds: a.selectedOptionIds,
+      numericAnswer: a.numericAnswer,
+      subjectiveAnswerText: a.subjectiveAnswerText,
+    };
+    if (!answerHasValue(incoming)) return;
+    const existing = findStudentAnswer(submission.answers, a.questionId);
+    if (existing && answerHasValue(existing)) return;
+    if (existing) {
+      Object.entries(incoming).forEach(([k, v]) => { if (v !== undefined) existing[k] = v; });
+      existing.status = a.status || 'ANSWERED';
+    } else {
+      submission.answers.push({
+        questionId: a.questionId,
+        ...incoming,
+        selectedOptionIds: incoming.selectedOptionIds || [],
+        status: a.status || 'ANSWERED',
+        timeSpentSeconds: 0,
+      });
+    }
+  });
+};
+exports._applyMissingAnswers = applyMissingAnswers;
+
 // Two saves for one question can overlap (the app's debounced autosave and
 // Save & Next). The loser used to fail with a VersionError, which the app
 // ignores, so the answer was lost. Retry it on the fresh document instead.
@@ -1051,7 +1082,17 @@ exports.submitExam = async (req, res) => {
     // A late submit is still accepted (so the attempt gets graded), but it is
     // recorded as auto-submitted; answers saved after the deadline were refused.
     const examTiming = await Exam.findById(examId).select('settings');
-    const isLate = Date.now() > getAttemptDeadline(examTiming?.settings, submission);
+    const deadline = getAttemptDeadline(examTiming?.settings, submission);
+    const isLate = Date.now() > deadline;
+
+    // The app also sends every answer it holds. Fill in any the server never
+    // got (a save that failed offline, or one still in flight when Submit was
+    // tapped). Answers the server already has always win, and nothing is taken
+    // well after the deadline.
+    if (Array.isArray(req.body.answers) && Date.now() <= deadline + 60 * 1000) {
+      applyMissingAnswers(submission, req.body.answers);
+    }
+
     submission.status = (req.body.isAutoSubmit || isLate) ? 'AUTO_SUBMITTED' : 'SUBMITTED';
     submission.endTime = new Date();
 
