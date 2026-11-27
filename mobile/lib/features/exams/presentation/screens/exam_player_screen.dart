@@ -1272,6 +1272,31 @@ class _ExamPlayerScreenState extends State<ExamPlayerScreen>
     }
   }
 
+  List<Map<String, dynamic>> _allAnswerPayloads() {
+    final out = <Map<String, dynamic>>[];
+    _answers.forEach((index, answer) {
+      if (index < 0 || index >= _questions.length) return;
+      if (answer.trim().isEmpty) return;
+      final question = _questions[index];
+      if (question is! Map) return;
+      final qId = question['_id'] ?? question['id'];
+      if (qId == null) return;
+      try {
+        out.add(
+          _answerPayload(
+            Map<String, dynamic>.from(question),
+            qId,
+            answer,
+            _markedForReview.contains(index)
+                ? 'ANSWERED_AND_MARKED_FOR_REVIEW'
+                : 'ANSWERED',
+          ),
+        );
+      } catch (_) {}
+    });
+    return out;
+  }
+
   Future<void> _submitExam() async {
     if (widget.exam.submissionStatus == 'SUBMITTED') return;
     if (_isSubmitting) return;
@@ -1281,6 +1306,9 @@ class _ExamPlayerScreenState extends State<ExamPlayerScreen>
     try {
       final violationsObj = {'tabSwitches': _violationsCount};
       _questionTimer?.cancel();
+      // A typed answer saves 0.8 s after the last key; finish those first so
+      // they don't reach the server after the test is closed.
+      await _pendingTextSaves.flushAll();
 
       if (_isRemotePracticeSession) {
         await context.read<ExamsRepository>().submitPracticeSession(
@@ -1289,13 +1317,18 @@ class _ExamPlayerScreenState extends State<ExamPlayerScreen>
           {'timeSpentPerQuestion': _timeSpentPerQuestion},
         );
       } else {
-        await context
-            .read<ExamsRepository>()
-            .submitExam(token, widget.exam.id, {
-              'violations': violationsObj,
-              'isAutoSubmit': _remainingSeconds <= 0,
-              'timeSpentPerQuestion': _timeSpentPerQuestion,
-            });
+        await context.read<ExamsRepository>().submitExam(
+          token,
+          widget.exam.id,
+          {
+            'violations': violationsObj,
+            'isAutoSubmit': _remainingSeconds <= 0,
+            'timeSpentPerQuestion': _timeSpentPerQuestion,
+            // Every answer on screen, so one whose save failed (offline,
+            // timeout) is still counted. The server keeps its own copy first.
+            'answers': _allAnswerPayloads(),
+          },
+        );
       }
 
       if (mounted) {

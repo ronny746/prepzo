@@ -151,7 +151,10 @@ class ProfileDetails {
           '',
       section:
           metadata['section']?.toString() ?? json['section']?.toString() ?? '',
+      // The server stores it as metadata.rollNo.
       rollNumber:
+          metadata['rollNo']?.toString() ??
+          json['rollNo']?.toString() ??
           json['rollNumber']?.toString() ??
           metadata['rollNumber']?.toString() ??
           '',

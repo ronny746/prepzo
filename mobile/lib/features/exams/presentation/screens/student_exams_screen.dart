@@ -1,5 +1,6 @@
 import 'package:lms/core/utils/practice_accuracy.dart';
 import 'package:lms/core/constants/result_strings.dart';
+import 'package:lms/core/utils/subject_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
@@ -1207,6 +1208,21 @@ class _StudentExamsScreenState extends State<StudentExamsScreen>
   }
 
   // --- DPP RESULTS & HISTORY SUB-TAB ---
+  List<String> _subjectsIn(
+    List<dynamic> dpps, {
+    required List<String> fallback,
+  }) {
+    final seen = <String>{};
+    for (final item in dpps) {
+      if (item is! Map) continue;
+      final filters = item['filters'] is Map ? item['filters'] as Map : {};
+      final sub = (filters['subject'] ?? item['subject'] ?? '').toString();
+      if (sub.trim().isNotEmpty) seen.add(canonicalSubjectName(sub));
+    }
+    return seen.isEmpty ? const [] : (seen.toList()..sort());
+  }
+
+
   Widget _buildDppHistoryView({
     required List<dynamic> allDpps,
     required List<String> subjects,
@@ -1252,9 +1268,10 @@ class _StudentExamsScreenState extends State<StudentExamsScreen>
         ),
         SizedBox(height: 10.h),
 
-        // Subject Filter Chips
+        // Subject Filter Chips: only subjects this student actually has DPPs
+        // in (the institute list also holds NEET's Biology for JEE students).
         _buildSubjectChips(
-          subjects: subjects,
+          subjects: _subjectsIn(allDpps, fallback: subjects),
           selected: _dppSelectedSubject,
           onSelected: (sub) => setState(() => _dppSelectedSubject = sub),
         ),

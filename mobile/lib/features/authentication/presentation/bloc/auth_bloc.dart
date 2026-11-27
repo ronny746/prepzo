@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lms/core/services/deep_link_service.dart';
@@ -26,6 +24,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthLogoutRequested>(_onLogoutRequested);
     on<AuthSessionExpired>(_onSessionExpired);
   }
+
+  static const wrongPasswordMessage = 'Wrong Roll No or password';
 
   final AuthRepository _authRepository;
   final Future<void> Function(String? accessToken)? _onSignOut;
@@ -122,7 +122,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       emit(
         state.copyWith(
           status: AuthStatus.unauthenticated,
-          errorMessage: error.message,
+          // 401 = wrong credentials. 403 (password login turned off) and
+          // other errors carry the server's own message.
+          errorMessage: error.statusCode == 401
+              ? wrongPasswordMessage
+              : error.message,
           resetOtp: true,
           recentInstituteIds: _authRepository.getRecentInstituteIds(),
         ),

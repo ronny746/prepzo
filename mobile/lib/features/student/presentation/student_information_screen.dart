@@ -22,7 +22,7 @@ class StudentInformationScreen extends StatelessWidget {
     final profile = profileCubit?.state.profile;
 
     final name = profile?.name ?? user?.name ?? 'Aarav Sharma';
-    final rollNo = profile?.rollNumber ?? 'PREPZO-2026-042';
+    final rollNo = (profile?.rollNumber.isNotEmpty ?? false) ? profile!.rollNumber : '—';
     final studentClass = profile?.studentClass ?? 'Class 12';
     final section = profile?.section ?? 'Section A';
     final session = profile?.session ?? '2025-2026';

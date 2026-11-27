@@ -166,6 +166,8 @@ class AuthTextField extends StatelessWidget {
     this.maxLength,
     this.onChanged,
     this.textInputAction,
+    this.inputFormatters,
+    this.autofillHints,
   });
 
   final TextEditingController controller;
@@ -178,11 +180,15 @@ class AuthTextField extends StatelessWidget {
   final int? maxLength;
   final void Function(String)? onChanged;
   final TextInputAction? textInputAction;
+  final List<TextInputFormatter>? inputFormatters;
+  final Iterable<String>? autofillHints;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       controller: controller,
+      inputFormatters: inputFormatters,
+      autofillHints: autofillHints,
       obscureText: obscureText,
       keyboardType: keyboardType,
       validator: validator,
@@ -227,6 +233,7 @@ class AuthTextField extends StatelessWidget {
           borderSide: const BorderSide(color: AppTheme.error, width: 1.5),
         ),
         errorStyle: TextStyle(color: AppTheme.error, fontSize: 11.sp),
+        errorMaxLines: 2,
       ),
     );
   }

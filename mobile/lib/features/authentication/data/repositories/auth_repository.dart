@@ -29,7 +29,9 @@ class AuthRepository {
     // Why: older builds had a demo login that stored a fake `mock-` token.
     // Purge it on upgrade so those devices go back to the real login screen.
     if (accessToken.startsWith('mock-')) {
-      await _sessionStorage.clearSession();
+      // Local-only: logout must never depend on the server being reachable or the
+    // token still being valid.
+    await _sessionStorage.clearSession();
       return null;
     }
 
@@ -69,7 +71,7 @@ class AuthRepository {
         refreshToken: session.refreshToken,
         user: session.user.toJson(),
       );
-      await _sessionStorage.saveRecentInstituteId(instituteId);
+      await _saveRecentInstituteId(instituteId);
       return session;
     }
 
@@ -87,7 +89,7 @@ class AuthRepository {
         refreshToken: finalSession.refreshToken,
         user: finalSession.user.toJson(),
       );
-      await _sessionStorage.saveRecentInstituteId(instituteId);
+      await _saveRecentInstituteId(instituteId);
 
       return finalSession;
     } catch (e) {
@@ -102,6 +104,56 @@ class AuthRepository {
       }
       rethrow;
     }
+  }
+
+  // Students sign in without an institute id; don't fill the recent list
+  // with blank entries.
+  Future<void> _saveRecentInstituteId(String instituteId) async {
+    if (instituteId.trim().isEmpty) return;
+    await _sessionStorage.saveRecentInstituteId(instituteId);
+  }
+
+  /// Whether the admin allows students to sign in with Roll No + password
+  /// (`enableStudentPasswordLogin` in /public-settings). Any failure counts
+  /// as "off", so the login screen falls back to mobile OTP only.
+  Future<bool> isStudentPasswordLoginEnabled() async {
+    try {
+      final response = await _apiClient.get('/public-settings');
+      final data = response['data'];
+      final settings = data is Map ? data : response;
+      return settings['enableStudentPasswordLogin'] == true;
+    } catch (e) {
+      debugPrint('Public settings fetch failed: $e');
+      return false;
+    }
+  }
+
+  /// Sends a password-reset OTP to the phone linked to [identifier] (Roll No
+  /// or mobile number). Returns the masked phone, e.g. `******1234`.
+  Future<String> requestPasswordResetOtp(String identifier) async {
+    final response = await _apiClient.post(
+      '/auth/forgot-password/request',
+      data: {'identifier': identifier.trim()},
+    );
+    final data = response['data'];
+    final masked = data is Map ? data['maskedPhone']?.toString() : null;
+    return masked ?? '';
+  }
+
+  /// Sets a new password using the OTP from [requestPasswordResetOtp].
+  Future<void> resetPassword({
+    required String identifier,
+    required String otp,
+    required String newPassword,
+  }) async {
+    await _apiClient.post(
+      '/auth/forgot-password/reset',
+      data: {
+        'identifier': identifier.trim(),
+        'otp': otp.trim(),
+        'newPassword': newPassword,
+      },
+    );
   }
 
   Future<UserIdentity> getMe(String token) async {
@@ -281,8 +333,6 @@ class AuthRepository {
   }
 
   Future<void> logout() async {
-    // Local-only: logout must never depend on the server being reachable or the
-    // token still being valid.
     await _sessionStorage.clearSession();
   }
 }

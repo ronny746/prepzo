@@ -100,9 +100,12 @@ class ApiClient {
   static void Function(String message)? onUnauthorized;
 
   // A wrong current password is a 401 too, but it must not sign anyone out.
+  // Sign-in and password-reset calls are never "a session ending" either.
   static const _noSignOutPaths = [
     '/auth/change-password',
     '/auth/developer-mode',
+    '/auth/login',
+    '/auth/forgot-password',
   ];
 
   Future<Map<String, dynamic>> get(

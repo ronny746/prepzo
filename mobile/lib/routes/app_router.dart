@@ -80,7 +80,13 @@ class AppRouter {
       case AppRoutes.login:
         return _buildRoute(const LoginScreen(), settings);
       case AppRoutes.forgotPassword:
-        return _buildRoute(const ForgotPasswordScreen(), settings);
+        final identifier = settings.arguments;
+        return _buildRoute(
+          ForgotPasswordScreen(
+            initialIdentifier: identifier is String ? identifier : null,
+          ),
+          settings,
+        );
       case AppRoutes.otpVerification:
         return _buildRoute(const OtpVerificationScreen(), settings);
       case AppRoutes.resetPassword:

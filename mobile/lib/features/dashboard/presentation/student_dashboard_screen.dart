@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:lms/core/theme/app_theme.dart';
+import 'package:lms/core/utils/subject_name.dart';
 import 'package:lms/core/widgets/app_scaffold.dart';
 import 'package:lms/features/dashboard/data/models/dashboard_models.dart';
 import 'package:lms/features/dashboard/presentation/cubit/student_dashboard_cubit.dart';
@@ -1539,7 +1540,9 @@ class _PerformanceDashboardCard extends StatelessWidget {
       final rawName = (s['subject'] ?? s['subjectName'] ?? 'Uncategorised')
           .toString()
           .trim();
-      final subjectName = rawName.isEmpty ? 'Uncategorised' : rawName;
+      final subjectName = rawName.isEmpty
+          ? 'Uncategorised'
+          : canonicalSubjectName(rawName);
       final attempted = (s['attempted'] is num)
           ? (s['attempted'] as num).toInt()
           : 0;
@@ -1560,7 +1563,7 @@ class _PerformanceDashboardCard extends StatelessWidget {
     if (subjectTotals.isEmpty && summary['subjectAccuracies'] is Map) {
       final accMap = summary['subjectAccuracies'] as Map;
       for (final entry in accMap.entries) {
-        final key = entry.key.toString();
+        final key = canonicalSubjectName(entry.key.toString());
         final val = (entry.value is num)
             ? (entry.value as num).toDouble()
             : (double.tryParse(entry.value.toString()) ?? 0.0);

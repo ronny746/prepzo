@@ -109,21 +109,20 @@ class PendingAnswerSaves {
     _timers[index] = Timer(delay, () => flush(index));
   }
 
-  /// Runs the pending save for [index] now, if any.
-  void flush(int index) {
+  /// Runs the pending save for [index] now, if any. Failures are silent:
+  /// the submit call sends every local answer again.
+  Future<void> flush(int index) async {
     _timers.remove(index)?.cancel();
     final run = _runs.remove(index);
     if (run != null) {
-      run().catchError((_) {}); // Silent: the local answer is resent later.
+      try {
+        await run();
+      } catch (_) {}
     }
   }
 
-  /// Runs every pending save now (screen leaving).
-  void flushAll() {
-    for (final i in _runs.keys.toList()) {
-      flush(i);
-    }
-  }
+  /// Runs every pending save now (screen leaving, or before submitting).
+  Future<void> flushAll() => Future.wait(_runs.keys.toList().map(flush));
 
   /// Drops the pending save for [index] (a newer explicit save supersedes it).
   void cancel(int index) {

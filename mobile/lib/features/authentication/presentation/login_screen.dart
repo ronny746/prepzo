@@ -4,7 +4,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:lms/core/theme/app_theme.dart';
+import 'package:lms/features/authentication/data/repositories/auth_repository.dart';
 import 'package:lms/features/authentication/presentation/bloc/auth_bloc.dart';
+import 'package:lms/features/authentication/presentation/forgot_password_screen.dart';
 import 'package:lms/features/authentication/presentation/widgets/auth_layout.dart';
 import 'package:lms/routes/app_router.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -19,11 +21,18 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final _phoneController = TextEditingController();
   final _otpController = TextEditingController();
+  final _identifierController = TextEditingController();
+  final _passwordController = TextEditingController();
 
   String _selectedRole =
       'student'; // mobile app supports student and parent accounts only
-  int _currentStep = 0; // 0: Phone Number, 1: OTP / Roll Number
+  int _currentStep = 0; // 0: Phone Number, 1: OTP
+
+  // Roll No + password sign-in is offered only when the admin turns on
+  // `enableStudentPasswordLogin` (GET /public-settings). OTP stays default.
+  bool _passwordLoginEnabled = false;
   bool _usePassword = false;
+  bool _obscurePassword = true;
 
   Timer? _timer;
   // Resend becomes available after this many seconds (QA 1.4). The server
@@ -36,14 +45,93 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   void initState() {
     super.initState();
+    _loadPasswordLoginSetting();
+  }
+
+  Future<void> _loadPasswordLoginSetting() async {
+    final enabled = await context
+        .read<AuthRepository>()
+        .isStudentPasswordLoginEnabled();
+    if (!mounted) return;
+    setState(() {
+      _passwordLoginEnabled = enabled;
+      if (!enabled) _usePassword = false;
+    });
   }
 
   @override
   void dispose() {
     _phoneController.dispose();
     _otpController.dispose();
+    _identifierController.dispose();
+    _passwordController.dispose();
     _stopTimer();
     super.dispose();
+  }
+
+  void _setPasswordMode(bool usePassword) {
+    FocusScope.of(context).unfocus();
+    _stopTimer();
+    setState(() {
+      _usePassword = usePassword;
+      _currentStep = 0;
+      // Password sign-in is for student accounts only.
+      if (usePassword) _selectedRole = 'student';
+    });
+  }
+
+  void _loginWithPassword() {
+    final identifier = _identifierController.text.trim();
+    final password = _passwordController.text;
+    if (identifier.isEmpty) {
+      _showError('Please enter your Roll No or mobile number.');
+      return;
+    }
+    if (password.isEmpty) {
+      _showError('Please enter your password.');
+      return;
+    }
+    FocusScope.of(context).unfocus();
+    context.read<AuthBloc>().add(
+      AuthLoginRequested(
+        email: identifier,
+        password: password,
+        role: 'student',
+      ),
+    );
+  }
+
+  Future<void> _openForgotPassword() async {
+    FocusScope.of(context).unfocus();
+    final result = await Navigator.pushNamed(
+      context,
+      AppRoutes.forgotPassword,
+      arguments: _identifierController.text.trim(),
+    );
+    if (!mounted || result is! ForgotPasswordResult) return;
+    // New password is set: sign in with it through the normal login path.
+    _identifierController.text = result.identifier;
+    _passwordController.text = result.password;
+    setState(() => _usePassword = true);
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Password set. Signing you in...'),
+        backgroundColor: AppTheme.success,
+      ),
+    );
+    context.read<AuthBloc>().add(
+      AuthLoginRequested(
+        email: result.identifier,
+        password: result.password,
+        role: 'student',
+      ),
+    );
+  }
+
+  void _showError(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message), backgroundColor: AppTheme.error),
+    );
   }
 
   void _startTimer() {
@@ -89,10 +177,6 @@ class _LoginScreenState extends State<LoginScreen> {
       );
       return;
     }
-    if (_usePassword) {
-      setState(() => _currentStep = 1);
-      return;
-    }
     context.read<AuthBloc>().add(
       AuthOtpRequested(mobileNumber: identity, role: _selectedRole),
     );
@@ -110,34 +194,22 @@ class _LoginScreenState extends State<LoginScreen> {
     }
 
     if (otp.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            _usePassword
-                ? 'Please enter your password'
-                : 'Please enter 6-digit OTP',
-          ),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Please enter 6-digit OTP')));
       return;
     }
 
-    if (!_usePassword && !RegExp(r'^\d{6}$').hasMatch(otp)) {
+    if (!RegExp(r'^\d{6}$').hasMatch(otp)) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Please enter the 6-digit OTP.')),
       );
       return;
     }
 
-    if (_usePassword) {
-      context.read<AuthBloc>().add(
-        AuthLoginRequested(email: identity, password: otp, role: _selectedRole),
-      );
-    } else {
-      context.read<AuthBloc>().add(
-        AuthOtpVerifyRequested(phone: identity, otp: otp, role: _selectedRole),
-      );
-    }
+    context.read<AuthBloc>().add(
+      AuthOtpVerifyRequested(phone: identity, otp: otp, role: _selectedRole),
+    );
   }
 
   @override
@@ -182,12 +254,15 @@ class _LoginScreenState extends State<LoginScreen> {
         }
 
         if (state.errorMessage != null && state.errorMessage!.isNotEmpty) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(state.errorMessage!),
-              backgroundColor: AppTheme.error,
-            ),
-          );
+          // Show the error now, not after an earlier snackbar times out.
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              SnackBar(
+                content: Text(state.errorMessage!),
+                backgroundColor: AppTheme.error,
+              ),
+            );
         }
       },
       child: AuthLayout(
@@ -227,6 +302,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                     SizedBox(height: 12.h),
+                    // Prepzo wordmark: "prep" in white, "zo" in brand amber.
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -262,11 +338,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     SizedBox(height: 6.h),
                     Text(
-                      _currentStep == 0
-                          ? 'Enter your registered mobile number to continue'
-                          : (_usePassword
-                                ? 'Enter your account password to continue'
+                      _usePassword
+                          ? 'Sign in with your Roll No and password'
+                          : (_currentStep == 0
+                                ? 'Enter your registered mobile number to continue'
                                 : 'Verify the OTP sent to your mobile number'),
+                      textAlign: TextAlign.center,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.7),
                         fontSize: 10.sp,
@@ -283,9 +360,11 @@ class _LoginScreenState extends State<LoginScreen> {
                 builder: (context, state) {
                   return AnimatedSwitcher(
                     duration: const Duration(milliseconds: 300),
-                    child: _currentStep == 0
-                        ? _buildStepPhoneInput(state)
-                        : _buildStepOtpInput(state),
+                    child: _usePassword
+                        ? _buildPasswordForm(state)
+                        : (_currentStep == 0
+                              ? _buildStepPhoneInput(state)
+                              : _buildStepOtpInput(state)),
                   );
                 },
               ),
@@ -449,77 +528,252 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12.r),
-              borderSide: const BorderSide(color: AppTheme.secondary, width: 1.5),
+              borderSide: const BorderSide(color: Colors.white),
             ),
           ),
         ),
 
         SizedBox(height: 20.h),
 
-        Container(
+        SizedBox(
           width: double.infinity,
-          height: 48.h,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12.r),
-            gradient: const LinearGradient(
-              colors: [AppTheme.primary, AppTheme.secondary],
-              begin: Alignment.centerLeft,
-              end: Alignment.centerRight,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: AppTheme.secondary.withValues(alpha: 0.35),
-                blurRadius: 10,
-                offset: Offset(0, 4.h),
-              ),
-            ],
-          ),
           child: ElevatedButton(
             onPressed: state.isSendingOtp ? null : _requestOtp,
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.transparent,
-              foregroundColor: Colors.white,
-              shadowColor: Colors.transparent,
-              padding: EdgeInsets.symmetric(vertical: 12.h),
+              backgroundColor: Colors.white,
+              foregroundColor: AppTheme.primary,
+              padding: EdgeInsets.symmetric(vertical: 14.h),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12.r),
               ),
-              elevation: 0,
+              elevation: 2,
             ),
             child: state.isSendingOtp
                 ? SizedBox(
                     height: 18.w,
                     width: 18.w,
                     child: const CircularProgressIndicator(
-                      color: Colors.white,
+                      color: AppTheme.primary,
                       strokeWidth: 2,
                     ),
                   )
                 : Text(
-                    _usePassword ? 'Continue with password' : 'Get OTP',
+                    'Get OTP',
                     style: TextStyle(
                       fontWeight: FontWeight.w900,
                       fontSize: 14.sp,
-                      color: Colors.white,
                     ),
                   ),
           ),
         ),
 
-        // Center(
-        //   child: TextButton(
-        //     onPressed: () => setState(() => _usePassword = !_usePassword),
-        //     child: Text(
-        //       _usePassword ? 'Use mobile OTP instead' : 'Use password instead',
-        //       style: TextStyle(
-        //         color: Colors.white,
-        //         fontSize: 12.sp,
-        //         fontWeight: FontWeight.w700,
-        //       ),
-        //     ),
-        //   ),
-        // ),
+        if (_passwordLoginEnabled && _selectedRole == 'student') ...[
+          SizedBox(height: 8.h),
+          _buildModeSwitch(
+            label: 'Login with Roll No & Password',
+            icon: Icons.badge_outlined,
+            onPressed: () => _setPasswordMode(true),
+          ),
+        ],
       ],
+    );
+  }
+
+  // Roll No (or mobile) + password sign-in. Shown only when the admin has
+  // turned it on; success follows the same path as OTP sign-in.
+  Widget _buildPasswordForm(AuthState state) {
+    final isLoading = state.status == AuthStatus.loading;
+    return AutofillGroup(
+      key: const ValueKey('step_password'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _fieldLabel('ROLL NO OR MOBILE NUMBER'),
+          SizedBox(height: 6.h),
+          TextField(
+            key: const ValueKey('password_login_identifier'),
+            controller: _identifierController,
+            keyboardType: TextInputType.text,
+            textInputAction: TextInputAction.next,
+            autofillHints: const [AutofillHints.username],
+            style: TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+              fontSize: 14.sp,
+            ),
+            decoration: _fieldDecoration(
+              hint: 'Roll No or mobile number',
+              icon: Icons.badge_outlined,
+            ),
+          ),
+          SizedBox(height: 14.h),
+          _fieldLabel('PASSWORD'),
+          SizedBox(height: 6.h),
+          TextField(
+            key: const ValueKey('password_login_password'),
+            controller: _passwordController,
+            obscureText: _obscurePassword,
+            keyboardType: TextInputType.visiblePassword,
+            textInputAction: TextInputAction.done,
+            autofillHints: const [AutofillHints.password],
+            onSubmitted: (_) => isLoading ? null : _loginWithPassword(),
+            style: TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+              fontSize: 14.sp,
+            ),
+            decoration: _fieldDecoration(
+              hint: 'Enter your password',
+              icon: Icons.lock_outline_rounded,
+              suffix: IconButton(
+                tooltip: _obscurePassword ? 'Show password' : 'Hide password',
+                onPressed: () =>
+                    setState(() => _obscurePassword = !_obscurePassword),
+                icon: Icon(
+                  _obscurePassword
+                      ? Icons.visibility_off_outlined
+                      : Icons.visibility_outlined,
+                  color: Colors.white60,
+                  size: 20.sp,
+                ),
+              ),
+            ),
+          ),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              onPressed: isLoading ? null : _openForgotPassword,
+              child: Text(
+                'Forgot password?',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 12.sp,
+                  decoration: TextDecoration.underline,
+                  decorationColor: Colors.white,
+                ),
+              ),
+            ),
+          ),
+          SizedBox(height: 4.h),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: isLoading ? null : _loginWithPassword,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                foregroundColor: AppTheme.primary,
+                padding: EdgeInsets.symmetric(vertical: 14.h),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12.r),
+                ),
+                elevation: 2,
+              ),
+              child: isLoading
+                  ? SizedBox(
+                      height: 18.w,
+                      width: 18.w,
+                      child: const CircularProgressIndicator(
+                        color: AppTheme.primary,
+                        strokeWidth: 2,
+                      ),
+                    )
+                  : Text(
+                      'Login',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w900,
+                        fontSize: 14.sp,
+                      ),
+                    ),
+            ),
+          ),
+          SizedBox(height: 10.h),
+          Center(
+            child: Text(
+              'First time? Tap Forgot password to set one.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Colors.white.withValues(alpha: 0.7),
+                fontSize: 11.sp,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+          SizedBox(height: 8.h),
+          _buildModeSwitch(
+            label: 'Login with mobile OTP',
+            icon: Icons.phone_iphone_rounded,
+            onPressed: isLoading ? null : () => _setPasswordMode(false),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildModeSwitch({
+    required String label,
+    required IconData icon,
+    required VoidCallback? onPressed,
+  }) {
+    return SizedBox(
+      width: double.infinity,
+      child: OutlinedButton.icon(
+        onPressed: onPressed,
+        icon: Icon(icon, size: 16.sp, color: Colors.white),
+        label: Text(
+          label,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.w700,
+            fontSize: 12.sp,
+          ),
+        ),
+        style: OutlinedButton.styleFrom(
+          padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
+          side: BorderSide(color: Colors.white.withValues(alpha: 0.3)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12.r),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _fieldLabel(String text) {
+    return Text(
+      text,
+      style: TextStyle(
+        color: Colors.white70,
+        fontSize: 9.sp,
+        fontWeight: FontWeight.w800,
+        letterSpacing: 0.8,
+      ),
+    );
+  }
+
+  InputDecoration _fieldDecoration({
+    required String hint,
+    required IconData icon,
+    Widget? suffix,
+  }) {
+    final border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12.r),
+      borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.2)),
+    );
+    return InputDecoration(
+      prefixIcon: Icon(icon, color: Colors.white60, size: 20.sp),
+      suffixIcon: suffix,
+      hintText: hint,
+      hintStyle: TextStyle(color: Colors.white38, fontSize: 12.sp),
+      filled: true,
+      fillColor: Colors.white.withValues(alpha: 0.1),
+      border: border,
+      enabledBorder: border,
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12.r),
+        borderSide: const BorderSide(color: Colors.white),
+      ),
     );
   }
 
@@ -538,26 +792,26 @@ class _LoginScreenState extends State<LoginScreen> {
             border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
           ),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  Icon(
-                    Icons.phone_android_rounded,
-                    color: Colors.white70,
-                    size: 16.sp,
-                  ),
-                  SizedBox(width: 8.w),
-                  Text(
-                    _phoneController.text,
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 13.sp,
-                    ),
-                  ),
-                ],
+              Icon(
+                Icons.phone_android_rounded,
+                color: Colors.white70,
+                size: 16.sp,
               ),
+              SizedBox(width: 8.w),
+              Expanded(
+                child: Text(
+                  _phoneController.text,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13.sp,
+                  ),
+                ),
+              ),
+              SizedBox(width: 8.w),
               GestureDetector(
                 onTap: () {
                   _stopTimer();
@@ -580,7 +834,7 @@ class _LoginScreenState extends State<LoginScreen> {
         SizedBox(height: 16.h),
 
         Text(
-          _usePassword ? 'PASSWORD' : 'ENTER 6-DIGIT OTP',
+          'ENTER 6-DIGIT OTP',
           style: TextStyle(
             color: Colors.white70,
             fontSize: 9.sp,
@@ -591,17 +845,12 @@ class _LoginScreenState extends State<LoginScreen> {
         SizedBox(height: 6.h),
         TextField(
           controller: _otpController,
-          keyboardType: _usePassword
-              ? TextInputType.visiblePassword
-              : TextInputType.number,
-          inputFormatters: _usePassword
-              ? null
-              : [
-                  FilteringTextInputFormatter.digitsOnly,
-                  LengthLimitingTextInputFormatter(6),
-                ],
+          keyboardType: TextInputType.number,
+          inputFormatters: [
+            FilteringTextInputFormatter.digitsOnly,
+            LengthLimitingTextInputFormatter(6),
+          ],
           textAlign: TextAlign.center,
-          obscureText: _usePassword,
           style: TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.bold,
@@ -609,9 +858,7 @@ class _LoginScreenState extends State<LoginScreen> {
             letterSpacing: 3.0,
           ),
           decoration: InputDecoration(
-            hintText: _usePassword
-                ? 'Enter your password'
-                : 'Enter 6-digit OTP',
+            hintText: 'Enter 6-digit OTP',
             hintStyle: TextStyle(
               color: Colors.white38,
               fontSize: 12.sp,
@@ -633,101 +880,82 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12.r),
-              borderSide: const BorderSide(color: AppTheme.secondary, width: 1.5),
+              borderSide: const BorderSide(color: Colors.white),
             ),
           ),
         ),
 
         SizedBox(height: 12.h),
 
-        if (!_usePassword)
-          Center(
-            child: _canResend
-                ? TextButton(
-                    onPressed: state.isSendingOtp
-                        ? null
-                        : () {
-                            _requestOtp();
-                            _startTimer();
-                          },
-                    child: Text(
-                      'Resend OTP',
+        Center(
+          child: _canResend
+              ? TextButton(
+                  onPressed: state.isSendingOtp
+                      ? null
+                      : () {
+                          _requestOtp();
+                          _startTimer();
+                        },
+                  child: Text(
+                    'Resend OTP',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 12.sp,
+                      decoration: TextDecoration.underline,
+                    ),
+                  ),
+                )
+              : Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.timer_outlined,
+                      color: Colors.white60,
+                      size: 14.sp,
+                    ),
+                    SizedBox(width: 6.w),
+                    Text(
+                      'Resend OTP in ${_formattedTime()}',
                       style: TextStyle(
-                        color: AppTheme.secondary,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 12.sp,
-                        decoration: TextDecoration.underline,
+                        color: Colors.white.withValues(alpha: 0.7),
+                        fontSize: 11.sp,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
-                  )
-                : Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.timer_outlined,
-                        color: AppTheme.secondary.withValues(alpha: 0.7),
-                        size: 14.sp,
-                      ),
-                      SizedBox(width: 6.w),
-                      Text(
-                        'Resend OTP in ${_formattedTime()}',
-                        style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.7),
-                          fontSize: 11.sp,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  ),
-          ),
+                  ],
+                ),
+        ),
 
         SizedBox(height: 16.h),
 
-        Container(
+        SizedBox(
           width: double.infinity,
-          height: 48.h,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12.r),
-            gradient: const LinearGradient(
-              colors: [AppTheme.primary, AppTheme.secondary],
-              begin: Alignment.centerLeft,
-              end: Alignment.centerRight,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: AppTheme.secondary.withValues(alpha: 0.35),
-                blurRadius: 10,
-                offset: Offset(0, 4.h),
-              ),
-            ],
-          ),
           child: ElevatedButton(
             onPressed: state.status == AuthStatus.loading ? null : _verifyOtp,
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.transparent,
-              foregroundColor: Colors.white,
-              shadowColor: Colors.transparent,
-              padding: EdgeInsets.symmetric(vertical: 12.h),
+              backgroundColor: Colors.white,
+              foregroundColor: AppTheme.primary,
+              padding: EdgeInsets.symmetric(vertical: 14.h),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12.r),
               ),
-              elevation: 0,
+              elevation: 2,
             ),
             child: state.status == AuthStatus.loading
                 ? SizedBox(
                     height: 18.w,
                     width: 18.w,
                     child: const CircularProgressIndicator(
-                      color: Colors.white,
+                      color: AppTheme.primary,
                       strokeWidth: 2,
                     ),
                   )
                 : Text(
-                    _usePassword ? 'Sign in' : 'Verify & Continue',
+                    'Verify & Continue',
                     style: TextStyle(
                       fontWeight: FontWeight.w900,
                       fontSize: 14.sp,
-                      color: Colors.white,
                     ),
                   ),
           ),
