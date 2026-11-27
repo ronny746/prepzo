@@ -93,7 +93,7 @@ function CourseBuilderContent() {
     startDate: '',
     endDate: '',
     badge: '',
-    color: '#0B132B',
+    color: '#025036',
     popular: false,
     isPublished: true,
     targetExam: 'NEET',
@@ -161,7 +161,7 @@ function CourseBuilderContent() {
               startDate: c.startDate ? new Date(c.startDate).toISOString().split('T')[0] : '',
               endDate: c.endDate ? new Date(c.endDate).toISOString().split('T')[0] : '',
               badge: c.badge || '',
-              color: c.color || '#0B132B',
+              color: c.color || '#025036',
               popular: c.popular || false,
               isPublished: c.isPublished ?? true,
               targetExam: c.targetExam || 'NEET',
@@ -535,21 +535,21 @@ function CourseBuilderContent() {
   if (fetching) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 gap-3">
-        <div className="w-10 h-10 border-4 border-[#0B132B] border-t-[#C99A2E] rounded-full animate-spin" />
+        <div className="w-10 h-10 border-4 border-[#025036] border-t-[#E5A00D] rounded-full animate-spin" />
         <p className="text-xs font-bold text-gray-500 uppercase tracking-widest">Loading Course Configuration...</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex flex-col selection:bg-[#C99A2E]/20">
+    <div className="min-h-screen bg-[#F8FAFC] flex flex-col selection:bg-[#E5A00D]/20">
       
       {/* Create Batch Modal */}
       {showBatchModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
             className="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden border border-gray-100">
-            <div className="flex items-center justify-between p-4 border-b border-gray-100 bg-[#0B132B] text-white">
+            <div className="flex items-center justify-between p-4 border-b border-gray-100 bg-[#025036] text-white">
               <h3 className="font-bold text-sm">Create New Batch</h3>
               <button onClick={() => setShowBatchModal(false)} className="text-white/70 hover:text-white transition-colors">
                 <X size={18} />
@@ -559,11 +559,11 @@ function CourseBuilderContent() {
               <div>
                 <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-wider mb-2">Batch Name</label>
                 <input autoFocus value={newBatchName} onChange={e => setNewBatchName(e.target.value)} placeholder="e.g. Target NEET 2027 Morning"
-                  className="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50 focus:bg-white focus:border-[#0B132B] transition-all text-sm font-semibold" />
+                  className="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50 focus:bg-white focus:border-[#025036] transition-all text-sm font-semibold" />
               </div>
               <button type="submit" disabled={savingBatch || !newBatchName.trim()}
                 className="w-full py-2.5 rounded-xl text-white font-bold text-sm flex justify-center items-center gap-2 disabled:opacity-50"
-                style={{ background: 'linear-gradient(135deg, #0B132B 0%, #C99A2E 100%)' }}>
+                style={{ background: 'linear-gradient(135deg, #025036 0%, #E5A00D 100%)' }}>
                 {savingBatch ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <Plus size={16} />}
                 Create Batch
               </button>
@@ -587,11 +587,11 @@ function CourseBuilderContent() {
             </button>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="font-black text-[#0B132B] text-base sm:text-lg truncate">
+                <h1 className="font-black text-[#025036] text-base sm:text-lg truncate">
                   {editId ? (form.name || 'Edit Course') : 'Create New Course'}
                 </h1>
                 {editId && (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#0B132B] text-[#C99A2E] hidden sm:inline-block">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#025036] text-[#E5A00D] hidden sm:inline-block">
                     Editing ID: {editId.slice(-6)}
                   </span>
                 )}
@@ -629,7 +629,7 @@ function CourseBuilderContent() {
               onClick={handleSubmit} 
               disabled={loading}
               className="px-5 py-2.5 rounded-xl text-white font-black text-xs sm:text-sm flex items-center gap-2 transition-all shadow-md hover:shadow-lg active:scale-95 disabled:opacity-70"
-              style={{ background: 'linear-gradient(135deg, #0B132B 0%, #1A2752 50%, #C99A2E 100%)' }}
+              style={{ background: 'linear-gradient(135deg, #025036 0%, #1A2752 50%, #E5A00D 100%)' }}
             >
               {loading ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <Save size={16} />}
               <span>{editId ? 'Save Changes' : 'Publish Course'}</span>
@@ -650,15 +650,15 @@ function CourseBuilderContent() {
                 onClick={() => setActiveTab(t.id as any)}
                 className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all border ${
                   isSelected
-                    ? 'bg-[#0B132B] text-white border-[#C99A2E] shadow-sm'
+                    ? 'bg-[#025036] text-white border-[#E5A00D] shadow-sm'
                     : 'bg-white hover:bg-gray-100 text-gray-700 border-gray-200'
                 }`}
               >
-                <Icon size={14} className={isSelected ? 'text-[#C99A2E]' : 'text-gray-500'} />
+                <Icon size={14} className={isSelected ? 'text-[#E5A00D]' : 'text-gray-500'} />
                 <span>{t.label}</span>
                 {t.badge && (
                   <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-extrabold ${
-                    isSelected ? 'bg-[#C99A2E] text-[#0B132B]' : 'bg-gray-100 text-gray-600'
+                    isSelected ? 'bg-[#E5A00D] text-[#025036]' : 'bg-gray-100 text-gray-600'
                   }`}>
                     {t.badge}
                   </span>
@@ -680,11 +680,11 @@ function CourseBuilderContent() {
             <div className="bg-white rounded-3xl p-5 sm:p-7 border border-gray-200/80 shadow-sm space-y-6">
               <div className="flex items-center justify-between pb-3 border-b border-gray-100">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#0B132B] text-[#C99A2E] flex items-center justify-center font-bold">
+                  <div className="w-8 h-8 rounded-xl bg-[#025036] text-[#E5A00D] flex items-center justify-center font-bold">
                     <BookOpen size={16} />
                   </div>
                   <div>
-                    <h2 className="text-sm font-black text-[#0B132B] uppercase tracking-wider">Basic Info & Pricing</h2>
+                    <h2 className="text-sm font-black text-[#025036] uppercase tracking-wider">Basic Info & Pricing</h2>
                     <p className="text-xs text-gray-500">Core titles, pricing structure, dates, and category targeting</p>
                   </div>
                 </div>
@@ -699,7 +699,7 @@ function CourseBuilderContent() {
                     value={form.name} 
                     onChange={e => set('name', e.target.value)} 
                     placeholder="e.g., Prepzo NEET Super Prime"
-                    className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#0B132B] transition-all text-sm font-bold text-gray-900 outline-none" 
+                    className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#025036] transition-all text-sm font-bold text-gray-900 outline-none" 
                   />
                 </div>
 
@@ -709,7 +709,7 @@ function CourseBuilderContent() {
                     value={form.subtitle} 
                     onChange={e => set('subtitle', e.target.value)} 
                     placeholder="e.g., Complete 1-Year Comprehensive NEET Preparation with Daily DPPs"
-                    className="w-full px-4 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#0B132B] transition-all text-sm font-semibold text-gray-800 outline-none" 
+                    className="w-full px-4 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#025036] transition-all text-sm font-semibold text-gray-800 outline-none" 
                   />
                 </div>
 
@@ -720,7 +720,7 @@ function CourseBuilderContent() {
                       value={form.tag} 
                       onChange={e => set('tag', e.target.value)} 
                       placeholder="e.g., NEET 2027"
-                      className="w-full px-4 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#0B132B] transition-all text-sm font-semibold text-gray-800 outline-none" 
+                      className="w-full px-4 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#025036] transition-all text-sm font-semibold text-gray-800 outline-none" 
                     />
                   </div>
                   <div>
@@ -729,7 +729,7 @@ function CourseBuilderContent() {
                       value={form.badge} 
                       onChange={e => set('badge', e.target.value)} 
                       placeholder="e.g., BEST SELLER / POPULAR"
-                      className="w-full px-4 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#0B132B] transition-all text-sm font-bold text-gray-800 uppercase outline-none" 
+                      className="w-full px-4 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#025036] transition-all text-sm font-bold text-gray-800 uppercase outline-none" 
                     />
                   </div>
                 </div>
@@ -745,7 +745,7 @@ function CourseBuilderContent() {
                         value={form.fee} 
                         onChange={e => set('fee', e.target.value)} 
                         placeholder="9999"
-                        className="w-full pl-8 pr-3 py-2 rounded-xl border border-gray-200 bg-white text-sm font-bold text-gray-900 tabular-nums focus:border-[#0B132B] outline-none" 
+                        className="w-full pl-8 pr-3 py-2 rounded-xl border border-gray-200 bg-white text-sm font-bold text-gray-900 tabular-nums focus:border-[#025036] outline-none" 
                       />
                     </div>
                   </div>
@@ -758,7 +758,7 @@ function CourseBuilderContent() {
                         value={form.actualFee} 
                         onChange={e => set('actualFee', e.target.value)} 
                         placeholder="18999"
-                        className="w-full pl-8 pr-3 py-2 rounded-xl border border-gray-200 bg-white text-sm font-bold text-gray-900 tabular-nums focus:border-[#0B132B] outline-none" 
+                        className="w-full pl-8 pr-3 py-2 rounded-xl border border-gray-200 bg-white text-sm font-bold text-gray-900 tabular-nums focus:border-[#025036] outline-none" 
                       />
                     </div>
                   </div>
@@ -768,7 +768,7 @@ function CourseBuilderContent() {
                       type="date" 
                       value={form.startDate} 
                       onChange={e => set('startDate', e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-semibold text-gray-800 focus:border-[#0B132B] outline-none" 
+                      className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-semibold text-gray-800 focus:border-[#025036] outline-none" 
                     />
                   </div>
                   <div>
@@ -777,7 +777,7 @@ function CourseBuilderContent() {
                       type="date" 
                       value={form.endDate} 
                       onChange={e => set('endDate', e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-semibold text-gray-800 focus:border-[#0B132B] outline-none" 
+                      className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-semibold text-gray-800 focus:border-[#025036] outline-none" 
                     />
                   </div>
                 </div>
@@ -785,8 +785,8 @@ function CourseBuilderContent() {
                 {/* Targeting: Goal / Class / Medium */}
                 <div className="space-y-4 pt-2">
                   <div>
-                    <label className="block text-[10px] font-bold text-[#0B132B] uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                      <Trophy size={14} className="text-[#C99A2E]" /> Target Exam / Goal
+                    <label className="block text-[10px] font-bold text-[#025036] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                      <Trophy size={14} className="text-[#E5A00D]" /> Target Exam / Goal
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                       {EXAM_OPTIONS.map(exam => {
@@ -798,13 +798,13 @@ function CourseBuilderContent() {
                             onClick={() => set('targetExam', exam.id)}
                             className={`p-2.5 rounded-xl border-2 text-left transition-all ${
                               isSelected
-                                ? 'border-[#0B132B] bg-[#0B132B] text-white shadow-sm'
+                                ? 'border-[#025036] bg-[#025036] text-white shadow-sm'
                                 : 'border-gray-200 bg-white hover:border-gray-300 text-gray-700'
                             }`}
                           >
                             <div className="flex items-center justify-between">
                               <p className="font-bold text-xs">{exam.label}</p>
-                              {isSelected && <Check size={14} className="text-[#C99A2E]" />}
+                              {isSelected && <Check size={14} className="text-[#E5A00D]" />}
                             </div>
                             <p className={`text-[10px] truncate ${isSelected ? 'text-white/70' : 'text-gray-400'}`}>{exam.tagline}</p>
                           </button>
@@ -815,8 +815,8 @@ function CourseBuilderContent() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-[10px] font-bold text-[#0B132B] uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                        <Layers size={14} className="text-[#C99A2E]" /> Target Class / Grade
+                      <label className="block text-[10px] font-bold text-[#025036] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                        <Layers size={14} className="text-[#E5A00D]" /> Target Class / Grade
                       </label>
                       <div className="flex flex-wrap gap-1.5">
                         {CLASS_OPTIONS.map(cls => {
@@ -828,7 +828,7 @@ function CourseBuilderContent() {
                               onClick={() => set('targetClass', cls.id)}
                               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${
                                 isSelected
-                                  ? 'bg-[#0B132B] text-white border-[#C99A2E] shadow-sm'
+                                  ? 'bg-[#025036] text-white border-[#E5A00D] shadow-sm'
                                   : 'bg-white hover:bg-gray-100 text-gray-700 border-gray-200'
                               }`}
                             >
@@ -840,8 +840,8 @@ function CourseBuilderContent() {
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-bold text-[#0B132B] uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                        <Globe size={14} className="text-[#C99A2E]" /> Medium / Language
+                      <label className="block text-[10px] font-bold text-[#025036] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                        <Globe size={14} className="text-[#E5A00D]" /> Medium / Language
                       </label>
                       <div className="flex flex-wrap gap-1.5">
                         {MEDIUM_OPTIONS.map(med => {
@@ -853,7 +853,7 @@ function CourseBuilderContent() {
                               onClick={() => set('medium', med.id)}
                               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${
                                 isSelected
-                                  ? 'bg-[#0B132B] text-[#C99A2E] border-[#C99A2E] shadow-sm'
+                                  ? 'bg-[#025036] text-[#E5A00D] border-[#E5A00D] shadow-sm'
                                   : 'bg-white hover:bg-gray-100 text-gray-700 border-gray-200'
                               }`}
                             >
@@ -873,21 +873,21 @@ function CourseBuilderContent() {
                     onChange={e => set('description', e.target.value)} 
                     rows={3} 
                     placeholder="Comprehensive description of the course, deliverables, and curriculum..."
-                    className="w-full px-4 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#0B132B] transition-all text-sm font-medium text-gray-800 resize-none outline-none" 
+                    className="w-full px-4 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#025036] transition-all text-sm font-medium text-gray-800 resize-none outline-none" 
                   />
                 </div>
 
                 {/* Display & Badges */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                   <div 
-                    className="flex items-center gap-3 bg-[#0B132B]/5 border-2 border-[#0B132B]/15 p-3.5 rounded-xl cursor-pointer hover:bg-[#0B132B]/10 transition-colors"
+                    className="flex items-center gap-3 bg-[#025036]/5 border-2 border-[#025036]/15 p-3.5 rounded-xl cursor-pointer hover:bg-[#025036]/10 transition-colors"
                     onClick={() => set('popular', !form.popular)}
                   >
-                    <div className={`w-5 h-5 rounded flex items-center justify-center transition-colors ${form.popular ? 'bg-[#0B132B]' : 'bg-white border-2 border-gray-300'}`}>
-                      {form.popular && <Check size={14} className="text-[#C99A2E]" />}
+                    <div className={`w-5 h-5 rounded flex items-center justify-center transition-colors ${form.popular ? 'bg-[#025036]' : 'bg-white border-2 border-gray-300'}`}>
+                      {form.popular && <Check size={14} className="text-[#E5A00D]" />}
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-[#0B132B]">Mark as Popular Course</p>
+                      <p className="text-xs font-bold text-[#025036]">Mark as Popular Course</p>
                       <p className="text-[10px] text-gray-500 font-medium">Shows highlighted gold badge & glow</p>
                     </div>
                   </div>
@@ -912,7 +912,7 @@ function CourseBuilderContent() {
                   <button 
                     type="button" 
                     onClick={() => setActiveTab('curriculum')} 
-                    className="px-5 py-2.5 rounded-xl bg-[#0B132B] text-[#C99A2E] hover:bg-[#1A2752] text-xs font-bold flex items-center gap-2 transition-all shadow-sm"
+                    className="px-5 py-2.5 rounded-xl bg-[#025036] text-[#E5A00D] hover:bg-[#1A2752] text-xs font-bold flex items-center gap-2 transition-all shadow-sm"
                   >
                     Next: Subjects & Syllabus <ArrowRight size={14} />
                   </button>
@@ -926,11 +926,11 @@ function CourseBuilderContent() {
             <div className="bg-white rounded-3xl p-5 sm:p-7 border border-gray-200/80 shadow-sm space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gray-100">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#0B132B] text-[#C99A2E] flex items-center justify-center font-bold">
+                  <div className="w-8 h-8 rounded-xl bg-[#025036] text-[#E5A00D] flex items-center justify-center font-bold">
                     <Layers size={16} />
                   </div>
                   <div>
-                    <h2 className="text-sm font-black text-[#0B132B] uppercase tracking-wider">Course Subjects & Curriculum</h2>
+                    <h2 className="text-sm font-black text-[#025036] uppercase tracking-wider">Course Subjects & Curriculum</h2>
                     <p className="text-xs text-gray-500">Define subjects, chapter counts, DPPs, mock tests, and key syllabus topics</p>
                   </div>
                 </div>
@@ -938,16 +938,16 @@ function CourseBuilderContent() {
                   <button
                     type="button"
                     onClick={loadLibrarySubjects}
-                    className="px-3 py-1.5 rounded-xl text-xs font-bold text-[#0B132B] bg-amber-50 hover:bg-amber-100 border border-amber-200 transition-colors flex items-center gap-1.5"
+                    className="px-3 py-1.5 rounded-xl text-xs font-bold text-[#025036] bg-amber-50 hover:bg-amber-100 border border-amber-200 transition-colors flex items-center gap-1.5"
                   >
                     <Sparkles size={13} className="text-amber-600" /> Load Subject Library
                   </button>
                   <button
                     type="button"
                     onClick={() => addSubject()}
-                    className="px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-[#0B132B] hover:bg-[#1E293B] transition-colors flex items-center gap-1.5 shadow-sm"
+                    className="px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-[#025036] hover:bg-[#1E293B] transition-colors flex items-center gap-1.5 shadow-sm"
                   >
-                    <Plus size={14} className="text-[#C99A2E]" /> Add Subject
+                    <Plus size={14} className="text-[#E5A00D]" /> Add Subject
                   </button>
                 </div>
               </div>
@@ -962,7 +962,7 @@ function CourseBuilderContent() {
                   <button
                     type="button"
                     onClick={loadLibrarySubjects}
-                    className="mt-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#0B132B] text-[#C99A2E] hover:bg-[#1C2541] transition-all shadow-sm"
+                    className="mt-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#025036] text-[#E5A00D] hover:bg-[#014430] transition-all shadow-sm"
                   >
                     Load subjects from Subject Library
                   </button>
@@ -970,7 +970,7 @@ function CourseBuilderContent() {
               ) : (
                 <div className="space-y-4">
                   {form.subjects.map((sub, idx) => (
-                    <div key={idx} className="p-4 sm:p-5 rounded-2xl bg-gray-50/80 border-2 border-gray-200/80 space-y-4 transition-all hover:border-[#0B132B]/30">
+                    <div key={idx} className="p-4 sm:p-5 rounded-2xl bg-gray-50/80 border-2 border-gray-200/80 space-y-4 transition-all hover:border-[#025036]/30">
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex items-center gap-2 flex-1">
                           <select
@@ -983,7 +983,7 @@ function CourseBuilderContent() {
                           <select
                             value={sub.librarySubjectId}
                             onChange={e => pickLibrarySubject(idx, e.target.value)}
-                            className="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 bg-white font-bold text-sm text-gray-900 focus:outline-none focus:border-[#0B132B]"
+                            className="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 bg-white font-bold text-sm text-gray-900 focus:outline-none focus:border-[#025036]"
                           >
                             <option value="">Select from Subject Library</option>
                             {dbSubjects.map((dbs: any) => <option key={dbs._id} value={dbs._id}>{dbs.name}</option>)}
@@ -1037,7 +1037,7 @@ function CourseBuilderContent() {
                         <select
                           value={sub.teacherId}
                           onChange={e => assignSubjectTeacher(idx, e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-semibold text-gray-800 focus:outline-none focus:border-[#0B132B]"
+                          className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-semibold text-gray-800 focus:outline-none focus:border-[#025036]"
                         >
                           <option value="">Select teacher or assign later</option>
                           {allTeachers.map((teacher: any) => (
@@ -1079,7 +1079,7 @@ function CourseBuilderContent() {
                                 }
                               }
                             }}
-                            className="flex-1 px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-xs text-gray-800 outline-none focus:border-[#0B132B]"
+                            className="flex-1 px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-xs text-gray-800 outline-none focus:border-[#025036]"
                           />
                           <button
                             type="button"
@@ -1114,7 +1114,7 @@ function CourseBuilderContent() {
                   <button 
                     type="button" 
                     onClick={() => setActiveTab('access')} 
-                    className="px-5 py-2.5 rounded-xl bg-[#0B132B] text-[#C99A2E] hover:bg-[#1A2752] text-xs font-bold flex items-center gap-2 transition-all shadow-sm"
+                    className="px-5 py-2.5 rounded-xl bg-[#025036] text-[#E5A00D] hover:bg-[#1A2752] text-xs font-bold flex items-center gap-2 transition-all shadow-sm"
                   >
                     Next: Features & Access <ArrowRight size={14} />
                   </button>
@@ -1128,11 +1128,11 @@ function CourseBuilderContent() {
             <div className="bg-white rounded-3xl p-5 sm:p-7 border border-gray-200/80 shadow-sm space-y-6">
               <div className="flex items-center justify-between pb-3 border-b border-gray-100">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#0B132B] text-[#C99A2E] flex items-center justify-center font-bold">
+                  <div className="w-8 h-8 rounded-xl bg-[#025036] text-[#E5A00D] flex items-center justify-center font-bold">
                     <KeyRound size={16} />
                   </div>
                   <div>
-                    <h2 className="text-sm font-black text-[#0B132B] uppercase tracking-wider">Content Access & Key Highlights</h2>
+                    <h2 className="text-sm font-black text-[#025036] uppercase tracking-wider">Content Access & Key Highlights</h2>
                     <p className="text-xs text-gray-500">Toggle student module permissions, bullet points, and target audience</p>
                   </div>
                 </div>
@@ -1146,15 +1146,15 @@ function CourseBuilderContent() {
                     <label 
                       key={key} 
                       className={`flex items-center gap-2.5 p-3 rounded-2xl border-2 cursor-pointer transition-all ${
-                        val ? 'border-[#0B132B] bg-[#0B132B]/5 shadow-xs' : 'border-gray-200 bg-gray-50 hover:bg-gray-100'
+                        val ? 'border-[#025036] bg-[#025036]/5 shadow-xs' : 'border-gray-200 bg-gray-50 hover:bg-gray-100'
                       }`}
                     >
                       <div className={`w-5 h-5 rounded-lg flex items-center justify-center transition-colors ${
-                        val ? 'bg-[#0B132B]' : 'bg-white border-2 border-gray-300'
+                        val ? 'bg-[#025036]' : 'bg-white border-2 border-gray-300'
                       }`}>
-                        {val && <Check size={13} className="text-[#C99A2E]" />}
+                        {val && <Check size={13} className="text-[#E5A00D]" />}
                       </div>
-                      <span className={`text-xs font-bold ${val ? 'text-[#0B132B]' : 'text-gray-500'}`}>
+                      <span className={`text-xs font-bold ${val ? 'text-[#025036]' : 'text-gray-500'}`}>
                         {key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}
                       </span>
                       <input 
@@ -1171,8 +1171,8 @@ function CourseBuilderContent() {
               {/* Key Highlights */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-black uppercase tracking-widest text-[#0B132B] flex items-center gap-2">
-                    <CheckCircle2 size={16} className="text-[#C99A2E]" /> Key Features & Inclusions
+                  <h3 className="text-xs font-black uppercase tracking-widest text-[#025036] flex items-center gap-2">
+                    <CheckCircle2 size={16} className="text-[#E5A00D]" /> Key Features & Inclusions
                   </h3>
                   <span className="text-xs text-gray-400 font-medium">Shown on course card & checkout</span>
                 </div>
@@ -1184,7 +1184,7 @@ function CourseBuilderContent() {
                         value={feat} 
                         onChange={e => handleListChange('features', idx, e.target.value)} 
                         placeholder="e.g., Daily LIVE Interactive Classes + Video Recordings"
-                        className="flex-1 px-4 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#0B132B] transition-all font-medium text-xs outline-none" 
+                        className="flex-1 px-4 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#025036] transition-all font-medium text-xs outline-none" 
                       />
                       <button 
                         onClick={() => removeListItem('features', idx)} 
@@ -1197,7 +1197,7 @@ function CourseBuilderContent() {
                   <button 
                     type="button"
                     onClick={() => addListItem('features')} 
-                    className="text-xs font-bold text-[#0B132B] hover:text-[#C99A2E] flex items-center gap-1.5 pt-1"
+                    className="text-xs font-bold text-[#025036] hover:text-[#E5A00D] flex items-center gap-1.5 pt-1"
                   >
                     <Plus size={14} /> Add Another Feature
                   </button>
@@ -1207,8 +1207,8 @@ function CourseBuilderContent() {
               {/* Best For */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-black uppercase tracking-widest text-[#0B132B] flex items-center gap-2">
-                    <Trophy size={16} className="text-[#C99A2E]" /> Who is this Course for?
+                  <h3 className="text-xs font-black uppercase tracking-widest text-[#025036] flex items-center gap-2">
+                    <Trophy size={16} className="text-[#E5A00D]" /> Who is this Course for?
                   </h3>
                   <span className="text-xs text-gray-400 font-medium">Target audience tags</span>
                 </div>
@@ -1219,7 +1219,7 @@ function CourseBuilderContent() {
                         value={bf} 
                         onChange={e => handleListChange('bestFor', idx, e.target.value)} 
                         placeholder="e.g., Class 11 & 12 Medical Aspirants aiming for AIR Top 1000"
-                        className="flex-1 px-4 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#0B132B] transition-all font-medium text-xs outline-none" 
+                        className="flex-1 px-4 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#025036] transition-all font-medium text-xs outline-none" 
                       />
                       <button 
                         onClick={() => removeListItem('bestFor', idx)} 
@@ -1232,7 +1232,7 @@ function CourseBuilderContent() {
                   <button 
                     type="button"
                     onClick={() => addListItem('bestFor')} 
-                    className="text-xs font-bold text-[#0B132B] hover:text-[#C99A2E] flex items-center gap-1.5 pt-1"
+                    className="text-xs font-bold text-[#025036] hover:text-[#E5A00D] flex items-center gap-1.5 pt-1"
                   >
                     <Plus size={14} /> Add Target Audience
                   </button>
@@ -1251,7 +1251,7 @@ function CourseBuilderContent() {
                   <button 
                     type="button" 
                     onClick={() => setActiveTab('batches')} 
-                    className="px-5 py-2.5 rounded-xl bg-[#0B132B] text-[#C99A2E] hover:bg-[#1A2752] text-xs font-bold flex items-center gap-2 transition-all shadow-sm"
+                    className="px-5 py-2.5 rounded-xl bg-[#025036] text-[#E5A00D] hover:bg-[#1A2752] text-xs font-bold flex items-center gap-2 transition-all shadow-sm"
                   >
                     Next: Batches & Faculty <ArrowRight size={14} />
                   </button>
@@ -1265,11 +1265,11 @@ function CourseBuilderContent() {
             <div className="bg-white rounded-3xl p-5 sm:p-7 border border-gray-200/80 shadow-sm space-y-6">
               <div className="flex items-center justify-between pb-3 border-b border-gray-100">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#0B132B] text-[#C99A2E] flex items-center justify-center font-bold">
+                  <div className="w-8 h-8 rounded-xl bg-[#025036] text-[#E5A00D] flex items-center justify-center font-bold">
                     <GraduationCap size={16} />
                   </div>
                   <div>
-                    <h2 className="text-sm font-black text-[#0B132B] uppercase tracking-wider">Batches & Faculty Mentors</h2>
+                    <h2 className="text-sm font-black text-[#025036] uppercase tracking-wider">Batches & Faculty Mentors</h2>
                     <p className="text-xs text-gray-500">Auto-enrollment batch assignments and assigned teacher mentors</p>
                   </div>
                 </div>
@@ -1285,7 +1285,7 @@ function CourseBuilderContent() {
                     type="button" 
                     onClick={() => setShowBatchModal(true)} 
                     disabled={savingBatch} 
-                    className="text-xs font-bold text-[#0B132B] bg-[#C99A2E]/20 hover:bg-[#C99A2E]/30 px-3 py-1.5 rounded-xl transition-colors flex items-center gap-1.5"
+                    className="text-xs font-bold text-[#025036] bg-[#E5A00D]/20 hover:bg-[#E5A00D]/30 px-3 py-1.5 rounded-xl transition-colors flex items-center gap-1.5"
                   >
                     <Plus size={14} /> Create New Batch
                   </button>
@@ -1293,7 +1293,7 @@ function CourseBuilderContent() {
                 <select 
                   value={form.defaultBatchId} 
                   onChange={e => set('defaultBatchId', e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 bg-white focus:border-[#0B132B] transition-all text-sm font-semibold text-gray-800 outline-none"
+                  className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 bg-white focus:border-[#025036] transition-all text-sm font-semibold text-gray-800 outline-none"
                 >
                   <option value="">Select a default batch (Optional)</option>
                   {courseBatches.map(b => (
@@ -1309,12 +1309,12 @@ function CourseBuilderContent() {
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-xs font-black uppercase tracking-widest text-[#0B132B]">
+                    <h3 className="text-xs font-black uppercase tracking-widest text-[#025036]">
                       Course Faculties & Mentors
                     </h3>
                     <p className="text-xs text-gray-500">Select educators highlighted for this course</p>
                   </div>
-                  <span className="text-xs font-bold text-[#0B132B] bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">
+                  <span className="text-xs font-bold text-[#025036] bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">
                     {form.faculties?.length || 0} selected
                   </span>
                 </div>
@@ -1335,12 +1335,12 @@ function CourseBuilderContent() {
                           onClick={() => toggleFaculty(teacher._id)}
                           className={`flex items-center justify-between p-3 rounded-2xl border-2 cursor-pointer transition-all ${
                             isSelected 
-                              ? 'bg-[#0B132B]/5 border-[#C99A2E] shadow-sm' 
+                              ? 'bg-[#025036]/5 border-[#E5A00D] shadow-sm' 
                               : 'bg-white border-gray-200 hover:border-gray-300'
                           }`}
                         >
                           <div className="flex items-center gap-3 min-w-0">
-                            <div className="w-9 h-9 rounded-xl bg-[#0B132B] text-[#C99A2E] font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden">
+                            <div className="w-9 h-9 rounded-xl bg-[#025036] text-[#E5A00D] font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden">
                               {teacher.profilePictureUrl ? (
                                 <img src={teacher.profilePictureUrl} alt="" className="w-full h-full object-cover" />
                               ) : (
@@ -1351,11 +1351,11 @@ function CourseBuilderContent() {
                               <p className="text-xs font-bold text-gray-900 truncate">
                                 {teacher.firstName} {teacher.lastName}
                               </p>
-                              <p className="text-[10px] text-[#C99A2E] font-bold truncate">{subject}</p>
+                              <p className="text-[10px] text-[#E5A00D] font-bold truncate">{subject}</p>
                             </div>
                           </div>
                           <div className={`w-5 h-5 rounded-lg flex items-center justify-center border transition-all shrink-0 ${
-                            isSelected ? 'bg-[#0B132B] border-[#0B132B] text-[#C99A2E]' : 'border-gray-300 bg-white'
+                            isSelected ? 'bg-[#025036] border-[#025036] text-[#E5A00D]' : 'border-gray-300 bg-white'
                           }`}>
                             {isSelected && <Check size={13} strokeWidth={3} />}
                           </div>
@@ -1378,7 +1378,7 @@ function CourseBuilderContent() {
                   <button 
                     type="button" 
                     onClick={() => setActiveTab('faqs')} 
-                    className="px-5 py-2.5 rounded-xl bg-[#0B132B] text-[#C99A2E] hover:bg-[#1A2752] text-xs font-bold flex items-center gap-2 transition-all shadow-sm"
+                    className="px-5 py-2.5 rounded-xl bg-[#025036] text-[#E5A00D] hover:bg-[#1A2752] text-xs font-bold flex items-center gap-2 transition-all shadow-sm"
                   >
                     Next: Exams & FAQs <ArrowRight size={14} />
                   </button>
@@ -1392,11 +1392,11 @@ function CourseBuilderContent() {
             <div className="bg-white rounded-3xl p-5 sm:p-7 border border-gray-200/80 shadow-sm space-y-6">
               <div className="flex items-center justify-between pb-3 border-b border-gray-100">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#0B132B] text-[#C99A2E] flex items-center justify-center font-bold">
+                  <div className="w-8 h-8 rounded-xl bg-[#025036] text-[#E5A00D] flex items-center justify-center font-bold">
                     <HelpCircle size={16} />
                   </div>
                   <div>
-                    <h2 className="text-sm font-black text-[#0B132B] uppercase tracking-wider">Exams & Frequently Asked Questions</h2>
+                    <h2 className="text-sm font-black text-[#025036] uppercase tracking-wider">Exams & Frequently Asked Questions</h2>
                     <p className="text-xs text-gray-500">Linked real mock test series and course student FAQs</p>
                   </div>
                 </div>
@@ -1406,8 +1406,8 @@ function CourseBuilderContent() {
               <div className="space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <h3 className="text-xs font-black uppercase tracking-widest text-[#0B132B] flex items-center gap-2">
-                      <FileCheck size={16} className="text-[#C99A2E]" /> Real Linked Exams & Test Series
+                    <h3 className="text-xs font-black uppercase tracking-widest text-[#025036] flex items-center gap-2">
+                      <FileCheck size={16} className="text-[#E5A00D]" /> Real Linked Exams & Test Series
                     </h3>
                     <p className="text-xs text-gray-500">
                       Real online exams created in the Exams module for this course are automatically linked.
@@ -1416,15 +1416,15 @@ function CourseBuilderContent() {
                   <button
                     type="button"
                     onClick={() => router.push('/admin/exams/create')}
-                    className="px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-[#0B132B] hover:bg-[#1E293B] transition-colors flex items-center gap-1.5 shadow-sm"
+                    className="px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-[#025036] hover:bg-[#1E293B] transition-colors flex items-center gap-1.5 shadow-sm"
                   >
-                    <Plus size={13} className="text-[#C99A2E]" /> Create New Exam
+                    <Plus size={13} className="text-[#E5A00D]" /> Create New Exam
                   </button>
                 </div>
 
                 {loadingExams ? (
                   <div className="py-6 flex justify-center">
-                    <div className="w-6 h-6 border-2 border-[#0B132B] border-t-[#C99A2E] rounded-full animate-spin" />
+                    <div className="w-6 h-6 border-2 border-[#025036] border-t-[#E5A00D] rounded-full animate-spin" />
                   </div>
                 ) : linkedExams.length === 0 ? (
                   <div className="p-5 rounded-2xl bg-gray-50 border border-gray-200 text-center space-y-2">
@@ -1440,7 +1440,7 @@ function CourseBuilderContent() {
                       <div key={exam._id || exIdx} className="p-3.5 rounded-2xl bg-gray-50 border border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-[#0B132B] text-[#C99A2E]">
+                            <span className="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-[#025036] text-[#E5A00D]">
                               {exam.status || 'PUBLISHED'}
                             </span>
                             <span className="text-xs font-bold text-gray-900">{exam.title}</span>
@@ -1466,8 +1466,8 @@ function CourseBuilderContent() {
               <div className="space-y-4 pt-4 border-t border-gray-100">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <h3 className="text-xs font-black uppercase tracking-widest text-[#0B132B] flex items-center gap-2">
-                      <HelpCircle size={16} className="text-[#C99A2E]" /> Course FAQs
+                    <h3 className="text-xs font-black uppercase tracking-widest text-[#025036] flex items-center gap-2">
+                      <HelpCircle size={16} className="text-[#E5A00D]" /> Course FAQs
                     </h3>
                     <p className="text-xs text-gray-500">Provide clear answers to questions before students enroll</p>
                   </div>
@@ -1475,16 +1475,16 @@ function CourseBuilderContent() {
                     <button
                       type="button"
                       onClick={loadStandardFaqs}
-                      className="px-3 py-1.5 rounded-xl text-xs font-bold text-[#0B132B] bg-amber-50 hover:bg-amber-100 border border-amber-200 transition-colors flex items-center gap-1.5"
+                      className="px-3 py-1.5 rounded-xl text-xs font-bold text-[#025036] bg-amber-50 hover:bg-amber-100 border border-amber-200 transition-colors flex items-center gap-1.5"
                     >
                       <Sparkles size={13} className="text-amber-600" /> Standard FAQs
                     </button>
                     <button
                       type="button"
                       onClick={() => addFaq()}
-                      className="px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-[#0B132B] hover:bg-[#1E293B] transition-colors flex items-center gap-1.5 shadow-sm"
+                      className="px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-[#025036] hover:bg-[#1E293B] transition-colors flex items-center gap-1.5 shadow-sm"
                     >
-                      <Plus size={14} className="text-[#C99A2E]" /> Add FAQ
+                      <Plus size={14} className="text-[#E5A00D]" /> Add FAQ
                     </button>
                   </div>
                 </div>
@@ -1496,7 +1496,7 @@ function CourseBuilderContent() {
                     <button
                       type="button"
                       onClick={loadStandardFaqs}
-                      className="mt-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#0B132B] text-[#C99A2E] hover:bg-[#1C2541] transition-all"
+                      className="mt-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#025036] text-[#E5A00D] hover:bg-[#014430] transition-all"
                     >
                       + Load Standard Batch FAQs
                     </button>
@@ -1506,7 +1506,7 @@ function CourseBuilderContent() {
                     {form.faqs.map((faq, fIdx) => (
                       <div key={fIdx} className="p-4 rounded-2xl bg-gray-50/80 border-2 border-gray-200/80 space-y-3">
                         <div className="flex items-start justify-between gap-3">
-                          <span className="w-6 h-6 rounded-full bg-[#0B132B] text-[#C99A2E] text-xs font-black flex items-center justify-center shrink-0 mt-1">
+                          <span className="w-6 h-6 rounded-full bg-[#025036] text-[#E5A00D] text-xs font-black flex items-center justify-center shrink-0 mt-1">
                             Q{fIdx + 1}
                           </span>
                           <div className="flex-1 space-y-2.5">
@@ -1515,14 +1515,14 @@ function CourseBuilderContent() {
                               value={faq.question}
                               onChange={e => updateFaq(fIdx, 'question', e.target.value)}
                               placeholder="Question (e.g. How can I access class recordings?)"
-                              className="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-white font-bold text-sm text-gray-900 focus:outline-none focus:border-[#0B132B]"
+                              className="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-white font-bold text-sm text-gray-900 focus:outline-none focus:border-[#025036]"
                             />
                             <textarea
                               rows={2}
                               value={faq.answer}
                               onChange={e => updateFaq(fIdx, 'answer', e.target.value)}
                               placeholder="Answer details..."
-                              className="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-xs font-medium text-gray-700 focus:outline-none focus:border-[#0B132B] resize-none"
+                              className="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-xs font-medium text-gray-700 focus:outline-none focus:border-[#025036] resize-none"
                             />
                           </div>
                           <button
@@ -1579,7 +1579,7 @@ function CourseBuilderContent() {
             animate={{ 
               y: form.popular ? -2 : 0, 
               boxShadow: form.popular ? `0 16px 40px ${form.color}25` : '0 10px 30px rgba(0,0,0,0.06)',
-              borderColor: form.popular ? '#C99A2E' : '#e5e7eb'
+              borderColor: form.popular ? '#E5A00D' : '#e5e7eb'
             }}
             className="flex flex-col rounded-3xl overflow-hidden border-2 bg-white transition-all duration-300 w-full shadow-lg"
           >
@@ -1595,12 +1595,12 @@ function CourseBuilderContent() {
                   </span>
                 )}
                 {form.medium !== 'ALL' && (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#C99A2E] text-[#0B132B]">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E5A00D] text-[#025036]">
                     {form.medium}
                   </span>
                 )}
                 {form.badge && (
-                  <span className="ml-auto text-[10px] font-black px-2.5 py-0.5 rounded-full bg-[#C99A2E] text-[#0B132B]">
+                  <span className="ml-auto text-[10px] font-black px-2.5 py-0.5 rounded-full bg-[#E5A00D] text-[#025036]">
                     {form.badge}
                   </span>
                 )}
@@ -1645,7 +1645,7 @@ function CourseBuilderContent() {
 
               <div className="mt-auto pt-2">
                 <button className="w-full py-2.5 rounded-xl font-bold text-xs text-white flex items-center justify-center gap-1.5 shadow-md"
-                  style={{ background: `linear-gradient(135deg, ${form.color} 0%, #C99A2E 100%)` }}>
+                  style={{ background: `linear-gradient(135deg, ${form.color} 0%, #E5A00D 100%)` }}>
                   Enroll Now <ArrowRight size={14} />
                 </button>
               </div>
@@ -1658,7 +1658,7 @@ function CourseBuilderContent() {
                 {form.actualFee && (
                   <span className="text-xs text-gray-400 line-through font-bold">₹{Number(form.actualFee).toLocaleString()}</span>
                 )}
-                <span className="text-base font-black text-[#0B132B]">₹{form.fee ? Number(form.fee).toLocaleString() : '0'}</span>
+                <span className="text-base font-black text-[#025036]">₹{form.fee ? Number(form.fee).toLocaleString() : '0'}</span>
               </div>
             </div>
           </motion.div>

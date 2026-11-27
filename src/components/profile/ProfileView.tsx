@@ -293,11 +293,11 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
       {/* Profile Header Card */}
       <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-8 relative overflow-hidden">
         {/* Background Decorative Blob */}
-        <div className="absolute -top-24 -right-24 w-64 h-64 bg-gradient-to-br from-[#0B132B]/10 to-[#C99A2E]/10 rounded-full blur-3xl opacity-60 pointer-events-none" />
+        <div className="absolute -top-24 -right-24 w-64 h-64 bg-gradient-to-br from-[#025036]/10 to-[#E5A00D]/10 rounded-full blur-3xl opacity-60 pointer-events-none" />
         
         {/* Avatar Section */}
         <div className="relative group shrink-0">
-          <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl overflow-hidden bg-gradient-to-br from-[#0B132B] to-[#1E293B] flex items-center justify-center text-3xl sm:text-4xl font-black text-[#C99A2E] shadow-xl border-4 border-white relative z-10">
+          <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl overflow-hidden bg-gradient-to-br from-[#025036] to-[#1E293B] flex items-center justify-center text-3xl sm:text-4xl font-black text-[#E5A00D] shadow-xl border-4 border-white relative z-10">
             {formData.profilePictureUrl ? (
               <img src={formData.profilePictureUrl} alt="Profile" className="w-full h-full object-cover" />
             ) : (
@@ -307,7 +307,7 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
           
           <button 
             onClick={() => fileInputRef.current?.click()}
-            className="absolute -bottom-1 -right-1 w-9 h-9 sm:w-10 sm:h-10 bg-[#0B132B] text-[#C99A2E] rounded-2xl flex items-center justify-center shadow-lg border-2 border-white hover:bg-[#1C2541] transition-all z-20"
+            className="absolute -bottom-1 -right-1 w-9 h-9 sm:w-10 sm:h-10 bg-[#025036] text-[#E5A00D] rounded-2xl flex items-center justify-center shadow-lg border-2 border-white hover:bg-[#014430] transition-all z-20"
             title="Change photo"
           >
             {uploading ? <Loader2 size={16} className="animate-spin" /> : <Camera size={16} />}
@@ -327,7 +327,7 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
             <h2 className="text-2xl sm:text-3xl font-black text-gray-900 tracking-tight">
               {formData.firstName ? `${formData.firstName} ${formData.lastName}`.trim() : (user.name || 'Student')}
             </h2>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B132B] text-[#C99A2E] text-xs font-bold uppercase tracking-wider mx-auto md:mx-0 w-fit">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#025036] text-[#E5A00D] text-xs font-bold uppercase tracking-wider mx-auto md:mx-0 w-fit">
               <Shield size={13} /> {user.role || 'Student'}
             </span>
           </div>
@@ -353,11 +353,11 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
         <div className="bg-gradient-to-br from-white via-white to-amber-50/30 rounded-3xl p-6 sm:p-8 shadow-sm border border-amber-200/60 relative z-10 overflow-hidden">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-[#0B132B] text-[#C99A2E] flex items-center justify-center shadow-md shrink-0">
+              <div className="w-11 h-11 rounded-2xl bg-[#025036] text-[#E5A00D] flex items-center justify-center shadow-md shrink-0">
                 <Compass size={22} />
               </div>
               <div>
-                <h3 className="text-lg font-black text-[#0B132B] flex items-center gap-2">
+                <h3 className="text-lg font-black text-[#025036] flex items-center gap-2">
                   <span>My Target Exam & Learning Preferences</span>
                   <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">
                     Live
@@ -371,7 +371,7 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
 
             <button
               onClick={() => setIsPrefModalOpen(true)}
-              className="flex items-center justify-center gap-2 px-4 py-2.5 bg-[#0B132B] hover:bg-[#1C2541] text-[#C99A2E] text-xs font-black rounded-xl transition-all shadow-md shadow-amber-500/10 shrink-0"
+              className="flex items-center justify-center gap-2 px-4 py-2.5 bg-[#025036] hover:bg-[#014430] text-[#E5A00D] text-xs font-black rounded-xl transition-all shadow-md shadow-amber-500/10 shrink-0"
             >
               <SlidersHorizontal size={15} />
               <span>Change Preferences</span>
@@ -441,7 +441,7 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
                   type="text" 
                   value={formData.firstName}
                   onChange={(e) => setFormData({...formData, firstName: e.target.value})}
-                  className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:border-[#0B132B] focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-sm font-semibold"
+                  className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:border-[#025036] focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-sm font-semibold"
                   required
                 />
               </div>
@@ -451,7 +451,7 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
                   type="text" 
                   value={formData.lastName}
                   onChange={(e) => setFormData({...formData, lastName: e.target.value})}
-                  className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:border-[#0B132B] focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-sm font-semibold"
+                  className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:border-[#025036] focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-sm font-semibold"
                 />
               </div>
               <div className="space-y-1.5">
@@ -460,7 +460,7 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
                   type="email" 
                   value={formData.email}
                   onChange={(e) => setFormData({...formData, email: e.target.value})}
-                  className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:border-[#0B132B] focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-sm font-semibold"
+                  className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:border-[#025036] focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-sm font-semibold"
                   placeholder="e.g. user@gmail.com"
                 />
                 <p className="text-[11px] text-gray-500 font-medium mt-1">Used for payment receipts & invoice generation.</p>
@@ -471,7 +471,7 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
                   type="tel" 
                   value={formData.phone}
                   onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                  className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:border-[#0B132B] focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-sm font-semibold"
+                  className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:border-[#025036] focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-sm font-semibold"
                   placeholder="e.g. 9876543210"
                 />
                 <p className="text-[11px] text-amber-600 font-medium mt-1">Note: Use a verified mobile number to receive instant OTPs.</p>
@@ -489,7 +489,7 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
               <button 
                 type="submit"
                 disabled={loading}
-                className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0B132B] hover:bg-[#1C2541] text-[#C99A2E] font-black text-xs sm:text-sm transition-all disabled:opacity-70 shadow-md"
+                className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#025036] hover:bg-[#014430] text-[#E5A00D] font-black text-xs sm:text-sm transition-all disabled:opacity-70 shadow-md"
               >
                 {loading ? <Loader2 size={16} className="animate-spin" /> : <CheckCircle2 size={16} />}
                 Save Changes
@@ -549,7 +549,7 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
                 <div className="grid sm:grid-cols-2 gap-3">
                   {batches.map((batch: any) => (
                     <div key={batch._id} className="flex items-center gap-3 p-3.5 rounded-2xl bg-gray-50 border border-gray-200/80 text-sm font-bold text-gray-800">
-                      <div className="w-8 h-8 rounded-xl bg-[#0B132B] text-[#C99A2E] flex items-center justify-center text-xs shrink-0">
+                      <div className="w-8 h-8 rounded-xl bg-[#025036] text-[#E5A00D] flex items-center justify-center text-xs shrink-0">
                         <Hash size={14} />
                       </div>
                       <span className="truncate">{batch.name || batch.courseName || 'Active Batch'}</span>
@@ -575,9 +575,9 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
               className="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-gray-100 my-8"
             >
               {/* Modal Header */}
-              <div className="bg-gradient-to-r from-[#0B132B] via-[#111C3A] to-[#1C2541] p-6 text-white flex items-center justify-between">
+              <div className="bg-gradient-to-r from-[#025036] via-[#013D29] to-[#014430] p-6 text-white flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center text-[#C99A2E] font-black">
+                  <div className="w-10 h-10 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center text-[#E5A00D] font-black">
                     <Compass size={20} />
                   </div>
                   <div>
@@ -598,8 +598,8 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
                 
                 {/* 1. Target Exam Goal */}
                 <div className="space-y-2.5">
-                  <label className="text-xs font-black text-[#0B132B] uppercase tracking-wider flex items-center gap-1.5">
-                    <Compass size={14} className="text-[#C99A2E]" /> 1. Select Target Exam / Goal
+                  <label className="text-xs font-black text-[#025036] uppercase tracking-wider flex items-center gap-1.5">
+                    <Compass size={14} className="text-[#E5A00D]" /> 1. Select Target Exam / Goal
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {EXAM_GOALS.map((goal) => {
@@ -612,13 +612,13 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
                           onClick={() => setPrefGoal(goal.id)}
                           className={`p-3.5 rounded-2xl text-left border transition-all flex items-start gap-3 relative overflow-hidden ${
                             isSelected
-                              ? "bg-[#0B132B] border-[#0B132B] text-white shadow-md ring-2 ring-[#C99A2E]/50"
+                              ? "bg-[#025036] border-[#025036] text-white shadow-md ring-2 ring-[#E5A00D]/50"
                               : "bg-gray-50 border-gray-200 text-gray-800 hover:border-gray-300 hover:bg-gray-100/70"
                           }`}
                         >
                           <div
                             className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                              isSelected ? "bg-white/15 text-[#C99A2E]" : "bg-white text-gray-700 shadow-sm"
+                              isSelected ? "bg-white/15 text-[#E5A00D]" : "bg-white text-gray-700 shadow-sm"
                             }`}
                           >
                             <Icon size={18} />
@@ -632,7 +632,7 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
                             </p>
                           </div>
                           {isSelected && (
-                            <div className="w-5 h-5 rounded-full bg-[#C99A2E] text-[#0B132B] flex items-center justify-center shrink-0 shadow-sm">
+                            <div className="w-5 h-5 rounded-full bg-[#E5A00D] text-[#025036] flex items-center justify-center shrink-0 shadow-sm">
                               <Check size={12} strokeWidth={3} />
                             </div>
                           )}
@@ -644,8 +644,8 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
 
                 {/* 2. Target Class */}
                 <div className="space-y-2.5">
-                  <label className="text-xs font-black text-[#0B132B] uppercase tracking-wider flex items-center gap-1.5">
-                    <Layers size={14} className="text-[#C99A2E]" /> 2. Select Your Class / Grade
+                  <label className="text-xs font-black text-[#025036] uppercase tracking-wider flex items-center gap-1.5">
+                    <Layers size={14} className="text-[#E5A00D]" /> 2. Select Your Class / Grade
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                     {CLASSES.map((cls) => {
@@ -657,7 +657,7 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
                           onClick={() => setPrefClass(cls.id)}
                           className={`py-3 px-3 rounded-xl text-xs font-black border transition-all text-center flex items-center justify-center gap-1.5 ${
                             isSelected
-                              ? "bg-[#0B132B] text-[#C99A2E] border-[#0B132B] shadow-md ring-2 ring-[#C99A2E]/40"
+                              ? "bg-[#025036] text-[#E5A00D] border-[#025036] shadow-md ring-2 ring-[#E5A00D]/40"
                               : "bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100"
                           }`}
                         >
@@ -671,8 +671,8 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
 
                 {/* 3. Study Medium */}
                 <div className="space-y-2.5">
-                  <label className="text-xs font-black text-[#0B132B] uppercase tracking-wider flex items-center gap-1.5">
-                    <Globe size={14} className="text-[#C99A2E]" /> 3. Preferred Study Medium / Language
+                  <label className="text-xs font-black text-[#025036] uppercase tracking-wider flex items-center gap-1.5">
+                    <Globe size={14} className="text-[#E5A00D]" /> 3. Preferred Study Medium / Language
                   </label>
                   <div className="grid grid-cols-3 gap-2">
                     {MEDIUMS.map((med) => {
@@ -684,7 +684,7 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
                           onClick={() => setPrefMedium(med.id)}
                           className={`py-3 px-3 rounded-xl text-xs font-black border transition-all text-center flex items-center justify-center gap-1.5 ${
                             isSelected
-                              ? "bg-[#0B132B] text-[#C99A2E] border-[#0B132B] shadow-md ring-2 ring-[#C99A2E]/40"
+                              ? "bg-[#025036] text-[#E5A00D] border-[#025036] shadow-md ring-2 ring-[#E5A00D]/40"
                               : "bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100"
                           }`}
                         >
@@ -708,9 +708,9 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
                   <button
                     type="submit"
                     disabled={savingPrefs}
-                    className="px-6 py-2.5 rounded-xl bg-[#0B132B] hover:bg-[#1C2541] text-[#C99A2E] font-black text-xs sm:text-sm transition-all shadow-md flex items-center gap-2"
+                    className="px-6 py-2.5 rounded-xl bg-[#025036] hover:bg-[#014430] text-[#E5A00D] font-black text-xs sm:text-sm transition-all shadow-md flex items-center gap-2"
                   >
-                    {savingPrefs ? <Loader2 size={16} className="animate-spin text-[#C99A2E]" /> : <CheckCircle2 size={16} />}
+                    {savingPrefs ? <Loader2 size={16} className="animate-spin text-[#E5A00D]" /> : <CheckCircle2 size={16} />}
                     <span>Save Preferences</span>
                   </button>
                 </div>

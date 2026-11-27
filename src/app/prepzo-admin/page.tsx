@@ -7,9 +7,10 @@ import Image from 'next/image';
 import PrepzoLogo from '@/components/PrepzoLogo';
 import toast from 'react-hot-toast';
 import { motion } from 'framer-motion';
+import { t } from '@/lib/i18n';
 
 const features = [
-  { icon: Users, text: "Manage 5000+ students & faculty" },
+  { icon: Users, text: t("admin.login.featureStudents") },
   { icon: BookOpen, text: "Full curriculum & batch control" },
   { icon: BarChart2, text: "Real-time analytics & reports" },
   { icon: CheckCircle, text: "Exams, results & question banks" },

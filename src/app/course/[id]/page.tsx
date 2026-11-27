@@ -33,7 +33,7 @@ import {
 import { toast } from 'react-hot-toast';
 import { motion, AnimatePresence } from 'framer-motion';
 import { LoginModal, type PortalUser } from '@/components/LoginModal';
-import { ShaktiPlanner } from '@/components/course/ShaktiPlanner';
+import { t } from '@/lib/i18n';
 
 const calculateDuration = (start: any, end: any, fallback: string) => {
   if (start && end) {
@@ -109,7 +109,7 @@ function RazorpayPaymentModal({ course, onClose, onAuthError }: { course: any; o
           contact: data.user?.phone || ''
         },
         theme: {
-          color: "#0B132B"
+          color: "#025036"
         },
         handler: async function (response: any) {
           toast.loading('Verifying payment...');
@@ -159,14 +159,14 @@ function RazorpayPaymentModal({ course, onClose, onAuthError }: { course: any; o
       <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
         className="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-gray-100">
         
-        <div className="bg-gradient-to-r from-[#0B132B] to-[#1E293B] text-white p-6 flex items-center justify-between">
+        <div className="bg-gradient-to-r from-[#025036] to-[#1E293B] text-white p-6 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center font-black text-xl text-[#C99A2E]">
+            <div className="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center font-black text-xl text-[#E5A00D]">
               ₹
             </div>
             <div>
               <h3 className="font-bold text-white text-base">Course Checkout</h3>
-              <p className="text-xs text-[#C99A2E] font-medium">Secured by Razorpay</p>
+              <p className="text-xs text-[#E5A00D] font-medium">Secured by Razorpay</p>
             </div>
           </div>
           <button onClick={onClose} className="p-2 text-white/70 hover:text-white hover:bg-white/10 rounded-xl transition-colors"><X size={20} /></button>
@@ -175,7 +175,7 @@ function RazorpayPaymentModal({ course, onClose, onAuthError }: { course: any; o
         <div className="p-6 sm:p-7">
           <div className="rounded-2xl border border-gray-200/80 bg-gray-50/80 p-5 mb-6 space-y-3">
             <div>
-              <span className="text-[11px] font-bold text-[#0B132B] uppercase tracking-wider">Selected Batch</span>
+              <span className="text-[11px] font-bold text-[#025036] uppercase tracking-wider">Selected Batch</span>
               <h4 className="font-bold text-gray-900 text-base leading-tight mt-0.5">{course.name}</h4>
             </div>
             <div className="flex justify-between items-center pt-3 border-t border-gray-200 border-dashed">
@@ -191,16 +191,16 @@ function RazorpayPaymentModal({ course, onClose, onAuthError }: { course: any; o
 
           <button onClick={handlePay} disabled={loading}
             className="w-full py-4 rounded-2xl text-white font-black text-base transition-all shadow-xl shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2"
-            style={{ background: 'linear-gradient(135deg, #0B132B, #1C2541)' }}>
+            style={{ background: 'linear-gradient(135deg, #025036, #014430)' }}>
             {loading ? (
               <>
-                <Loader2 size={18} className="animate-spin text-[#C99A2E]" />
+                <Loader2 size={18} className="animate-spin text-[#E5A00D]" />
                 <span>Opening Gateway...</span>
               </>
             ) : (
               <>
                 <span>Pay ₹{course.fee?.toLocaleString() || 0} via Razorpay</span>
-                <ArrowRight size={18} className="text-[#C99A2E]" />
+                <ArrowRight size={18} className="text-[#E5A00D]" />
               </>
             )}
           </button>
@@ -428,7 +428,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
   if (loading) {
     return (
       <div className="min-h-screen bg-[#F8FAFC] flex flex-col items-center justify-center">
-        <Loader2 className="w-10 h-10 text-[#0B132B] animate-spin mb-3" />
+        <Loader2 className="w-10 h-10 text-[#025036] animate-spin mb-3" />
         <p className="text-sm font-bold text-gray-500">Loading batch details...</p>
       </div>
     );
@@ -439,7 +439,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
       <div className="min-h-screen bg-[#F8FAFC] flex flex-col items-center justify-center p-4">
         <h2 className="text-2xl font-black text-gray-800 mb-2">Batch Not Found</h2>
         <p className="text-gray-500 mb-6 text-sm">The course or batch you are looking for does not exist or has been retired.</p>
-        <button onClick={() => router.push('/')} className="px-6 py-2.5 rounded-xl bg-[#0B132B] text-white font-bold text-sm shadow-md">
+        <button onClick={() => router.push('/')} className="px-6 py-2.5 rounded-xl bg-[#025036] text-white font-bold text-sm shadow-md">
           Return to Home
         </button>
       </div>
@@ -592,7 +592,6 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
   };
 
   const batchDeliverables = getDynamicDeliverables(course);
-  const isShaktiSeries = /shakti/i.test(course?.name || '') || /shakti/i.test(course?.tag || '');
 
   // Dynamic Features List
   const dynamicFeatures = (course.features && course.features.length > 0)
@@ -642,7 +641,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
       />
 
       {/* Top Main Navbar */}
-      <header className="sticky top-0 inset-x-0 z-50 bg-[#0B132B] text-white shadow-md border-b border-gray-800">
+      <header className="sticky top-0 inset-x-0 z-50 bg-[#025036] text-white shadow-md border-b border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Link href="/" className="flex items-center py-1">
@@ -651,7 +650,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
             <div className="hidden md:flex items-center text-xs text-gray-400 gap-2 border-l border-gray-700 pl-4">
               <span>Study Portal</span>
               <span>/</span>
-              <span className="text-[#C99A2E] font-semibold">{course.targetExam || 'Batches'}</span>
+              <span className="text-[#E5A00D] font-semibold">{course.targetExam || 'Batches'}</span>
               <span>/</span>
               <span className="text-gray-300 truncate max-w-[200px]">{course.name}</span>
             </div>
@@ -675,7 +674,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
               <div className="flex items-center gap-3">
                 <button 
                   onClick={() => router.push(`/${user.role}/dashboard`)} 
-                  className="text-xs font-bold text-[#0B132B] bg-[#C99A2E] hover:bg-[#b58724] px-4 py-2 rounded-xl transition-all shadow-md flex items-center gap-1.5"
+                  className="text-xs font-bold text-[#025036] bg-[#E5A00D] hover:bg-[#C98B0B] px-4 py-2 rounded-xl transition-all shadow-md flex items-center gap-1.5"
                 >
                   Go to Portal
                 </button>
@@ -686,7 +685,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
             ) : (
               <button 
                 onClick={() => setIsLoginModalOpen(true)} 
-                className="text-xs font-bold text-[#0B132B] bg-[#C99A2E] hover:bg-[#b58724] px-4 py-2 rounded-xl transition-all shadow-md"
+                className="text-xs font-bold text-[#025036] bg-[#E5A00D] hover:bg-[#C98B0B] px-4 py-2 rounded-xl transition-all shadow-md"
               >
                 Login / Register
               </button>
@@ -696,8 +695,8 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
       </header>
 
       {/* Course hero banner */}
-      <section className="bg-gradient-to-r from-[#0B132B] via-[#111C3A] to-[#1C2541] text-white pt-8 pb-10 border-b border-gray-800 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#C99A2E]/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
+      <section className="bg-gradient-to-r from-[#025036] via-[#013D29] to-[#014430] text-white pt-8 pb-10 border-b border-gray-800 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#E5A00D]/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
         <div className="absolute bottom-0 left-1/3 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
@@ -706,7 +705,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
               {/* Badges / Tags Bar */}
               <div className="flex flex-wrap items-center gap-2.5">
                 {course.targetExam && (
-                  <span className="px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider bg-[#C99A2E] text-[#0B132B] shadow-sm">
+                  <span className="px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider bg-[#E5A00D] text-[#025036] shadow-sm">
                     {course.targetExam}
                   </span>
                 )}
@@ -733,7 +732,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
               </div>
 
               {/* Shakti-style schedule headline */}
-              <p className="text-[11px] sm:text-xs font-black uppercase tracking-[0.18em] text-[#C99A2E]">{scheduleEyebrow}</p>
+              <p className="text-[11px] sm:text-xs font-black uppercase tracking-[0.18em] text-[#E5A00D]">{scheduleEyebrow}</p>
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
                 {scheduleTitle}
               </h1>
@@ -751,22 +750,22 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
               <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-gray-300 font-medium">
                 {scheduleChips.map((chip) => (
                   <div key={chip} className="flex items-center gap-1.5 bg-black/30 px-3 py-1.5 rounded-lg border border-white/10">
-                    <Sparkles size={14} className="text-[#C99A2E]" />
+                    <Sparkles size={14} className="text-[#E5A00D]" />
                     <span>{chip}</span>
                   </div>
                 ))}
                 <div className="flex items-center gap-1.5 bg-black/30 px-3 py-1.5 rounded-lg border border-white/10">
-                  <Clock size={14} className="text-[#C99A2E]" />
+                  <Clock size={14} className="text-[#E5A00D]" />
                   <span>Duration: <strong className="text-white">{durationStr}</strong></span>
                 </div>
                 {course.startDate && (
                   <div className="flex items-center gap-1.5 bg-black/30 px-3 py-1.5 rounded-lg border border-white/10">
-                    <Sparkles size={14} className="text-[#C99A2E]" />
+                    <Sparkles size={14} className="text-[#E5A00D]" />
                     <span>Starts: <strong className="text-white">{new Date(course.startDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</strong></span>
                   </div>
                 )}
                 <div className="flex items-center gap-1.5 bg-black/30 px-3 py-1.5 rounded-lg border border-white/10">
-                  <Video size={14} className="text-[#C99A2E]" />
+                  <Video size={14} className="text-[#E5A00D]" />
                   <span>Live & Recorded Lectures</span>
                 </div>
               </div>
@@ -796,11 +795,11 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
               onClick={() => setActiveTab('description')}
               className={`py-4 px-2 sm:px-3 text-xs sm:text-sm font-black border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'description'
-                  ? 'border-[#0B132B] text-[#0B132B]'
+                  ? 'border-[#025036] text-[#025036]'
                   : 'border-transparent text-gray-500 hover:text-gray-900'
               }`}
             >
-              <BookOpen size={16} className={activeTab === 'description' ? 'text-[#C99A2E]' : ''} />
+              <BookOpen size={16} className={activeTab === 'description' ? 'text-[#E5A00D]' : ''} />
               <span>Overview & Description</span>
             </button>
 
@@ -808,11 +807,11 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
               onClick={() => setActiveTab('classroom')}
               className={`py-4 px-2 sm:px-3 text-xs sm:text-sm font-black border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'classroom'
-                  ? 'border-[#0B132B] text-[#0B132B]'
+                  ? 'border-[#025036] text-[#025036]'
                   : 'border-transparent text-gray-500 hover:text-gray-900'
               }`}
             >
-              <Layers size={16} className={activeTab === 'classroom' ? 'text-[#C99A2E]' : ''} />
+              <Layers size={16} className={activeTab === 'classroom' ? 'text-[#E5A00D]' : ''} />
               <span>Classroom / Subjects</span>
             </button>
 
@@ -820,11 +819,11 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
               onClick={() => setActiveTab('test-series')}
               className={`py-4 px-2 sm:px-3 text-xs sm:text-sm font-black border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'test-series'
-                  ? 'border-[#0B132B] text-[#0B132B]'
+                  ? 'border-[#025036] text-[#025036]'
                   : 'border-transparent text-gray-500 hover:text-gray-900'
               }`}
             >
-              <FileCheck size={16} className={activeTab === 'test-series' ? 'text-[#C99A2E]' : ''} />
+              <FileCheck size={16} className={activeTab === 'test-series' ? 'text-[#E5A00D]' : ''} />
               <span>Test Series / Exams</span>
               <span className="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800">
                 NTA Style
@@ -835,11 +834,11 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
               onClick={() => setActiveTab('faculties')}
               className={`py-4 px-2 sm:px-3 text-xs sm:text-sm font-black border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'faculties'
-                  ? 'border-[#0B132B] text-[#0B132B]'
+                  ? 'border-[#025036] text-[#025036]'
                   : 'border-transparent text-gray-500 hover:text-gray-900'
               }`}
             >
-              <GraduationCap size={16} className={activeTab === 'faculties' ? 'text-[#C99A2E]' : ''} />
+              <GraduationCap size={16} className={activeTab === 'faculties' ? 'text-[#E5A00D]' : ''} />
               <span>Faculties ({course.faculties?.length || 0})</span>
             </button>
 
@@ -847,11 +846,11 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
               onClick={() => setActiveTab('faqs')}
               className={`py-4 px-2 sm:px-3 text-xs sm:text-sm font-black border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'faqs'
-                  ? 'border-[#0B132B] text-[#0B132B]'
+                  ? 'border-[#025036] text-[#025036]'
                   : 'border-transparent text-gray-500 hover:text-gray-900'
               }`}
             >
-              <HelpCircle size={16} className={activeTab === 'faqs' ? 'text-[#C99A2E]' : ''} />
+              <HelpCircle size={16} className={activeTab === 'faqs' ? 'text-[#E5A00D]' : ''} />
               <span>FAQs & Support</span>
             </button>
           </nav>
@@ -868,31 +867,29 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
             {/* TAB 1: DESCRIPTION / OVERVIEW */}
             {activeTab === 'description' && (
               <div className="space-y-6 animate-fadeIn">
-                {/* About Box */}
+                {/* About Box: only the course's own description, no invented copy */}
+                {course.description && (
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-sm">
-                  <h2 className="text-xl font-black text-[#0B132B] mb-4 flex items-center gap-2.5">
-                    <span className="w-2.5 h-6 bg-[#C99A2E] rounded-full inline-block"></span>
+                  <h2 className="text-xl font-black text-[#025036] mb-4 flex items-center gap-2.5">
+                    <span className="w-2.5 h-6 bg-[#E5A00D] rounded-full inline-block"></span>
                     About this Batch
                   </h2>
                   <p className="text-gray-700 text-sm sm:text-base leading-relaxed font-medium whitespace-pre-wrap">
-                    {course.description || "The ultimate preparation program carefully designed by top educators to help you achieve top ranks in competitive examinations with comprehensive concept coverage, daily problem solving, and rigorous national mock tests."}
+                    {course.description}
                   </p>
                 </div>
-
-                {isShaktiSeries && (
-                  <ShaktiPlanner onEnroll={() => handleBuyClick()} isEnrolled={isEnrolled} />
                 )}
 
                 {/* Batch Highlights Grid - 6 Key Features */}
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-sm">
-                  <h2 className="text-xl font-black text-[#0B132B] mb-6 flex items-center gap-2.5">
-                    <span className="w-2.5 h-6 bg-[#C99A2E] rounded-full inline-block"></span>
+                  <h2 className="text-xl font-black text-[#025036] mb-6 flex items-center gap-2.5">
+                    <span className="w-2.5 h-6 bg-[#E5A00D] rounded-full inline-block"></span>
                     What This Batch Includes
                   </h2>
                   <div className="grid sm:grid-cols-2 gap-4">
                     {batchDeliverables.map((item: any, idx: number) => (
                       <div key={idx} className="p-4 rounded-2xl bg-gray-50 border border-gray-200/60 flex items-start gap-3.5">
-                        <div className="w-10 h-10 rounded-xl bg-[#0B132B] text-[#C99A2E] flex items-center justify-center shrink-0">
+                        <div className="w-10 h-10 rounded-xl bg-[#025036] text-[#E5A00D] flex items-center justify-center shrink-0">
                           {item.icon}
                         </div>
                         <div>
@@ -907,8 +904,8 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                 {/* What you will get list */}
                 {dynamicFeatures.length > 0 && (
                   <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-sm">
-                    <h2 className="text-xl font-black text-[#0B132B] mb-6 flex items-center gap-2.5">
-                      <span className="w-2.5 h-6 bg-[#C99A2E] rounded-full inline-block"></span>
+                    <h2 className="text-xl font-black text-[#025036] mb-6 flex items-center gap-2.5">
+                      <span className="w-2.5 h-6 bg-[#E5A00D] rounded-full inline-block"></span>
                       Curriculum Deliverables
                     </h2>
                     <div className="grid sm:grid-cols-2 gap-3.5">
@@ -925,8 +922,8 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                 {/* Best Suited For */}
                 {dynamicBestFor.length > 0 && (
                   <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-sm">
-                    <h2 className="text-xl font-black text-[#0B132B] mb-5 flex items-center gap-2.5">
-                      <span className="w-2.5 h-6 bg-[#C99A2E] rounded-full inline-block"></span>
+                    <h2 className="text-xl font-black text-[#025036] mb-5 flex items-center gap-2.5">
+                      <span className="w-2.5 h-6 bg-[#E5A00D] rounded-full inline-block"></span>
                       Who is this Batch For?
                     </h2>
                     <div className="flex flex-wrap gap-2.5">
@@ -943,13 +940,13 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                 {course.faculties?.length > 0 && (
                   <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-sm">
                     <div className="flex items-center justify-between mb-6">
-                      <h2 className="text-xl font-black text-[#0B132B] flex items-center gap-2.5">
-                        <span className="w-2.5 h-6 bg-[#C99A2E] rounded-full inline-block"></span>
+                      <h2 className="text-xl font-black text-[#025036] flex items-center gap-2.5">
+                        <span className="w-2.5 h-6 bg-[#E5A00D] rounded-full inline-block"></span>
                         Faculty Mentors Preview
                       </h2>
                       <button 
                         onClick={() => setActiveTab('faculties')}
-                        className="text-xs font-bold text-[#0B132B] hover:text-[#C99A2E] transition-colors flex items-center gap-1"
+                        className="text-xs font-bold text-[#025036] hover:text-[#E5A00D] transition-colors flex items-center gap-1"
                       >
                         <span>View All Faculties</span>
                         <ArrowRight size={14} />
@@ -962,7 +959,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                         const subject = f.metadata?.subject || f.metadata?.designation || 'Faculty Mentor';
                         return (
                           <div key={f._id} className="p-4 rounded-2xl bg-gray-50 border border-gray-200/70 flex items-center gap-4">
-                            <div className="w-12 h-12 rounded-2xl bg-[#0B132B] text-[#C99A2E] font-black text-sm flex items-center justify-center shrink-0 overflow-hidden">
+                            <div className="w-12 h-12 rounded-2xl bg-[#025036] text-[#E5A00D] font-black text-sm flex items-center justify-center shrink-0 overflow-hidden">
                               {f.profilePictureUrl ? (
                                 <img src={f.profilePictureUrl} alt={name} className="w-full h-full object-cover" />
                               ) : (
@@ -987,8 +984,8 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
               <div className="space-y-6 animate-fadeIn">
                 {/* Subject Selector Strip */}
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-sm">
-                  <h2 className="text-xl font-black text-[#0B132B] mb-2 flex items-center gap-2.5">
-                    <span className="w-2.5 h-6 bg-[#C99A2E] rounded-full inline-block"></span>
+                  <h2 className="text-xl font-black text-[#025036] mb-2 flex items-center gap-2.5">
+                    <span className="w-2.5 h-6 bg-[#E5A00D] rounded-full inline-block"></span>
                     Batch Subjects & Syllabus Structure
                   </h2>
                   <p className="text-xs sm:text-sm text-gray-500 mb-6 font-medium">
@@ -1003,13 +1000,13 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                         onClick={() => setSelectedSubject(subj.name)}
                         className={`p-4 rounded-2xl border text-left transition-all relative overflow-hidden ${
                           activeSubject === subj.name
-                            ? 'bg-[#0B132B] text-white border-[#0B132B] shadow-md'
+                            ? 'bg-[#025036] text-white border-[#025036] shadow-md'
                             : 'bg-gray-50 text-gray-800 border-gray-200/80 hover:bg-gray-100/80'
                         }`}
                       >
                         <span className="text-2xl mb-2 block">{subj.icon}</span>
                         <h4 className="font-black text-sm leading-tight">{subj.name}</h4>
-                        <p className={`text-[11px] mt-1 font-semibold ${activeSubject === subj.name ? 'text-[#C99A2E]' : 'text-gray-500'}`}>
+                        <p className={`text-[11px] mt-1 font-semibold ${activeSubject === subj.name ? 'text-[#E5A00D]' : 'text-gray-500'}`}>
                           {subj.chapters} Chapters • {subj.dpps} DPPs
                         </p>
                       </button>
@@ -1021,7 +1018,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                     <div className="flex items-center justify-between mb-4">
                       <h3 className="font-black text-gray-900 text-base flex items-center gap-2">
                         <span>{activeSubject || 'Course'} Syllabus Roadmap</span>
-                        <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#0B132B] text-[#C99A2E] font-bold">
+                        <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#025036] text-[#E5A00D] font-bold">
                           {syllabusChapters[activeSubject]?.length || 0} Planned Modules
                         </span>
                       </h3>
@@ -1062,8 +1059,8 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-sm">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                     <div>
-                      <h2 className="text-xl font-black text-[#0B132B] flex items-center gap-2.5">
-                        <span className="w-2.5 h-6 bg-[#C99A2E] rounded-full inline-block"></span>
+                      <h2 className="text-xl font-black text-[#025036] flex items-center gap-2.5">
+                        <span className="w-2.5 h-6 bg-[#E5A00D] rounded-full inline-block"></span>
                         Mock Tests & All India Test Series (AITS)
                       </h2>
                       <p className="text-xs sm:text-sm text-gray-500 font-medium mt-1">
@@ -1080,7 +1077,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
 
                   {loadingExams ? (
                     <div className="py-12 flex flex-col items-center justify-center">
-                      <Loader2 className="w-8 h-8 text-[#0B132B] animate-spin mb-2" />
+                      <Loader2 className="w-8 h-8 text-[#025036] animate-spin mb-2" />
                       <p className="text-xs text-gray-500 font-semibold">Loading scheduled test series...</p>
                     </div>
                   ) : exams.length > 0 ? (
@@ -1092,7 +1089,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                         >
                           <div className="space-y-1.5">
                             <div className="flex items-center gap-2">
-                              <span className="px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-[#0B132B] text-[#C99A2E]">
+                              <span className="px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-[#025036] text-[#E5A00D]">
                                 {exam.pattern || course.targetExam || 'CBT TEST'}
                               </span>
                               <span className="text-xs font-bold text-gray-500">
@@ -1119,7 +1116,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                             {(exam.accessMode === 'FREE' ? Boolean(user) : isEnrolled) ? (
                               <button 
                                 onClick={() => handleExamAccess(exam)}
-                                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#0B132B] hover:bg-[#1C2541] text-[#C99A2E] font-black text-xs transition-all shadow flex items-center justify-center gap-1.5"
+                                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#025036] hover:bg-[#014430] text-[#E5A00D] font-black text-xs transition-all shadow flex items-center justify-center gap-1.5"
                               >
                                 <span>Attempt Test</span>
                                 <ArrowRight size={14} />
@@ -1135,7 +1132,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                             ) : (
                               <button 
                                 onClick={() => handleExamAccess(exam)}
-                                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#C99A2E] hover:bg-[#B4881F] text-[#0B132B] font-black text-xs transition-all flex items-center justify-center gap-1.5"
+                                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#E5A00D] hover:bg-[#B4881F] text-[#025036] font-black text-xs transition-all flex items-center justify-center gap-1.5"
                               >
                                 <Lock size={14} />
                                 <span>Unlock{course.fee ? ` · ₹${Number(course.fee).toLocaleString('en-IN')}` : ''}</span>
@@ -1156,7 +1153,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                       ].map((item, idx) => (
                         <div key={idx} className="p-5 rounded-2xl bg-gray-50 border border-gray-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                           <div className="space-y-1">
-                            <span className="px-2 py-0.5 rounded text-[10px] font-black bg-[#0B132B] text-[#C99A2E]">
+                            <span className="px-2 py-0.5 rounded text-[10px] font-black bg-[#025036] text-[#E5A00D]">
                               SCHEDULED TEST #{idx + 1}
                             </span>
                             <h4 className="font-bold text-gray-900 text-sm sm:text-base">{item.title}</h4>
@@ -1183,13 +1180,10 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
               <div className="space-y-6 animate-fadeIn">
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-sm">
                   <div className="mb-6">
-                    <h2 className="text-xl font-black text-[#0B132B] flex items-center gap-2.5">
-                      <span className="w-2.5 h-6 bg-[#C99A2E] rounded-full inline-block"></span>
+                    <h2 className="text-xl font-black text-[#025036] flex items-center gap-2.5">
+                      <span className="w-2.5 h-6 bg-[#E5A00D] rounded-full inline-block"></span>
                       Meet Your Faculty Roster
                     </h2>
-                    <p className="text-xs sm:text-sm text-gray-500 font-medium mt-1">
-                      Learn from India's top master educators with proven track records in producing single & double-digit AIRs.
-                    </p>
                   </div>
 
                   {course.faculties?.length > 0 ? (
@@ -1197,7 +1191,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                       {course.faculties.map((f: any) => {
                         const name = `${f.firstName || ''} ${f.lastName || ''}`.trim() || 'Educator';
                         const subject = f.metadata?.subject || f.metadata?.designation || 'Faculty Mentor';
-                        const bio = f.metadata?.bio || f.metadata?.experience || 'Master Educator specialized in competitive exam preparation.';
+                        const bio = f.metadata?.bio || f.metadata?.experience || '';
                         
                         return (
                           <div 
@@ -1206,7 +1200,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                           >
                             <div>
                               <div className="flex items-center gap-4 mb-4">
-                                <div className="w-16 h-16 rounded-2xl bg-[#0B132B] text-[#C99A2E] font-black text-lg flex items-center justify-center shadow-md overflow-hidden shrink-0">
+                                <div className="w-16 h-16 rounded-2xl bg-[#025036] text-[#E5A00D] font-black text-lg flex items-center justify-center shadow-md overflow-hidden shrink-0">
                                   {f.profilePictureUrl ? (
                                     <img src={f.profilePictureUrl} alt={name} className="w-full h-full object-cover" />
                                   ) : (
@@ -1215,18 +1209,19 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                                 </div>
                                 <div>
                                   <h3 className="font-black text-gray-900 text-lg leading-tight">{name}</h3>
-                                  <span className="inline-block mt-1 text-xs font-bold px-3 py-1 rounded-full bg-[#0B132B] text-[#C99A2E]">
+                                  <span className="inline-block mt-1 text-xs font-bold px-3 py-1 rounded-full bg-[#025036] text-[#E5A00D]">
                                     {subject}
                                   </span>
                                 </div>
                               </div>
-                              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium">
-                                {bio}
-                              </p>
+                              {bio && (
+                                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium">
+                                  {bio}
+                                </p>
+                              )}
                             </div>
 
-                            <div className="mt-5 pt-4 border-t border-gray-200/60 flex items-center justify-between text-xs font-bold text-gray-500">
-                              <span>⭐ 4.9/5 Rating</span>
+                            <div className="mt-5 pt-4 border-t border-gray-200/60 flex items-center justify-end text-xs font-bold text-gray-500">
                               <span className="text-emerald-700">Verified Mentor</span>
                             </div>
                           </div>
@@ -1236,9 +1231,9 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                   ) : (
                     <div className="p-8 rounded-2xl bg-gray-50 border border-gray-200 text-center">
                       <GraduationCap size={40} className="mx-auto text-gray-400 mb-2" />
-                      <h4 className="font-bold text-gray-800 text-base">Top Academic Mentors</h4>
+                      <h4 className="font-bold text-gray-800 text-base">{t('course.faculty.emptyTitle')}</h4>
                       <p className="text-xs text-gray-500 mt-1 max-w-md mx-auto">
-                        This batch is delivered by experienced senior faculty members with decades of mentoring experience in JEE/NEET.
+                        {t('course.faculty.emptyBody')}
                       </p>
                     </div>
                   )}
@@ -1251,8 +1246,8 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
               <div className="space-y-6 animate-fadeIn">
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-sm">
                   <div className="mb-6">
-                    <h2 className="text-xl font-black text-[#0B132B] flex items-center gap-2.5">
-                      <span className="w-2.5 h-6 bg-[#C99A2E] rounded-full inline-block"></span>
+                    <h2 className="text-xl font-black text-[#025036] flex items-center gap-2.5">
+                      <span className="w-2.5 h-6 bg-[#E5A00D] rounded-full inline-block"></span>
                       Frequently Asked Questions
                     </h2>
                     <p className="text-xs sm:text-sm text-gray-500 font-medium mt-1">
@@ -1313,7 +1308,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                   {course.actualFee && course.actualFee > course.fee && (
                     <span className="text-xs font-semibold text-gray-400 line-through">₹{course.actualFee.toLocaleString()}</span>
                   )}
-                  <span className="text-xl font-extrabold text-[#0B132B]">₹{course.fee?.toLocaleString() || 0}</span>
+                  <span className="text-xl font-extrabold text-[#025036]">₹{course.fee?.toLocaleString() || 0}</span>
                 </div>
                 {discountPercent > 0 && !isEnrolled && (
                   <span className="text-[11px] font-bold text-emerald-700">{discountPercent}% OFF</span>
@@ -1339,10 +1334,10 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                 <button
                   onClick={() => handleBuyClick()}
                   className="flex-1 rounded-xl py-3 text-sm font-bold flex items-center justify-center gap-2"
-                  style={{ background: 'linear-gradient(135deg, #0B132B, #1C2541)' }}
+                  style={{ background: 'linear-gradient(135deg, #025036, #014430)' }}
                 >
-                  <span className="text-[#C99A2E]">{user ? 'Enroll Now' : 'Login to Enroll'}</span>
-                  <ArrowRight size={16} className="text-[#C99A2E]" />
+                  <span className="text-[#E5A00D]">{user ? 'Enroll Now' : 'Login to Enroll'}</span>
+                  <ArrowRight size={16} className="text-[#E5A00D]" />
                 </button>
               )}
             </div>
@@ -1353,7 +1348,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
             <div className="sticky top-32 bg-white rounded-3xl border border-gray-200/80 shadow-xl overflow-hidden">
               
               {/* Header Gradient Top Bar */}
-              <div className="h-2.5 bg-gradient-to-r from-[#0B132B] via-[#C99A2E] to-[#0B132B]" />
+              <div className="h-2.5 bg-gradient-to-r from-[#025036] via-[#E5A00D] to-[#025036]" />
 
               <div className="p-6 sm:p-7">
                 {/* Pricing Display */}
@@ -1373,7 +1368,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                         ₹{course.actualFee.toLocaleString()}
                       </span>
                     )}
-                    <span className="text-4xl sm:text-5xl font-black text-[#0B132B] tracking-tight">
+                    <span className="text-4xl sm:text-5xl font-black text-[#025036] tracking-tight">
                       ₹{course.fee?.toLocaleString() || 0}
                     </span>
                     <span className="text-xs font-bold text-gray-500">/ Full Session</span>
@@ -1385,28 +1380,28 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                 <div className="space-y-3 py-4 border-y border-gray-100 mb-6">
                   <div className="flex items-center justify-between text-xs font-medium text-gray-600">
                     <span className="flex items-center gap-2">
-                      <Clock size={15} className="text-[#C99A2E]" /> Validity
+                      <Clock size={15} className="text-[#E5A00D]" /> Validity
                     </span>
                     <span className="font-bold text-gray-900">{durationStr}</span>
                   </div>
 
                   <div className="flex items-center justify-between text-xs font-medium text-gray-600">
                     <span className="flex items-center gap-2">
-                      <GraduationCap size={15} className="text-[#C99A2E]" /> Target Exam
+                      <GraduationCap size={15} className="text-[#E5A00D]" /> Target Exam
                     </span>
                     <span className="font-bold text-gray-900">{course.targetExam || 'General'}</span>
                   </div>
 
                   <div className="flex items-center justify-between text-xs font-medium text-gray-600">
                     <span className="flex items-center gap-2">
-                      <FileCheck size={15} className="text-[#C99A2E]" /> AITS Mock Tests
+                      <FileCheck size={15} className="text-[#E5A00D]" /> AITS Mock Tests
                     </span>
                     <span className="font-bold text-emerald-700">Included (Free)</span>
                   </div>
 
                   <div className="flex items-center justify-between text-xs font-medium text-gray-600">
                     <span className="flex items-center gap-2">
-                      <MessageSquare size={15} className="text-[#C99A2E]" /> Doubt Support
+                      <MessageSquare size={15} className="text-[#E5A00D]" /> Doubt Support
                     </span>
                     <span className="font-bold text-gray-900">24/7 Portal</span>
                   </div>
@@ -1435,10 +1430,10 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                   <button 
                     onClick={() => handleBuyClick()}
                     className="w-full py-4 rounded-2xl text-white font-black text-base transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] shadow-xl shadow-amber-500/20 flex items-center justify-center gap-2 group"
-                    style={{ background: 'linear-gradient(135deg, #0B132B, #1C2541)' }}
+                    style={{ background: 'linear-gradient(135deg, #025036, #014430)' }}
                   >
-                    <span className="text-[#C99A2E]">{user ? 'Enroll in Batch Now' : 'Login / Register to Enroll'}</span>
-                    <ArrowRight size={18} className="text-[#C99A2E] group-hover:translate-x-1 transition-transform" />
+                    <span className="text-[#E5A00D]">{user ? 'Enroll in Batch Now' : 'Login / Register to Enroll'}</span>
+                    <ArrowRight size={18} className="text-[#E5A00D] group-hover:translate-x-1 transition-transform" />
                   </button>
                 )}
 
@@ -1465,14 +1460,14 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <span className="px-3 py-1 rounded-full text-xs font-black uppercase bg-[#0B132B] text-[#C99A2E] flex items-center gap-1.5 shadow-sm">
+                <span className="px-3 py-1 rounded-full text-xs font-black uppercase bg-[#025036] text-[#E5A00D] flex items-center gap-1.5 shadow-sm">
                   <Compass size={14} /> Recommended Batches
                 </span>
                 <span className="text-xs font-bold text-gray-500">
                   Target: <strong className="text-gray-800">{targetGoal}</strong> • {targetClass}
                 </span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#0B132B] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#025036] tracking-tight">
                 Explore Other Batches & Courses
               </h2>
               <p className="text-xs sm:text-sm text-gray-500 font-medium mt-1">
@@ -1486,7 +1481,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                 onClick={() => setExploreFilter('GOAL')}
                 className={`px-3.5 py-2 rounded-xl text-xs font-black whitespace-nowrap transition-all border ${
                   exploreFilter === 'GOAL'
-                    ? 'bg-[#0B132B] text-[#C99A2E] border-[#0B132B] shadow-md ring-2 ring-[#C99A2E]/30'
+                    ? 'bg-[#025036] text-[#E5A00D] border-[#025036] shadow-md ring-2 ring-[#E5A00D]/30'
                     : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
                 }`}
               >
@@ -1497,7 +1492,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                 onClick={() => setExploreFilter('CLASS')}
                 className={`px-3.5 py-2 rounded-xl text-xs font-black whitespace-nowrap transition-all border ${
                   exploreFilter === 'CLASS'
-                    ? 'bg-[#0B132B] text-[#C99A2E] border-[#0B132B] shadow-md ring-2 ring-[#C99A2E]/30'
+                    ? 'bg-[#025036] text-[#E5A00D] border-[#025036] shadow-md ring-2 ring-[#E5A00D]/30'
                     : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
                 }`}
               >
@@ -1508,7 +1503,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                 onClick={() => setExploreFilter('ALL')}
                 className={`px-3.5 py-2 rounded-xl text-xs font-black whitespace-nowrap transition-all border ${
                   exploreFilter === 'ALL'
-                    ? 'bg-[#0B132B] text-[#C99A2E] border-[#0B132B] shadow-md ring-2 ring-[#C99A2E]/30'
+                    ? 'bg-[#025036] text-[#E5A00D] border-[#025036] shadow-md ring-2 ring-[#E5A00D]/30'
                     : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
                 }`}
               >
@@ -1537,7 +1532,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
               <p className="text-xs text-gray-500">Try switching the filter to "All Available Batches" to see our complete catalogue.</p>
               <button
                 onClick={() => setExploreFilter('ALL')}
-                className="px-5 py-2 rounded-xl bg-[#0B132B] text-[#C99A2E] text-xs font-black hover:bg-[#1C2541] transition-all"
+                className="px-5 py-2 rounded-xl bg-[#025036] text-[#E5A00D] text-xs font-black hover:bg-[#014430] transition-all"
               >
                 View All Batches
               </button>
@@ -1555,13 +1550,13 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                 return (
                   <div
                     key={cId}
-                    className="flex flex-col rounded-3xl overflow-hidden border border-gray-200/80 bg-white transition-all duration-300 shadow-sm hover:shadow-xl hover:border-[#0B132B] group"
+                    className="flex flex-col rounded-3xl overflow-hidden border border-gray-200/80 bg-white transition-all duration-300 shadow-sm hover:shadow-xl hover:border-[#025036] group"
                   >
                     {/* Header Banner */}
-                    <div className="px-6 pt-6 pb-5 bg-gradient-to-br from-[#0B132B] via-[#111C3A] to-[#1E293B] text-white relative">
+                    <div className="px-6 pt-6 pb-5 bg-gradient-to-br from-[#025036] via-[#013D29] to-[#1E293B] text-white relative">
                       <div className="flex items-center gap-2 mb-3 flex-wrap">
                         {isGoalMatch && (
-                          <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-[#C99A2E] text-[#0B132B] flex items-center gap-1 shadow-sm">
+                          <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-[#E5A00D] text-[#025036] flex items-center gap-1 shadow-sm">
                             <Sparkles size={11} /> Goal Match
                           </span>
                         )}
@@ -1620,7 +1615,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                                 ₹{otherCourse.actualFee.toLocaleString()}
                               </span>
                             )}
-                            <span className="text-xl font-black text-[#0B132B]">
+                            <span className="text-xl font-black text-[#025036]">
                               ₹{otherCourse.fee?.toLocaleString() || 0}
                             </span>
                           </div>
@@ -1636,7 +1631,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                             router.push(`/course/${cId}`);
                             window.scrollTo({ top: 0, behavior: 'smooth' });
                           }}
-                          className="px-4 py-2.5 rounded-xl bg-[#0B132B] hover:bg-[#1C2541] text-[#C99A2E] font-black text-xs transition-all shadow-sm flex items-center gap-1.5 group-hover:scale-105"
+                          className="px-4 py-2.5 rounded-xl bg-[#025036] hover:bg-[#014430] text-[#E5A00D] font-black text-xs transition-all shadow-sm flex items-center gap-1.5 group-hover:scale-105"
                         >
                           <span>Explore Batch</span>
                           <ArrowRight size={14} />

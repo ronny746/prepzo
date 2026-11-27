@@ -107,11 +107,11 @@ function AssignFacultiesModal({
         onClick={e => e.stopPropagation()}
         className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]"
       >
-        <div className="h-1.5" style={{ background: 'linear-gradient(90deg, #0B132B, #C99A2E)' }} />
+        <div className="h-1.5" style={{ background: 'linear-gradient(90deg, #025036, #E5A00D)' }} />
         
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: '#0B132B', color: '#C99A2E' }}>
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: '#025036', color: '#E5A00D' }}>
               <GraduationCap size={20} />
             </div>
             <div>
@@ -133,7 +133,7 @@ function AssignFacultiesModal({
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder="Search faculty by name, email, or subject..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#C99A2E] focus:bg-white text-sm transition-all"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#E5A00D] focus:bg-white text-sm transition-all"
             />
           </div>
 
@@ -152,7 +152,7 @@ function AssignFacultiesModal({
 
           {fetching ? (
             <div className="py-12 flex flex-col items-center justify-center gap-3">
-              <div className="w-6 h-6 border-2 border-[#0B132B] border-t-[#C99A2E] rounded-full animate-spin" />
+              <div className="w-6 h-6 border-2 border-[#025036] border-t-[#E5A00D] rounded-full animate-spin" />
               <p className="text-xs text-gray-400">Loading institute faculties...</p>
             </div>
           ) : filteredTeachers.length === 0 ? (
@@ -174,12 +174,12 @@ function AssignFacultiesModal({
                     onClick={() => toggleTeacher(teacher._id)}
                     className={`flex items-center justify-between p-3 rounded-xl border cursor-pointer transition-all ${
                       isSelected 
-                        ? 'bg-[#0B132B]/5 border-[#C99A2E] shadow-sm' 
+                        ? 'bg-[#025036]/5 border-[#E5A00D] shadow-sm' 
                         : 'bg-white border-gray-200 hover:border-gray-300 hover:bg-gray-50/50'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#0B132B] to-[#1E293B] text-[#C99A2E] font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden shadow-inner">
+                      <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#025036] to-[#1E293B] text-[#E5A00D] font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden shadow-inner">
                         {teacher.profilePictureUrl ? (
                           <img src={teacher.profilePictureUrl} alt="" className="w-full h-full object-cover" />
                         ) : (
@@ -201,7 +201,7 @@ function AssignFacultiesModal({
 
                     <div className={`w-5 h-5 rounded-md flex items-center justify-center border transition-all ${
                       isSelected 
-                        ? 'bg-[#0B132B] border-[#0B132B] text-[#C99A2E]' 
+                        ? 'bg-[#025036] border-[#025036] text-[#E5A00D]' 
                         : 'border-gray-300 bg-white'
                     }`}>
                       {isSelected && <Check size={13} strokeWidth={3} />}
@@ -226,12 +226,12 @@ function AssignFacultiesModal({
             onClick={handleSave}
             disabled={loading}
             className="px-5 py-2.5 rounded-xl text-white text-sm font-bold flex items-center gap-2 transition-all shadow-md hover:opacity-95 disabled:opacity-50"
-            style={{ background: 'linear-gradient(135deg, #0B132B, #1E293B)' }}
+            style={{ background: 'linear-gradient(135deg, #025036, #1E293B)' }}
           >
             {loading ? (
               <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
             ) : (
-              <UserCheck size={16} className="text-[#C99A2E]" />
+              <UserCheck size={16} className="text-[#E5A00D]" />
             )}
             Save Faculties ({selectedIds.length})
           </button>
@@ -577,12 +577,12 @@ function ManageSubjectsModal({
         onClick={e => e.stopPropagation()}
         className="bg-white rounded-3xl shadow-2xl w-full max-w-4xl overflow-hidden flex flex-col max-h-[90vh]"
       >
-        <div className="h-1.5" style={{ background: 'linear-gradient(90deg, #0B132B, #059669)' }} />
+        <div className="h-1.5" style={{ background: 'linear-gradient(90deg, #025036, #059669)' }} />
 
         {/* Modal Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gray-50/50">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#0B132B] text-[#C99A2E] shadow-sm">
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#025036] text-[#E5A00D] shadow-sm">
               <Layers size={20} />
             </div>
             <div>
@@ -609,7 +609,7 @@ function ManageSubjectsModal({
               <button
                 type="button"
                 onClick={loadDbSubjects}
-                className="px-3 py-1.5 rounded-xl bg-[#0B132B] text-[#C99A2E] text-xs font-bold hover:bg-[#1C2541] transition-all shadow-xs"
+                className="px-3 py-1.5 rounded-xl bg-[#025036] text-[#E5A00D] text-xs font-bold hover:bg-[#014430] transition-all shadow-xs"
               >
                 Load Subject Library ({dbSubjects.length})
               </button>
@@ -888,7 +888,7 @@ export default function CourseDetailsPage() {
   if (loading) {
     return (
       <div className="p-6 max-w-7xl mx-auto flex items-center justify-center min-h-[50vh]">
-        <div className="w-8 h-8 border-4 border-gray-200 border-t-[#C99A2E] rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-gray-200 border-t-[#E5A00D] rounded-full animate-spin" />
       </div>
     );
   }
@@ -920,15 +920,15 @@ export default function CourseDetailsPage() {
           </button>
         </div>
         
-        <div className="relative overflow-hidden bg-gradient-to-br from-[#0B132B] via-[#1C2541] to-[#0B132B] p-6 md:p-8 rounded-3xl text-white shadow-xl border border-slate-800">
+        <div className="relative overflow-hidden bg-gradient-to-br from-[#025036] via-[#014430] to-[#025036] p-6 md:p-8 rounded-3xl text-white shadow-xl border border-slate-800">
           <div className="absolute top-0 right-0 w-96 h-96 bg-[#059669]/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-[#C99A2E]/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-[#E5A00D]/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-start justify-between gap-6">
             <div className="flex-1">
               <div className="flex flex-wrap items-center gap-2 mb-3">
                 {course.tag && (
-                  <span className="text-[11px] font-black px-3 py-1 rounded-full bg-[#C99A2E] text-[#0B132B]">
+                  <span className="text-[11px] font-black px-3 py-1 rounded-full bg-[#E5A00D] text-[#025036]">
                     {course.tag}
                   </span>
                 )}
@@ -975,7 +975,7 @@ export default function CourseDetailsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#0B132B] text-[#C99A2E] flex items-center justify-center font-bold">
+              <div className="w-8 h-8 rounded-xl bg-[#025036] text-[#E5A00D] flex items-center justify-center font-bold">
                 <GraduationCap size={18} />
               </div>
               <h2 className="text-xl font-black text-gray-900">Course Faculties & Mentors</h2>
@@ -987,9 +987,9 @@ export default function CourseDetailsPage() {
           <button 
             onClick={() => setShowAssignFaculties(true)}
             className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-white text-xs shadow-md transition-all hover:opacity-95 active:scale-95"
-            style={{ background: 'linear-gradient(135deg, #0B132B, #1E293B)' }}
+            style={{ background: 'linear-gradient(135deg, #025036, #1E293B)' }}
           >
-            <UserPlus size={15} className="text-[#C99A2E]" />
+            <UserPlus size={15} className="text-[#E5A00D]" />
             Assign / Manage Faculties
           </button>
         </div>
@@ -1006,7 +1006,7 @@ export default function CourseDetailsPage() {
             <button 
               onClick={() => setShowAssignFaculties(true)}
               className="mt-4 px-4 py-2 rounded-xl text-xs font-bold text-white shadow-sm hover:opacity-95 transition-all"
-              style={{ background: '#0B132B' }}
+              style={{ background: '#025036' }}
             >
               + Assign First Faculty
             </button>
@@ -1025,7 +1025,7 @@ export default function CourseDetailsPage() {
                   <div>
                     <div className="flex items-start justify-between gap-3 mb-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0B132B] to-[#1E293B] text-[#C99A2E] font-black text-sm flex items-center justify-center shadow-md overflow-hidden shrink-0">
+                        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#025036] to-[#1E293B] text-[#E5A00D] font-black text-sm flex items-center justify-center shadow-md overflow-hidden shrink-0">
                           {f.profilePictureUrl ? (
                             <img src={f.profilePictureUrl} alt={name} className="w-full h-full object-cover" />
                           ) : (
@@ -1082,7 +1082,7 @@ export default function CourseDetailsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#0B132B] text-[#C99A2E] flex items-center justify-center font-bold shadow-xs">
+              <div className="w-9 h-9 rounded-xl bg-[#025036] text-[#E5A00D] flex items-center justify-center font-bold shadow-xs">
                 <Layers size={20} />
               </div>
               <h2 className="text-xl font-black text-gray-900">Course Subjects & Curriculum</h2>
@@ -1122,7 +1122,7 @@ export default function CourseDetailsPage() {
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#0B132B] border border-[#C99A2E]/40 flex items-center justify-center text-xl shadow-xs shrink-0">
+                      <div className="w-10 h-10 rounded-xl bg-[#025036] border border-[#E5A00D]/40 flex items-center justify-center text-xl shadow-xs shrink-0">
                         {sub.icon || '📖'}
                       </div>
                       <div>
@@ -1196,7 +1196,7 @@ export default function CourseDetailsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#0B132B] text-[#C99A2E] flex items-center justify-center font-bold">
+              <div className="w-8 h-8 rounded-xl bg-[#025036] text-[#E5A00D] flex items-center justify-center font-bold">
                 <FileCheck size={18} />
               </div>
               <h2 className="text-xl font-black text-gray-900">Linked Online Exams / Test Series</h2>
@@ -1208,9 +1208,9 @@ export default function CourseDetailsPage() {
           <button 
             onClick={() => router.push('/admin/exams/create')}
             className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white shadow-sm transition-all hover:opacity-95 self-start sm:self-auto"
-            style={{ background: '#0B132B' }}
+            style={{ background: '#025036' }}
           >
-            <Plus size={14} className="text-[#C99A2E]" /> Create New Exam
+            <Plus size={14} className="text-[#E5A00D]" /> Create New Exam
           </button>
         </div>
 
@@ -1224,7 +1224,7 @@ export default function CourseDetailsPage() {
             <button 
               onClick={() => router.push('/admin/exams/create')}
               className="mt-3 px-4 py-2 rounded-xl text-xs font-bold text-white shadow-sm hover:opacity-95 transition-all"
-              style={{ background: '#0B132B' }}
+              style={{ background: '#025036' }}
             >
               + Create Exam in Exam Module
             </button>
@@ -1235,7 +1235,7 @@ export default function CourseDetailsPage() {
               <div key={exam._id} className="p-5 rounded-2xl border border-gray-100 bg-gray-50/50 hover:bg-white hover:border-gray-200 hover:shadow-md transition-all flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#0B132B] text-[#C99A2E]">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#025036] text-[#E5A00D]">
                       {exam.status || 'PUBLISHED'}
                     </span>
                     <span className="text-[11px] font-semibold text-gray-500">
@@ -1277,7 +1277,7 @@ export default function CourseDetailsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#0B132B] text-[#C99A2E] flex items-center justify-center font-bold">
+              <div className="w-8 h-8 rounded-xl bg-[#025036] text-[#E5A00D] flex items-center justify-center font-bold">
                 <HelpCircle size={18} />
               </div>
               <h2 className="text-xl font-black text-gray-900">Course FAQs</h2>
@@ -1307,7 +1307,7 @@ export default function CourseDetailsPage() {
             {course.faqs.map((faq: any, fIdx: number) => (
               <div key={fIdx} className="p-4 rounded-2xl bg-gray-50 border border-gray-100 space-y-1.5">
                 <h4 className="font-bold text-gray-900 text-sm flex items-start gap-2">
-                  <span className="text-[#C99A2E] font-black">Q.</span>
+                  <span className="text-[#E5A00D] font-black">Q.</span>
                   <span>{faq.question}</span>
                 </h4>
                 <p className="text-xs text-gray-600 pl-4 font-medium leading-relaxed">

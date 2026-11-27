@@ -72,10 +72,6 @@ export default function FreeTrialPage() {
               </ul>
             </div>
 
-            <div className="relative z-10 mt-12 bg-white/10 rounded-2xl p-5 backdrop-blur-sm border border-white/20">
-              <p className="text-sm font-bold mb-1">"Best platform for NEET prep!"</p>
-              <p className="text-xs text-white/70 italic">— Rahul V., AIR 45</p>
-            </div>
           </div>
 
           {/* Right Panel: Form */}

@@ -97,7 +97,7 @@ export default function TeacherDashboard() {
               <button 
                 type="button" 
                 onClick={() => joinUrl && window.open(joinUrl, '_blank', 'noopener,noreferrer')} 
-                className="rounded-xl bg-amber-300 px-4 py-2.5 text-xs font-black text-[#0B132B] shadow-sm transition-transform hover:scale-[1.02]"
+                className="rounded-xl bg-amber-300 px-4 py-2.5 text-xs font-black text-[#025036] shadow-sm transition-transform hover:scale-[1.02]"
               >
                 Rejoin live class
               </button>

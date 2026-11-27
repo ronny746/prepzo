@@ -10,7 +10,7 @@ const SecurePDFViewer = dynamic(() => import('./SecurePDFViewer'), {
   ssr: false,
   loading: () => (
     <div className="w-full h-full flex flex-col items-center justify-center bg-gray-950 text-gray-400 gap-3">
-      <div className="w-8 h-8 rounded-full border-2 border-[#C99A2E] border-t-transparent animate-spin" />
+      <div className="w-8 h-8 rounded-full border-2 border-[#E5A00D] border-t-transparent animate-spin" />
       <p className="text-xs font-bold uppercase tracking-wider">Loading Protected Reader...</p>
     </div>
   )
@@ -73,7 +73,7 @@ export default function ResourceViewerModal({ resource, onClose, hideDownload = 
                 {isVideo ? (
                   <Video className="w-5 h-5 text-blue-400" strokeWidth={2} />
                 ) : (
-                  <FileText className="w-5 h-5 text-[#C99A2E]" strokeWidth={2} />
+                  <FileText className="w-5 h-5 text-[#E5A00D]" strokeWidth={2} />
                 )}
               </div>
               <div className="min-w-0">

@@ -26,6 +26,7 @@ import { studentAPI } from '@/api/index.js';
 
 import StudentPerformanceCard from '@/components/StudentPerformanceCard';
 import { BannerCarousel } from '@/components/BannerCarousel';
+import { courseColor } from '@/lib/courseColor';
 
 const EXAM_GOALS = [
   { id: "NEET", title: "NEET UG", tagline: "Medical Entrance" },
@@ -78,10 +79,10 @@ function MentorSessionCard({ sessions, currentTime }: { sessions: any[]; current
   const countdown = Number.isFinite(startsAt) ? Math.max(0, startsAt - currentTime) : 0;
 
   return (
-    <section className="mt-5 rounded-3xl overflow-hidden border border-violet-200 bg-gradient-to-br from-violet-950 via-indigo-950 to-[#0B132B] shadow-lg shadow-violet-950/15">
+    <section className="mt-5 rounded-3xl overflow-hidden border border-violet-200 bg-gradient-to-br from-violet-950 via-indigo-950 to-[#025036] shadow-lg shadow-violet-950/15">
       <div className="p-5 sm:p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3.5">
-          <div className="w-11 h-11 shrink-0 rounded-2xl bg-amber-300 text-[#0B132B] flex items-center justify-center shadow-sm"><Video size={21} /></div>
+          <div className="w-11 h-11 shrink-0 rounded-2xl bg-amber-300 text-[#025036] flex items-center justify-center shadow-sm"><Video size={21} /></div>
           <div>
             <div className="flex items-center gap-2 flex-wrap"><span className="text-[10px] font-black tracking-[0.14em] uppercase text-amber-300">Mentor connect</span><span className="px-2 py-0.5 rounded-full bg-white/10 text-[10px] text-white/80 font-bold">{sessions.length} upcoming</span></div>
             <h2 className="mt-1 text-lg sm:text-xl font-black text-white">Learn directly from your mentor</h2>
@@ -96,7 +97,7 @@ function MentorSessionCard({ sessions, currentTime }: { sessions: any[]; current
             if (link) window.open(link, '_blank', 'noopener,noreferrer');
             else toast.error('The mentor meeting link has not been added yet.');
           }}
-          className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-amber-300 px-4 py-3 text-xs font-black text-[#0B132B] shadow-md transition-transform enabled:hover:scale-[1.02] active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-white/20 disabled:text-white/60 disabled:shadow-none"
+          className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-amber-300 px-4 py-3 text-xs font-black text-[#025036] shadow-md transition-transform enabled:hover:scale-[1.02] active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-white/20 disabled:text-white/60 disabled:shadow-none"
         >
           {canJoin ? <>Join mentor call <ArrowRight size={16} /></> : <><Clock size={16} /> Starts in {formatCountdown(countdown)}</>}
         </button>
@@ -337,13 +338,13 @@ export default function StudentDashboard() {
   return (
     <div className="animate-fade-in max-w-7xl mx-auto space-y-8 pb-12">
       {/* ─── Hero / Header with Goal Preferences Pill ─────────────────────────── */}
-      <header className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0B132B] via-[#121C3B] to-[#0B132B] p-6 md:p-8 text-white shadow-xl border border-white/10">
+      <header className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#025036] via-[#121C3B] to-[#025036] p-6 md:p-8 text-white shadow-xl border border-white/10">
         <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none transform translate-x-1/4 -translate-y-1/4">
           <BookOpen size={200} />
         </div>
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C99A2E]/20 text-[#C99A2E] text-xs font-bold uppercase tracking-wider mb-2 border border-[#C99A2E]/30">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E5A00D]/20 text-[#E5A00D] text-xs font-bold uppercase tracking-wider mb-2 border border-[#E5A00D]/30">
               <Sparkles size={13} /> Student Portal
             </div>
             <h1 className="text-2xl md:text-4xl font-bold font-display tracking-tight text-white mb-2">
@@ -358,16 +359,16 @@ export default function StudentDashboard() {
           {/* Active Learning Goal Pill */}
           <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 flex-shrink-0">
             <div className="space-y-1">
-              <p className="text-[10px] font-black uppercase tracking-widest text-[#C99A2E]">Active Goal</p>
+              <p className="text-[10px] font-black uppercase tracking-widest text-[#E5A00D]">Active Goal</p>
               <div className="flex items-center gap-2">
                 <span className="text-base font-black text-white">{currentGoal}</span>
                 <span className="text-xs font-bold text-white/60">• {currentClass}</span>
-                <span className="text-xs font-bold text-[#C99A2E]">• {currentMedium}</span>
+                <span className="text-xs font-bold text-[#E5A00D]">• {currentMedium}</span>
               </div>
             </div>
             <button
               onClick={() => setShowPreferenceModal(true)}
-              className="px-3.5 py-2 rounded-xl bg-white text-[#0B132B] font-bold text-xs hover:bg-[#C99A2E] hover:text-white transition-all shadow-sm flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-xl bg-white text-[#025036] font-bold text-xs hover:bg-[#E5A00D] hover:text-white transition-all shadow-sm flex items-center gap-1.5"
             >
               <Pencil size={13} /> Change Goal
             </button>
@@ -498,13 +499,13 @@ export default function StudentDashboard() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-2xl font-black text-[#0B132B]">Targeted Courses & Batches</h2>
-              <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#C99A2E]/20 text-[#9A6E1C] border border-[#C99A2E]/30">
+              <h2 className="text-2xl font-black text-[#025036]">Targeted Courses & Batches</h2>
+              <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#E5A00D]/20 text-[#9A6E1C] border border-[#E5A00D]/30">
                 {filteredCourses.length} Available
               </span>
             </div>
             <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
-              Personalized for your <span className="font-bold text-[#0B132B]">{currentGoal}</span> target preparation.
+              Personalized for your <span className="font-bold text-[#025036]">{currentGoal}</span> target preparation.
             </p>
           </div>
 
@@ -516,7 +517,7 @@ export default function StudentDashboard() {
               placeholder="Search courses..."
               value={courseSearchQuery}
               onChange={(e) => setCourseSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm border-2 border-gray-200 rounded-xl bg-white focus:outline-none focus:border-[#0B132B] transition-all font-medium text-gray-800"
+              className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm border-2 border-gray-200 rounded-xl bg-white focus:outline-none focus:border-[#025036] transition-all font-medium text-gray-800"
             />
           </div>
         </div>
@@ -534,14 +535,14 @@ export default function StudentDashboard() {
           </div>
         ) : filteredCourses.length === 0 ? (
           <div className="text-center py-16 bg-white rounded-3xl border border-gray-200 p-8">
-            <div className="w-14 h-14 rounded-2xl bg-[#0B132B]/5 flex items-center justify-center mx-auto mb-3 text-[#0B132B]">
+            <div className="w-14 h-14 rounded-2xl bg-[#025036]/5 flex items-center justify-center mx-auto mb-3 text-[#025036]">
               <BookOpen size={26} />
             </div>
-            <p className="font-bold text-[#0B132B] text-base">No courses found</p>
+            <p className="font-bold text-[#025036] text-base">No courses found</p>
             <p className="text-xs text-gray-400 mt-1">No upgrade course is configured for your current goal yet.</p>
             <button
               onClick={() => setShowPreferenceModal(true)}
-              className="mt-4 px-4 py-2 rounded-xl bg-[#0B132B] text-white text-xs font-bold hover:bg-[#C99A2E] transition-all"
+              className="mt-4 px-4 py-2 rounded-xl bg-[#025036] text-white text-xs font-bold hover:bg-[#E5A00D] transition-all"
             >
               Change Learning Goal
             </button>
@@ -554,7 +555,7 @@ export default function StudentDashboard() {
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
           >
             {filteredCourses.map((plan: any) => {
-              const planColor = plan.color || '#0B132B';
+              const planColor = courseColor(plan.color);
               const isGoalMatch = matchesCurrentGoal(plan);
 
               return (
@@ -562,8 +563,8 @@ export default function StudentDashboard() {
                   key={plan._id}
                   variants={itemVariants}
                   whileHover={{ y: -6 }}
-                  className="flex flex-col rounded-3xl overflow-hidden border-2 bg-white transition-all duration-300 shadow-sm hover:shadow-xl hover:border-[#0B132B]"
-                  style={{ borderColor: plan.popular ? '#C99A2E' : '#e5e7eb' }}
+                  className="flex flex-col rounded-3xl overflow-hidden border-2 bg-white transition-all duration-300 shadow-sm hover:shadow-xl hover:border-[#025036]"
+                  style={{ borderColor: plan.popular ? '#E5A00D' : '#e5e7eb' }}
                 >
                   {/* Card Header */}
                   <div
@@ -572,7 +573,7 @@ export default function StudentDashboard() {
                   >
                     <div className="flex items-center gap-2 mb-3 flex-wrap">
                       {isGoalMatch && (
-                        <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-[#C99A2E] text-[#0B132B] flex items-center gap-1 shadow-sm">
+                        <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-[#E5A00D] text-[#025036] flex items-center gap-1 shadow-sm">
                           <Sparkles size={11} /> Goal Match
                         </span>
                       )}
@@ -587,7 +588,7 @@ export default function StudentDashboard() {
                         </span>
                       )}
                       {plan.badge && (
-                        <span className="ml-auto text-[10px] font-black px-2.5 py-0.5 rounded-full bg-[#C99A2E] text-[#0B132B]">
+                        <span className="ml-auto text-[10px] font-black px-2.5 py-0.5 rounded-full bg-[#E5A00D] text-[#025036]">
                           {plan.badge}
                         </span>
                       )}
@@ -600,7 +601,7 @@ export default function StudentDashboard() {
                   <div className="flex-1 flex flex-col p-6">
                     <div className="mb-5">
                       <p className="text-[10px] font-black uppercase tracking-widest mb-3 flex items-center gap-1.5 text-gray-500">
-                        <FileCheck className="w-3.5 h-3.5 text-[#0B132B]" /> What&apos;s Included
+                        <FileCheck className="w-3.5 h-3.5 text-[#025036]" /> What&apos;s Included
                       </p>
                       <ul className="space-y-2">
                         {(plan.features || ["Live Interactive Classes", "Chapterwise DPPs & Video Solutions", "Computer-based Test Series", "NCERT Modules"]).slice(0, 4).map((f: string, fi: number) => (
@@ -619,7 +620,7 @@ export default function StudentDashboard() {
                       <button
                         onClick={() => router.push(`/student/course/${plan._id}`)}
                         className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl font-black text-xs sm:text-sm text-white transition-all shadow-md hover:opacity-95 active:scale-[0.98]"
-                        style={{ background: `linear-gradient(135deg, #0B132B 0%, #1A2752 60%, #C99A2E 100%)` }}
+                        style={{ background: `linear-gradient(135deg, #025036 0%, #1A2752 60%, #E5A00D 100%)` }}
                       >
                         View Course & Enroll <ChevronRight className="w-4 h-4" />
                       </button>
@@ -633,7 +634,7 @@ export default function StudentDashboard() {
                       {plan.actualFee && (
                         <span className="text-xs font-bold line-through text-gray-400">₹{plan.actualFee?.toLocaleString()}</span>
                       )}
-                      <span className="text-xl font-black text-[#0B132B]">₹{plan.fee?.toLocaleString() || 'Free'}</span>
+                      <span className="text-xl font-black text-[#025036]">₹{plan.fee?.toLocaleString() || 'Free'}</span>
                     </div>
                   </div>
                 </motion.div>
@@ -646,7 +647,7 @@ export default function StudentDashboard() {
       {/* ─── Preference Switcher Dialog ("Provide Details / Change Goal") ───────── */}
       <AnimatePresence>
         {showPreferenceModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B132B]/75 backdrop-blur-md">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#025036]/75 backdrop-blur-md">
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -654,9 +655,9 @@ export default function StudentDashboard() {
               onClick={e => e.stopPropagation()}
               className="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden border border-gray-100"
             >
-              <div className="p-6 border-b border-gray-100 bg-[#0B132B] text-white flex items-center justify-between">
+              <div className="p-6 border-b border-gray-100 bg-[#025036] text-white flex items-center justify-between">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#C99A2E]/20 text-[#C99A2E] text-[10px] font-bold uppercase tracking-wider mb-1">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E5A00D]/20 text-[#E5A00D] text-[10px] font-bold uppercase tracking-wider mb-1">
                     <Sparkles size={11} /> Profile Details
                   </div>
                   <h3 className="text-lg font-black">Update Learning Goal</h3>
@@ -672,8 +673,8 @@ export default function StudentDashboard() {
               <form onSubmit={handleSavePreferences} className="p-6 space-y-5">
                 {/* 1. Target Exam */}
                 <div>
-                  <label className="block text-[11px] font-bold text-[#0B132B] uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                    <Compass size={14} className="text-[#C99A2E]" /> 1. Target Exam
+                  <label className="block text-[11px] font-bold text-[#025036] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                    <Compass size={14} className="text-[#E5A00D]" /> 1. Target Exam
                   </label>
                   <div className="grid grid-cols-2 gap-2">
                     {EXAM_GOALS.map(goal => {
@@ -685,13 +686,13 @@ export default function StudentDashboard() {
                           onClick={() => setPrefGoal(goal.id)}
                           className={`p-2.5 rounded-xl border-2 text-left transition-all ${
                             isSelected
-                              ? 'border-[#0B132B] bg-[#0B132B]/5 shadow-sm'
+                              ? 'border-[#025036] bg-[#025036]/5 shadow-sm'
                               : 'border-gray-200 bg-white hover:border-gray-300 text-gray-700'
                           }`}
                         >
                           <div className="flex items-center justify-between">
-                            <p className="font-bold text-xs text-[#0B132B]">{goal.title}</p>
-                            {isSelected && <Check size={14} className="text-[#0B132B]" />}
+                            <p className="font-bold text-xs text-[#025036]">{goal.title}</p>
+                            {isSelected && <Check size={14} className="text-[#025036]" />}
                           </div>
                           <p className="text-[10px] text-gray-500 truncate">{goal.tagline}</p>
                         </button>
@@ -702,8 +703,8 @@ export default function StudentDashboard() {
 
                 {/* 2. Target Class */}
                 <div>
-                  <label className="block text-[11px] font-bold text-[#0B132B] uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                    <Layers size={14} className="text-[#C99A2E]" /> 2. Class / Grade
+                  <label className="block text-[11px] font-bold text-[#025036] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                    <Layers size={14} className="text-[#E5A00D]" /> 2. Class / Grade
                   </label>
                   <div className="flex flex-wrap gap-1.5">
                     {CLASSES.map(cls => {
@@ -715,7 +716,7 @@ export default function StudentDashboard() {
                           onClick={() => setPrefClass(cls.id)}
                           className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${
                             isSelected
-                              ? 'bg-[#0B132B] text-white border-[#C99A2E] shadow-sm'
+                              ? 'bg-[#025036] text-white border-[#E5A00D] shadow-sm'
                               : 'bg-gray-100 hover:bg-gray-200 text-gray-700 border-transparent'
                           }`}
                         >
@@ -728,8 +729,8 @@ export default function StudentDashboard() {
 
                 {/* 3. Medium */}
                 <div>
-                  <label className="block text-[11px] font-bold text-[#0B132B] uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                    <Globe size={14} className="text-[#C99A2E]" /> 3. Preferred Language
+                  <label className="block text-[11px] font-bold text-[#025036] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                    <Globe size={14} className="text-[#E5A00D]" /> 3. Preferred Language
                   </label>
                   <div className="flex flex-wrap gap-1.5">
                     {MEDIUMS.map(med => {
@@ -741,7 +742,7 @@ export default function StudentDashboard() {
                           onClick={() => setPrefMedium(med.id)}
                           className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${
                             isSelected
-                              ? 'bg-[#0B132B] text-[#C99A2E] border-[#C99A2E] shadow-sm ring-2 ring-[#C99A2E]/20'
+                              ? 'bg-[#025036] text-[#E5A00D] border-[#E5A00D] shadow-sm ring-2 ring-[#E5A00D]/20'
                               : 'bg-gray-100 hover:bg-gray-200 text-gray-700 border-transparent'
                           }`}
                         >
@@ -757,7 +758,7 @@ export default function StudentDashboard() {
                   type="submit"
                   disabled={savingPreferences}
                   className="w-full py-3.5 rounded-xl font-bold text-white text-xs sm:text-sm transition-all shadow-md hover:opacity-95 active:scale-[0.99] flex items-center justify-center gap-2 mt-4"
-                  style={{ background: 'linear-gradient(135deg, #0B132B 0%, #1A2752 50%, #C99A2E 100%)' }}
+                  style={{ background: 'linear-gradient(135deg, #025036 0%, #1A2752 50%, #E5A00D 100%)' }}
                 >
                   {savingPreferences ? (
                     <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />

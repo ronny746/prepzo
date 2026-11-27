@@ -26,6 +26,9 @@
     },
     "questionBanks": {
       "createExam": "Create Exam"
+    },
+    "login": {
+      "featureStudents": "Manage students & faculty"
     }
   },
   "student": {
@@ -53,6 +56,12 @@
       "unavailable": "Support contact details are not available yet.",
       "paymentTitle": "Payment done but course not unlocked?",
       "paymentBody": "Contact us with your transaction ID (shown under Transactions & Fees). We will sort it out quickly."
+    }
+  },
+  "course": {
+    "faculty": {
+      "emptyTitle": "Faculty",
+      "emptyBody": "Faculty details for this course will be shared soon."
     }
   }
 }

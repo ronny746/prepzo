@@ -183,7 +183,7 @@ export default function CheckoutClient() {
           contact: data.user?.phone || user?.phone || ''
         },
         theme: {
-          color: "#0B132B"
+          color: "#025036"
         },
         handler: async function (response: any) {
           toast.loading('Verifying payment signature...');
@@ -255,7 +255,7 @@ export default function CheckoutClient() {
     return (
       <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-[#0B132B] flex items-center justify-center text-[#C99A2E] animate-bounce shadow-xl">
+          <div className="w-12 h-12 rounded-2xl bg-[#025036] flex items-center justify-center text-[#E5A00D] animate-bounce shadow-xl">
             <BookOpen size={24} />
           </div>
           <p className="text-sm font-semibold text-gray-600">Loading Order Summary...</p>
@@ -275,7 +275,7 @@ export default function CheckoutClient() {
           <p className="text-xs text-gray-500">The course you are attempting to checkout is invalid or no longer active.</p>
           <button
             onClick={() => router.push('/')}
-            className="w-full py-3 rounded-xl bg-[#0B132B] text-white font-bold text-sm hover:bg-[#1C2541] transition-all"
+            className="w-full py-3 rounded-xl bg-[#025036] text-white font-bold text-sm hover:bg-[#014430] transition-all"
           >
             Browse All Courses
           </button>
@@ -287,7 +287,7 @@ export default function CheckoutClient() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-gray-900 font-sans pb-16">
       {/* Header */}
-      <header className="sticky top-0 z-40 bg-[#0B132B]/95 backdrop-blur-md border-b border-white/10 text-white">
+      <header className="sticky top-0 z-40 bg-[#025036]/95 backdrop-blur-md border-b border-white/10 text-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <button
             onClick={() => router.back()}
@@ -301,8 +301,8 @@ export default function CheckoutClient() {
             <PrepzoLogo variant="light" size="sm" />
           </Link>
 
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#C99A2E] bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
-            <ShieldCheck size={16} className="text-[#C99A2E]" />
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#E5A00D] bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
+            <ShieldCheck size={16} className="text-[#E5A00D]" />
             <span className="hidden sm:inline">256-Bit SSL Secured</span>
           </div>
         </div>
@@ -314,20 +314,20 @@ export default function CheckoutClient() {
         {/* Title Banner */}
         <div className="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-[#0B132B] text-xs font-bold mb-2">
-              <Sparkles size={14} className="text-[#C99A2E]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-[#025036] text-xs font-bold mb-2">
+              <Sparkles size={14} className="text-[#E5A00D]" />
               <span>Final Enrollment Step</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black text-[#0B132B] tracking-tight">Review Order & Complete Enrollment</h1>
+            <h1 className="text-2xl sm:text-3xl font-black text-[#025036] tracking-tight">Review Order & Complete Enrollment</h1>
             <p className="text-xs sm:text-sm text-gray-500 mt-1">Verify your selected course details and unlock instant batch access upon payment.</p>
           </div>
 
           {/* Change or Upgrade Button */}
           <button
             onClick={() => setShowUpgradeModal(true)}
-            className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-white border border-gray-200 shadow-sm hover:border-[#0B132B] hover:shadow-md text-xs font-bold text-[#0B132B] transition-all group shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-white border border-gray-200 shadow-sm hover:border-[#025036] hover:shadow-md text-xs font-bold text-[#025036] transition-all group shrink-0"
           >
-            <RefreshCw size={15} className="text-[#C99A2E] group-hover:rotate-180 transition-transform duration-500" />
+            <RefreshCw size={15} className="text-[#E5A00D] group-hover:rotate-180 transition-transform duration-500" />
             <span>Switch / Upgrade Course</span>
           </button>
         </div>
@@ -344,7 +344,7 @@ export default function CheckoutClient() {
               
               <div className="flex items-start justify-between gap-4 mb-4">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#0B132B] text-[#C99A2E]">
+                  <span className="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#025036] text-[#E5A00D]">
                     {course.targetExam || 'IIT-JEE / NEET'}
                   </span>
                   {course.targetClass && (
@@ -374,7 +374,7 @@ export default function CheckoutClient() {
                 <div className="bg-gray-50/80 rounded-2xl p-3 border border-gray-100">
                   <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Duration</span>
                   <span className="text-xs font-black text-gray-900 mt-0.5 flex items-center gap-1">
-                    <Clock size={13} className="text-[#C99A2E]" />
+                    <Clock size={13} className="text-[#E5A00D]" />
                     {calculateDuration(course.startDate, course.endDate, 'Full Academic Year')}
                   </span>
                 </div>
@@ -382,7 +382,7 @@ export default function CheckoutClient() {
                 <div className="bg-gray-50/80 rounded-2xl p-3 border border-gray-100">
                   <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Language</span>
                   <span className="text-xs font-black text-gray-900 mt-0.5 flex items-center gap-1">
-                    <BookOpen size={13} className="text-[#C99A2E]" />
+                    <BookOpen size={13} className="text-[#E5A00D]" />
                     {course.language || 'Hinglish / English'}
                   </span>
                 </div>
@@ -390,7 +390,7 @@ export default function CheckoutClient() {
                 <div className="bg-gray-50/80 rounded-2xl p-3 border border-gray-100 col-span-2 sm:col-span-1">
                   <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Mode</span>
                   <span className="text-xs font-black text-gray-900 mt-0.5 flex items-center gap-1">
-                    <Video size={13} className="text-[#C99A2E]" />
+                    <Video size={13} className="text-[#E5A00D]" />
                     Live & Recorded
                   </span>
                 </div>
@@ -399,8 +399,8 @@ export default function CheckoutClient() {
 
             {/* Included Features Checklist */}
             <div className="bg-white rounded-3xl p-6 sm:p-7 shadow-xl shadow-slate-200/50 border border-gray-100 space-y-4">
-              <h3 className="font-bold text-[#0B132B] text-base flex items-center gap-2">
-                <Award size={18} className="text-[#C99A2E]" />
+              <h3 className="font-bold text-[#025036] text-base flex items-center gap-2">
+                <Award size={18} className="text-[#E5A00D]" />
                 <span>Everything Included in Your Subscription</span>
               </h3>
 
@@ -414,7 +414,7 @@ export default function CheckoutClient() {
                   { icon: ShieldCheck, title: 'Official Certificate & Analytics', desc: 'Track progress with performance metrics' }
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-start gap-3 p-3 rounded-2xl bg-gray-50/70 border border-gray-100">
-                    <div className="w-8 h-8 rounded-xl bg-[#0B132B] text-[#C99A2E] flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-8 h-8 rounded-xl bg-[#025036] text-[#E5A00D] flex items-center justify-center shrink-0 mt-0.5">
                       <item.icon size={16} />
                     </div>
                     <div>
@@ -427,15 +427,15 @@ export default function CheckoutClient() {
             </div>
 
             {/* Upgrade Banner Card */}
-            <div className="bg-gradient-to-r from-[#0B132B] to-[#1C2541] rounded-3xl p-6 text-white flex items-center justify-between gap-4 shadow-xl border border-white/10">
+            <div className="bg-gradient-to-r from-[#025036] to-[#014430] rounded-3xl p-6 text-white flex items-center justify-between gap-4 shadow-xl border border-white/10">
               <div className="space-y-1">
-                <span className="text-[10px] font-black uppercase tracking-widest text-[#C99A2E]">Need A Different Program?</span>
+                <span className="text-[10px] font-black uppercase tracking-widest text-[#E5A00D]">Need A Different Program?</span>
                 <h4 className="font-bold text-base text-white">Explore Other Batches & Target Programs</h4>
                 <p className="text-xs text-white/70">Compare fee, faculty, and schedules before confirming payment.</p>
               </div>
               <button
                 onClick={() => setShowUpgradeModal(true)}
-                className="px-4 py-2.5 rounded-xl bg-[#C99A2E] text-[#0B132B] font-black text-xs hover:bg-amber-400 transition-colors shrink-0 shadow-md"
+                className="px-4 py-2.5 rounded-xl bg-[#E5A00D] text-[#025036] font-black text-xs hover:bg-amber-400 transition-colors shrink-0 shadow-md"
               >
                 Upgrade / Switch
               </button>
@@ -452,7 +452,7 @@ export default function CheckoutClient() {
                   <h3 className="font-black text-gray-900 text-lg">Order Summary</h3>
                   <p className="text-xs text-gray-400">Fee Breakdown & Payment Details</p>
                 </div>
-                <div className="w-9 h-9 rounded-2xl bg-amber-50 text-[#C99A2E] flex items-center justify-center font-black text-base">
+                <div className="w-9 h-9 rounded-2xl bg-amber-50 text-[#E5A00D] flex items-center justify-center font-black text-base">
                   ₹
                 </div>
               </div>
@@ -463,7 +463,7 @@ export default function CheckoutClient() {
                   <div className="p-3.5 bg-gradient-to-r from-blue-50 to-indigo-50/60 rounded-2xl border border-blue-100 text-xs space-y-2 mb-2">
                     <div className="flex items-center justify-between">
                       <span className="font-black text-blue-900 flex items-center gap-1.5">
-                        <Sparkles size={14} className="text-[#C99A2E]" />
+                        <Sparkles size={14} className="text-[#E5A00D]" />
                         Custom Installment Plan Approved
                       </span>
                       <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold">
@@ -523,7 +523,7 @@ export default function CheckoutClient() {
                       {isInstallmentPlan ? 'Instantly unlocks full batch & course materials' : 'All taxes & study portal access included'}
                     </span>
                   </div>
-                  <span className="text-3xl font-black text-[#0B132B]">
+                  <span className="text-3xl font-black text-[#025036]">
                     ₹{payableAmount.toLocaleString()}
                   </span>
                 </div>
@@ -553,11 +553,11 @@ export default function CheckoutClient() {
                 onClick={handlePayNow}
                 disabled={paying || payableAmount <= 0}
                 className="w-full py-4 rounded-2xl text-white font-black text-base transition-all shadow-xl shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 group disabled:opacity-50"
-                style={{ background: 'linear-gradient(135deg, #0B132B, #1C2541)' }}
+                style={{ background: 'linear-gradient(135deg, #025036, #014430)' }}
               >
                 {paying ? (
                   <>
-                    <Loader2 size={18} className="animate-spin text-[#C99A2E]" />
+                    <Loader2 size={18} className="animate-spin text-[#E5A00D]" />
                     <span>Opening Razorpay Gateway...</span>
                   </>
                 ) : payableAmount <= 0 ? (
@@ -569,7 +569,7 @@ export default function CheckoutClient() {
                         ? `Pay Installment #${nextPendingInstallment?.installmentNumber || 1} (₹${payableAmount.toLocaleString()})`
                         : `Proceed to Pay ₹${payableAmount.toLocaleString()}`}
                     </span>
-                    <ArrowRight size={18} className="text-[#C99A2E] group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight size={18} className="text-[#E5A00D] group-hover:translate-x-1 transition-transform" />
                   </>
                 )}
               </button>
@@ -602,9 +602,9 @@ export default function CheckoutClient() {
               className="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden border border-gray-100"
             >
               {/* Modal Header */}
-              <div className="bg-[#0B132B] text-white p-6 flex items-center justify-between shrink-0">
+              <div className="bg-[#025036] text-white p-6 flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-[#C99A2E]">
+                  <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-[#E5A00D]">
                     <Sparkles size={20} />
                   </div>
                   <div>
@@ -637,13 +637,13 @@ export default function CheckoutClient() {
                         onClick={() => handleSelectUpgrade(item)}
                         className={`p-5 rounded-2xl border transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                           isSelected
-                            ? 'border-[#0B132B] bg-amber-50/40 shadow-md ring-2 ring-[#0B132B]/20'
+                            ? 'border-[#025036] bg-amber-50/40 shadow-md ring-2 ring-[#025036]/20'
                             : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50/80'
                         }`}
                       >
                         <div className="space-y-1.5 flex-1">
                           <div className="flex items-center gap-2">
-                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-[#0B132B] text-[#C99A2E]">
+                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-[#025036] text-[#E5A00D]">
                               {item.targetExam || 'General'}
                             </span>
                             {item.targetClass && (
@@ -673,8 +673,8 @@ export default function CheckoutClient() {
                           <button
                             className={`mt-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                               isSelected
-                                ? 'bg-[#0B132B] text-[#C99A2E]'
-                                : 'bg-gray-100 hover:bg-[#0B132B] hover:text-white text-gray-800'
+                                ? 'bg-[#025036] text-[#E5A00D]'
+                                : 'bg-gray-100 hover:bg-[#025036] hover:text-white text-gray-800'
                             }`}
                           >
                             {isSelected ? 'Selected' : 'Switch to This'}

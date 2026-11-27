@@ -30,7 +30,6 @@ import {
 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ShaktiPlanner } from '@/components/course/ShaktiPlanner';
 
 const calculateDuration = (start: any, end: any, fallback: string) => {
   if (start && end) {
@@ -106,7 +105,7 @@ function RazorpayPaymentModal({ course, onClose, onAuthError }: { course: any; o
           contact: data.user?.phone || ''
         },
         theme: {
-          color: "#0B132B"
+          color: "#025036"
         },
         handler: async function (response: any) {
           toast.loading('Verifying payment...');
@@ -156,14 +155,14 @@ function RazorpayPaymentModal({ course, onClose, onAuthError }: { course: any; o
       <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
         className="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-gray-100">
         
-        <div className="bg-gradient-to-r from-[#0B132B] to-[#1E293B] text-white p-6 flex items-center justify-between">
+        <div className="bg-gradient-to-r from-[#025036] to-[#1E293B] text-white p-6 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center font-black text-xl text-[#C99A2E]">
+            <div className="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center font-black text-xl text-[#E5A00D]">
               ₹
             </div>
             <div>
               <h3 className="font-bold text-white text-base">Course Checkout</h3>
-              <p className="text-xs text-[#C99A2E] font-medium">Secured by Razorpay</p>
+              <p className="text-xs text-[#E5A00D] font-medium">Secured by Razorpay</p>
             </div>
           </div>
           <button onClick={onClose} className="p-2 text-white/70 hover:text-white hover:bg-white/10 rounded-xl transition-colors"><X size={20} /></button>
@@ -172,7 +171,7 @@ function RazorpayPaymentModal({ course, onClose, onAuthError }: { course: any; o
         <div className="p-6 sm:p-7">
           <div className="rounded-2xl border border-gray-200/80 bg-gray-50/80 p-5 mb-6 space-y-3">
             <div>
-              <span className="text-[11px] font-bold text-[#0B132B] uppercase tracking-wider">Selected Course</span>
+              <span className="text-[11px] font-bold text-[#025036] uppercase tracking-wider">Selected Course</span>
               <h4 className="font-bold text-gray-900 text-base leading-tight mt-0.5">{course.name}</h4>
             </div>
             <div className="flex justify-between items-center pt-3 border-t border-gray-200 border-dashed">
@@ -188,16 +187,16 @@ function RazorpayPaymentModal({ course, onClose, onAuthError }: { course: any; o
 
           <button onClick={handlePay} disabled={loading}
             className="w-full py-4 rounded-2xl text-white font-black text-base transition-all shadow-xl shadow-blue-950/20 hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2"
-            style={{ background: 'linear-gradient(135deg, #0B132B, #1E293B)' }}>
+            style={{ background: 'linear-gradient(135deg, #025036, #1E293B)' }}>
             {loading ? (
               <>
-                <Loader2 size={18} className="animate-spin text-[#C99A2E]" />
+                <Loader2 size={18} className="animate-spin text-[#E5A00D]" />
                 <span>Opening Gateway...</span>
               </>
             ) : (
               <>
                 <span>Pay ₹{course.fee?.toLocaleString() || 0} via Razorpay</span>
-                <ArrowRight size={18} className="text-[#C99A2E]" />
+                <ArrowRight size={18} className="text-[#E5A00D]" />
               </>
             )}
           </button>
@@ -419,7 +418,7 @@ export default function StudentCourseDetailPage() {
   if (loading) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center p-4 bg-[#F8FAFC]">
-        <Loader2 className="w-10 h-10 text-[#0B132B] animate-spin mb-3" />
+        <Loader2 className="w-10 h-10 text-[#025036] animate-spin mb-3" />
         <p className="text-xs font-bold text-gray-500 uppercase tracking-wider">Loading Course Details...</p>
       </div>
     );
@@ -433,7 +432,7 @@ export default function StudentCourseDetailPage() {
         </div>
         <h2 className="text-xl font-black text-gray-800">Course Not Found</h2>
         <p className="text-xs text-gray-500 mt-1 max-w-sm">The course you are looking for might have expired or been removed.</p>
-        <button onClick={() => router.push('/student/batches')} className="mt-5 px-5 py-2.5 rounded-xl bg-[#0B132B] text-[#C99A2E] text-xs font-black shadow-md">
+        <button onClick={() => router.push('/student/batches')} className="mt-5 px-5 py-2.5 rounded-xl bg-[#025036] text-[#E5A00D] text-xs font-black shadow-md">
           Browse Available Courses
         </button>
       </div>
@@ -536,7 +535,7 @@ export default function StudentCourseDetailPage() {
     <div className="min-h-screen bg-[#F8FAFC] font-sans pb-24 text-gray-900">
       
       {/* Top Breadcrumb & Actions Bar */}
-      <div className="bg-[#0B132B] text-white border-b border-gray-800">
+      <div className="bg-[#025036] text-white border-b border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button 
@@ -547,9 +546,9 @@ export default function StudentCourseDetailPage() {
               <ArrowLeft size={18} />
             </button>
             <div className="flex items-center gap-2 text-xs font-semibold text-gray-400 truncate">
-              <Link href="/student/dashboard" className="hover:text-[#C99A2E] transition-colors shrink-0">Dashboard</Link>
+              <Link href="/student/dashboard" className="hover:text-[#E5A00D] transition-colors shrink-0">Dashboard</Link>
               <span>/</span>
-              <Link href="/student/batches" className="hover:text-[#C99A2E] transition-colors shrink-0">Courses</Link>
+              <Link href="/student/batches" className="hover:text-[#E5A00D] transition-colors shrink-0">Courses</Link>
               <span>/</span>
               <span className="text-gray-200 truncate">{course.name}</span>
             </div>
@@ -563,7 +562,7 @@ export default function StudentCourseDetailPage() {
             ) : (
               <button
                 onClick={handleBuyClick}
-                className="px-4 py-2 rounded-xl text-xs font-black bg-[#C99A2E] text-[#0B132B] hover:bg-[#b58724] transition-all shadow-md flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl text-xs font-black bg-[#E5A00D] text-[#025036] hover:bg-[#C98B0B] transition-all shadow-md flex items-center gap-1.5"
               >
                 <span>Enroll Now</span>
                 <span>•</span>
@@ -575,8 +574,8 @@ export default function StudentCourseDetailPage() {
       </div>
 
       {/* Hero Header */}
-      <section className="bg-gradient-to-r from-[#0B132B] via-[#111C3A] to-[#1C2541] text-white pt-8 pb-10 border-b border-gray-800 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#C99A2E]/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
+      <section className="bg-gradient-to-r from-[#025036] via-[#013D29] to-[#014430] text-white pt-8 pb-10 border-b border-gray-800 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#E5A00D]/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -585,7 +584,7 @@ export default function StudentCourseDetailPage() {
               {/* Badges Bar */}
               <div className="flex flex-wrap items-center gap-2">
                 {course.targetExam && (
-                  <span className="px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider bg-[#C99A2E] text-[#0B132B] shadow-sm">
+                  <span className="px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider bg-[#E5A00D] text-[#025036] shadow-sm">
                     {course.targetExam}
                   </span>
                 )}
@@ -612,7 +611,7 @@ export default function StudentCourseDetailPage() {
               </div>
 
               {/* Shakti-style schedule headline */}
-              <p className="text-[11px] sm:text-xs font-black uppercase tracking-[0.18em] text-[#C99A2E]">{scheduleEyebrow}</p>
+              <p className="text-[11px] sm:text-xs font-black uppercase tracking-[0.18em] text-[#E5A00D]">{scheduleEyebrow}</p>
               <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
                 {scheduleTitle}
               </h1>
@@ -630,22 +629,22 @@ export default function StudentCourseDetailPage() {
               <div className="pt-2 flex flex-wrap items-center gap-3 sm:gap-4 text-xs text-gray-300 font-medium">
                 {scheduleChips.map((chip) => (
                   <div key={chip} className="flex items-center gap-1.5 bg-black/30 px-3 py-1.5 rounded-lg border border-white/10">
-                    <Sparkles size={14} className="text-[#C99A2E]" />
+                    <Sparkles size={14} className="text-[#E5A00D]" />
                     <span>{chip}</span>
                   </div>
                 ))}
                 <div className="flex items-center gap-1.5 bg-black/30 px-3 py-1.5 rounded-lg border border-white/10">
-                  <Clock size={14} className="text-[#C99A2E]" />
+                  <Clock size={14} className="text-[#E5A00D]" />
                   <span>Duration: <strong className="text-white">{calculateDuration(course.startDate, course.endDate, course.duration)}</strong></span>
                 </div>
                 {course.startDate && (
                   <div className="flex items-center gap-1.5 bg-black/30 px-3 py-1.5 rounded-lg border border-white/10">
-                    <Calendar size={14} className="text-[#C99A2E]" />
+                    <Calendar size={14} className="text-[#E5A00D]" />
                     <span>Starts: <strong className="text-white">{new Date(course.startDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</strong></span>
                   </div>
                 )}
                 <div className="flex items-center gap-1.5 bg-black/30 px-3 py-1.5 rounded-lg border border-white/10">
-                  <Video size={14} className="text-[#C99A2E]" />
+                  <Video size={14} className="text-[#E5A00D]" />
                   <span>Interactive Learning</span>
                 </div>
               </div>
@@ -680,11 +679,11 @@ export default function StudentCourseDetailPage() {
               onClick={() => setActiveTab('description')}
               className={`py-3.5 px-3 text-xs sm:text-sm font-black border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'description'
-                  ? 'border-[#0B132B] text-[#0B132B]'
+                  ? 'border-[#025036] text-[#025036]'
                   : 'border-transparent text-gray-500 hover:text-gray-900'
               }`}
             >
-              <BookOpen size={16} className={activeTab === 'description' ? 'text-[#C99A2E]' : ''} />
+              <BookOpen size={16} className={activeTab === 'description' ? 'text-[#E5A00D]' : ''} />
               <span>Overview</span>
             </button>
 
@@ -692,11 +691,11 @@ export default function StudentCourseDetailPage() {
               onClick={() => setActiveTab('classroom')}
               className={`py-3.5 px-3 text-xs sm:text-sm font-black border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'classroom'
-                  ? 'border-[#0B132B] text-[#0B132B]'
+                  ? 'border-[#025036] text-[#025036]'
                   : 'border-transparent text-gray-500 hover:text-gray-900'
               }`}
             >
-              <Layers size={16} className={activeTab === 'classroom' ? 'text-[#C99A2E]' : ''} />
+              <Layers size={16} className={activeTab === 'classroom' ? 'text-[#E5A00D]' : ''} />
               <span>Subjects ({courseSubjects.length})</span>
             </button>
 
@@ -704,11 +703,11 @@ export default function StudentCourseDetailPage() {
               onClick={() => setActiveTab('test-series')}
               className={`py-3.5 px-3 text-xs sm:text-sm font-black border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'test-series'
-                  ? 'border-[#0B132B] text-[#0B132B]'
+                  ? 'border-[#025036] text-[#025036]'
                   : 'border-transparent text-gray-500 hover:text-gray-900'
               }`}
             >
-              <FileCheck size={16} className={activeTab === 'test-series' ? 'text-[#C99A2E]' : ''} />
+              <FileCheck size={16} className={activeTab === 'test-series' ? 'text-[#E5A00D]' : ''} />
               <span>Test Series / Exams ({exams.length})</span>
             </button>
 
@@ -716,11 +715,11 @@ export default function StudentCourseDetailPage() {
               onClick={() => setActiveTab('faculties')}
               className={`py-3.5 px-3 text-xs sm:text-sm font-black border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'faculties'
-                  ? 'border-[#0B132B] text-[#0B132B]'
+                  ? 'border-[#025036] text-[#025036]'
                   : 'border-transparent text-gray-500 hover:text-gray-900'
               }`}
             >
-              <GraduationCap size={16} className={activeTab === 'faculties' ? 'text-[#C99A2E]' : ''} />
+              <GraduationCap size={16} className={activeTab === 'faculties' ? 'text-[#E5A00D]' : ''} />
               <span>Faculties ({course.faculties?.length || 0})</span>
             </button>
 
@@ -728,11 +727,11 @@ export default function StudentCourseDetailPage() {
               onClick={() => setActiveTab('faqs')}
               className={`py-3.5 px-3 text-xs sm:text-sm font-black border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'faqs'
-                  ? 'border-[#0B132B] text-[#0B132B]'
+                  ? 'border-[#025036] text-[#025036]'
                   : 'border-transparent text-gray-500 hover:text-gray-900'
               }`}
             >
-              <HelpCircle size={16} className={activeTab === 'faqs' ? 'text-[#C99A2E]' : ''} />
+              <HelpCircle size={16} className={activeTab === 'faqs' ? 'text-[#E5A00D]' : ''} />
               <span>FAQs ({courseFaqs.length})</span>
             </button>
           </nav>
@@ -749,27 +748,29 @@ export default function StudentCourseDetailPage() {
             {/* TAB 1: DESCRIPTION */}
             {activeTab === 'description' && (
               <div className="space-y-6 animate-fadeIn">
-                {/* About Box */}
+                {/* About Box: only the course's own description, no invented copy */}
+                {course.description && (
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xs">
-                  <h2 className="text-xl font-black text-[#0B132B] mb-4 flex items-center gap-2.5">
-                    <span className="w-2.5 h-6 bg-[#C99A2E] rounded-full inline-block" />
+                  <h2 className="text-xl font-black text-[#025036] mb-4 flex items-center gap-2.5">
+                    <span className="w-2.5 h-6 bg-[#E5A00D] rounded-full inline-block" />
                     About This Course
                   </h2>
                   <p className="text-gray-700 text-sm sm:text-base leading-relaxed font-medium whitespace-pre-wrap">
-                    {course.description || "Comprehensive concept coverage, daily problem solving, verified doubt clearance, and rigorous mock test series designed by top faculty educators to help you master the exam syllabus."}
+                    {course.description}
                   </p>
                 </div>
+                )}
 
                 {/* Batch Deliverables Grid */}
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xs">
-                  <h2 className="text-xl font-black text-[#0B132B] mb-6 flex items-center gap-2.5">
-                    <span className="w-2.5 h-6 bg-[#C99A2E] rounded-full inline-block" />
+                  <h2 className="text-xl font-black text-[#025036] mb-6 flex items-center gap-2.5">
+                    <span className="w-2.5 h-6 bg-[#E5A00D] rounded-full inline-block" />
                     Key Batch Deliverables
                   </h2>
                   <div className="grid sm:grid-cols-2 gap-4">
                     {deliverables.map((item: any, idx: number) => (
                       <div key={idx} className="p-4 rounded-2xl bg-gray-50 border border-gray-200/60 flex items-start gap-3.5">
-                        <div className="w-10 h-10 rounded-xl bg-[#0B132B] text-[#C99A2E] flex items-center justify-center shrink-0">
+                        <div className="w-10 h-10 rounded-xl bg-[#025036] text-[#E5A00D] flex items-center justify-center shrink-0">
                           {item.icon}
                         </div>
                         <div>
@@ -784,8 +785,8 @@ export default function StudentCourseDetailPage() {
                 {/* Features List */}
                 {dynamicFeatures.length > 0 && (
                   <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xs">
-                    <h2 className="text-xl font-black text-[#0B132B] mb-6 flex items-center gap-2.5">
-                      <span className="w-2.5 h-6 bg-[#C99A2E] rounded-full inline-block" />
+                    <h2 className="text-xl font-black text-[#025036] mb-6 flex items-center gap-2.5">
+                      <span className="w-2.5 h-6 bg-[#E5A00D] rounded-full inline-block" />
                       What You Will Get
                     </h2>
                     <div className="grid sm:grid-cols-2 gap-3.5">
@@ -802,8 +803,8 @@ export default function StudentCourseDetailPage() {
                 {/* Best Suited For */}
                 {dynamicBestFor.length > 0 && (
                   <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xs">
-                    <h2 className="text-xl font-black text-[#0B132B] mb-5 flex items-center gap-2.5">
-                      <span className="w-2.5 h-6 bg-[#C99A2E] rounded-full inline-block" />
+                    <h2 className="text-xl font-black text-[#025036] mb-5 flex items-center gap-2.5">
+                      <span className="w-2.5 h-6 bg-[#E5A00D] rounded-full inline-block" />
                       Target Audience
                     </h2>
                     <div className="flex flex-wrap gap-2.5">
@@ -824,8 +825,8 @@ export default function StudentCourseDetailPage() {
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xs">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                     <div>
-                      <h2 className="text-xl font-black text-[#0B132B] flex items-center gap-2.5">
-                        <span className="w-2.5 h-6 bg-[#C99A2E] rounded-full inline-block" />
+                      <h2 className="text-xl font-black text-[#025036] flex items-center gap-2.5">
+                        <span className="w-2.5 h-6 bg-[#E5A00D] rounded-full inline-block" />
                         Subjects & Syllabus Breakdown
                       </h2>
                       <p className="text-xs sm:text-sm text-gray-500 font-medium mt-1">
@@ -853,7 +854,7 @@ export default function StudentCourseDetailPage() {
                                   <span>{subject.icon || '📖'}</span>
                                   <span>{subject.name}</span>
                                 </h4>
-                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#0B132B] text-[#C99A2E]">
+                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#025036] text-[#E5A00D]">
                                   Subject
                                 </span>
                               </div>
@@ -894,8 +895,8 @@ export default function StudentCourseDetailPage() {
                       <div className="space-y-4">
                         <div className="flex items-center justify-between flex-wrap gap-2">
                           <div>
-                            <h3 className="text-base font-black text-[#0B132B] flex items-center gap-2">
-                              <Sparkles size={18} className="text-[#C99A2E]" /> Your Available Course Learning Modules
+                            <h3 className="text-base font-black text-[#025036] flex items-center gap-2">
+                              <Sparkles size={18} className="text-[#E5A00D]" /> Your Available Course Learning Modules
                             </h3>
                             <p className="text-xs text-gray-500 font-medium">Access your live sessions, study notes, DPPs, and exams for this course</p>
                           </div>
@@ -981,7 +982,7 @@ export default function StudentCourseDetailPage() {
                         <p className="text-xs text-gray-500 max-w-md mx-auto">Get full access to live lecture streams, daily DPP downloads, annotated PDF notes, and subject recordings.</p>
                         <button
                           onClick={handleBuyClick}
-                          className="px-6 py-2.5 rounded-xl bg-[#0B132B] text-[#C99A2E] font-bold text-xs hover:bg-[#1C2541] transition-all shadow-md"
+                          className="px-6 py-2.5 rounded-xl bg-[#025036] text-[#E5A00D] font-bold text-xs hover:bg-[#014430] transition-all shadow-md"
                         >
                           Enroll in Batch Now
                         </button>
@@ -998,8 +999,8 @@ export default function StudentCourseDetailPage() {
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xs">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                     <div>
-                      <h2 className="text-xl font-black text-[#0B132B] flex items-center gap-2.5">
-                        <span className="w-2.5 h-6 bg-[#C99A2E] rounded-full inline-block" />
+                      <h2 className="text-xl font-black text-[#025036] flex items-center gap-2.5">
+                        <span className="w-2.5 h-6 bg-[#E5A00D] rounded-full inline-block" />
                         Real Online Mock Exams & Test Series
                       </h2>
                       <p className="text-xs sm:text-sm text-gray-500 font-medium mt-1">
@@ -1014,7 +1015,7 @@ export default function StudentCourseDetailPage() {
 
                   {loadingExams ? (
                     <div className="py-12 flex flex-col items-center justify-center">
-                      <Loader2 className="w-8 h-8 text-[#0B132B] animate-spin mb-2" />
+                      <Loader2 className="w-8 h-8 text-[#025036] animate-spin mb-2" />
                       <p className="text-xs text-gray-500 font-semibold">Loading real test schedule...</p>
                     </div>
                   ) : exams.length === 0 ? (
@@ -1039,7 +1040,7 @@ export default function StudentCourseDetailPage() {
                           >
                             <div className="space-y-1.5">
                               <div className="flex items-center gap-2">
-                                <span className="px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-[#0B132B] text-[#C99A2E]">
+                                <span className="px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-[#025036] text-[#E5A00D]">
                                   {exam.status || 'PUBLISHED'}
                                 </span>
                                 <span className="text-xs font-bold text-gray-500">Test #{idx + 1}</span>
@@ -1072,7 +1073,7 @@ export default function StudentCourseDetailPage() {
                               ) : (
                                 <button
                                   onClick={() => router.push(`/student/exams/${exam._id}/play`)}
-                                  className="px-5 py-2.5 rounded-xl bg-[#0B132B] hover:bg-[#1C2541] text-[#C99A2E] font-black text-xs transition-all shadow-xs flex items-center justify-center gap-1.5 self-start sm:self-center"
+                                  className="px-5 py-2.5 rounded-xl bg-[#025036] hover:bg-[#014430] text-[#E5A00D] font-black text-xs transition-all shadow-xs flex items-center justify-center gap-1.5 self-start sm:self-center"
                                 >
                                   <span>{isInProgress ? 'Resume Test' : 'Attempt Test'}</span>
                                   <ArrowRight size={14} />
@@ -1099,8 +1100,8 @@ export default function StudentCourseDetailPage() {
             {activeTab === 'faculties' && (
               <div className="space-y-6 animate-fadeIn">
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xs">
-                  <h2 className="text-xl font-black text-[#0B132B] mb-2 flex items-center gap-2.5">
-                    <span className="w-2.5 h-6 bg-[#C99A2E] rounded-full inline-block" />
+                  <h2 className="text-xl font-black text-[#025036] mb-2 flex items-center gap-2.5">
+                    <span className="w-2.5 h-6 bg-[#E5A00D] rounded-full inline-block" />
                     Faculty Mentors Roster
                   </h2>
                   <p className="text-xs sm:text-sm text-gray-500 font-medium mb-6">
@@ -1112,13 +1113,13 @@ export default function StudentCourseDetailPage() {
                       {course.faculties.map((f: any) => {
                         const name = `${f.firstName || ''} ${f.lastName || ''}`.trim() || 'Educator';
                         const subject = f.metadata?.subject || f.metadata?.designation || 'Faculty Mentor';
-                        const bio = f.metadata?.bio || f.metadata?.experience || 'Master Educator specialized in competitive entrance preparation.';
+                        const bio = f.metadata?.bio || f.metadata?.experience || '';
                         
                         return (
                           <div key={f._id} className="p-6 rounded-3xl bg-gradient-to-br from-gray-50 to-white border border-gray-200/80 hover:border-gray-300 hover:shadow-md transition-all flex flex-col justify-between">
                             <div>
                               <div className="flex items-center gap-4 mb-4">
-                                <div className="w-16 h-16 rounded-2xl bg-[#0B132B] text-[#C99A2E] font-black text-lg flex items-center justify-center shadow-md overflow-hidden shrink-0">
+                                <div className="w-16 h-16 rounded-2xl bg-[#025036] text-[#E5A00D] font-black text-lg flex items-center justify-center shadow-md overflow-hidden shrink-0">
                                   {f.profilePictureUrl ? (
                                     <img src={f.profilePictureUrl} alt={name} className="w-full h-full object-cover" />
                                   ) : (
@@ -1127,17 +1128,18 @@ export default function StudentCourseDetailPage() {
                                 </div>
                                 <div>
                                   <h3 className="font-black text-gray-900 text-lg leading-tight">{name}</h3>
-                                  <span className="inline-block mt-1 text-xs font-bold px-3 py-1 rounded-full bg-[#0B132B] text-[#C99A2E]">
+                                  <span className="inline-block mt-1 text-xs font-bold px-3 py-1 rounded-full bg-[#025036] text-[#E5A00D]">
                                     {subject}
                                   </span>
                                 </div>
                               </div>
-                              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium">
-                                {bio}
-                              </p>
+                              {bio && (
+                                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium">
+                                  {bio}
+                                </p>
+                              )}
                             </div>
-                            <div className="mt-5 pt-4 border-t border-gray-200/60 flex items-center justify-between text-xs font-bold text-gray-500">
-                              <span>⭐ 4.9/5 Rating</span>
+                            <div className="mt-5 pt-4 border-t border-gray-200/60 flex items-center justify-end text-xs font-bold text-gray-500">
                               <span className="text-emerald-700">Verified Mentor</span>
                             </div>
                           </div>
@@ -1161,8 +1163,8 @@ export default function StudentCourseDetailPage() {
             {activeTab === 'faqs' && (
               <div className="space-y-6 animate-fadeIn">
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xs">
-                  <h2 className="text-xl font-black text-[#0B132B] mb-2 flex items-center gap-2.5">
-                    <span className="w-2.5 h-6 bg-[#C99A2E] rounded-full inline-block" />
+                  <h2 className="text-xl font-black text-[#025036] mb-2 flex items-center gap-2.5">
+                    <span className="w-2.5 h-6 bg-[#E5A00D] rounded-full inline-block" />
                     Frequently Asked Questions
                   </h2>
                   <p className="text-xs sm:text-sm text-gray-500 font-medium mb-6">
@@ -1221,7 +1223,7 @@ export default function StudentCourseDetailPage() {
               remains in the main course tabs, so the entire commercial card disappears. */}
           {!isEnrolled && !/shakti/i.test(course?.name || "") && <div className="lg:w-1/3 w-full">
             <div className="sticky top-20 bg-white rounded-3xl border border-gray-200/80 shadow-xl overflow-hidden">
-              <div className="h-2.5 bg-gradient-to-r from-[#0B132B] via-[#C99A2E] to-[#0B132B]" />
+              <div className="h-2.5 bg-gradient-to-r from-[#025036] via-[#E5A00D] to-[#025036]" />
               
               <div className="p-6 sm:p-7 space-y-6">
                 
@@ -1271,10 +1273,10 @@ export default function StudentCourseDetailPage() {
                   <button
                     onClick={handleBuyClick}
                     className="w-full py-4 rounded-2xl text-white font-black text-base shadow-xl flex items-center justify-center gap-2 transition-all hover:scale-[1.01] active:scale-[0.99] group shadow-blue-900/20"
-                    style={{ background: 'linear-gradient(135deg, #0B132B, #1E293B)' }}
+                    style={{ background: 'linear-gradient(135deg, #025036, #1E293B)' }}
                   >
-                    <span className="text-[#C99A2E]">{user ? 'ENROLL IN BATCH NOW' : 'LOGIN TO ENROLL'}</span>
-                    <ArrowRight size={18} className="text-[#C99A2E] group-hover:translate-x-1 transition-transform" />
+                    <span className="text-[#E5A00D]">{user ? 'ENROLL IN BATCH NOW' : 'LOGIN TO ENROLL'}</span>
+                    <ArrowRight size={18} className="text-[#E5A00D] group-hover:translate-x-1 transition-transform" />
                   </button>
                 )}
 
@@ -1327,25 +1329,19 @@ export default function StudentCourseDetailPage() {
 
         </div>
 
-        {/shakti/i.test(course?.name || '') && (
-          <div className="w-full mt-8">
-            <ShaktiPlanner onEnroll={handleBuyClick} isEnrolled={isEnrolled} />
-          </div>
-        )}
-
         {/* EXPLORE OTHER COURSES SECTION */}
         <section className="mt-16 pt-12 border-t border-gray-200">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <span className="px-3 py-1 rounded-full text-xs font-black uppercase bg-[#0B132B] text-[#C99A2E] flex items-center gap-1.5 shadow-xs">
+                <span className="px-3 py-1 rounded-full text-xs font-black uppercase bg-[#025036] text-[#E5A00D] flex items-center gap-1.5 shadow-xs">
                   <Compass size={14} /> Recommended Batches
                 </span>
                 <span className="text-xs font-bold text-gray-500">
                   Target: <strong className="text-gray-800">{targetGoal}</strong> • {targetClass}
                 </span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#0B132B] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#025036] tracking-tight">
                 Explore Other Batches & Courses
               </h2>
               <p className="text-xs sm:text-sm text-gray-500 font-medium mt-1">
@@ -1359,7 +1355,7 @@ export default function StudentCourseDetailPage() {
                 onClick={() => setExploreFilter('GOAL')}
                 className={`px-3.5 py-2 rounded-xl text-xs font-black whitespace-nowrap transition-all border ${
                   exploreFilter === 'GOAL'
-                    ? 'bg-[#0B132B] text-[#C99A2E] border-[#0B132B] shadow-md ring-2 ring-[#C99A2E]/30'
+                    ? 'bg-[#025036] text-[#E5A00D] border-[#025036] shadow-md ring-2 ring-[#E5A00D]/30'
                     : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
                 }`}
               >
@@ -1370,7 +1366,7 @@ export default function StudentCourseDetailPage() {
                 onClick={() => setExploreFilter('CLASS')}
                 className={`px-3.5 py-2 rounded-xl text-xs font-black whitespace-nowrap transition-all border ${
                   exploreFilter === 'CLASS'
-                    ? 'bg-[#0B132B] text-[#C99A2E] border-[#0B132B] shadow-md ring-2 ring-[#C99A2E]/30'
+                    ? 'bg-[#025036] text-[#E5A00D] border-[#025036] shadow-md ring-2 ring-[#E5A00D]/30'
                     : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
                 }`}
               >
@@ -1400,7 +1396,7 @@ export default function StudentCourseDetailPage() {
               <p className="text-xs text-gray-500">Only not-yet-enrolled courses matching your learning goal are shown.</p>
               <button
                 onClick={() => setExploreFilter('GOAL')}
-                className="px-5 py-2 rounded-xl bg-[#0B132B] text-[#C99A2E] text-xs font-black hover:bg-[#1C2541] transition-all"
+                className="px-5 py-2 rounded-xl bg-[#025036] text-[#E5A00D] text-xs font-black hover:bg-[#014430] transition-all"
               >
                 Show goal courses
               </button>
@@ -1418,13 +1414,13 @@ export default function StudentCourseDetailPage() {
                 return (
                   <div
                     key={cId}
-                    className="flex flex-col rounded-3xl overflow-hidden border border-gray-200/80 bg-white transition-all duration-300 shadow-xs hover:shadow-xl hover:border-[#0B132B] group"
+                    className="flex flex-col rounded-3xl overflow-hidden border border-gray-200/80 bg-white transition-all duration-300 shadow-xs hover:shadow-xl hover:border-[#025036] group"
                   >
                     {/* Header Banner */}
-                    <div className="px-6 pt-6 pb-5 bg-gradient-to-br from-[#0B132B] via-[#111C3A] to-[#1E293B] text-white relative">
+                    <div className="px-6 pt-6 pb-5 bg-gradient-to-br from-[#025036] via-[#013D29] to-[#1E293B] text-white relative">
                       <div className="flex items-center gap-2 mb-3 flex-wrap">
                         {isGoalMatch && (
-                          <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-[#C99A2E] text-[#0B132B] flex items-center gap-1 shadow-xs">
+                          <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-[#E5A00D] text-[#025036] flex items-center gap-1 shadow-xs">
                             <Sparkles size={11} /> Preference Match
                           </span>
                         )}
@@ -1483,7 +1479,7 @@ export default function StudentCourseDetailPage() {
                                 ₹{otherCourse.actualFee.toLocaleString()}
                               </span>
                             )}
-                            <span className="text-xl font-black text-[#0B132B]">
+                            <span className="text-xl font-black text-[#025036]">
                               ₹{otherCourse.fee?.toLocaleString() || 0}
                             </span>
                           </div>
@@ -1499,7 +1495,7 @@ export default function StudentCourseDetailPage() {
                             router.push(`/student/course/${cId}`);
                             window.scrollTo({ top: 0, behavior: 'smooth' });
                           }}
-                          className="px-4 py-2.5 rounded-xl bg-[#0B132B] hover:bg-[#1C2541] text-[#C99A2E] font-black text-xs transition-all shadow-xs flex items-center gap-1.5 group-hover:scale-105"
+                          className="px-4 py-2.5 rounded-xl bg-[#025036] hover:bg-[#014430] text-[#E5A00D] font-black text-xs transition-all shadow-xs flex items-center gap-1.5 group-hover:scale-105"
                         >
                           <span>Explore Batch</span>
                           <ArrowRight size={14} />

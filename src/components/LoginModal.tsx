@@ -102,8 +102,8 @@ const COURSE_CLASSES = [
 ];
 const OTHER_CITY = "__other__";
 
-const FIELD_LABEL = "block text-[11px] font-bold text-[#0B132B] uppercase tracking-wider mb-1";
-const FIELD_INPUT = "w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 focus:border-[#0B132B] focus:outline-none text-sm font-bold text-[#0B132B] placeholder-gray-400 bg-gray-50/50 transition-all";
+const FIELD_LABEL = "block text-[11px] font-bold text-[#025036] uppercase tracking-wider mb-1";
+const FIELD_INPUT = "w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 focus:border-[#025036] focus:outline-none text-sm font-bold text-[#025036] placeholder-gray-400 bg-gray-50/50 transition-all";
 
 const isPlaceholderName = (v?: string) => !v || !v.trim() || v.trim() === "Student" || v.trim() === ".";
 
@@ -545,11 +545,11 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
               <div
                 className="hidden lg:flex lg:w-5/12 p-8 text-white flex-col justify-between relative overflow-hidden shrink-0"
                 style={{
-                  background: "linear-gradient(135deg, #0B132B 0%, #111C3A 50%, #1C2541 100%)"
+                  background: "linear-gradient(135deg, #025036 0%, #013D29 50%, #014430 100%)"
                 }}
               >
                 {/* Decorative Elements */}
-                <div className="absolute -top-24 -left-24 w-64 h-64 bg-[#C99A2E]/15 rounded-full blur-3xl pointer-events-none" />
+                <div className="absolute -top-24 -left-24 w-64 h-64 bg-[#E5A00D]/15 rounded-full blur-3xl pointer-events-none" />
                 <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
 
                 {/* Top Logo */}
@@ -568,7 +568,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                 {/* Feature Pills */}
                 <div className="space-y-2.5 my-6 relative z-10">
                   <div className="flex items-center gap-2.5 bg-white/10 backdrop-blur-md p-2.5 rounded-xl border border-white/10">
-                    <div className="w-6 h-6 rounded-lg bg-[#C99A2E] text-[#0B132B] flex items-center justify-center font-black text-xs shrink-0">
+                    <div className="w-6 h-6 rounded-lg bg-[#E5A00D] text-[#025036] flex items-center justify-center font-black text-xs shrink-0">
                       ✓
                     </div>
                     <span className="text-xs font-semibold text-gray-200">
@@ -576,7 +576,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                     </span>
                   </div>
                   <div className="flex items-center gap-2.5 bg-white/10 backdrop-blur-md p-2.5 rounded-xl border border-white/10">
-                    <div className="w-6 h-6 rounded-lg bg-[#C99A2E] text-[#0B132B] flex items-center justify-center font-black text-xs shrink-0">
+                    <div className="w-6 h-6 rounded-lg bg-[#E5A00D] text-[#025036] flex items-center justify-center font-black text-xs shrink-0">
                       ✓
                     </div>
                     <span className="text-xs font-semibold text-gray-200">
@@ -587,7 +587,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
 
                 {/* Footer Assurance */}
                 <div className="pt-4 border-t border-white/10 relative z-10 flex items-center gap-2 text-[11px] text-gray-400">
-                  <ShieldCheck className="w-4 h-4 text-[#C99A2E]" />
+                  <ShieldCheck className="w-4 h-4 text-[#E5A00D]" />
                   <span>Secure 256-bit encrypted authentication</span>
                 </div>
               </div>
@@ -605,8 +605,8 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                   >
                     {/* Header */}
                     <div className="mb-6">
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B132B]/5 text-[#0B132B] text-xs font-bold uppercase tracking-wider mb-2">
-                        <Sparkles className="w-3.5 h-3.5 text-[#C99A2E]" />
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#025036]/5 text-[#025036] text-xs font-bold uppercase tracking-wider mb-2">
+                        <Sparkles className="w-3.5 h-3.5 text-[#E5A00D]" />
                         Secure sign in
                       </div>
                       <h4 className="text-2xl font-black text-[#005C42] tracking-tight">Sign in to Prepzo</h4>
@@ -622,7 +622,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                         onClick={() => setRole("student")}
                         className={`py-2 text-xs font-black rounded-xl transition-all ${
                           role === "student"
-                            ? "bg-white text-[#0B132B] shadow-sm"
+                            ? "bg-white text-[#025036] shadow-sm"
                             : "text-gray-500 hover:text-gray-900"
                         }`}
                       >
@@ -633,7 +633,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                         onClick={() => setRole("parent")}
                         className={`py-2 text-xs font-black rounded-xl transition-all ${
                           role === "parent"
-                            ? "bg-white text-[#0B132B] shadow-sm"
+                            ? "bg-white text-[#025036] shadow-sm"
                             : "text-gray-500 hover:text-gray-900"
                         }`}
                       >
@@ -650,7 +650,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                             role="tab"
                             aria-selected={loginMode === mode}
                             onClick={() => setLoginMode(mode)}
-                            className={`px-3 py-1.5 rounded-full border transition-all ${loginMode === mode ? "border-[#0B132B] bg-[#0B132B] text-[#C99A2E]" : "border-gray-200 text-gray-600 hover:border-gray-300"}`}
+                            className={`px-3 py-1.5 rounded-full border transition-all ${loginMode === mode ? "border-[#025036] bg-[#025036] text-[#E5A00D]" : "border-gray-200 text-gray-600 hover:border-gray-300"}`}
                           >
                             {label}
                           </button>
@@ -661,24 +661,24 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                     {showPasswordLogin && loginMode === "password" ? (
                       <form noValidate onSubmit={handlePasswordLogin} className="space-y-4">
                         <div>
-                          <label htmlFor="pw-identifier" className="block text-xs font-bold text-[#0B132B] uppercase tracking-wider mb-1.5">Roll No or mobile number</label>
-                          <input id="pw-identifier" type="text" autoComplete="username" autoFocus value={identifier} onChange={(e) => setIdentifier(e.target.value)} placeholder="e.g. 482913" className="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-[#0B132B] focus:outline-none text-base font-bold text-[#0B132B] placeholder-gray-400 bg-gray-50/50 transition-all" />
+                          <label htmlFor="pw-identifier" className="block text-xs font-bold text-[#025036] uppercase tracking-wider mb-1.5">Roll No or mobile number</label>
+                          <input id="pw-identifier" type="text" autoComplete="username" autoFocus value={identifier} onChange={(e) => setIdentifier(e.target.value)} placeholder="e.g. 482913" className="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-[#025036] focus:outline-none text-base font-bold text-[#025036] placeholder-gray-400 bg-gray-50/50 transition-all" />
                         </div>
                         <div>
                           <div className="flex items-center justify-between mb-1.5">
-                            <label htmlFor="pw-password" className="block text-xs font-bold text-[#0B132B] uppercase tracking-wider">Password</label>
-                            <button type="button" onClick={openForgotPassword} className="text-xs font-bold text-[#9A6E1C] hover:text-[#0B132B]">Forgot password?</button>
+                            <label htmlFor="pw-password" className="block text-xs font-bold text-[#025036] uppercase tracking-wider">Password</label>
+                            <button type="button" onClick={openForgotPassword} className="text-xs font-bold text-[#9A6E1C] hover:text-[#025036]">Forgot password?</button>
                           </div>
                           <div className="relative">
-                            <input id="pw-password" type={showPassword ? "text" : "password"} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Enter password" className="w-full pl-4 pr-16 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-[#0B132B] focus:outline-none text-base font-bold text-[#0B132B] placeholder-gray-400 bg-gray-50/50 transition-all" />
-                            <button type="button" onClick={() => setShowPassword((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-gray-500 hover:text-[#0B132B]">{showPassword ? "Hide" : "Show"}</button>
+                            <input id="pw-password" type={showPassword ? "text" : "password"} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Enter password" className="w-full pl-4 pr-16 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-[#025036] focus:outline-none text-base font-bold text-[#025036] placeholder-gray-400 bg-gray-50/50 transition-all" />
+                            <button type="button" onClick={() => setShowPassword((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-gray-500 hover:text-[#025036]">{showPassword ? "Hide" : "Show"}</button>
                           </div>
                         </div>
                         <button
                           type="submit"
                           disabled={isLoading}
                           className="w-full py-4 rounded-2xl font-black text-white text-sm transition-all hover:opacity-95 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed shadow-xl shadow-blue-950/20 flex items-center justify-center gap-2"
-                          style={{ background: "linear-gradient(135deg, #0B132B 0%, #1A2752 60%, #C99A2E 100%)" }}
+                          style={{ background: "linear-gradient(135deg, #025036 0%, #1A2752 60%, #E5A00D 100%)" }}
                         >
                           {isLoading ? <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /><span>Signing in...</span></> : <><span>Login</span><ArrowRight className="w-4 h-4" /></>}
                         </button>
@@ -694,7 +694,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                       className="space-y-5"
                     >
                       <div>
-                        <label className="block text-xs font-bold text-[#0B132B] uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-bold text-[#025036] uppercase tracking-wider mb-1.5">
                           Registered mobile number
                         </label>
                         <div className="relative flex items-center">
@@ -709,7 +709,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                             value={phone}
                             onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
                             placeholder="Enter 10-digit number"
-                            className="w-full pl-20 pr-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-[#0B132B] focus:outline-none text-base font-bold text-[#0B132B] placeholder-gray-400 bg-gray-50/50 transition-all tracking-wider"
+                            className="w-full pl-20 pr-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-[#025036] focus:outline-none text-base font-bold text-[#025036] placeholder-gray-400 bg-gray-50/50 transition-all tracking-wider"
                           />
                         </div>
                       </div>
@@ -719,16 +719,16 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                         type="submit"
                         disabled={!phone.trim() || isLoading}
                         className="w-full py-4 rounded-2xl font-black text-white text-sm transition-all hover:opacity-95 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed shadow-xl shadow-blue-950/20 flex items-center justify-center gap-2"
-                        style={{ background: "linear-gradient(135deg, #0B132B 0%, #1A2752 60%, #C99A2E 100%)" }}
+                        style={{ background: "linear-gradient(135deg, #025036 0%, #1A2752 60%, #E5A00D 100%)" }}
                       >
                         {isLoading ? <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /><span>Sending OTP...</span></> : <><span>Send OTP</span><ArrowRight className="w-4 h-4" /></>}
                       </button>
                       <p className="text-center text-xs text-gray-500">Use the mobile number registered with Prepzo. New student accounts complete registration after OTP verification.</p>
                       {showPasswordLogin && (
                         <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 pt-1 text-xs font-bold">
-                          <button type="button" onClick={() => setLoginMode("password")} className="text-[#0B132B] hover:text-[#9A6E1C]">Login with Roll No &amp; Password</button>
+                          <button type="button" onClick={() => setLoginMode("password")} className="text-[#025036] hover:text-[#9A6E1C]">Login with Roll No &amp; Password</button>
                           <span className="text-gray-300" aria-hidden="true">|</span>
-                          <button type="button" onClick={openForgotPassword} className="text-[#9A6E1C] hover:text-[#0B132B]">Forgot password?</button>
+                          <button type="button" onClick={openForgotPassword} className="text-[#9A6E1C] hover:text-[#025036]">Forgot password?</button>
                         </div>
                       )}
                     </form>
@@ -742,10 +742,10 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -20 }}
                   >
-                    <button type="button" onClick={() => setStep(1)} className="flex items-center gap-1 text-xs font-bold text-gray-500 hover:text-[#0B132B] mb-3">
+                    <button type="button" onClick={() => setStep(1)} className="flex items-center gap-1 text-xs font-bold text-gray-500 hover:text-[#025036] mb-3">
                       <ArrowLeft className="w-3.5 h-3.5" /> Back to login
                     </button>
-                    <h4 className="text-2xl font-black text-[#0B132B] tracking-tight">{fpStage === "request" ? "Forgot password" : "Set a new password"}</h4>
+                    <h4 className="text-2xl font-black text-[#025036] tracking-tight">{fpStage === "request" ? "Forgot password" : "Set a new password"}</h4>
                     <p className="text-gray-500 text-xs mt-1 mb-5">
                       {fpStage === "request"
                         ? "Enter your Roll No or mobile number. We will send an OTP to your registered mobile."
@@ -755,34 +755,34 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                     {fpStage === "request" ? (
                       <form noValidate onSubmit={requestResetOtp} className="space-y-4">
                         <div>
-                          <label htmlFor="fp-identifier" className="block text-xs font-bold text-[#0B132B] uppercase tracking-wider mb-1.5">Roll No or mobile number</label>
-                          <input id="fp-identifier" type="text" autoFocus value={identifier} onChange={(e) => setIdentifier(e.target.value)} placeholder="e.g. 482913" className="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-[#0B132B] focus:outline-none text-base font-bold text-[#0B132B] placeholder-gray-400 bg-gray-50/50 transition-all" />
+                          <label htmlFor="fp-identifier" className="block text-xs font-bold text-[#025036] uppercase tracking-wider mb-1.5">Roll No or mobile number</label>
+                          <input id="fp-identifier" type="text" autoFocus value={identifier} onChange={(e) => setIdentifier(e.target.value)} placeholder="e.g. 482913" className="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-[#025036] focus:outline-none text-base font-bold text-[#025036] placeholder-gray-400 bg-gray-50/50 transition-all" />
                         </div>
-                        <button type="submit" disabled={isLoading} className="w-full py-4 rounded-2xl font-black text-white text-sm disabled:opacity-50 flex items-center justify-center gap-2" style={{ background: "linear-gradient(135deg, #0B132B 0%, #1A2752 60%, #C99A2E 100%)" }}>
+                        <button type="submit" disabled={isLoading} className="w-full py-4 rounded-2xl font-black text-white text-sm disabled:opacity-50 flex items-center justify-center gap-2" style={{ background: "linear-gradient(135deg, #025036 0%, #1A2752 60%, #E5A00D 100%)" }}>
                           {isLoading ? <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /><span>Sending OTP...</span></> : <><span>Send OTP</span><ArrowRight className="w-4 h-4" /></>}
                         </button>
                       </form>
                     ) : (
                       <form noValidate onSubmit={handleResetPassword} className="space-y-4">
                         <div>
-                          <label htmlFor="fp-otp" className="block text-xs font-bold text-[#0B132B] uppercase tracking-wider mb-1.5">6-digit OTP</label>
-                          <input id="fp-otp" type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} autoFocus value={fpOtp} onChange={(e) => setFpOtp(e.target.value.replace(/\D/g, ""))} placeholder="Enter OTP" className="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-[#0B132B] focus:outline-none text-base font-bold text-[#0B132B] placeholder-gray-400 bg-gray-50/50 tracking-[0.35em]" />
-                          <button type="button" disabled={isLoading || resendIn > 0} onClick={() => void requestResetOtp()} className="mt-2 text-xs font-bold text-[#0B132B] hover:text-[#9A6E1C] disabled:text-gray-400">
+                          <label htmlFor="fp-otp" className="block text-xs font-bold text-[#025036] uppercase tracking-wider mb-1.5">6-digit OTP</label>
+                          <input id="fp-otp" type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} autoFocus value={fpOtp} onChange={(e) => setFpOtp(e.target.value.replace(/\D/g, ""))} placeholder="Enter OTP" className="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-[#025036] focus:outline-none text-base font-bold text-[#025036] placeholder-gray-400 bg-gray-50/50 tracking-[0.35em]" />
+                          <button type="button" disabled={isLoading || resendIn > 0} onClick={() => void requestResetOtp()} className="mt-2 text-xs font-bold text-[#025036] hover:text-[#9A6E1C] disabled:text-gray-400">
                             {resendIn > 0 ? `Resend OTP in ${resendIn}s` : "Resend OTP"}
                           </button>
                         </div>
                         <div>
-                          <label htmlFor="fp-new" className="block text-xs font-bold text-[#0B132B] uppercase tracking-wider mb-1.5">New password</label>
-                          <input id="fp-new" type={showPassword ? "text" : "password"} autoComplete="new-password" value={fpPassword} onChange={(e) => setFpPassword(e.target.value)} placeholder="At least 6 characters" className="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-[#0B132B] focus:outline-none text-base font-bold text-[#0B132B] placeholder-gray-400 bg-gray-50/50" />
+                          <label htmlFor="fp-new" className="block text-xs font-bold text-[#025036] uppercase tracking-wider mb-1.5">New password</label>
+                          <input id="fp-new" type={showPassword ? "text" : "password"} autoComplete="new-password" value={fpPassword} onChange={(e) => setFpPassword(e.target.value)} placeholder="At least 6 characters" className="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-[#025036] focus:outline-none text-base font-bold text-[#025036] placeholder-gray-400 bg-gray-50/50" />
                         </div>
                         <div>
-                          <label htmlFor="fp-confirm" className="block text-xs font-bold text-[#0B132B] uppercase tracking-wider mb-1.5">Confirm password</label>
-                          <input id="fp-confirm" type={showPassword ? "text" : "password"} autoComplete="new-password" value={fpConfirm} onChange={(e) => setFpConfirm(e.target.value)} placeholder="Type it again" className="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-[#0B132B] focus:outline-none text-base font-bold text-[#0B132B] placeholder-gray-400 bg-gray-50/50" />
+                          <label htmlFor="fp-confirm" className="block text-xs font-bold text-[#025036] uppercase tracking-wider mb-1.5">Confirm password</label>
+                          <input id="fp-confirm" type={showPassword ? "text" : "password"} autoComplete="new-password" value={fpConfirm} onChange={(e) => setFpConfirm(e.target.value)} placeholder="Type it again" className="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-[#025036] focus:outline-none text-base font-bold text-[#025036] placeholder-gray-400 bg-gray-50/50" />
                           <label className="mt-2 flex items-center gap-2 text-xs font-semibold text-gray-600">
                             <input type="checkbox" checked={showPassword} onChange={(e) => setShowPassword(e.target.checked)} /> Show passwords
                           </label>
                         </div>
-                        <button type="submit" disabled={isLoading} className="w-full py-4 rounded-2xl font-black text-white text-sm disabled:opacity-50 flex items-center justify-center gap-2" style={{ background: "linear-gradient(135deg, #0B132B 0%, #1A2752 60%, #C99A2E 100%)" }}>
+                        <button type="submit" disabled={isLoading} className="w-full py-4 rounded-2xl font-black text-white text-sm disabled:opacity-50 flex items-center justify-center gap-2" style={{ background: "linear-gradient(135deg, #025036 0%, #1A2752 60%, #E5A00D 100%)" }}>
                           {isLoading ? <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /><span>Saving...</span></> : <><span>Set password &amp; login</span><ArrowRight className="w-4 h-4" /></>}
                         </button>
                       </form>
@@ -804,15 +804,15 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                       <div className="flex items-center justify-between mb-2">
                         <button
                           onClick={() => setStep(1)}
-                          className="flex items-center gap-1 text-xs font-bold text-gray-500 hover:text-[#0B132B] transition-colors"
+                          className="flex items-center gap-1 text-xs font-bold text-gray-500 hover:text-[#025036] transition-colors"
                         >
                           <Pencil className="w-3.5 h-3.5" /> Edit account
                         </button>
-                        <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0B132B]">
+                        <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#025036]">
                           {phone}
                         </span>
                       </div>
-                      <h4 className="text-2xl font-black text-[#0B132B] tracking-tight">Enter mobile OTP</h4>
+                      <h4 className="text-2xl font-black text-[#025036] tracking-tight">Enter mobile OTP</h4>
                       <p className="text-gray-500 text-xs mt-1">
                         Enter the 6-digit code sent to your registered mobile number.
                       </p>
@@ -820,9 +820,9 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
 
                     <form noValidate onSubmit={handleMobileOtpLogin} className="space-y-6">
                       <div>
-                        <label htmlFor="mobile-login-otp" className="block text-xs font-bold text-[#0B132B] uppercase tracking-wider mb-1.5">6-digit OTP</label>
-                        <input id="mobile-login-otp" type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} autoFocus value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))} placeholder="Enter 6-digit OTP" className="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-[#0B132B] focus:outline-none text-base font-bold text-[#0B132B] placeholder-gray-400 bg-gray-50/50 transition-all tracking-[0.35em]" />
-                        <button type="button" disabled={isLoading} onClick={() => void requestMobileOtp(phone)} className="mt-2 text-xs font-bold text-[#0B132B] hover:text-[#9A6E1C] disabled:opacity-50">Resend OTP</button>
+                        <label htmlFor="mobile-login-otp" className="block text-xs font-bold text-[#025036] uppercase tracking-wider mb-1.5">6-digit OTP</label>
+                        <input id="mobile-login-otp" type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} autoFocus value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))} placeholder="Enter 6-digit OTP" className="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-[#025036] focus:outline-none text-base font-bold text-[#025036] placeholder-gray-400 bg-gray-50/50 transition-all tracking-[0.35em]" />
+                        <button type="button" disabled={isLoading} onClick={() => void requestMobileOtp(phone)} className="mt-2 text-xs font-bold text-[#025036] hover:text-[#9A6E1C] disabled:opacity-50">Resend OTP</button>
                       </div>
 
                       {/* Verify Button */}
@@ -830,7 +830,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                         type="submit"
                         disabled={!/^\d{6}$/.test(otp) || isLoading}
                         className="w-full py-3.5 rounded-xl font-bold text-white text-sm transition-all hover:opacity-95 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed shadow-md flex items-center justify-center gap-2"
-                        style={{ background: "linear-gradient(135deg, #0B132B 0%, #1A2752 60%, #C99A2E 100%)" }}
+                        style={{ background: "linear-gradient(135deg, #025036 0%, #1A2752 60%, #E5A00D 100%)" }}
                       >
                         {isLoading ? (
                           <>
@@ -858,11 +858,11 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                     exit={{ opacity: 0, x: -20 }}
                   >
                     <div className="mb-5">
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C99A2E]/15 border border-[#C99A2E]/30 text-[#9A6E1C] text-[11px] font-bold uppercase tracking-wider mb-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-[#C99A2E]" />
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E5A00D]/15 border border-[#E5A00D]/30 text-[#9A6E1C] text-[11px] font-bold uppercase tracking-wider mb-1.5">
+                        <Sparkles className="w-3.5 h-3.5 text-[#E5A00D]" />
                         One last step
                       </div>
-                      <h4 className="text-2xl font-black text-[#0B132B] tracking-tight">Your details</h4>
+                      <h4 className="text-2xl font-black text-[#025036] tracking-tight">Your details</h4>
                       <p className="text-gray-500 text-xs mt-0.5">Fill these once to start your tests.</p>
                     </div>
 
@@ -919,7 +919,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                         type="submit"
                         disabled={isLoading}
                         className="w-full py-3.5 rounded-xl font-black text-white text-sm transition-all hover:opacity-95 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed shadow-md flex items-center justify-center gap-2 mt-2"
-                        style={{ background: "linear-gradient(135deg, #0B132B 0%, #1A2752 50%, #C99A2E 100%)" }}
+                        style={{ background: "linear-gradient(135deg, #025036 0%, #1A2752 50%, #E5A00D 100%)" }}
                       >
                         {isLoading ? (
                           <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /><span>Saving...</span></>
@@ -939,11 +939,11 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                   >
                     {/* Header */}
                     <div className="mb-4">
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C99A2E]/15 border border-[#C99A2E]/30 text-[#9A6E1C] text-[11px] font-bold uppercase tracking-wider mb-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-[#C99A2E]" />
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E5A00D]/15 border border-[#E5A00D]/30 text-[#9A6E1C] text-[11px] font-bold uppercase tracking-wider mb-1.5">
+                        <Sparkles className="w-3.5 h-3.5 text-[#E5A00D]" />
                         Profile Setup
                       </div>
-                      <h4 className="text-2xl font-black text-[#0B132B] tracking-tight">Provide Details</h4>
+                      <h4 className="text-2xl font-black text-[#025036] tracking-tight">Provide Details</h4>
                       <p className="text-gray-500 text-xs mt-0.5">
                         Complete your name, email, and learning goals to customize your courses and study plan.
                       </p>
@@ -955,7 +955,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {/* Full Name Input */}
                         <div>
-                          <label className="block text-[11px] font-bold text-[#0B132B] uppercase tracking-wider mb-1">
+                          <label className="block text-[11px] font-bold text-[#025036] uppercase tracking-wider mb-1">
                             Full Name <span className="text-red-500">*</span>
                           </label>
                           <div className="relative">
@@ -967,14 +967,14 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                               value={fullName}
                               onChange={(e) => setFullName(e.target.value)}
                               placeholder="e.g. Aryan Sharma"
-                              className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border-2 border-gray-200 focus:border-[#0B132B] focus:outline-none text-xs sm:text-sm font-bold text-[#0B132B] placeholder-gray-400 bg-gray-50/50 transition-all"
+                              className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border-2 border-gray-200 focus:border-[#025036] focus:outline-none text-xs sm:text-sm font-bold text-[#025036] placeholder-gray-400 bg-gray-50/50 transition-all"
                             />
                           </div>
                         </div>
 
                         {/* Email Address Input (Gmail) */}
                         <div>
-                          <label className="block text-[11px] font-bold text-[#0B132B] uppercase tracking-wider mb-1">
+                          <label className="block text-[11px] font-bold text-[#025036] uppercase tracking-wider mb-1">
                             Email <span className="text-red-500">*</span>
                           </label>
                           <div className="relative">
@@ -985,7 +985,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                               value={email}
                               onChange={(e) => setEmail(e.target.value)}
                               placeholder="e.g. aryan@gmail.com"
-                              className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border-2 border-gray-200 focus:border-[#0B132B] focus:outline-none text-xs sm:text-sm font-bold text-[#0B132B] placeholder-gray-400 bg-gray-50/50 transition-all"
+                              className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border-2 border-gray-200 focus:border-[#025036] focus:outline-none text-xs sm:text-sm font-bold text-[#025036] placeholder-gray-400 bg-gray-50/50 transition-all"
                             />
                           </div>
                         </div>
@@ -994,8 +994,8 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                       {/* 1. Target Exam / Goal Selection */}
                       <div>
                         <div className="flex items-center justify-between mb-1.5">
-                          <label className="text-[11px] font-bold text-[#0B132B] uppercase tracking-wider flex items-center gap-1.5">
-                            <Compass className="w-3.5 h-3.5 text-[#C99A2E]" />
+                          <label className="text-[11px] font-bold text-[#025036] uppercase tracking-wider flex items-center gap-1.5">
+                            <Compass className="w-3.5 h-3.5 text-[#E5A00D]" />
                             1. Select Target Exam
                           </label>
                           <span className="text-[10px] text-gray-400 font-semibold">Required</span>
@@ -1011,14 +1011,14 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                                 onClick={() => setSelectedGoal(goal.id)}
                                 className={`flex items-center gap-2.5 p-2.5 rounded-xl border-2 text-left transition-all ${
                                   isSelected
-                                    ? "border-[#0B132B] bg-[#0B132B]/5 shadow-sm ring-1 ring-[#C99A2E]/40"
-                                    : "border-gray-200 bg-white hover:border-[#0B132B]/30 text-gray-700"
+                                    ? "border-[#025036] bg-[#025036]/5 shadow-sm ring-1 ring-[#E5A00D]/40"
+                                    : "border-gray-200 bg-white hover:border-[#025036]/30 text-gray-700"
                                 }`}
                               >
                                 <div
                                   className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors ${
                                     isSelected
-                                      ? "bg-[#0B132B] text-[#C99A2E]"
+                                      ? "bg-[#025036] text-[#E5A00D]"
                                       : "bg-gray-100 text-gray-600"
                                   }`}
                                 >
@@ -1026,12 +1026,12 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                                 </div>
                                 <div className="min-w-0 flex-1">
                                   <div className="flex items-center justify-between">
-                                    <p className={`font-black text-xs truncate ${isSelected ? "text-[#0B132B]" : "text-gray-800"}`}>
+                                    <p className={`font-black text-xs truncate ${isSelected ? "text-[#025036]" : "text-gray-800"}`}>
                                       {goal.title}
                                     </p>
                                     {isSelected && (
-                                      <div className="w-4 h-4 rounded-full bg-[#0B132B] text-white flex items-center justify-center flex-shrink-0">
-                                        <Check className="w-2.5 h-2.5 stroke-[3] text-[#C99A2E]" />
+                                      <div className="w-4 h-4 rounded-full bg-[#025036] text-white flex items-center justify-center flex-shrink-0">
+                                        <Check className="w-2.5 h-2.5 stroke-[3] text-[#E5A00D]" />
                                       </div>
                                     )}
                                   </div>
@@ -1045,8 +1045,8 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
 
                       {/* 2. Select Class / Grade */}
                       <div>
-                        <label className="text-[11px] font-bold text-[#0B132B] uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-                          <Layers className="w-3.5 h-3.5 text-[#C99A2E]" />
+                        <label className="text-[11px] font-bold text-[#025036] uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                          <Layers className="w-3.5 h-3.5 text-[#E5A00D]" />
                           2. Select Your Class
                         </label>
                         <div className="flex flex-wrap gap-1.5">
@@ -1059,7 +1059,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                                 onClick={() => setSelectedClass(cls.id)}
                                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${
                                   isSelected
-                                    ? "bg-[#0B132B] text-white border-[#C99A2E] shadow-sm ring-2 ring-[#C99A2E]/20"
+                                    ? "bg-[#025036] text-white border-[#E5A00D] shadow-sm ring-2 ring-[#E5A00D]/20"
                                     : "bg-gray-100 hover:bg-gray-200 text-gray-700 border-transparent"
                                 }`}
                               >
@@ -1072,8 +1072,8 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
 
                       {/* 3. Preferred Language / Medium */}
                       <div>
-                        <label className="text-[11px] font-bold text-[#0B132B] uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-                          <Globe className="w-3.5 h-3.5 text-[#C99A2E]" />
+                        <label className="text-[11px] font-bold text-[#025036] uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                          <Globe className="w-3.5 h-3.5 text-[#E5A00D]" />
                           3. Preferred Language
                         </label>
                         <div className="flex flex-wrap gap-1.5">
@@ -1086,7 +1086,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                                 onClick={() => setSelectedMedium(med.id)}
                                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${
                                   isSelected
-                                    ? "bg-[#0B132B] text-[#C99A2E] border-[#C99A2E] shadow-sm ring-2 ring-[#C99A2E]/20"
+                                    ? "bg-[#025036] text-[#E5A00D] border-[#E5A00D] shadow-sm ring-2 ring-[#E5A00D]/20"
                                     : "bg-gray-100 hover:bg-gray-200 text-gray-700 border-transparent"
                                 }`}
                               >
@@ -1102,7 +1102,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                         type="submit"
                         disabled={!fullName.trim() || !email.trim() || isLoading}
                         className="w-full py-3.5 rounded-xl font-black text-white text-sm transition-all hover:opacity-95 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed shadow-md flex items-center justify-center gap-2 mt-4"
-                        style={{ background: "linear-gradient(135deg, #0B132B 0%, #1A2752 50%, #C99A2E 100%)" }}
+                        style={{ background: "linear-gradient(135deg, #025036 0%, #1A2752 50%, #E5A00D 100%)" }}
                       >
                         {isLoading ? (
                           <>

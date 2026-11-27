@@ -128,7 +128,7 @@ export default function StudentStudyMaterialsPage() {
       <div className="space-y-6 animate-fade-in p-6">
         <PageHeader title="Study Materials" subtitle="Loading your resources..." breadcrumbs={['Home', 'Academics', 'Study Materials']} />
         <div className="flex flex-col items-center justify-center py-24 gap-3">
-          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#0B132B]"></div>
+          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#025036]"></div>
           <p className="text-xs font-bold text-gray-500 uppercase tracking-wider">Loading Classroom Materials...</p>
         </div>
       </div>
@@ -150,13 +150,13 @@ export default function StudentStudyMaterialsPage() {
 
       {/* Hero Active Batch Card with Vibrant Navy & Gold Styling */}
       {selectedBatch && (
-        <div className="rounded-3xl bg-gradient-to-r from-[#0B132B] via-[#162044] to-[#1E293B] text-white p-6 shadow-xl border border-gray-800 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-[#C99A2E]/10 rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
+        <div className="rounded-3xl bg-gradient-to-r from-[#025036] via-[#162044] to-[#1E293B] text-white p-6 shadow-xl border border-gray-800 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-80 h-80 bg-[#E5A00D]/10 rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
           
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider bg-[#C99A2E] text-[#0B132B] shadow-sm">
+                <span className="px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider bg-[#E5A00D] text-[#025036] shadow-sm">
                   Active Batch
                 </span>
                 {courseName && (
@@ -224,14 +224,14 @@ export default function StudentStudyMaterialsPage() {
                     onClick={() => { setSelectedSection(bId); setCurrentPath('/'); }}
                     className={`w-full flex items-center justify-between px-3.5 py-3 rounded-2xl transition-all text-sm ${
                       isSelected
-                        ? "bg-[#0B132B] text-white font-bold shadow-md shadow-navy/20"
+                        ? "bg-[#025036] text-white font-bold shadow-md shadow-navy/20"
                         : "text-gray-700 hover:bg-gray-100 font-medium"
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <Folder 
                         size={18} 
-                        className={`shrink-0 ${isSelected ? "text-[#C99A2E] fill-[#C99A2E]/30" : "text-gray-400 fill-gray-100"}`} 
+                        className={`shrink-0 ${isSelected ? "text-[#E5A00D] fill-[#E5A00D]/30" : "text-gray-400 fill-gray-100"}`} 
                       />
                       <span className="truncate text-left">{batch.name} {batch.section || ''}</span>
                     </div>
@@ -246,7 +246,7 @@ export default function StudentStudyMaterialsPage() {
         {!isSidebarOpen && (
           <button 
             onClick={() => setIsSidebarOpen(true)}
-            className="hidden lg:flex items-center justify-center w-10 h-10 bg-white border border-gray-200 shadow-sm rounded-xl text-gray-500 hover:text-[#0B132B] transition-colors shrink-0"
+            className="hidden lg:flex items-center justify-center w-10 h-10 bg-white border border-gray-200 shadow-sm rounded-xl text-gray-500 hover:text-[#025036] transition-colors shrink-0"
             title="Expand Sidebar"
           >
             <Menu size={20} />

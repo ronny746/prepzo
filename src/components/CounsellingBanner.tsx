@@ -10,7 +10,7 @@ export function CounsellingBanner() {
     <div className="w-full max-w-5xl mx-auto my-4 sm:my-8 px-2.5 sm:px-4">
       <div className="relative overflow-hidden rounded-2xl bg-white border border-gray-200 shadow-lg p-3.5 sm:p-8 md:p-10 transition-all duration-300 hover:shadow-xl">
         {/* Background decorative diagonal gradients */}
-        <div className="absolute -bottom-10 left-0 w-36 h-36 sm:w-48 sm:h-48 bg-[#0B132B] rounded-full opacity-90 pointer-events-none transform rotate-45 -translate-x-1/2" />
+        <div className="absolute -bottom-10 left-0 w-36 h-36 sm:w-48 sm:h-48 bg-[#025036] rounded-full opacity-90 pointer-events-none transform rotate-45 -translate-x-1/2" />
         <div className="absolute -bottom-16 right-0 w-48 h-48 sm:w-64 sm:h-64 bg-emerald-700 rounded-full opacity-90 pointer-events-none transform -rotate-12 translate-x-1/2" />
         
         {/* Main Content */}
@@ -21,7 +21,7 @@ export function CounsellingBanner() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-2 text-sm sm:text-xl md:text-3xl font-extrabold text-[#0B132B] hover:text-emerald-700 transition-colors tracking-tight leading-snug"
+              className="group flex items-center gap-2 text-sm sm:text-xl md:text-3xl font-extrabold text-[#025036] hover:text-emerald-700 transition-colors tracking-tight leading-snug"
             >
               <span>Book a Free Counselling Session</span>
               <span className="w-6 h-6 sm:w-10 sm:h-10 rounded-full bg-emerald-700 text-white flex items-center justify-center transition-transform group-hover:translate-x-1 group-hover:scale-105 shadow-md shrink-0">
@@ -39,12 +39,12 @@ export function CounsellingBanner() {
             <div className="space-y-2.5 sm:space-y-5">
               {/* Phone */}
               <a href="tel:+919311623522" className="flex items-center gap-2.5 sm:gap-4 group">
-                <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-full border-2 border-[#0B132B] flex items-center justify-center text-[#0B132B] group-hover:bg-[#0B132B] group-hover:text-white transition-all shadow-sm shrink-0">
+                <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-full border-2 border-[#025036] flex items-center justify-center text-[#025036] group-hover:bg-[#025036] group-hover:text-white transition-all shadow-sm shrink-0">
                   <Phone className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                 </div>
                 <div>
-                  <p className="text-[10px] sm:text-xs font-bold text-[#0B132B] uppercase tracking-wider">Phone:</p>
-                  <p className="text-xs sm:text-base md:text-lg font-extrabold text-[#0B132B] group-hover:text-emerald-700 transition-colors">+91 93116 23522 / +91 87963 39455</p>
+                  <p className="text-[10px] sm:text-xs font-bold text-[#025036] uppercase tracking-wider">Phone:</p>
+                  <p className="text-xs sm:text-base md:text-lg font-extrabold text-[#025036] group-hover:text-emerald-700 transition-colors">+91 93116 23522 / +91 87963 39455</p>
                 </div>
               </a>
 
@@ -58,7 +58,7 @@ export function CounsellingBanner() {
                 </div>
                 <div>
                   <p className="text-[10px] sm:text-xs font-bold text-emerald-700 uppercase tracking-wider">Whatsapp:</p>
-                  <p className="text-xs sm:text-base md:text-lg font-extrabold text-[#0B132B] group-hover:text-emerald-700 transition-colors">+91 93116 23522</p>
+                  <p className="text-xs sm:text-base md:text-lg font-extrabold text-[#025036] group-hover:text-emerald-700 transition-colors">+91 93116 23522</p>
                 </div>
               </a>
             </div>
@@ -67,22 +67,22 @@ export function CounsellingBanner() {
             <div className="space-y-2.5 sm:space-y-5 md:border-l md:border-emerald-700/30 md:pl-8">
               {/* Email */}
               <a href="mailto:contact@prepzo.com" className="flex items-center gap-2.5 sm:gap-4 group">
-                <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-full border-2 border-[#0B132B] flex items-center justify-center text-[#0B132B] group-hover:bg-[#0B132B] group-hover:text-white transition-all shadow-sm shrink-0">
+                <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-full border-2 border-[#025036] flex items-center justify-center text-[#025036] group-hover:bg-[#025036] group-hover:text-white transition-all shadow-sm shrink-0">
                   <Mail className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[10px] sm:text-xs font-bold text-[#0B132B] uppercase tracking-wider">Email:</p>
+                  <p className="text-[10px] sm:text-xs font-bold text-[#025036] uppercase tracking-wider">Email:</p>
                   <p className="text-xs sm:text-xl font-extrabold text-[#005C42] group-hover:text-emerald-700 transition-colors truncate">contact@prepzo.com</p>
                 </div>
               </a>
 
               {/* Website */}
               <a href="https://prepzo.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 sm:gap-4 group">
-                <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-full border-2 border-[#0B132B] flex items-center justify-center text-[#0B132B] group-hover:bg-[#0B132B] group-hover:text-white transition-all shadow-sm shrink-0">
+                <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-full border-2 border-[#025036] flex items-center justify-center text-[#025036] group-hover:bg-[#025036] group-hover:text-white transition-all shadow-sm shrink-0">
                   <Globe className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                 </div>
                 <div>
-                  <p className="text-[10px] sm:text-xs font-bold text-[#0B132B] uppercase tracking-wider">Website:</p>
+                  <p className="text-[10px] sm:text-xs font-bold text-[#025036] uppercase tracking-wider">Website:</p>
                   <p className="text-xs sm:text-xl font-extrabold text-emerald-700 group-hover:underline">prepzo.com</p>
                 </div>
               </a>

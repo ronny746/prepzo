@@ -270,7 +270,7 @@ export default function SecurePDFViewer({ fileUrl, resourceId, title }) {
       <div className="flex-1 overflow-auto flex items-center justify-center p-4 bg-[#0A0E1A] relative">
         {loading && (
           <div className="flex flex-col items-center justify-center gap-3 text-gray-400">
-            <Loader2 className="w-8 h-8 animate-spin text-[#C99A2E]" />
+            <Loader2 className="w-8 h-8 animate-spin text-[#E5A00D]" />
             <p className="text-xs font-bold uppercase tracking-wider">Rendering Protected Document...</p>
           </div>
         )}
