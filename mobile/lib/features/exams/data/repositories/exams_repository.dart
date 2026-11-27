@@ -8,36 +8,6 @@ class ExamsRepository {
   final ApiClient _apiClient;
 
   Future<List<ExamModel>> getStudentExams(String token) async {
-    if (token.startsWith('mock-')) {
-      return [
-        ExamModel(
-          id: 'exam-1',
-          title: 'NEET Organic Chemistry Mock',
-          subjectId: 'sub-1',
-          subjectName: 'Organic Chemistry',
-          date: DateTime.now().add(const Duration(days: 1)),
-          durationMinutes: 60,
-          totalMarks: 120,
-          passingMarks: 50,
-          status: 'Available',
-          questions: const [],
-          submissionStatus: 'NOT_STARTED',
-        ),
-        ExamModel(
-          id: 'exam-2',
-          title: 'NEET Human Physiology Final',
-          subjectId: 'sub-2',
-          subjectName: 'Zoology',
-          date: DateTime.now().add(const Duration(days: 3)),
-          durationMinutes: 90,
-          totalMarks: 180,
-          passingMarks: 90,
-          status: 'Available',
-          questions: const [],
-          submissionStatus: 'NOT_STARTED',
-        ),
-      ];
-    }
     final response = await _apiClient.get(
       '/exams/student/my-exams',
       token: token,
@@ -62,59 +32,6 @@ class ExamsRepository {
   }
 
   Future<Map<String, dynamic>> getPerformanceData(String token) async {
-    if (token.startsWith('mock-')) {
-      return {
-        'overall': {
-          'totalExamsTaken': 3,
-          'averageScore': '66.00',
-          'overallPercentage': '86.00',
-        },
-        'subjectWise': [
-          {
-            'subject': 'Physics',
-            'totalQuestions': 10,
-            'attempted': 8,
-            'correct': 6,
-            'wrong': 2,
-            'marksObtained': 24,
-            'totalPossibleMarks': 40,
-            'percentage': 60.00,
-            'accuracy': 75.00,
-          },
-          {
-            'subject': 'Chemistry',
-            'totalQuestions': 10,
-            'attempted': 9,
-            'correct': 8,
-            'wrong': 1,
-            'marksObtained': 32,
-            'totalPossibleMarks': 40,
-            'percentage': 80.00,
-            'accuracy': 88.89,
-          },
-        ],
-        'recentExams': [
-          {
-            'submissionId': 'res-1',
-            'examId': 'exam-3',
-            'examTitle': 'NEET Electrochemistry Quiz 1',
-            'score': 44,
-            'totalMarks': 50,
-            'percentage': '88.00',
-            'status': 'graded',
-          },
-          {
-            'submissionId': 'res-2',
-            'examId': 'exam-4',
-            'examTitle': 'NEET Genetics Unit Test',
-            'score': 92,
-            'totalMarks': 100,
-            'percentage': '92.00',
-            'status': 'graded',
-          },
-        ],
-      };
-    }
     try {
       final response = await _apiClient.get(
         '/analytics-reports/student/me/performance',
@@ -130,28 +47,6 @@ class ExamsRepository {
   }
 
   Future<List<ExamResultModel>> getResults(String token) async {
-    if (token.startsWith('mock-')) {
-      return [
-        const ExamResultModel(
-          id: 'res-1',
-          examId: 'exam-3',
-          examTitle: 'NEET Electrochemistry Quiz 1',
-          score: 44,
-          totalMarks: 50,
-          percentage: 88,
-          status: 'graded',
-        ),
-        const ExamResultModel(
-          id: 'res-2',
-          examId: 'exam-4',
-          examTitle: 'NEET Genetics Unit Test',
-          score: 92,
-          totalMarks: 100,
-          percentage: 92,
-          status: 'graded',
-        ),
-      ];
-    }
     try {
       final performanceData = await getPerformanceData(token);
       if (performanceData['recentExams'] is List) {
@@ -238,14 +133,6 @@ class ExamsRepository {
     String token,
     String examId,
   ) async {
-    if (token.startsWith('mock-')) {
-      return ParentExamAnalysisModel(
-        score: 44,
-        totalTime: 120,
-        submittedAt: DateTime.now().subtract(const Duration(days: 2)),
-        details: const [],
-      );
-    }
     final response = await _apiClient.get(
       '/exams/$examId/analysis',
       token: token,
@@ -255,9 +142,6 @@ class ExamsRepository {
   }
 
   Future<List<String>> getSubjects(String token) async {
-    if (token.startsWith('mock-')) {
-      return ['Physics', 'Chemistry', 'Biology', 'Mathematics'];
-    }
     try {
       final response = await _apiClient.get('/subjects', token: token);
       final data = response['data'] ?? [];
@@ -288,9 +172,6 @@ class ExamsRepository {
     String? difficulty,
     int limit = 10,
   }) async {
-    if (token.startsWith('mock-')) {
-      return [];
-    }
     try {
       final queryParams = <String, dynamic>{'limit': limit, 'random': 'true'};
       if (subject != null && subject.isNotEmpty && subject != 'All')
@@ -315,7 +196,6 @@ class ExamsRepository {
   }
 
   Future<Map<String, dynamic>> getPracticeFilters(String token) async {
-    if (token.startsWith('mock-')) return {};
     try {
       final response = await _apiClient.get(
         '/student/practice/filters',
@@ -331,7 +211,6 @@ class ExamsRepository {
     String token,
     String sessionType,
   ) async {
-    if (token.startsWith('mock-')) return [];
     try {
       final response = await _apiClient.get(
         '/student/practice/history',
@@ -401,7 +280,6 @@ class ExamsRepository {
   }
 
   Future<List<dynamic>> getRemedialDpps(String token, String examId) async {
-    if (token.startsWith('mock-')) return [];
     try {
       final response = await _apiClient.get(
         '/student/practice/remedial/$examId',

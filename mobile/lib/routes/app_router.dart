@@ -13,7 +13,6 @@ import 'package:lms/features/profile/presentation/edit_profile_screen.dart';
 import 'package:lms/features/profile/presentation/profile_screen.dart';
 import 'package:lms/features/settings/presentation/settings_screen.dart';
 import 'package:lms/features/settings/presentation/support_screen.dart';
-import 'package:lms/features/student/presentation/student_information_screen.dart';
 import 'package:lms/features/live_classes/presentation/screens/live_classes_screen.dart';
 import 'package:lms/features/extras/presentation/screens/resources_screen.dart';
 import 'package:lms/features/extras/presentation/screens/fees_screen.dart';
@@ -27,8 +26,6 @@ import 'package:lms/features/student/presentation/screens/student_schedule_scree
 import 'package:lms/features/student/presentation/screens/student_results_screen.dart';
 import 'package:lms/features/student/presentation/screens/parent_setup_screen.dart';
 import 'package:lms/features/exams/presentation/screens/student_exams_screen.dart';
-import 'package:lms/features/exams/presentation/screens/exam_analysis_screen.dart';
-import 'package:lms/features/exams/data/models/exams_models.dart';
 
 import 'package:lms/features/authentication/presentation/complete_profile_screen.dart';
 import 'package:lms/features/courses/presentation/screens/courses_catalog_screen.dart';
@@ -54,7 +51,6 @@ class AppRoutes {
   static const notificationDetail = '/notification-detail';
   static const settings = '/settings';
   static const support = '/support';
-  static const studentInformation = '/student-information';
   static const liveClasses = '/live-classes';
   static const resources = '/resources';
   static const fees = '/fees';
@@ -64,7 +60,6 @@ class AppRoutes {
   static const studentSchedule = '/student-schedule';
   static const studentResults = '/student-results';
   static const studentExams = '/student-exams';
-  static const examAnalysis = '/exam-analysis';
   static const parentSetup = '/parent-setup';
   static const courses = '/courses';
   static const courseDetail = '/course-detail';
@@ -120,8 +115,6 @@ class AppRouter {
         return _buildRoute(const SettingsScreen(), settings);
       case AppRoutes.support:
         return _buildRoute(const SupportScreen(), settings);
-      case AppRoutes.studentInformation:
-        return _buildRoute(const StudentInformationScreen(), settings);
       case AppRoutes.liveClasses:
         return _buildRoute(const LiveClassesScreen(), settings);
       case AppRoutes.resources:
@@ -141,9 +134,6 @@ class AppRouter {
         return _buildRoute(const StudentResultsScreen(), settings);
       case AppRoutes.studentExams:
         return _buildRoute(const StudentExamsScreen(), settings);
-      case AppRoutes.examAnalysis:
-        final result = settings.arguments as ExamResultModel;
-        return _buildRoute(ExamAnalysisScreen(result: result), settings);
       case AppRoutes.parentSetup:
         return _buildRoute(const ParentSetupScreen(), settings);
       case AppRoutes.courses:

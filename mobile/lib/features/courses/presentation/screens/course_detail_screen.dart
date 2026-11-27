@@ -10,7 +10,6 @@ import 'package:lms/features/courses/data/models/course_model.dart';
 import 'package:lms/features/courses/presentation/cubit/courses_cubit.dart';
 import 'package:lms/features/courses/presentation/cubit/courses_state.dart';
 import 'package:lms/features/courses/presentation/widgets/course_tests_section.dart';
-import 'package:lms/features/courses/presentation/widgets/shakti_planner.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class CourseDetailScreen extends StatefulWidget {
@@ -196,14 +195,11 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
             (b) => b.courseId == course.id,
           );
 
-          final hexColorStr = course.color?.replaceAll('#', '');
-          // A navy course colour would vanish on the dark theme, so it is
-          // swapped for gold there.
+          // A very dark course colour would vanish on the dark theme, so it is
+          // swapped for the accent there.
           final primaryColor = AppTheme.readableAccent(
             context,
-            hexColorStr != null && hexColorStr.length == 6
-                ? Color(int.parse('FF$hexColorStr', radix: 16))
-                : AppTheme.primary,
+            AppTheme.courseColor(course.color),
           );
 
           int? discountPercent;
@@ -215,11 +211,9 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                     .round();
           }
 
-          final isShakti = isShaktiCourse(course);
           final tabs = <Tab>[
             const Tab(text: 'Overview'),
             const Tab(text: 'Tests'),
-            if (isShakti) const Tab(text: 'Schedule'),
           ];
           // Each tab scrolls on its own under a pinned tab bar, so no section
           // is buried at the bottom of one very long page.
@@ -255,7 +249,7 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                           padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
-                              colors: [primaryColor, const Color(0xFF0F172A)],
+                              colors: [primaryColor, AppTheme.courseHeaderDark],
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
                             ),
@@ -510,8 +504,6 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                             },
                           ),
                         ]),
-                        if (isShakti)
-                          tabBody('schedule', [const ShaktiPlanner()]),
                       ],
                     ),
                   ),

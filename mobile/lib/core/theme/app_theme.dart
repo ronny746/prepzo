@@ -90,6 +90,27 @@ class AppTheme {
     return color.computeLuminance() < 0.12 ? accent : color;
   }
 
+  /// Colour of a course card/page from its admin-set hex (e.g. `#0B132B`).
+  ///
+  /// Courses created from the shared ARKE defaults still carry ARKE's navy
+  /// and gold; those are shown in Prepzo emerald and amber instead. Any other
+  /// colour an admin picked is kept. Invalid or missing values use [fallback].
+  static Color courseColor(String? hex, {Color fallback = primary}) {
+    final clean = (hex ?? '').replaceAll('#', '').trim().toUpperCase();
+    if (clean.length != 6) return fallback;
+    final value = int.tryParse('FF$clean', radix: 16);
+    if (value == null) return fallback;
+    const legacyBrand = <int, Color>{
+      0xFF0B132B: primary, // ARKE navy
+      0xFF1C2541: primary, // ARKE navy (light)
+      0xFFC99A2E: secondary, // ARKE gold
+    };
+    return legacyBrand[value] ?? Color(value);
+  }
+
+  /// Dark end of course header gradients (Prepzo deep forest).
+  static const Color courseHeaderDark = Color(0xFF02170F);
+
   static ThemeData get lightTheme => _theme(Brightness.light);
   static ThemeData get darkTheme => _theme(Brightness.dark);
 

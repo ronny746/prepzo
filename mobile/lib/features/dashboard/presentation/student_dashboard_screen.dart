@@ -194,7 +194,6 @@ class _StudentDashboardScreenState extends State<StudentDashboardScreen> {
                     //   actionLabel: 'Resume All',
                     //   onActionTap: () => Navigator.pushNamed(context, AppRoutes.resources),
                     // ),
-                    // const _ContinueLearningCard(),
                     SizedBox(height: 24.h),
                   ],
                 ),
@@ -2108,117 +2107,6 @@ class _ActiveExamCard extends StatelessWidget {
   }
 }
 
-class _ContinueLearningCard extends StatelessWidget {
-  const _ContinueLearningCard();
-
-  @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    return Container(
-      padding: EdgeInsets.all(14.w),
-      decoration: BoxDecoration(
-        color: isDark ? AppTheme.darkSurface : Colors.white,
-        borderRadius: BorderRadius.circular(14.r),
-        border: Border.all(
-          color: isDark
-              ? Colors.white.withValues(alpha: 0.05)
-              : const Color(0xFFE5E7EB),
-          width: 0.8,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 10,
-            offset: Offset(0, 3.h),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Image.asset(
-            'assets/images/open_book.webp',
-            height: 40.w,
-            fit: BoxFit.contain,
-            errorBuilder: (context, error, stackTrace) => PhosphorIcon(
-              PhosphorIcons.bookOpen,
-              color: AppTheme.primary,
-              size: 28.sp,
-            ),
-          ),
-          SizedBox(width: 12.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Physics Electrostatics Notes',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 11.sp,
-                    color: isDark ? Colors.white : const Color(0xFF111827),
-                  ),
-                ),
-                SizedBox(height: 6.h),
-                Row(
-                  children: [
-                    Expanded(
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.all(Radius.circular(10.r)),
-                        child: LinearProgressIndicator(
-                          value: 0.45,
-                          backgroundColor: const Color(0xFFF1F5F9),
-                          valueColor: const AlwaysStoppedAnimation<Color>(
-                            AppTheme.primary,
-                          ),
-                          minHeight: 4.h,
-                        ),
-                      ),
-                    ),
-                    SizedBox(width: 8.w),
-                    Text(
-                      '45%',
-                      style: TextStyle(
-                        fontSize: 8.sp,
-                        fontWeight: FontWeight.bold,
-                        color: AppTheme.primary,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          SizedBox(width: 10.w),
-          OutlinedButton(
-            onPressed: () {
-              context
-                  .findAncestorStateOfType<MainLayoutScreenState>()
-                  ?.setSelectedIndex(2);
-            },
-            style: OutlinedButton.styleFrom(
-              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10.r),
-              ),
-              side: BorderSide(
-                color: isDark ? Colors.white10 : const Color(0xFFE5E7EB),
-              ),
-            ),
-            child: Text(
-              'Resume',
-              style: TextStyle(
-                fontSize: 9.sp,
-                fontWeight: FontWeight.bold,
-                color: AppTheme.primary,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _DashboardSkeleton extends StatelessWidget {
   const _DashboardSkeleton();
 
@@ -2462,12 +2350,12 @@ class _AvailableCoursesList extends StatelessWidget {
                 const Color(0xFFD97706),
               ];
 
-              final hexColorStr = course.color?.replaceAll('#', '');
               final courseColor = AppTheme.readableAccent(
                 context,
-                hexColorStr != null && hexColorStr.length == 6
-                    ? Color(int.parse('FF$hexColorStr', radix: 16))
-                    : palette[index % palette.length],
+                AppTheme.courseColor(
+                  course.color,
+                  fallback: palette[index % palette.length],
+                ),
               );
 
               // The whole card opens the course, not just the Enroll button.

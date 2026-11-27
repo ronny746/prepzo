@@ -417,12 +417,9 @@ class _CourseCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    final hexColorStr = course.color?.replaceAll('#', '');
     final courseColor = AppTheme.readableAccent(
       context,
-      hexColorStr != null && hexColorStr.length == 6
-          ? Color(int.parse('FF$hexColorStr', radix: 16))
-          : AppTheme.primary,
+      AppTheme.courseColor(course.color),
     );
 
     int? discountPercent;
