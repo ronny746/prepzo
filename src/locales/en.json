@@ -39,6 +39,20 @@
         "error": "Could not download the receipt. Please try again.",
         "fileName": "Prepzo-Receipt-{ref}.pdf"
       }
+    },
+    "help": {
+      "title": "Help & Support",
+      "intro": "Questions about a course, payment, test or login? Reach our support team.",
+      "call": "Call Helpline",
+      "whatsapp": "WhatsApp Support",
+      "whatsappGreeting": "Hello Prepzo Team",
+      "email": "Email Helpdesk",
+      "emailSubject": "Prepzo Support Request",
+      "website": "Official Website",
+      "loading": "Loading support contacts",
+      "unavailable": "Support contact details are not available yet.",
+      "paymentTitle": "Payment done but course not unlocked?",
+      "paymentBody": "Contact us with your transaction ID (shown under Transactions & Fees). We will sort it out quickly."
     }
   }
 }
