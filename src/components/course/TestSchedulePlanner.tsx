@@ -157,7 +157,7 @@ export function TestSchedulePlanner({ schedule }: { schedule?: PlannerSchedule |
             return (
               <div key={group.id}>
                 <GroupHeading title={t('course.testSchedule.sprintTitle')} range={range} note={t('course.testSchedule.sprintNote', { n: group.rows.length })} done={groupDone} current={containsNext} />
-                <ol className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
+                <ol className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
                   {group.rows.map((r) => {
                     const isNext = r.index === nextIndex;
                     return (
@@ -201,7 +201,7 @@ export function TestSchedulePlanner({ schedule }: { schedule?: PlannerSchedule |
                         {merged ? (
                           <p className={`mt-2 text-sm ${major ? 'font-bold text-[#025036]' : 'text-slate-700'}`}>{cells[0]}</p>
                         ) : (
-                          <dl className="mt-2.5 grid gap-x-5 gap-y-2 sm:grid-cols-2">
+                          <dl className="mt-2.5 grid gap-x-5 gap-y-2 sm:grid-cols-2 xl:grid-cols-4">
                             {subjects.map((s, j) => (
                               <div key={s} className="flex items-start gap-2">
                                 <span aria-hidden className={`mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full ${SUBJECT_DOT[j % SUBJECT_DOT.length]}`} />
