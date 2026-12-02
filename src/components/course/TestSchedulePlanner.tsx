@@ -82,10 +82,11 @@ export function TestSchedulePlanner({ schedule }: { schedule?: PlannerSchedule |
           ))}
         </div>
 
-        {/* Desktop / tablet: printed-schedule style table */}
-        <div className="hidden md:block overflow-hidden rounded-2xl border border-[#025036]/15 bg-white">
+        {/* Wide screens: printed-schedule style table. The course page gives the
+            planner a 2/3 column, so the table only fits from xl upwards. */}
+        <div className="hidden xl:block overflow-hidden rounded-2xl border border-[#025036]/15 bg-white">
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[820px] text-left text-xs">
+            <table className="w-full min-w-[720px] text-left text-xs">
               {/* globals.css gives every th a light background, so the colour sits on the cells. */}
               <thead className="text-[11px] uppercase tracking-wider">
                 <tr>
@@ -121,8 +122,8 @@ export function TestSchedulePlanner({ schedule }: { schedule?: PlannerSchedule |
           </div>
         </div>
 
-        {/* Phones: one card per test */}
-        <ol className="md:hidden space-y-3">
+        {/* Phones, tablets and laptops: one card per test */}
+        <ol className="xl:hidden grid gap-3 sm:grid-cols-2">
           {rows.map((row, i) => {
             const kind = KIND_STYLE[row.kind || 'MINOR'] || KIND_STYLE.MINOR;
             const past = nextIndex === -1 || i < nextIndex;
