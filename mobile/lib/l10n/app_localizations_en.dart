@@ -39,30 +39,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not load this document. Check your connection and try again.';
 
   @override
-  String get plannerEyebrow => 'Test series planner';
-
-  @override
   String get plannerDefaultTitle => 'Test Series Schedule';
 
   @override
-  String plannerNextTest(String test, String date) {
-    return 'Next test: $test · $date';
-  }
-
-  @override
   String get plannerAllDone => 'All tests in this series are done.';
-
-  @override
-  String get plannerStatTotal => 'Total tests';
-
-  @override
-  String get plannerStatMinor => 'Minor tests';
-
-  @override
-  String get plannerStatMajor => 'Major tests';
-
-  @override
-  String get plannerStatFull => 'Full & subject';
 
   @override
   String plannerShowAll(int count) {
@@ -74,4 +54,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get plannerCompleted => 'Completed';
+
+  @override
+  String get plannerNextLabel => 'Next test';
+
+  @override
+  String get plannerNextBadge => 'Next';
+
+  @override
+  String get plannerToday => 'today';
+
+  @override
+  String get plannerTomorrow => 'tomorrow';
+
+  @override
+  String plannerInDays(int n) {
+    return 'in $n days';
+  }
+
+  @override
+  String plannerProgress(int done, int total) {
+    return '$done of $total tests done';
+  }
+
+  @override
+  String get plannerKindMinor => 'Minor test';
+
+  @override
+  String get plannerKindMinorWhat => 'a few chapters of each subject';
+
+  @override
+  String get plannerKindMajor => 'Major test';
+
+  @override
+  String get plannerKindMajorWhat =>
+      'everything from the minor tests before it';
+
+  @override
+  String get plannerKindFull => 'FST';
+
+  @override
+  String get plannerKindFullWhat => 'full-syllabus NEET mock test';
+
+  @override
+  String get plannerKindSubject => 'Full subject test';
+
+  @override
+  String get plannerKindSubjectWhat => 'one complete subject';
+
+  @override
+  String plannerBlockTitle(int n) {
+    return 'Block $n';
+  }
+
+  @override
+  String plannerBlockNote(int n, String major) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n chapter tests',
+      one: '1 chapter test',
+    );
+    return '$_temp0, then $major';
+  }
+
+  @override
+  String get plannerRestTitle => 'Tests';
+
+  @override
+  String get plannerSprintTitle => 'Final sprint';
+
+  @override
+  String plannerSprintNote(int n) {
+    return '$n full-syllabus and full-subject tests';
+  }
+
+  @override
+  String get plannerBlockNow => 'Now';
 }

@@ -148,53 +148,17 @@ abstract class AppLocalizations {
   /// **'Could not load this document. Check your connection and try again.'**
   String get studyPdfLoadFailed;
 
-  /// No description provided for @plannerEyebrow.
-  ///
-  /// In en, this message translates to:
-  /// **'Test series planner'**
-  String get plannerEyebrow;
-
   /// No description provided for @plannerDefaultTitle.
   ///
   /// In en, this message translates to:
   /// **'Test Series Schedule'**
   String get plannerDefaultTitle;
 
-  /// No description provided for @plannerNextTest.
-  ///
-  /// In en, this message translates to:
-  /// **'Next test: {test} · {date}'**
-  String plannerNextTest(String test, String date);
-
   /// No description provided for @plannerAllDone.
   ///
   /// In en, this message translates to:
   /// **'All tests in this series are done.'**
   String get plannerAllDone;
-
-  /// No description provided for @plannerStatTotal.
-  ///
-  /// In en, this message translates to:
-  /// **'Total tests'**
-  String get plannerStatTotal;
-
-  /// No description provided for @plannerStatMinor.
-  ///
-  /// In en, this message translates to:
-  /// **'Minor tests'**
-  String get plannerStatMinor;
-
-  /// No description provided for @plannerStatMajor.
-  ///
-  /// In en, this message translates to:
-  /// **'Major tests'**
-  String get plannerStatMajor;
-
-  /// No description provided for @plannerStatFull.
-  ///
-  /// In en, this message translates to:
-  /// **'Full & subject'**
-  String get plannerStatFull;
 
   /// No description provided for @plannerShowAll.
   ///
@@ -213,6 +177,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Completed'**
   String get plannerCompleted;
+
+  /// No description provided for @plannerNextLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Next test'**
+  String get plannerNextLabel;
+
+  /// No description provided for @plannerNextBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get plannerNextBadge;
+
+  /// No description provided for @plannerToday.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get plannerToday;
+
+  /// No description provided for @plannerTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'tomorrow'**
+  String get plannerTomorrow;
+
+  /// No description provided for @plannerInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'in {n} days'**
+  String plannerInDays(int n);
+
+  /// No description provided for @plannerProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} tests done'**
+  String plannerProgress(int done, int total);
+
+  /// No description provided for @plannerKindMinor.
+  ///
+  /// In en, this message translates to:
+  /// **'Minor test'**
+  String get plannerKindMinor;
+
+  /// No description provided for @plannerKindMinorWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'a few chapters of each subject'**
+  String get plannerKindMinorWhat;
+
+  /// No description provided for @plannerKindMajor.
+  ///
+  /// In en, this message translates to:
+  /// **'Major test'**
+  String get plannerKindMajor;
+
+  /// No description provided for @plannerKindMajorWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'everything from the minor tests before it'**
+  String get plannerKindMajorWhat;
+
+  /// No description provided for @plannerKindFull.
+  ///
+  /// In en, this message translates to:
+  /// **'FST'**
+  String get plannerKindFull;
+
+  /// No description provided for @plannerKindFullWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'full-syllabus NEET mock test'**
+  String get plannerKindFullWhat;
+
+  /// No description provided for @plannerKindSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Full subject test'**
+  String get plannerKindSubject;
+
+  /// No description provided for @plannerKindSubjectWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'one complete subject'**
+  String get plannerKindSubjectWhat;
+
+  /// No description provided for @plannerBlockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Block {n}'**
+  String plannerBlockTitle(int n);
+
+  /// No description provided for @plannerBlockNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 chapter test} other{{n} chapter tests}}, then {major}'**
+  String plannerBlockNote(int n, String major);
+
+  /// No description provided for @plannerRestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tests'**
+  String get plannerRestTitle;
+
+  /// No description provided for @plannerSprintTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Final sprint'**
+  String get plannerSprintTitle;
+
+  /// No description provided for @plannerSprintNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} full-syllabus and full-subject tests'**
+  String plannerSprintNote(int n);
+
+  /// No description provided for @plannerBlockNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get plannerBlockNow;
 }
 
 class _AppLocalizationsDelegate

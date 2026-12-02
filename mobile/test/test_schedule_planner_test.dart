@@ -96,35 +96,72 @@ void main() {
     expect(c.testSchedule!.rows.length, 5);
   });
 
-  testWidgets('planner shows the next tests and expands to the full schedule', (
-    tester,
-  ) async {
-    final s = TestScheduleModel.fromJson(scheduleJson())!;
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(
-          body: SingleChildScrollView(
-            child: TestSchedulePlanner(
-              schedule: s,
-              now: DateTime(2026, 12, 12),
+  test(
+    'tests are grouped into blocks closed by a major, then a final sprint',
+    () {
+      final s = TestScheduleModel.fromJson(scheduleJson())!;
+      final groups = s.groups();
+      expect(groups.map((g) => g.kind).toList(), [
+        TestScheduleGroupKind.block,
+        TestScheduleGroupKind.sprint,
+      ]);
+      expect(groups[0].indexes, [0, 1, 2]);
+      expect(groups[1].indexes, [3, 4]);
+      // Without any major the whole schedule is one plain group.
+      final plain = TestScheduleModel.fromJson({
+        'subjects': ['Physics'],
+        'rows': [
+          {
+            'date': '2026-12-10',
+            'testType': 'Minor-1',
+            'syllabus': ['a'],
+          },
+          {
+            'date': '2026-12-11',
+            'testType': 'FST-1',
+            'kind': 'FULL',
+            'syllabus': ['b'],
+          },
+        ],
+      })!;
+      expect(plain.groups().single.kind, TestScheduleGroupKind.rest);
+    },
+  );
+
+  testWidgets(
+    'planner shows the current block and expands to the full schedule',
+    (tester) async {
+      final s = TestScheduleModel.fromJson(scheduleJson())!;
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: TestSchedulePlanner(
+                schedule: s,
+                now: DateTime(2026, 12, 12),
+              ),
             ),
           ),
         ),
-      ),
-    );
-    expect(find.text('Prepzo NEET Test Series 2027'), findsOneWidget);
-    expect(find.textContaining('Next test: Minor-2'), findsOneWidget);
-    // Collapsed: starts at the next test, so Minor-1 (done) is hidden.
-    expect(find.text('Minor-1'), findsNothing);
-    expect(find.text('Full Physics Test'), findsOneWidget);
-    final showAll = find.text('Show full schedule (5 tests)');
-    await tester.ensureVisible(showAll);
-    await tester.pumpAndSettle();
-    await tester.tap(showAll);
-    await tester.pump();
-    expect(find.text('Minor-1'), findsOneWidget);
-    expect(find.text('Show less'), findsOneWidget);
-  });
+      );
+      expect(find.text('Prepzo NEET Test Series 2027'), findsOneWidget);
+      expect(find.textContaining('Next test · tomorrow'), findsOneWidget);
+      expect(find.text('Block 1'), findsOneWidget);
+      expect(find.text('Now'), findsOneWidget);
+      expect(find.text('1 of 5 tests done'), findsOneWidget);
+      // Collapsed: only the block with the next test; the sprint is hidden.
+      expect(find.text('Final sprint'), findsNothing);
+      expect(find.text('FST-1'), findsNothing);
+      final showAll = find.text('Show full schedule (5 tests)');
+      await tester.ensureVisible(showAll);
+      await tester.pumpAndSettle();
+      await tester.tap(showAll);
+      await tester.pump();
+      expect(find.text('Final sprint'), findsOneWidget);
+      expect(find.text('FST-1'), findsOneWidget);
+      expect(find.text('Show less'), findsOneWidget);
+    },
+  );
 }

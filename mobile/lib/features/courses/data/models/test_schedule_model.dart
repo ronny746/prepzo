@@ -97,10 +97,49 @@ class TestScheduleModel {
 
   int countOf(String kind) => rows.where((r) => r.kind == kind).length;
 
+  /// The series as students experience it: blocks of chapter-wise minors
+  /// closed by a cumulative major, then a final sprint of full-syllabus and
+  /// full-subject tests. A schedule without majors is one plain group.
+  List<TestScheduleGroup> groups() {
+    final out = <TestScheduleGroup>[];
+    var current = <int>[];
+    for (var i = 0; i < rows.length; i++) {
+      current.add(i);
+      if (rows[i].kind == 'MAJOR') {
+        out.add(TestScheduleGroup(TestScheduleGroupKind.block, current));
+        current = <int>[];
+      }
+    }
+    if (current.isNotEmpty) {
+      final sprint = current.every(
+        (i) => rows[i].kind == 'FULL' || rows[i].kind == 'SUBJECT',
+      );
+      out.add(
+        TestScheduleGroup(
+          sprint && out.isNotEmpty
+              ? TestScheduleGroupKind.sprint
+              : TestScheduleGroupKind.rest,
+          current,
+        ),
+      );
+    }
+    return out;
+  }
+
   Map<String, dynamic> toJson() => {
     'title': title,
     'subtitle': subtitle,
     'subjects': subjects,
     'rows': rows.map((r) => r.toJson()).toList(),
   };
+}
+
+enum TestScheduleGroupKind { block, sprint, rest }
+
+/// A run of consecutive tests (indexes into [TestScheduleModel.rows]).
+class TestScheduleGroup {
+  const TestScheduleGroup(this.kind, this.indexes);
+
+  final TestScheduleGroupKind kind;
+  final List<int> indexes;
 }

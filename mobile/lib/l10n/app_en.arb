@@ -9,24 +9,8 @@
   "profileUpdateFailed": "Failed to update profile.",
   "profileAvatarUploadFailed": "Your profile was saved, but the photo could not be uploaded.",
   "studyPdfLoadFailed": "Could not load this document. Check your connection and try again.",
-  "plannerEyebrow": "Test series planner",
   "plannerDefaultTitle": "Test Series Schedule",
-  "plannerNextTest": "Next test: {test} · {date}",
-  "@plannerNextTest": {
-    "placeholders": {
-      "test": {
-        "type": "String"
-      },
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "plannerAllDone": "All tests in this series are done.",
-  "plannerStatTotal": "Total tests",
-  "plannerStatMinor": "Minor tests",
-  "plannerStatMajor": "Major tests",
-  "plannerStatFull": "Full & subject",
   "plannerShowAll": "Show full schedule ({count} tests)",
   "@plannerShowAll": {
     "placeholders": {
@@ -36,5 +20,66 @@
     }
   },
   "plannerShowLess": "Show less",
-  "plannerCompleted": "Completed"
+  "plannerCompleted": "Completed",
+  "plannerNextLabel": "Next test",
+  "plannerNextBadge": "Next",
+  "plannerToday": "today",
+  "plannerTomorrow": "tomorrow",
+  "plannerInDays": "in {n} days",
+  "@plannerInDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerProgress": "{done} of {total} tests done",
+  "@plannerProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerKindMinor": "Minor test",
+  "plannerKindMinorWhat": "a few chapters of each subject",
+  "plannerKindMajor": "Major test",
+  "plannerKindMajorWhat": "everything from the minor tests before it",
+  "plannerKindFull": "FST",
+  "plannerKindFullWhat": "full-syllabus NEET mock test",
+  "plannerKindSubject": "Full subject test",
+  "plannerKindSubjectWhat": "one complete subject",
+  "plannerBlockTitle": "Block {n}",
+  "@plannerBlockTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerBlockNote": "{n, plural, =1{1 chapter test} other{{n} chapter tests}}, then {major}",
+  "@plannerBlockNote": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "major": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerRestTitle": "Tests",
+  "plannerSprintTitle": "Final sprint",
+  "plannerSprintNote": "{n} full-syllabus and full-subject tests",
+  "@plannerSprintNote": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerBlockNow": "Now"
 }
