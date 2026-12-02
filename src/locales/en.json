@@ -104,19 +104,43 @@
       "emptyBody": "Faculty details for this course will be shared soon."
     },
     "testSchedule": {
-      "eyebrow": "Test series planner",
       "defaultTitle": "Test Series Schedule",
-      "nextTest": "Next test: {test} · {date}",
-      "done": "Completed",
-      "stats": {
-        "total": "Total tests",
-        "minor": "Minor tests",
-        "major": "Major tests",
-        "full": "Full & subject tests"
+      "nextLabel": "Next test",
+      "nextBadge": "Next",
+      "today": "today",
+      "tomorrow": "tomorrow",
+      "inDays": "in {n} days",
+      "allDone": "All tests in this series are done.",
+      "progress": "{done} of {total} tests done",
+      "mapLabel": "Series map: {done} of {total} tests done",
+      "done": "Done",
+      "kinds": {
+        "MINOR": {
+          "name": "Minor test",
+          "what": "— a few chapters of each subject."
+        },
+        "MAJOR": {
+          "name": "Major test",
+          "what": "— everything from the minor tests before it."
+        },
+        "FULL": {
+          "name": "FST",
+          "what": "— full-syllabus NEET mock test."
+        },
+        "SUBJECT": {
+          "name": "Full subject test",
+          "what": "— one complete subject."
+        }
       },
+      "blockTitle": "Block {n}",
+      "blockNote": "{n} chapter tests, then {major}",
+      "restTitle": "Tests",
+      "sprintTitle": "Final sprint",
+      "sprintNote": "{n} full-syllabus and full-subject tests",
+      "blockDone": "Completed",
+      "blockCurrent": "Now",
       "columns": {
         "date": "Date",
-        "day": "Day",
         "test": "Test"
       }
     }
