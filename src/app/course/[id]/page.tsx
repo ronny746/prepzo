@@ -863,7 +863,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
         <div className="flex flex-col lg:flex-row gap-8 items-start">
           
           {/* Left / Center Tab Content */}
-          <div className="lg:w-2/3 w-full space-y-8">
+          <div className="w-full space-y-8">
             
             {/* TAB 1: DESCRIPTION / OVERVIEW */}
             {activeTab === 'description' && (
@@ -1302,10 +1302,10 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
 
           </div>
 
-          {/* Phone/tablet: the purchase card sits at the very end of a long page,
-              so keep price + the same action pinned to the bottom of the screen. */}
-          <div className="lg:hidden fixed inset-x-0 bottom-0 z-50 border-t border-gray-200 bg-white/95 backdrop-blur px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] shadow-[0_-6px_20px_rgba(11,19,43,0.08)]">
-            <div className="mx-auto flex max-w-3xl items-center gap-3">
+          {/* Price + enrol action pinned to the bottom of the screen on every size.
+              (A sticky side card squeezed the course content into 2/3 width.) */}
+          <div className="fixed inset-x-0 bottom-0 z-50 border-t border-gray-200 bg-white/95 backdrop-blur px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] shadow-[0_-6px_20px_rgba(11,19,43,0.08)]">
+            <div className="mx-auto flex max-w-7xl items-center gap-3 sm:px-2">
               <div className="min-w-0 shrink-0">
                 <div className="flex items-baseline gap-1.5">
                   {course.actualFee && course.actualFee > course.fee && (
@@ -1317,10 +1317,15 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                   <span className="text-[11px] font-bold text-emerald-700">{discountPercent}% OFF</span>
                 )}
               </div>
+              <dl className="hidden lg:flex flex-1 items-center justify-center gap-6 text-xs text-gray-500">
+                <div className="flex items-center gap-1.5"><Clock size={14} className="text-[#E5A00D]" aria-hidden /><dt>{t('course.enrollBar.validity')}</dt><dd className="font-bold text-gray-900">{durationStr}</dd></div>
+                <div className="flex items-center gap-1.5"><GraduationCap size={14} className="text-[#E5A00D]" aria-hidden /><dt>{t('course.enrollBar.targetExam')}</dt><dd className="font-bold text-gray-900">{course.targetExam || t('course.enrollBar.general')}</dd></div>
+                <div className="flex items-center gap-1.5"><Shield size={14} className="text-[#E5A00D]" aria-hidden /><dd>{t('course.enrollBar.secure')}</dd></div>
+              </dl>
               {isEnrolled ? (
                 <button
                   onClick={() => router.push(`/student/batches`)}
-                  className="flex-1 rounded-xl py-3 text-sm font-bold text-white flex items-center justify-center gap-2"
+                  className="flex-1 lg:flex-none lg:min-w-[240px] lg:px-8 rounded-xl py-3 text-sm font-bold text-white flex items-center justify-center gap-2"
                   style={{ background: 'linear-gradient(135deg, #10B981, #059669)' }}
                 >
                   <Play size={16} fill="currentColor" /> Go to My Classroom
@@ -1328,7 +1333,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
               ) : profileIncomplete ? (
                 <button
                   onClick={() => router.push(`/${user?.role || 'student'}/profile`)}
-                  className="flex-1 rounded-xl py-3 text-sm font-bold text-white flex items-center justify-center gap-2"
+                  className="flex-1 lg:flex-none lg:min-w-[240px] lg:px-8 rounded-xl py-3 text-sm font-bold text-white flex items-center justify-center gap-2"
                   style={{ background: 'linear-gradient(135deg, #EF4444, #B91C1C)' }}
                 >
                   Complete Profile to Enroll <ArrowRight size={16} />
@@ -1336,121 +1341,13 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
               ) : (
                 <button
                   onClick={() => handleBuyClick()}
-                  className="flex-1 rounded-xl py-3 text-sm font-bold flex items-center justify-center gap-2"
+                  className="flex-1 lg:flex-none lg:min-w-[240px] lg:px-8 rounded-xl py-3 text-sm font-bold flex items-center justify-center gap-2"
                   style={{ background: 'linear-gradient(135deg, #025036, #014430)' }}
                 >
                   <span className="text-[#E5A00D]">{user ? 'Enroll Now' : 'Login to Enroll'}</span>
                   <ArrowRight size={16} className="text-[#E5A00D]" />
                 </button>
               )}
-            </div>
-          </div>
-
-          {/* Right Column: Sticky Purchase & Batch Status Card */}
-          <div className="lg:w-1/3 w-full">
-            <div className="sticky top-32 bg-white rounded-3xl border border-gray-200/80 shadow-xl overflow-hidden">
-              
-              {/* Header Gradient Top Bar */}
-              <div className="h-2.5 bg-gradient-to-r from-[#025036] via-[#E5A00D] to-[#025036]" />
-
-              <div className="p-6 sm:p-7">
-                {/* Pricing Display */}
-                <div className="mb-6">
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-xs font-black uppercase tracking-wider text-gray-400">Total Course Fee</span>
-                    {discountPercent > 0 && (
-                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-emerald-100 text-emerald-800">
-                        {discountPercent}% OFF
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="flex items-baseline gap-2.5">
-                    {course.actualFee && course.actualFee > course.fee && (
-                      <span className="text-xl sm:text-2xl font-bold text-gray-400 line-through">
-                        ₹{course.actualFee.toLocaleString()}
-                      </span>
-                    )}
-                    <span className="text-4xl sm:text-5xl font-black text-[#025036] tracking-tight">
-                      ₹{course.fee?.toLocaleString() || 0}
-                    </span>
-                    <span className="text-xs font-bold text-gray-500">/ Full Session</span>
-                  </div>
-                  <p className="text-[11px] text-gray-500 mt-1 font-medium">Inclusive of all taxes & test series access</p>
-                </div>
-
-                {/* Batch Checklist */}
-                <div className="space-y-3 py-4 border-y border-gray-100 mb-6">
-                  <div className="flex items-center justify-between text-xs font-medium text-gray-600">
-                    <span className="flex items-center gap-2">
-                      <Clock size={15} className="text-[#E5A00D]" /> Validity
-                    </span>
-                    <span className="font-bold text-gray-900">{durationStr}</span>
-                  </div>
-
-                  <div className="flex items-center justify-between text-xs font-medium text-gray-600">
-                    <span className="flex items-center gap-2">
-                      <GraduationCap size={15} className="text-[#E5A00D]" /> Target Exam
-                    </span>
-                    <span className="font-bold text-gray-900">{course.targetExam || 'General'}</span>
-                  </div>
-
-                  <div className="flex items-center justify-between text-xs font-medium text-gray-600">
-                    <span className="flex items-center gap-2">
-                      <FileCheck size={15} className="text-[#E5A00D]" /> AITS Mock Tests
-                    </span>
-                    <span className="font-bold text-emerald-700">Included (Free)</span>
-                  </div>
-
-                  <div className="flex items-center justify-between text-xs font-medium text-gray-600">
-                    <span className="flex items-center gap-2">
-                      <MessageSquare size={15} className="text-[#E5A00D]" /> Doubt Support
-                    </span>
-                    <span className="font-bold text-gray-900">24/7 Portal</span>
-                  </div>
-                </div>
-
-                {/* Primary Action Button */}
-                {isEnrolled ? (
-                  <button 
-                    onClick={() => router.push(`/student/batches`)}
-                    className="w-full py-4 rounded-2xl text-white font-black text-base shadow-xl flex items-center justify-center gap-2 transition-transform hover:scale-[1.01] active:scale-[0.99]"
-                    style={{ background: 'linear-gradient(135deg, #10B981, #059669)' }}
-                  >
-                    <Play size={18} fill="currentColor" />
-                    <span>Go to My Classroom</span>
-                  </button>
-                ) : profileIncomplete ? (
-                  <button 
-                    onClick={() => router.push(`/${user.role || 'student'}/profile`)}
-                    className="w-full py-4 rounded-2xl text-white font-black text-base transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] shadow-xl flex items-center justify-center gap-2 group"
-                    style={{ background: 'linear-gradient(135deg, #EF4444, #B91C1C)' }}
-                  >
-                    <span>Complete Profile to Enroll</span>
-                    <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-                  </button>
-                ) : (
-                  <button 
-                    onClick={() => handleBuyClick()}
-                    className="w-full py-4 rounded-2xl text-white font-black text-base transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] shadow-xl shadow-amber-500/20 flex items-center justify-center gap-2 group"
-                    style={{ background: 'linear-gradient(135deg, #025036, #014430)' }}
-                  >
-                    <span className="text-[#E5A00D]">{user ? 'Enroll in Batch Now' : 'Login / Register to Enroll'}</span>
-                    <ArrowRight size={18} className="text-[#E5A00D] group-hover:translate-x-1 transition-transform" />
-                  </button>
-                )}
-
-                {/* Security Guarantee */}
-                <div className="mt-5 space-y-2">
-                  <p className="text-[11px] text-center text-gray-400 font-medium flex items-center justify-center gap-1.5">
-                    <Shield size={13} /> 100% Secure Checkout via Razorpay Gateway
-                  </p>
-                  <p className="text-[10px] text-center text-gray-400">
-                    Instant access to live classes, recorded vault & DPPs upon enrollment.
-                  </p>
-                </div>
-
-              </div>
             </div>
           </div>
 

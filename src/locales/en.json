@@ -143,6 +143,12 @@
         "date": "Date",
         "test": "Test"
       }
+    },
+    "enrollBar": {
+      "validity": "Validity",
+      "targetExam": "Target exam",
+      "general": "General",
+      "secure": "Secure checkout via Razorpay"
     }
   }
 }

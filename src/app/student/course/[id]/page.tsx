@@ -29,6 +29,7 @@ import {
   PhoneCall
 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
+import { t } from '@/lib/i18n';
 import { TestSchedulePlanner } from '@/components/course/TestSchedulePlanner';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -744,7 +745,7 @@ export default function StudentCourseDetailPage() {
         <div className="flex flex-col lg:flex-row gap-8 items-start">
           
           {/* Left Column: Tab Views */}
-          <div className={`w-full ${/shakti/i.test(course?.name || "") ? "lg:w-full" : "lg:w-2/3"} space-y-8`}>
+          <div className="w-full space-y-8">
             
             {/* TAB 1: DESCRIPTION */}
             {activeTab === 'description' && (
@@ -1222,39 +1223,24 @@ export default function StudentCourseDetailPage() {
 
           </div>
 
-          {/* A purchased course must not continue to advertise purchase. Classroom access
-              remains in the main course tabs, so the entire commercial card disappears. */}
-          {!isEnrolled && !/shakti/i.test(course?.name || "") && <div className="lg:w-1/3 w-full">
-            <div className="sticky top-20 bg-white rounded-3xl border border-gray-200/80 shadow-xl overflow-hidden">
-              <div className="h-2.5 bg-gradient-to-r from-[#025036] via-[#E5A00D] to-[#025036]" />
-              
-              <div className="p-6 sm:p-7 space-y-6">
-                
-                {/* Pricing Block */}
-                <div>
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">Tuition Fee</span>
-                    {discountPercent && (
-                      <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        {discountPercent}% OFF
-                      </span>
+          {/* A purchased course must not advertise purchase, so the bar shows only
+              before enrolment. Price + action are pinned to the bottom of the screen
+              on every size instead of a side card that squeezed the course content. */}
+          {!isEnrolled && (
+            <div className="fixed inset-x-0 bottom-0 z-50 border-t border-gray-200 bg-white/95 backdrop-blur px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] shadow-[0_-6px_20px_rgba(11,19,43,0.08)]">
+              <div className="mx-auto flex max-w-7xl items-center gap-3 sm:px-2">
+                <div className="min-w-0 shrink-0">
+                  <div className="flex items-baseline gap-1.5">
+                    {course.actualFee && course.actualFee > course.fee && (
+                      <span className="text-xs font-semibold text-gray-400 line-through">₹{course.actualFee.toLocaleString()}</span>
                     )}
+                    <span className="text-xl font-extrabold text-[#025036]">₹{course.fee?.toLocaleString() || 0}</span>
                   </div>
-
-                  <div className="flex items-baseline gap-2.5 mt-1">
-                    {course.actualFee && (
-                      <span className="text-xl sm:text-2xl font-bold text-gray-400 line-through">
-                        ₹{course.actualFee.toLocaleString()}
-                      </span>
-                    )}
-                    <span className="text-3xl sm:text-4xl font-black text-gray-900">
-                      ₹{course.fee?.toLocaleString() || 0}
-                    </span>
-                    <span className="text-xs font-semibold text-gray-500">/ full course</span>
-                  </div>
+                  {discountPercent ? <span className="text-[11px] font-bold text-emerald-700">{discountPercent}% OFF</span> : null}
                 </div>
-
-                {/* Primary CTA */}
+                <p className="hidden lg:flex flex-1 items-center justify-center gap-1.5 text-xs text-gray-500">
+                  <Shield size={14} className="text-[#E5A00D]" aria-hidden /> {t('course.enrollBar.secure')}
+                </p>
                 {user && (
                   !user.firstName || 
                   !user.lastName || 
@@ -1265,70 +1251,25 @@ export default function StudentCourseDetailPage() {
                   (user.email && user.email.startsWith('student_') && user.email.endsWith('@prepzo.com')) ||
                   (user.email && user.email.startsWith('parent_') && user.email.endsWith('@prepzo.com'))
                 ) ? (
-                  <button 
-                    onClick={() => router.push(`/${user.role || 'student'}/profile`)}
-                    className="w-full py-4 rounded-2xl text-white font-black text-base shadow-xl flex items-center justify-center gap-2 transition-all hover:opacity-95 bg-red-600"
+                  <button
+                    onClick={() => router.push(`/${user?.role || 'student'}/profile`)}
+                    className="flex-1 lg:flex-none lg:min-w-[240px] lg:px-8 rounded-xl py-3 text-sm font-bold text-white flex items-center justify-center gap-2 bg-red-600 hover:opacity-95"
                   >
-                    <span>Complete Profile to Enroll</span>
-                    <ArrowRight size={18} />
+                    Complete Profile to Enroll <ArrowRight size={16} />
                   </button>
                 ) : (
                   <button
                     onClick={handleBuyClick}
-                    className="w-full py-4 rounded-2xl text-white font-black text-base shadow-xl flex items-center justify-center gap-2 transition-all hover:scale-[1.01] active:scale-[0.99] group shadow-blue-900/20"
-                    style={{ background: 'linear-gradient(135deg, #025036, #1E293B)' }}
+                    className="flex-1 lg:flex-none lg:min-w-[240px] lg:px-8 rounded-xl py-3 text-sm font-bold flex items-center justify-center gap-2"
+                    style={{ background: 'linear-gradient(135deg, #025036, #014430)' }}
                   >
-                    <span className="text-[#E5A00D]">{user ? 'ENROLL IN BATCH NOW' : 'LOGIN TO ENROLL'}</span>
-                    <ArrowRight size={18} className="text-[#E5A00D] group-hover:translate-x-1 transition-transform" />
+                    <span className="text-[#E5A00D]">{user ? 'Enroll Now' : 'Login to Enroll'}</span>
+                    <ArrowRight size={16} className="text-[#E5A00D]" />
                   </button>
                 )}
-
-                {/* Access Inclusions List */}
-                <div className="space-y-3 pt-2 border-t border-gray-100">
-                  <p className="text-xs font-black uppercase tracking-wider text-gray-500">This Batch Includes</p>
-                  
-                  <div className="space-y-2.5 text-xs font-semibold text-gray-700">
-                    {access.liveClasses !== false && (
-                      <div className="flex items-center gap-2.5">
-                        <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
-                        <span>Interactive Live & Recorded Lectures</span>
-                      </div>
-                    )}
-                    {access.dpps !== false && (
-                      <div className="flex items-center gap-2.5">
-                        <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
-                        <span>Daily Practice Problems (DPPs)</span>
-                      </div>
-                    )}
-                    {access.testSeries !== false && (
-                      <div className="flex items-center gap-2.5">
-                        <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
-                        <span>Real Online Exam Mock Series</span>
-                      </div>
-                    )}
-                    <div className="flex items-center gap-2.5">
-                      <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
-                      <span>24x7 Verified Doubt Assistance</span>
-                    </div>
-                    {access.studyMaterials !== false && (
-                      <div className="flex items-center gap-2.5">
-                        <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
-                        <span>Comprehensive Class Notes & PDFs</span>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                {/* Batch Guarantee Footer */}
-                <div className="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/60 text-center">
-                  <p className="text-[11px] font-bold text-amber-900">
-                    🏆 100% Comprehensive Syllabus Coverage by Top Faculty
-                  </p>
-                </div>
-
               </div>
             </div>
-          </div>}
+          )}
 
         </div>
 
