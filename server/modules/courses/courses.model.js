@@ -76,6 +76,22 @@ const courseSchema = new mongoose.Schema({
     question: { type: String, required: true },
     answer: { type: String, required: true }
   }],
+  // Test-series planner shown on the course page (web + app). Cleaned by
+  // normalizeTestSchedule() before it is saved; null means no planner.
+  testSchedule: {
+    type: new mongoose.Schema({
+      title: { type: String, default: '' },
+      subtitle: { type: String, default: '' },
+      subjects: [{ type: String }],
+      rows: [{
+        date: { type: Date, required: true },
+        testType: { type: String, required: true },
+        kind: { type: String, enum: ['MINOR', 'MAJOR', 'FULL', 'SUBJECT'], default: 'MINOR' },
+        syllabus: [{ type: String }]
+      }]
+    }, { _id: false }),
+    default: null
+  },
   isActive: { type: Boolean, default: true }
 }, { timestamps: true });
 

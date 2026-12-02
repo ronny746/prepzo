@@ -29,6 +29,46 @@
     },
     "login": {
       "featureStudents": "Manage students & faculty"
+    },
+    "testSchedule": {
+      "open": "Test schedule",
+      "heading": "Test series planner",
+      "description": "Plan the tests of “{course}”. Students see this schedule on the course page in the website and the app.",
+      "back": "Back to course",
+      "loading": "Loading schedule",
+      "loadFailed": "Could not load this course.",
+      "loadTemplate": "Load a template…",
+      "useNeetTemplate": "Use NEET 2027 template (from 10 Dec)",
+      "replaceConfirm": "Replace the current rows with this template? Unsaved changes will be lost.",
+      "remove": "Remove planner",
+      "removeConfirm": "Remove the planner from this course? Students will stop seeing it.",
+      "save": "Save schedule",
+      "saved": "Schedule saved. Students can see it now.",
+      "removed": "Planner removed from this course.",
+      "saveFailed": "Could not save the schedule. Please try again.",
+      "rowInvalid": "Row {n} needs a date and a test name.",
+      "title": "Planner title",
+      "subtitle": "Subtitle",
+      "subtitlePlaceholder": "e.g. Class XII Passed · Target NEET 2027",
+      "subjects": "Subject columns",
+      "subjectN": "Subject column {n}",
+      "kind": "Type",
+      "syllabus": "Syllabus",
+      "actions": "Row actions",
+      "sameForAll": "Same for all subjects",
+      "kinds": {
+        "MINOR": "Minor",
+        "MAJOR": "Major",
+        "FULL": "Full syllabus",
+        "SUBJECT": "Full subject"
+      },
+      "empty": "No tests yet. Add a row or load the NEET 2027 template.",
+      "newTestName": "Test {n}",
+      "addRow": "Add test",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "deleteRow": "Delete test",
+      "preview": "Student preview"
     }
   },
   "student": {
@@ -62,6 +102,23 @@
     "faculty": {
       "emptyTitle": "Faculty",
       "emptyBody": "Faculty details for this course will be shared soon."
+    },
+    "testSchedule": {
+      "eyebrow": "Test series planner",
+      "defaultTitle": "Test Series Schedule",
+      "nextTest": "Next test: {test} · {date}",
+      "done": "Completed",
+      "stats": {
+        "total": "Total tests",
+        "minor": "Minor tests",
+        "major": "Major tests",
+        "full": "Full & subject tests"
+      },
+      "columns": {
+        "date": "Date",
+        "day": "Day",
+        "test": "Test"
+      }
     }
   }
 }

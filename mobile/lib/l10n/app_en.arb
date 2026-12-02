@@ -8,5 +8,33 @@
   "notificationDetailTitle": "Notification Details",
   "profileUpdateFailed": "Failed to update profile.",
   "profileAvatarUploadFailed": "Your profile was saved, but the photo could not be uploaded.",
-  "studyPdfLoadFailed": "Could not load this document. Check your connection and try again."
+  "studyPdfLoadFailed": "Could not load this document. Check your connection and try again.",
+  "plannerEyebrow": "Test series planner",
+  "plannerDefaultTitle": "Test Series Schedule",
+  "plannerNextTest": "Next test: {test} · {date}",
+  "@plannerNextTest": {
+    "placeholders": {
+      "test": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerAllDone": "All tests in this series are done.",
+  "plannerStatTotal": "Total tests",
+  "plannerStatMinor": "Minor tests",
+  "plannerStatMajor": "Major tests",
+  "plannerStatFull": "Full & subject",
+  "plannerShowAll": "Show full schedule ({count} tests)",
+  "@plannerShowAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerShowLess": "Show less",
+  "plannerCompleted": "Completed"
 }

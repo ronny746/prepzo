@@ -2,13 +2,14 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, Users, Pencil, Trash2, X, ArrowLeft, Layers, BookOpen, GraduationCap, UserPlus, Mail, Phone, Search, Check, Sparkles, UserCheck, FileCheck, HelpCircle } from 'lucide-react';
+import { Plus, Users, Pencil, Trash2, X, ArrowLeft, Layers, BookOpen, GraduationCap, UserPlus, Mail, Phone, Search, Check, Sparkles, UserCheck, FileCheck, HelpCircle, CalendarDays } from 'lucide-react';
 import { ActionMenu } from '@/components/ui/index.jsx';
 import { DeleteModal } from '@/components/modals/index.jsx';
 import toast from 'react-hot-toast';
 import { useRouter, useParams } from 'next/navigation';
 import { useDeveloperStore } from '@/store';
 import { adminAPI } from '@/api/index.js';
+import { t } from '@/lib/i18n';
 
 const TYPE_COLORS: Record<string, { label: string; color: string; bg: string }> = {
   hybrid:  { label: 'Hybrid',  color: '#7b3fa0', bg: '#f5f3ff' },
@@ -912,12 +913,20 @@ export default function CourseDetailsPage() {
           <button onClick={() => router.push('/admin/courses')} className="flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors">
             <ArrowLeft size={16} /> Back to Courses
           </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              onClick={() => router.push(`/admin/courses/${course._id}/schedule`)}
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-[#025036] bg-white border border-[#025036]/25 hover:bg-emerald-50 shadow-sm transition-all active:scale-95"
+            >
+              <CalendarDays size={14} /> {t('admin.testSchedule.open')}
+            </button>
           <button 
-            onClick={() => router.push(`/admin/courses/builder?id=${course._id}`)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-[#059669] hover:bg-[#047857] shadow-md transition-all active:scale-95"
-          >
-            <Pencil size={14} /> Edit Course Details
-          </button>
+              onClick={() => router.push(`/admin/courses/builder?id=${course._id}`)}
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-[#059669] hover:bg-[#047857] shadow-md transition-all active:scale-95"
+            >
+              <Pencil size={14} /> Edit Course Details
+            </button>
+          </div>
         </div>
         
         <div className="relative overflow-hidden bg-gradient-to-br from-[#025036] via-[#014430] to-[#025036] p-6 md:p-8 rounded-3xl text-white shadow-xl border border-slate-800">

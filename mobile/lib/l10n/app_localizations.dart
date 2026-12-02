@@ -147,6 +147,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load this document. Check your connection and try again.'**
   String get studyPdfLoadFailed;
+
+  /// No description provided for @plannerEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Test series planner'**
+  String get plannerEyebrow;
+
+  /// No description provided for @plannerDefaultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Test Series Schedule'**
+  String get plannerDefaultTitle;
+
+  /// No description provided for @plannerNextTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Next test: {test} · {date}'**
+  String plannerNextTest(String test, String date);
+
+  /// No description provided for @plannerAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All tests in this series are done.'**
+  String get plannerAllDone;
+
+  /// No description provided for @plannerStatTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total tests'**
+  String get plannerStatTotal;
+
+  /// No description provided for @plannerStatMinor.
+  ///
+  /// In en, this message translates to:
+  /// **'Minor tests'**
+  String get plannerStatMinor;
+
+  /// No description provided for @plannerStatMajor.
+  ///
+  /// In en, this message translates to:
+  /// **'Major tests'**
+  String get plannerStatMajor;
+
+  /// No description provided for @plannerStatFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full & subject'**
+  String get plannerStatFull;
+
+  /// No description provided for @plannerShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show full schedule ({count} tests)'**
+  String plannerShowAll(int count);
+
+  /// No description provided for @plannerShowLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get plannerShowLess;
+
+  /// No description provided for @plannerCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get plannerCompleted;
 }
 
 class _AppLocalizationsDelegate

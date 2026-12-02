@@ -1,5 +1,6 @@
 const CourseModel = require('./courses.model');
 const { slugifyCourseName, liveCourseQuery } = CourseModel;
+const { normalizeTestSchedule } = require('./test-schedule');
 
 const isLearnerRole = (role) => role === 'student' || role === 'parent';
 
@@ -75,6 +76,7 @@ exports.createCourse = async (reqUser, payload) => {
   await validateSubjectTeachers(payload, instituteId);
   await validateLibrarySubjects(payload, instituteId);
   includeSubjectTeachersAsFaculty(payload);
+  if (payload.testSchedule !== undefined) payload.testSchedule = normalizeTestSchedule(payload.testSchedule);
   const course = new CourseModel({
     ...payload,
     slug: payload.slug || slugifyCourseName(payload.name),
@@ -155,6 +157,7 @@ exports.updateCourse = async (id, payload, reqUser) => {
   await validateSubjectTeachers(payload, reqUser.instituteId);
   await validateLibrarySubjects(payload, reqUser.instituteId);
   includeSubjectTeachersAsFaculty(payload, existingCourse.faculties || []);
+  if (payload.testSchedule !== undefined) payload.testSchedule = normalizeTestSchedule(payload.testSchedule);
   return await CourseModel.findOneAndUpdate(
     { _id: id, instituteId: reqUser.instituteId },
     payload,

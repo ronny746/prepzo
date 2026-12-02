@@ -37,4 +37,41 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get studyPdfLoadFailed =>
       'Could not load this document. Check your connection and try again.';
+
+  @override
+  String get plannerEyebrow => 'Test series planner';
+
+  @override
+  String get plannerDefaultTitle => 'Test Series Schedule';
+
+  @override
+  String plannerNextTest(String test, String date) {
+    return 'Next test: $test · $date';
+  }
+
+  @override
+  String get plannerAllDone => 'All tests in this series are done.';
+
+  @override
+  String get plannerStatTotal => 'Total tests';
+
+  @override
+  String get plannerStatMinor => 'Minor tests';
+
+  @override
+  String get plannerStatMajor => 'Major tests';
+
+  @override
+  String get plannerStatFull => 'Full & subject';
+
+  @override
+  String plannerShowAll(int count) {
+    return 'Show full schedule ($count tests)';
+  }
+
+  @override
+  String get plannerShowLess => 'Show less';
+
+  @override
+  String get plannerCompleted => 'Completed';
 }

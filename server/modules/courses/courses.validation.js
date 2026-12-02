@@ -11,6 +11,19 @@ const validateCourseDateRange = (value, helpers) => {
   return value;
 };
 
+const testScheduleSchema = Joi.object({
+  title: Joi.string().max(120).allow('', null).optional(),
+  subtitle: Joi.string().max(160).allow('', null).optional(),
+  subjects: Joi.array().items(Joi.string().max(40).allow('')).max(6).optional(),
+  rows: Joi.array().items(Joi.object({
+    _id: Joi.string().optional(),
+    date: Joi.date().required(),
+    testType: Joi.string().max(60).required(),
+    kind: Joi.string().valid('MINOR', 'MAJOR', 'FULL', 'SUBJECT').optional(),
+    syllabus: Joi.array().items(Joi.string().max(400).allow('')).max(6).optional()
+  })).max(200).optional()
+}).allow(null);
+
 exports.createCourseSchema = Joi.object({
   name: Joi.string().required().messages({
     'string.empty': 'Course name is required',
@@ -60,6 +73,7 @@ exports.createCourseSchema = Joi.object({
     question: Joi.string().required(),
     answer: Joi.string().required()
   })).optional(),
+  testSchedule: testScheduleSchema.optional(),
   isActive: Joi.boolean().optional()
 }).unknown(true).custom(validateCourseDateRange);
 
@@ -109,5 +123,6 @@ exports.updateCourseSchema = Joi.object({
     question: Joi.string().required(),
     answer: Joi.string().required()
   })).optional(),
+  testSchedule: testScheduleSchema.optional(),
   isActive: Joi.boolean().optional()
 }).unknown(true).custom(validateCourseDateRange);

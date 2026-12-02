@@ -29,6 +29,7 @@ import {
   PhoneCall
 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
+import { TestSchedulePlanner } from '@/components/course/TestSchedulePlanner';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const calculateDuration = (start: any, end: any, fallback: string) => {
@@ -748,6 +749,7 @@ export default function StudentCourseDetailPage() {
             {/* TAB 1: DESCRIPTION */}
             {activeTab === 'description' && (
               <div className="space-y-6 animate-fadeIn">
+                <TestSchedulePlanner schedule={course.testSchedule} />
                 {/* About Box: only the course's own description, no invented copy */}
                 {course.description && (
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xs">
@@ -996,6 +998,7 @@ export default function StudentCourseDetailPage() {
             {/* TAB 3: REAL TEST SERIES & ONLINE EXAMS */}
             {activeTab === 'test-series' && (
               <div className="space-y-6 animate-fadeIn">
+                <TestSchedulePlanner schedule={course.testSchedule} />
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xs">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                     <div>

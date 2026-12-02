@@ -10,6 +10,7 @@ import 'package:lms/features/courses/data/models/course_model.dart';
 import 'package:lms/features/courses/presentation/cubit/courses_cubit.dart';
 import 'package:lms/features/courses/presentation/cubit/courses_state.dart';
 import 'package:lms/features/courses/presentation/widgets/course_tests_section.dart';
+import 'package:lms/features/courses/presentation/widgets/test_schedule_planner.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class CourseDetailScreen extends StatefulWidget {
@@ -390,6 +391,10 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                     body: TabBarView(
                       children: [
                         tabBody('overview', [
+                          if (course.testSchedule != null) ...[
+                            TestSchedulePlanner(schedule: course.testSchedule!),
+                            const SizedBox(height: 16),
+                          ],
                           _buildAccessHighlights(course.access, isDark),
                           const SizedBox(height: 16),
                           _buildSectionCard(
@@ -491,6 +496,10 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                               ),
                         ]),
                         tabBody('tests', [
+                          if (course.testSchedule != null) ...[
+                            TestSchedulePlanner(schedule: course.testSchedule!),
+                            const SizedBox(height: 16),
+                          ],
                           CourseTestsSection(
                             key: ValueKey('tests-${course.id}-$isEnrolled'),
                             courseId: course.id,

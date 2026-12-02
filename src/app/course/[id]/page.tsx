@@ -5,6 +5,7 @@ import { useParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import PrepzoLogo from '@/components/PrepzoLogo';
+import { TestSchedulePlanner } from '@/components/course/TestSchedulePlanner';
 import { 
   BookOpen, 
   Clock, 
@@ -867,6 +868,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
             {/* TAB 1: DESCRIPTION / OVERVIEW */}
             {activeTab === 'description' && (
               <div className="space-y-6 animate-fadeIn">
+                <TestSchedulePlanner schedule={course.testSchedule} />
                 {/* About Box: only the course's own description, no invented copy */}
                 {course.description && (
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-sm">
@@ -1056,6 +1058,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
             {/* TAB 3: TEST SERIES / EXAMS */}
             {activeTab === 'test-series' && (
               <div ref={testsSectionRef} className="space-y-6 animate-fadeIn">
+                <TestSchedulePlanner schedule={course.testSchedule} />
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-sm">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                     <div>

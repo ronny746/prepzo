@@ -1,3 +1,5 @@
+import 'package:lms/features/courses/data/models/test_schedule_model.dart';
+
 class CourseAccessModel {
   final bool liveClasses;
   final bool testSeries;
@@ -51,6 +53,9 @@ class CourseModel {
   final String? startDate;
   final String? endDate;
 
+  /// Test-series planner set by the admin; null when the course has none.
+  final TestScheduleModel? testSchedule;
+
   const CourseModel({
     required this.id,
     this.slug,
@@ -70,6 +75,7 @@ class CourseModel {
     this.access = const CourseAccessModel(),
     this.startDate,
     this.endDate,
+    this.testSchedule,
   });
 
   factory CourseModel.fromJson(Map<String, dynamic> json) {
@@ -106,6 +112,7 @@ class CourseModel {
       ),
       startDate: json['startDate']?.toString(),
       endDate: json['endDate']?.toString(),
+      testSchedule: TestScheduleModel.fromJson(json['testSchedule']),
     );
   }
 
@@ -127,5 +134,6 @@ class CourseModel {
     'access': access.toJson(),
     'startDate': startDate,
     'endDate': endDate,
+    'testSchedule': testSchedule?.toJson(),
   };
 }
