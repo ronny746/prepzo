@@ -31,7 +31,7 @@ export default function PrepzoLogo({
   const isLight = variant === 'light';
 
   const logoSrc = showText
-    ? (isLight ? '/prepzo-logo-horizontal-white.png' : '/prepzo-logo-horizontal.png')
+    ? (isLight ? '/prepzo-logo-horizontal-on-dark.png' : '/prepzo-logo-horizontal.png')
     : '/prepzo-icon.png';
 
   const subColor = isLight ? 'text-emerald-300/90' : 'text-[#005C42]/70';
