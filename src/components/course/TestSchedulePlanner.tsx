@@ -123,7 +123,7 @@ export function TestSchedulePlanner({ schedule }: { schedule?: PlannerSchedule |
         </div>
 
         {/* Phones, tablets and laptops: one card per test */}
-        <ol className="xl:hidden grid gap-3 sm:grid-cols-2">
+        <ol className="xl:hidden grid items-start gap-3 sm:grid-cols-2">
           {rows.map((row, i) => {
             const kind = KIND_STYLE[row.kind || 'MINOR'] || KIND_STYLE.MINOR;
             const past = nextIndex === -1 || i < nextIndex;
