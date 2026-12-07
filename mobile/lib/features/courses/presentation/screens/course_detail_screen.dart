@@ -11,6 +11,7 @@ import 'package:lms/features/courses/presentation/cubit/courses_cubit.dart';
 import 'package:lms/features/courses/presentation/cubit/courses_state.dart';
 import 'package:lms/features/courses/presentation/widgets/course_tests_section.dart';
 import 'package:lms/features/courses/presentation/widgets/test_schedule_planner.dart';
+import 'package:lms/features/courses/presentation/widgets/shakti_planner.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class CourseDetailScreen extends StatefulWidget {
@@ -212,9 +213,11 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                     .round();
           }
 
+          final isShakti = isShaktiCourse(course);
           final tabs = <Tab>[
             const Tab(text: 'Overview'),
             const Tab(text: 'Tests'),
+            if (isShakti) const Tab(text: 'Schedule'),
           ];
           // Each tab scrolls on its own under a pinned tab bar, so no section
           // is buried at the bottom of one very long page.
@@ -513,6 +516,8 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                             },
                           ),
                         ]),
+                        if (isShakti)
+                          tabBody('schedule', [const ShaktiPlanner()]),
                       ],
                     ),
                   ),

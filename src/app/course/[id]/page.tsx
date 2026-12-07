@@ -6,6 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import PrepzoLogo from '@/components/PrepzoLogo';
 import { TestSchedulePlanner } from '@/components/course/TestSchedulePlanner';
+import { ShaktiPlanner } from '@/components/course/ShaktiPlanner';
 import { 
   BookOpen, 
   Clock, 
@@ -869,6 +870,9 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
             {activeTab === 'description' && (
               <div className="space-y-6 animate-fadeIn">
                 <TestSchedulePlanner schedule={course.testSchedule} />
+                {/shakti/i.test(course.name || '') && (
+                  <ShaktiPlanner onEnroll={() => handleBuyClick()} isEnrolled={isEnrolled} />
+                )}
                 {/* About Box: only the course's own description, no invented copy */}
                 {course.description && (
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-sm">

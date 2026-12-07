@@ -31,6 +31,7 @@ import {
 import { toast } from 'react-hot-toast';
 import { t } from '@/lib/i18n';
 import { TestSchedulePlanner } from '@/components/course/TestSchedulePlanner';
+import { ShaktiPlanner } from '@/components/course/ShaktiPlanner';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const calculateDuration = (start: any, end: any, fallback: string) => {
@@ -751,6 +752,9 @@ export default function StudentCourseDetailPage() {
             {activeTab === 'description' && (
               <div className="space-y-6 animate-fadeIn">
                 <TestSchedulePlanner schedule={course.testSchedule} />
+                {/shakti/i.test(course.name || '') && (
+                  <ShaktiPlanner onEnroll={handleBuyClick} isEnrolled={isEnrolled} />
+                )}
                 {/* About Box: only the course's own description, no invented copy */}
                 {course.description && (
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xs">
