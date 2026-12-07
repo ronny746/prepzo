@@ -1,6 +1,11 @@
 import axiosInstance from './axiosInstance';
 
 export const adminAPI = {
+  // Coupons
+  getCoupons: () => axiosInstance.get('/coupons'),
+  createCoupon: (data) => axiosInstance.post('/coupons', data),
+  setCouponActive: (id, isActive) => axiosInstance.patch(`/coupons/${id}`, { isActive }),
+
   // Dashboard
   getDashboardData: () => axiosInstance.get('/dashboard'),
   

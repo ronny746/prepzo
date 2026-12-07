@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
+import 'package:lms/core/network/api_exception.dart';
 import 'package:lms/core/services/deep_link_service.dart';
 import 'package:lms/core/theme/app_theme.dart';
 import 'package:lms/l10n/app_localizations.dart';
@@ -815,6 +816,159 @@ class _CheckoutModalState extends State<_CheckoutModal> {
   late final Razorpay _razorpay;
   String? _pendingOrderId;
 
+  // Coupon: preview from the server; it is checked again when payment starts.
+  final _couponCtrl = TextEditingController();
+  String? _couponCode;
+  num _couponDiscount = 0;
+  num? _couponFinal;
+  String? _couponError;
+  bool _checkingCoupon = false;
+
+  num get _payable => _couponFinal ?? widget.course.fee;
+
+  String _money(num v) =>
+      v == v.roundToDouble() ? v.toInt().toString() : v.toStringAsFixed(2);
+
+  Future<void> _applyCoupon() async {
+    final code = _couponCtrl.text.trim();
+    if (code.isEmpty || _checkingCoupon) return;
+    final l10n = AppLocalizations.of(context)!;
+    final parentCtx = widget.parentContext;
+    final token = parentCtx.read<AuthBloc>().state.session?.accessToken ?? '';
+    setState(() {
+      _checkingCoupon = true;
+      _couponError = null;
+    });
+    try {
+      final data = await parentCtx.read<CoursesCubit>().checkCoupon(
+        widget.course.id,
+        code,
+        token,
+      );
+      if (!mounted) return;
+      setState(() {
+        _couponCode = data['code']?.toString();
+        _couponDiscount = (data['discount'] as num?) ?? 0;
+        _couponFinal = (data['finalAmount'] as num?) ?? widget.course.fee;
+        _couponCtrl.clear();
+      });
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _couponError = e.message);
+    } catch (_) {
+      if (mounted) setState(() => _couponError = l10n.couponCheckFailed);
+    } finally {
+      if (mounted) setState(() => _checkingCoupon = false);
+    }
+  }
+
+  void _removeCoupon() => setState(() {
+    _couponCode = null;
+    _couponDiscount = 0;
+    _couponFinal = null;
+    _couponError = null;
+  });
+
+  Widget _couponSection(bool isDark) {
+    final l10n = AppLocalizations.of(context)!;
+    if (_couponCode != null) {
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(
+          color: const Color(0xFFECFDF5),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: const Color(0xFF6EE7B7)),
+        ),
+        child: Row(
+          children: [
+            const Icon(
+              Icons.local_offer_rounded,
+              size: 18,
+              color: Color(0xFF047857),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                l10n.couponSaved(_couponCode!, _money(_couponDiscount)),
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF065F46),
+                ),
+              ),
+            ),
+            TextButton(
+              onPressed: _removeCoupon,
+              child: Text(l10n.couponRemove),
+            ),
+          ],
+        ),
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l10n.couponLabel,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
+            color: isDark ? Colors.white70 : const Color(0xFF475569),
+          ),
+        ),
+        const SizedBox(height: 6),
+        Row(
+          children: [
+            Expanded(
+              child: TextField(
+                controller: _couponCtrl,
+                textCapitalization: TextCapitalization.characters,
+                textInputAction: TextInputAction.done,
+                onSubmitted: (_) => _applyCoupon(),
+                onChanged: (_) {
+                  if (_couponError != null) setState(() => _couponError = null);
+                },
+                decoration: InputDecoration(
+                  hintText: l10n.couponHint,
+                  isDense: true,
+                  errorText: _couponError,
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 12,
+                  ),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            OutlinedButton(
+              onPressed: _checkingCoupon ? null : _applyCoupon,
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppTheme.primary,
+                side: const BorderSide(color: AppTheme.primary),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 14,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              child: _checkingCoupon
+                  ? const SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Text(l10n.couponApply),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -827,6 +981,7 @@ class _CheckoutModalState extends State<_CheckoutModal> {
   @override
   void dispose() {
     _razorpay.clear();
+    _couponCtrl.dispose();
     super.dispose();
   }
 
@@ -940,7 +1095,30 @@ class _CheckoutModalState extends State<_CheckoutModal> {
     }
 
     try {
-      final res = await cubit.initiateRazorpayOrder(widget.course.id, token);
+      final res = await cubit.initiateRazorpayOrder(
+        widget.course.id,
+        token,
+        couponCode: _couponCode,
+      );
+
+      // 100% coupon: the server enrolled the student, no gateway needed.
+      if (res != null && res['free'] == true) {
+        try {
+          await cubit.loadCourseDetail(widget.course.id, token);
+          await cubit.loadCoursesAndBatches(token);
+        } catch (_) {}
+        if (mounted) Navigator.pop(context);
+        if (parentCtx.mounted) {
+          ScaffoldMessenger.of(parentCtx).showSnackBar(
+            SnackBar(
+              content: Text(AppLocalizations.of(parentCtx)!.couponEnrolledFree),
+              backgroundColor: AppTheme.success,
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+        }
+        return;
+      }
 
       if (res != null && res['orderId'] != null) {
         _pendingOrderId = res['orderId'].toString();
@@ -1071,21 +1249,41 @@ class _CheckoutModalState extends State<_CheckoutModal> {
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      Text(
-                        '₹${widget.course.fee}',
-                        style: TextStyle(
-                          fontWeight: FontWeight.w700,
-                          fontSize: 18,
-                          color: isDark
-                              ? Colors.white
-                              : const Color(0xFF0F172A),
-                        ),
+                      Row(
+                        children: [
+                          if (_couponCode != null) ...[
+                            Text(
+                              '₹${widget.course.fee}',
+                              style: const TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                color: Color(0xFF94A3B8),
+                                decoration: TextDecoration.lineThrough,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                          ],
+                          Text(
+                            '₹${_money(_payable)}',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 18,
+                              color: isDark
+                                  ? Colors.white
+                                  : const Color(0xFF0F172A),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
                 ],
               ),
             ),
+            if (widget.course.fee > 0) ...[
+              const SizedBox(height: 14),
+              _couponSection(isDark),
+            ],
             const SizedBox(height: 14),
             const Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -1130,9 +1328,11 @@ class _CheckoutModalState extends State<_CheckoutModal> {
                         ),
                       )
                     : Text(
-                        widget.course.fee > 0
-                            ? 'Pay ₹${widget.course.fee} via Razorpay'
-                            : 'Confirm & Enroll Now',
+                        widget.course.fee <= 0
+                            ? 'Confirm & Enroll Now'
+                            : _payable <= 0
+                            ? AppLocalizations.of(context)!.couponEnrolFree
+                            : 'Pay ₹${_money(_payable)} via Razorpay',
                         style: const TextStyle(
                           fontWeight: FontWeight.w700,
                           fontSize: 15,

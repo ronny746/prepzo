@@ -27,6 +27,7 @@ const BRAND = {
 
 const METHOD_LABELS = {
   RAZORPAY: 'Online (Razorpay)',
+  COUPON: 'Coupon (100% off)',
   EASEBUZZ: 'Online (Easebuzz)',
   ONLINE: 'Online',
   CASH: 'Cash',
@@ -199,6 +200,7 @@ async function loadReceiptData(reqUser, id) {
       references.push(['Reference No.', source.transactionId]);
     }
     if (source.bankRefNum) references.push(['Bank Reference', source.bankRefNum]);
+    if (source.couponCode) references.push(['Coupon', source.couponCode]);
   } else {
     references.push(['Reference No.', `REC_${String(source._id).slice(-8).toUpperCase()}`]);
   }

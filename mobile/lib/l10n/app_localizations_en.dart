@@ -131,4 +131,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get plannerBlockNow => 'Now';
+
+  @override
+  String get couponLabel => 'Have a coupon code?';
+
+  @override
+  String get couponHint => 'Enter coupon code';
+
+  @override
+  String get couponApply => 'Apply';
+
+  @override
+  String get couponRemove => 'Remove';
+
+  @override
+  String couponSaved(String code, String amount) {
+    return '$code applied · you save ₹$amount';
+  }
+
+  @override
+  String get couponCheckFailed =>
+      'Could not check the coupon. Please try again.';
+
+  @override
+  String get couponEnrolFree => 'Enrol free with coupon';
+
+  @override
+  String get couponEnrolledFree => 'Coupon applied. You are enrolled!';
 }

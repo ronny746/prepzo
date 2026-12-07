@@ -44,6 +44,7 @@ const publicCoursesRouter = require('../../modules/courses/public.courses.routes
 const practiceRouter = require('../../modules/practice/practice.routes');
 const publicConfigRouter = require('../../modules/system-config/public-config.routes');
 const bannersRouter = require('../../modules/banners/banners.routes');
+const couponsRouter = require('../../modules/coupons/coupon.routes');
 const publicBannersRouter = require('../../modules/banners/public.banners.routes');
 const recycleBinRouter = require('../../modules/recycle-bin/recycle-bin.routes');
 const performanceFlagsRouter = require('../../modules/performance-flags/performance-flags.routes');
@@ -52,6 +53,7 @@ const operationsRouter = require('../../modules/operations/operations.routes');
 // Mount routes
 router.use('/recycle-bin', recycleBinRouter);
 router.use('/banners', bannersRouter);
+router.use('/coupons', couponsRouter);
 router.use('/public/banners', publicBannersRouter);
 router.use('/public-settings', publicConfigRouter);
 router.use('/auth', authRouter);

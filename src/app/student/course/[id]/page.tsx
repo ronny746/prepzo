@@ -32,6 +32,7 @@ import { toast } from 'react-hot-toast';
 import { t } from '@/lib/i18n';
 import { TestSchedulePlanner } from '@/components/course/TestSchedulePlanner';
 import { ShaktiPlanner } from '@/components/course/ShaktiPlanner';
+import { CouponField, type AppliedCoupon } from '@/components/checkout/CouponField';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const calculateDuration = (start: any, end: any, fallback: string) => {
@@ -66,6 +67,8 @@ const loadRazorpayScript = () => {
 
 function RazorpayPaymentModal({ course, onClose, onAuthError }: { course: any; onClose: () => void; onAuthError: () => void }) {
   const [loading, setLoading] = useState(false);
+  const [coupon, setCoupon] = useState<AppliedCoupon | null>(null);
+  const payable = coupon ? coupon.finalAmount : Number(course.fee) || 0;
 
   const handlePay = async () => {
     const token = localStorage.getItem('token');
@@ -83,7 +86,7 @@ function RazorpayPaymentModal({ course, onClose, onAuthError }: { course: any; o
       const res = await fetch('/api/v1/payments/razorpay/initiate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ courseId: course._id })
+        body: JSON.stringify({ courseId: course._id, couponCode: coupon?.code })
       });
       const data = await res.json();
       
@@ -93,6 +96,13 @@ function RazorpayPaymentModal({ course, onClose, onAuthError }: { course: any; o
           return;
         }
         throw new Error(data.message || 'Payment initiation failed');
+      }
+
+      // 100% coupon: the server has already enrolled the student.
+      if (data.free) {
+        toast.success(t('checkout.coupon.enrolledFree'));
+        window.location.href = `/payment/status?status=success&txnid=${data.transactionId}&courseId=${course._id}`;
+        return;
       }
 
       const options = {
@@ -179,9 +189,14 @@ function RazorpayPaymentModal({ course, onClose, onAuthError }: { course: any; o
             </div>
             <div className="flex justify-between items-center pt-3 border-t border-gray-200 border-dashed">
               <span className="text-sm font-semibold text-gray-500">Total Payable</span>
-              <span className="text-2xl font-black text-gray-900">₹{course.fee?.toLocaleString() || 0}</span>
+              <span className="flex items-baseline gap-2">
+                {coupon && <span className="text-sm font-bold text-gray-400 line-through">₹{course.fee?.toLocaleString() || 0}</span>}
+                <span className="text-2xl font-black text-gray-900">₹{payable.toLocaleString('en-IN')}</span>
+              </span>
             </div>
           </div>
+
+          <CouponField courseId={course._id} applied={coupon} onChange={setCoupon} />
 
           <div className="bg-emerald-50 text-emerald-800 rounded-xl p-3.5 mb-6 flex items-center gap-3 text-xs font-medium border border-emerald-200/60">
             <CheckCircle2 size={18} className="text-emerald-600 shrink-0" />
@@ -198,7 +213,7 @@ function RazorpayPaymentModal({ course, onClose, onAuthError }: { course: any; o
               </>
             ) : (
               <>
-                <span>Pay ₹{course.fee?.toLocaleString() || 0} via Razorpay</span>
+                <span>{payable <= 0 ? t('checkout.coupon.enrolFreeButton') : `Pay ₹${payable.toLocaleString('en-IN')} via Razorpay`}</span>
                 <ArrowRight size={18} className="text-[#E5A00D]" />
               </>
             )}

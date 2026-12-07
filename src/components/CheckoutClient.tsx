@@ -1,5 +1,6 @@
 "use client";
 
+import { CouponField, type AppliedCoupon } from '@/components/checkout/CouponField';
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
@@ -24,6 +25,7 @@ import {
   Shield,
   Check
 } from 'lucide-react';
+import { t } from '@/lib/i18n';
 import { toast } from 'react-hot-toast';
 import { motion, AnimatePresence } from 'framer-motion';
 import { LoginModal } from '@/components/LoginModal';
@@ -67,6 +69,7 @@ export default function CheckoutClient() {
   const [feePlan, setFeePlan] = useState<any>(null);
   const [allCourses, setAllCourses] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [coupon, setCoupon] = useState<AppliedCoupon | null>(null);
   const [paying, setPaying] = useState(false);
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
@@ -158,7 +161,7 @@ export default function CheckoutClient() {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`
         },
-        body: JSON.stringify({ courseId: course._id })
+        body: JSON.stringify({ courseId: course._id, couponCode: isInstallmentPlan ? undefined : coupon?.code })
       });
       const data = await res.json();
 
@@ -168,6 +171,13 @@ export default function CheckoutClient() {
           return;
         }
         throw new Error(data.message || 'Payment initiation failed');
+      }
+
+      // 100% coupon: the server has already enrolled the student.
+      if (data.free) {
+        toast.success(t('checkout.coupon.enrolledFree'));
+        router.push(`/payment/status?status=success&txnid=${data.transactionId}&courseId=${course._id}`);
+        return;
       }
 
       const options = {
@@ -241,6 +251,10 @@ export default function CheckoutClient() {
   const payableAmount = isInstallmentPlan && nextPendingInstallment
     ? (Number(nextPendingInstallment.amount) - (Number(nextPendingInstallment.paidAmount) || 0))
     : (Number(course?.fee) || 0);
+
+  // Coupons apply to a full course purchase only (the server enforces the same).
+  const finalPayable = !isInstallmentPlan && coupon ? coupon.finalAmount : payableAmount;
+  const couponMakesFree = Boolean(coupon) && !isInstallmentPlan && finalPayable <= 0;
 
   const originalFee = isInstallmentPlan
     ? (feePlan.totalCoursePrice || course?.fee)
@@ -509,6 +523,13 @@ export default function CheckoutClient() {
                   </div>
                 )}
 
+                {!isInstallmentPlan && coupon && (
+                  <div className="flex justify-between items-center text-emerald-700 font-bold">
+                    <span>{t('checkout.coupon.lineLabel', { code: coupon.code })}</span>
+                    <span>- ₹{coupon.discount.toLocaleString('en-IN')}</span>
+                  </div>
+                )}
+
                 <div className="flex justify-between items-center text-gray-500">
                   <span>GST & Access Taxes</span>
                   <span className="font-semibold text-emerald-600">INCLUDED</span>
@@ -524,10 +545,12 @@ export default function CheckoutClient() {
                     </span>
                   </div>
                   <span className="text-3xl font-black text-[#025036]">
-                    ₹{payableAmount.toLocaleString()}
+                    ₹{finalPayable.toLocaleString('en-IN')}
                   </span>
                 </div>
               </div>
+
+              {!isInstallmentPlan && course?._id && <CouponField courseId={course._id} applied={coupon} onChange={setCoupon} />}
 
               {/* User Account Info */}
               <div className="rounded-2xl bg-gray-50 p-4 border border-gray-100 text-xs space-y-1.5">
@@ -551,7 +574,7 @@ export default function CheckoutClient() {
               {/* Checkout Action Button */}
               <button
                 onClick={handlePayNow}
-                disabled={paying || payableAmount <= 0}
+                disabled={paying || (payableAmount <= 0 && !couponMakesFree)}
                 className="w-full py-4 rounded-2xl text-white font-black text-base transition-all shadow-xl shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 group disabled:opacity-50"
                 style={{ background: 'linear-gradient(135deg, #025036, #014430)' }}
               >
@@ -560,6 +583,8 @@ export default function CheckoutClient() {
                     <Loader2 size={18} className="animate-spin text-[#E5A00D]" />
                     <span>Opening Razorpay Gateway...</span>
                   </>
+                ) : couponMakesFree ? (
+                  <span>{t('checkout.coupon.enrolFreeButton')}</span>
                 ) : payableAmount <= 0 ? (
                   <span>Fee Fully Paid</span>
                 ) : (
@@ -567,7 +592,7 @@ export default function CheckoutClient() {
                     <span>
                       {isInstallmentPlan
                         ? `Pay Installment #${nextPendingInstallment?.installmentNumber || 1} (₹${payableAmount.toLocaleString()})`
-                        : `Proceed to Pay ₹${payableAmount.toLocaleString()}`}
+                        : `Proceed to Pay ₹${finalPayable.toLocaleString('en-IN')}`}
                     </span>
                     <ArrowRight size={18} className="text-[#E5A00D] group-hover:translate-x-1 transition-transform" />
                   </>

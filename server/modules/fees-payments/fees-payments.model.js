@@ -35,7 +35,10 @@ const feeRecordSchema = new mongoose.Schema({
   installments: [installmentItemSchema],
   createdBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
   notes: { type: String },
-  lastReminderSentAt: { type: Date }
+  lastReminderSentAt: { type: Date },
+  // Coupon discount granted on this fee (counts towards the fee being paid).
+  discount: { type: Number, default: 0 },
+  couponCode: { type: String }
 }, { timestamps: true });
 
 feeRecordSchema.index({ instituteId: 1, studentId: 1, courseId: 1 });
@@ -54,6 +57,10 @@ const paymentTransactionSchema = new mongoose.Schema({
   bankRefNum: { type: String },
   gatewayStatus: { type: String },
   rawResponse: { type: mongoose.Schema.Types.Mixed },
+  // Coupon used for this payment; amountPaid is already after the discount.
+  couponId: { type: mongoose.Schema.Types.ObjectId, ref: 'Coupon' },
+  couponCode: { type: String },
+  discountAmount: { type: Number, default: 0 },
   status: { type: String, enum: ['SUCCESS', 'FAILED', 'PENDING'], default: 'PENDING' }
 }, { timestamps: true });
 

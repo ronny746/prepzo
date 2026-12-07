@@ -81,5 +81,23 @@
       }
     }
   },
-  "plannerBlockNow": "Now"
+  "plannerBlockNow": "Now",
+  "couponLabel": "Have a coupon code?",
+  "couponHint": "Enter coupon code",
+  "couponApply": "Apply",
+  "couponRemove": "Remove",
+  "couponSaved": "{code} applied · you save ₹{amount}",
+  "@couponSaved": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "couponCheckFailed": "Could not check the coupon. Please try again.",
+  "couponEnrolFree": "Enrol free with coupon",
+  "couponEnrolledFree": "Coupon applied. You are enrolled!"
 }

@@ -297,6 +297,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Now'**
   String get plannerBlockNow;
+
+  /// No description provided for @couponLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a coupon code?'**
+  String get couponLabel;
+
+  /// No description provided for @couponHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter coupon code'**
+  String get couponHint;
+
+  /// No description provided for @couponApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get couponApply;
+
+  /// No description provided for @couponRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get couponRemove;
+
+  /// No description provided for @couponSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} applied · you save ₹{amount}'**
+  String couponSaved(String code, String amount);
+
+  /// No description provided for @couponCheckFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check the coupon. Please try again.'**
+  String get couponCheckFailed;
+
+  /// No description provided for @couponEnrolFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrol free with coupon'**
+  String get couponEnrolFree;
+
+  /// No description provided for @couponEnrolledFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupon applied. You are enrolled!'**
+  String get couponEnrolledFree;
 }
 
 class _AppLocalizationsDelegate

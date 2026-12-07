@@ -2,6 +2,7 @@ const easebuzzService = require('./easebuzz.service');
 const razorpayService = require('./razorpay.service');
 const { FeeRecord, PaymentTransaction } = require('../fees-payments/fees-payments.model');
 const CourseModel = require('../courses/courses.model');
+const { evaluateCoupon, markCouponUsed, httpError } = require('../coupons/coupon.service');
 const BatchModel = require('../batches/batches.model');
 const UserModel = require('../users/users.model');
 const Notification = require('../notifications/notifications.model');
@@ -167,7 +168,19 @@ class PaymentsService {
   /**
    * Initiate Razorpay Order for course enrollment or installment
    */
-  async initiateRazorpayOrder(reqUser, courseId) {
+  /**
+   * Price check for a coupon at checkout (no payment is created).
+   * @returns {Promise<{code: string, fee: number, discount: number, finalAmount: number}>}
+   */
+  async checkCoupon(reqUser, courseId, code) {
+    const course = await CourseModel.findById(courseId);
+    if (!course) throw httpError('Course not found', 404);
+    const fee = Number(course.fee) || 0;
+    const { coupon, discount, finalAmount } = await evaluateCoupon({ code, course, amount: fee });
+    return { code: coupon.code, fee, discount, finalAmount, discountType: coupon.discountType, value: coupon.value };
+  }
+
+  async initiateRazorpayOrder(reqUser, courseId, couponCode) {
     const course = await CourseModel.findById(courseId);
     if (!course) {
       throw new Error('Course not found');
@@ -203,6 +216,43 @@ class PaymentsService {
       }
     }
 
+    // Coupons apply to a full course purchase only, never to an installment.
+    let applied = null;
+    if (couponCode && !targetInstallment) {
+      applied = await evaluateCoupon({ code: couponCode, course, amount });
+      amount = applied.finalAmount;
+    }
+
+    if (amount <= 0 && applied) {
+      // 100% off: enroll straight away, no gateway involved.
+      await assertCoursePurchasable(course, user._id, false);
+      const freeTxn = await PaymentTransaction.create({
+        instituteId: course.instituteId || reqUser.instituteId,
+        studentId: user._id,
+        courseId: course._id,
+        amountPaid: 0,
+        paymentMethod: 'COUPON',
+        transactionId: `COUPON_${Date.now()}_${Math.floor(1000 + Math.random() * 9000)}`,
+        couponId: applied.coupon._id,
+        couponCode: applied.coupon.code,
+        discountAmount: applied.discount,
+        gatewayStatus: 'coupon',
+        status: 'SUCCESS'
+      });
+      await markCouponUsed(applied.coupon._id);
+      await this.fulfillCourseEnrollment(course._id, user._id, course.instituteId, null, freeTxn);
+      return {
+        success: true,
+        free: true,
+        enrolled: true,
+        transactionId: freeTxn.transactionId,
+        amount: 0,
+        discount: applied.discount,
+        couponCode: applied.coupon.code,
+        course: { id: course._id, name: course.name, fee: course.fee }
+      };
+    }
+
     if (amount <= 0) {
       throw new Error('Course fee must be greater than 0 for online payment gateway.');
     }
@@ -233,6 +283,9 @@ class PaymentsService {
       amountPaid: amount,
       paymentMethod: 'RAZORPAY',
       transactionId: order.id,
+      couponId: applied?.coupon._id,
+      couponCode: applied?.coupon.code,
+      discountAmount: applied?.discount || 0,
       status: 'PENDING'
     });
     await paymentTxn.save();
@@ -245,6 +298,8 @@ class PaymentsService {
       orderId: order.id,
       amount: order.amount,
       currency: order.currency,
+      discount: applied?.discount || 0,
+      couponCode: applied?.coupon.code || null,
       isInstallment: Boolean(targetInstallment),
       installment: targetInstallment ? {
         number: targetInstallment.installmentNumber,
@@ -330,6 +385,7 @@ class PaymentsService {
     if (claimed && targetCourseId && targetStudentId) {
       await this.fulfillCourseEnrollment(targetCourseId, targetStudentId, targetInstituteId, null, paymentTxn);
     }
+    if (claimed && paymentTxn.couponId) await markCouponUsed(paymentTxn.couponId);
 
     return {
       success: true,
@@ -561,7 +617,10 @@ class PaymentsService {
         instituteId: course.instituteId || instituteId
       });
 
-      const amountPaidThisTxn = Number(paymentTxn?.amountPaid || course.fee || 0);
+      // A 100% coupon pays nothing, so amountPaid can legitimately be 0.
+      const amountPaidThisTxn = paymentTxn ? Number(paymentTxn.amountPaid || 0) : Number(course.fee || 0);
+      const discountThisTxn = Number(paymentTxn?.discountAmount || 0);
+      const coveredThisTxn = amountPaidThisTxn + discountThisTxn;
 
       if (!feeRecord) {
         feeRecord = new FeeRecord({
@@ -570,10 +629,12 @@ class PaymentsService {
           courseId,
           batchId: assignedBatchId,
           feeType: 'TUITION',
-          amountDue: Math.max(0, (course.fee || 0) - amountPaidThisTxn),
+          amountDue: Math.max(0, (course.fee || 0) - coveredThisTxn),
           amountPaid: amountPaidThisTxn,
+          discount: discountThisTxn,
+          couponCode: paymentTxn?.couponCode,
           dueDate: new Date(),
-          status: amountPaidThisTxn >= (course.fee || 0) ? 'PAID' : 'PARTIAL'
+          status: coveredThisTxn >= (course.fee || 0) ? 'PAID' : 'PARTIAL'
         });
         await feeRecord.save();
       } else if (feeRecord.isCustomPlan && feeRecord.installments?.length) {
@@ -606,8 +667,12 @@ class PaymentsService {
         await feeRecord.save();
       } else {
         feeRecord.amountPaid = (feeRecord.amountPaid || 0) + amountPaidThisTxn;
+        if (discountThisTxn) {
+          feeRecord.discount = (feeRecord.discount || 0) + discountThisTxn;
+          feeRecord.couponCode = paymentTxn.couponCode;
+        }
         const totalDue = feeRecord.amountDue || course.fee || 0;
-        feeRecord.status = feeRecord.amountPaid >= totalDue ? 'PAID' : 'PARTIAL';
+        feeRecord.status = feeRecord.amountPaid + (feeRecord.discount || 0) >= totalDue ? 'PAID' : 'PARTIAL';
         if (assignedBatchId && !feeRecord.batchId) feeRecord.batchId = assignedBatchId;
         await feeRecord.save();
       }

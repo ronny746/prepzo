@@ -69,6 +69,30 @@
       "moveDown": "Move down",
       "deleteRow": "Delete test",
       "preview": "Student preview"
+    },
+    "coupons": {
+      "nav": "Coupons",
+      "heading": "Coupons",
+      "description": "Discount codes students can type at checkout on the website and in the app.",
+      "code": "Code",
+      "type": "Discount",
+      "percent": "% off",
+      "flat": "₹ off",
+      "value": "Value",
+      "uses": "Used",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Off",
+      "turnOn": "Turn on",
+      "turnOff": "Turn off",
+      "create": "Create coupon",
+      "codePlaceholder": "e.g. PREPZO50",
+      "created": "Coupon created.",
+      "updated": "Coupon updated.",
+      "loadFailed": "Could not load coupons.",
+      "saveFailed": "Could not save the coupon.",
+      "empty": "No coupons yet.",
+      "allCourses": "All courses · no expiry · unlimited uses"
     }
   },
   "student": {
@@ -182,6 +206,20 @@
       "ctaText": "Every paper includes detailed solutions, score analysis and a clear next action.",
       "enrol": "Enrol in Shakti",
       "enrolled": "Enrolled"
+    }
+  },
+  "checkout": {
+    "coupon": {
+      "label": "Have a coupon code?",
+      "placeholder": "Enter coupon code",
+      "apply": "Apply",
+      "remove": "Remove",
+      "applied": "applied · you save {amount}",
+      "invalid": "This coupon code is not valid.",
+      "failed": "Could not check the coupon. Please try again.",
+      "lineLabel": "Coupon {code}",
+      "enrolFreeButton": "Enrol free with coupon",
+      "enrolledFree": "Coupon applied. You are enrolled!"
     }
   }
 }

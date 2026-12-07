@@ -68,13 +68,33 @@ class CoursesRepository {
   Future<Map<String, dynamic>> initiateRazorpayOrder({
     required String token,
     required String courseId,
+    String? couponCode,
   }) async {
     final response = await _apiClient.post(
       '/payments/razorpay/initiate',
       token: token,
-      data: {'courseId': courseId},
+      data: {
+        'courseId': courseId,
+        if (couponCode != null && couponCode.isNotEmpty)
+          'couponCode': couponCode,
+      },
     );
     return Map<String, dynamic>.from(response as Map);
+  }
+
+  /// Price after a coupon (preview only; the server checks it again at payment).
+  /// Throws an [ApiException] with a short message when the code can't be used.
+  Future<Map<String, dynamic>> checkCoupon({
+    required String token,
+    required String courseId,
+    required String code,
+  }) async {
+    final response = await _apiClient.post(
+      '/payments/coupon/check',
+      token: token,
+      data: {'courseId': courseId, 'code': code},
+    );
+    return Map<String, dynamic>.from(response['data'] as Map);
   }
 
   Future<Map<String, dynamic>> verifyRazorpayPayment({

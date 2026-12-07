@@ -108,13 +108,15 @@ class CoursesCubit extends Cubit<CoursesState> {
 
   Future<Map<String, dynamic>?> initiateRazorpayOrder(
     String courseId,
-    String token,
-  ) async {
+    String token, {
+    String? couponCode,
+  }) async {
     emit(state.copyWith(isEnrolling: true));
     try {
       final res = await _repository.initiateRazorpayOrder(
         token: token,
         courseId: courseId,
+        couponCode: couponCode,
       );
       emit(state.copyWith(isEnrolling: false));
       return res;
@@ -123,6 +125,13 @@ class CoursesCubit extends Cubit<CoursesState> {
       return null;
     }
   }
+
+  /// Coupon preview for checkout; errors are thrown so the sheet can show them.
+  Future<Map<String, dynamic>> checkCoupon(
+    String courseId,
+    String code,
+    String token,
+  ) => _repository.checkCoupon(token: token, courseId: courseId, code: code);
 
   Future<bool> verifyRazorpayPayment({
     required String orderId,

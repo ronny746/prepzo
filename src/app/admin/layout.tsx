@@ -1,7 +1,8 @@
 "use client";
 
 import { DashboardLayout, Sidebar, Topbar } from '@/components/layout/index.jsx';
-import { Home, Users, BookOpen, Video, FileText, Settings, CreditCard, LayoutDashboard, Database, UserCheck, UserCircle, Briefcase, FileCheck, MessageSquare, Archive, SlidersHorizontal, BookMarked, CalendarClock, UserRoundSearch, BellRing, CalendarCheck } from 'lucide-react';
+import { Home, Users, BookOpen, Video, FileText, Settings, CreditCard, LayoutDashboard, Database, UserCheck, UserCircle, Briefcase, FileCheck, MessageSquare, Archive, SlidersHorizontal, BookMarked, CalendarClock, UserRoundSearch, BellRing, CalendarCheck, TicketPercent } from 'lucide-react';
+import { t } from '@/lib/i18n';
 import { useEffect, useState } from 'react';
 import DeveloperModeListener from '@/components/common/DeveloperModeListener';
 import { PortalAccessGuard } from '@/components/common/PortalAccessGuard';
@@ -46,6 +47,7 @@ export default function AdminLayout({ children }) {
       label: 'Management',
       items: [
         { icon: CreditCard, label: 'Fees & Payments', to: '/admin/fees' },
+        { icon: TicketPercent, label: t('admin.coupons.nav'), to: '/admin/coupons' },
         { icon: UserRoundSearch, label: 'Leads', to: '/admin/leads' },
         { icon: BellRing, label: 'Announcements', to: '/admin/notifications' },
         { icon: CalendarClock, label: 'Mentor Sessions', to: '/admin/mentor-sessions' },

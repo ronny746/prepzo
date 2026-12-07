@@ -153,11 +153,26 @@ class PaymentsController {
       if (!courseId) {
         return res.status(400).json({ success: false, message: 'courseId is required' });
       }
-      const result = await paymentsService.initiateRazorpayOrder(req.user, courseId);
+      const result = await paymentsService.initiateRazorpayOrder(req.user, courseId, req.body.couponCode);
       return res.status(200).json(result);
     } catch (err) {
       console.error('[PaymentsController] initiateRazorpay error:', err.message);
       return res.status(400).json({ success: false, message: err.message });
+    }
+  }
+
+  /**
+   * POST /api/v1/payments/coupon/check  { courseId, code }
+   * Price after the coupon, shown before the student pays.
+   */
+  async checkCoupon(req, res) {
+    try {
+      const { courseId, code } = req.body || {};
+      if (!courseId) return res.status(400).json({ success: false, message: 'courseId is required' });
+      const data = await paymentsService.checkCoupon(req.user, courseId, code);
+      return res.status(200).json({ success: true, data });
+    } catch (err) {
+      return res.status(err.statusCode || 400).json({ success: false, message: err.message });
     }
   }
 
