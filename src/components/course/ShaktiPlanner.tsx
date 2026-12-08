@@ -8,6 +8,15 @@ import { t } from '@/lib/i18n';
 
 type ShaktiPlannerProps = { onEnroll?: () => void; isEnrolled?: boolean };
 
+/**
+ * The JEE test-series planner belongs to the Josh (formerly Shakti) JEE course.
+ * The NEET course is also named "Josh", so the course must be a JEE one too.
+ */
+export function isJoshJeeCourse(course?: { name?: string; tag?: string; targetExam?: string } | null) {
+  const label = `${course?.name || ''} ${course?.tag || ''}`;
+  return /(josh|shakti)/i.test(label) && /jee/i.test(`${label} ${course?.targetExam || ''}`);
+}
+
 const phases = [
   { level: '01', title: 'Launch and first look', dates: '25–29 Nov', tone: 'violet', copy: 'All 81 chapter tests open on day one, followed by a free full-syllabus mock.', items: [['25 Nov', 'LIVE', '81 chapter tests open'], ['29 Nov', 'FREE', 'All-India Mock']] },
   { level: '02', title: 'Revise by quarter', dates: '2–13 Dec', tone: 'blue', copy: 'Four part tests cover one syllabus quarter at a time.', items: [['02 Dec', 'PT1', 'Class 11 · first half'], ['06 Dec', 'PT2', 'Class 11 · second half'], ['09 Dec', 'PT3', 'Class 12 · first half'], ['13 Dec', 'PT4', 'Class 12 · second half']] },

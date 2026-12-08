@@ -175,7 +175,7 @@
       "secure": "Secure checkout via Razorpay"
     },
     "shakti": {
-      "eyebrow": "Shakti schedule · JEE Main 2027",
+      "eyebrow": "Josh schedule · JEE Main 2027",
       "title": "Build your exam power, date by date.",
       "intro": "One ladder from chapter tests to part tests to full mocks, planned around both JEE Main sessions.",
       "chipLive": "Series live · 25 Nov",
@@ -186,7 +186,7 @@
       "statPart": "Part tests",
       "statFull": "Full mocks",
       "statFree": "Free mock",
-      "scheduleEyebrow": "The Shakti schedule",
+      "scheduleEyebrow": "The Josh schedule",
       "scheduleTitle": "Six levels of preparation",
       "level": "Level {n}",
       "getEyebrow": "What you get",
@@ -204,7 +204,7 @@
       "colMaths": "Mathematics",
       "ctaTitle": "Real NTA-level practice",
       "ctaText": "Every paper includes detailed solutions, score analysis and a clear next action.",
-      "enrol": "Enrol in Shakti",
+      "enrol": "Enrol in Josh",
       "enrolled": "Enrolled"
     }
   },

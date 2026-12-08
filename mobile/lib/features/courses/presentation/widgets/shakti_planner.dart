@@ -3,13 +3,19 @@ import 'package:lms/features/courses/data/models/course_model.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 /// Same rule as the website (`src/app/course/[id]/page.tsx`): the planner is
-/// shown for the Shakti test series, matched by course name or tag.
+/// shown for the Josh (formerly Shakti) JEE test series. The NEET course is
+/// also named "Josh", so the course must be a JEE one too (name, tag or target).
 bool isShaktiCourse(CourseModel course) {
-  final re = RegExp('shakti', caseSensitive: false);
-  return re.hasMatch(course.name) || re.hasMatch(course.tag ?? '');
+  final label = '${course.name} ${course.tag ?? ''}';
+  final series = RegExp('josh|shakti', caseSensitive: false).hasMatch(label);
+  final jee = RegExp(
+    'jee',
+    caseSensitive: false,
+  ).hasMatch('$label ${course.targetExam ?? ''}');
+  return series && jee;
 }
 
-/// Same Shakti planner as the ARKE app, in Prepzo colours. App version of the website's `ShaktiPlanner` (components/course/
+/// Same planner as ARKE's Shakti course (here the Josh series), in Prepzo colours. App version of the website's `ShaktiPlanner` (components/course/
 /// ShaktiPlanner.tsx). Keep the dates and counts in step with that file.
 class ShaktiPlanner extends StatelessWidget {
   const ShaktiPlanner({super.key});
@@ -161,7 +167,7 @@ class ShaktiPlanner extends StatelessWidget {
               children: [
                 _statsGrid(),
                 const SizedBox(height: 24),
-                _heading('The Shakti schedule', 'Six levels of preparation'),
+                _heading('The Josh schedule', 'Six levels of preparation'),
                 const SizedBox(height: 12),
                 for (final p in _phases) ...[
                   _PhaseCard(phase: p),
@@ -201,7 +207,7 @@ class ShaktiPlanner extends StatelessWidget {
               const SizedBox(width: 6),
               Flexible(
                 child: Text(
-                  'SHAKTI SCHEDULE · JEE MAIN 2027',
+                  'JOSH SCHEDULE · JEE MAIN 2027',
                   style: const TextStyle(
                     color: _goldLight,
                     fontSize: 11,

@@ -31,7 +31,7 @@ import {
 import { toast } from 'react-hot-toast';
 import { t } from '@/lib/i18n';
 import { TestSchedulePlanner } from '@/components/course/TestSchedulePlanner';
-import { ShaktiPlanner } from '@/components/course/ShaktiPlanner';
+import { ShaktiPlanner, isJoshJeeCourse } from '@/components/course/ShaktiPlanner';
 import { CouponField, type AppliedCoupon } from '@/components/checkout/CouponField';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -539,8 +539,8 @@ export default function StudentCourseDetailPage() {
 
   const dynamicFeatures = (course.features && course.features.length > 0) ? course.features : [];
   const dynamicBestFor = (course.bestFor && course.bestFor.length > 0) ? course.bestFor : [];
-  const isJeeSeries = /jee/i.test(String(course.targetExam || '')) || /shakti/i.test(String(course.name || ''));
-  const scheduleEyebrow = `${isJeeSeries ? 'Shakti schedule' : 'Course schedule'} · ${course.targetExam || 'Exam preparation'}`;
+  const isJeeSeries = /jee/i.test(String(course.targetExam || '')) || isJoshJeeCourse(course);
+  const scheduleEyebrow = `${isJeeSeries ? 'Josh schedule' : 'Course schedule'} · ${course.targetExam || 'Exam preparation'}`;
   const scheduleTitle = isJeeSeries ? 'Build your exam power, date by date.' : 'Build your exam preparation, step by step.';
   const scheduleSubtitle = isJeeSeries
     ? 'One ladder from chapter tests to part tests to full mocks, planned around both JEE Main sessions.'
@@ -628,7 +628,7 @@ export default function StudentCourseDetailPage() {
                 )}
               </div>
 
-              {/* Shakti-style schedule headline */}
+              {/* Josh-style schedule headline */}
               <p className="text-[11px] sm:text-xs font-black uppercase tracking-[0.18em] text-[#E5A00D]">{scheduleEyebrow}</p>
               <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
                 {scheduleTitle}
@@ -767,7 +767,7 @@ export default function StudentCourseDetailPage() {
             {activeTab === 'description' && (
               <div className="space-y-6 animate-fadeIn">
                 <TestSchedulePlanner schedule={course.testSchedule} />
-                {/shakti/i.test(course.name || '') && (
+                {isJoshJeeCourse(course) && (
                   <ShaktiPlanner onEnroll={handleBuyClick} isEnrolled={isEnrolled} />
                 )}
                 {/* About Box: only the course's own description, no invented copy */}
