@@ -123,7 +123,9 @@ export default function PublicExamPlayer({ exam, questions, token }: any) {
   useEffect(() => {
     const handleBeforeUnload = () => {
       if (!submitted && !submitting) {
-        const url = `${import.meta.env.VITE_API_URL}/api/public/exams/${exam._id}/submit`;
+        // Same base as publicAPI; a keepalive fetch survives the page closing,
+        // so a student who leaves without pressing Submit still gets graded.
+        const url = `${process.env.NEXT_PUBLIC_API_URL || '/api/v1'}/public/exams/${exam._id}/submit`;
         fetch(url, {
           method: 'POST',
           headers: {

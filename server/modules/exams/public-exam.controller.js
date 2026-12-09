@@ -104,64 +104,40 @@ exports.submitPublicExam = async (req, res) => {
     let totalWrong = 0;
     let totalUnattempted = 0;
 
+    // Grade by the value the student gave, not the status flag: the player
+    // only flips status to ANSWERED on "Save & Next", so an option picked and
+    // then submitted directly still arrives as NOT_ANSWERED. Same rules as the
+    // logged-in submit (answer-grading.js): marked-for-review with nothing
+    // picked is unattempted, never a negative mark.
+    const list = Array.isArray(answers) ? answers : [];
     const evaluatedAnswers = questions.map(q => {
-      const studentAns = answers.find(a => a.questionId === q._id.toString());
-      if (!studentAns || studentAns.status === 'NOT_ANSWERED') {
+      const raw = list.find(a => String(a?.questionId) === q._id.toString());
+      const input = raw ? coerceAnswerInput(raw) : null;
+      const verdict = gradeAnswer(q, input);
+      if (!verdict.attempted) {
         totalUnattempted++;
-        return {
-          questionId: q._id,
-          status: 'NOT_ANSWERED',
-          isCorrect: false,
-          marksObtained: 0
-        };
+      } else if (verdict.gradable) {
+        if (verdict.isCorrect) totalCorrect++;
+        else totalWrong++;
+        score += verdict.marksObtained;
       }
-
-      if (q.type === 'MCQ' || q.type === 'TRUE_FALSE') {
-        const correctOpt = q.options.find(o => o.isCorrect);
-        const isCorrect = correctOpt && correctOpt._id.toString() === studentAns.selectedOptionId;
-        
-        if (isCorrect) {
-          totalCorrect++;
-          score += q.marks || 4;
-        } else {
-          totalWrong++;
-          score -= q.negativeMarks || 1;
-        }
-
-        return {
-          questionId: q._id,
-          selectedOptionId: studentAns.selectedOptionId,
-          status: studentAns.status,
-          isCorrect,
-          marksObtained: isCorrect ? (q.marks || 4) : -(q.negativeMarks || 1)
-        };
-      } else {
-        // No-option questions: integer/numerical answers are auto-graded against
-        // correctAnswerText; truly subjective ones (no key) stay at 0 marks.
-        const input = coerceAnswerInput(studentAns);
-        const verdict = gradeAnswer(q, input);
-        if (verdict.attempted && verdict.gradable) {
-          if (verdict.isCorrect) {
-            totalCorrect++;
-            score += q.marks || 4;
-          } else {
-            totalWrong++;
-            score -= q.negativeMarks || 1;
-          }
-        }
-        return {
-          questionId: q._id,
-          // Keep the picks too: multiple-correct and other option types also land here.
-          selectedOptionId: input.selectedOptionId,
-          selectedOptionIds: input.selectedOptionIds || [],
-          subjectiveAnswerText: input.subjectiveAnswerText,
-          status: studentAns.status,
-          isCorrect: verdict.attempted && verdict.gradable && verdict.isCorrect,
-          marksObtained: verdict.attempted && verdict.gradable
-            ? (verdict.isCorrect ? (q.marks || 4) : -(q.negativeMarks || 1))
-            : 0
-        };
+      let status = raw?.status || 'NOT_ANSWERED';
+      if (verdict.attempted && !String(status).startsWith('ANSWERED')) {
+        status = status === 'MARKED_FOR_REVIEW' ? 'ANSWERED_AND_MARKED_FOR_REVIEW' : 'ANSWERED';
+      } else if (!verdict.attempted && status !== 'MARKED_FOR_REVIEW') {
+        status = 'NOT_ANSWERED';
       }
+      return {
+        questionId: q._id,
+        selectedOptionId: input?.selectedOptionId || null,
+        selectedOptionIds: input?.selectedOptionIds || [],
+        numericAnswer: input?.numericAnswer,
+        subjectiveAnswerText: input?.subjectiveAnswerText || null,
+        status,
+        isCorrect: verdict.attempted && verdict.gradable && verdict.isCorrect,
+        marksObtained: verdict.marksObtained,
+        timeSpentSeconds: Math.max(0, Math.floor(Number(raw?.timeSpentSeconds) || 0))
+      };
     });
 
     submission.answers = evaluatedAnswers;
