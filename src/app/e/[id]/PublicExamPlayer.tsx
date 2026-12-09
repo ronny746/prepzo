@@ -14,7 +14,12 @@ export default function PublicExamPlayer({ exam, questions, token }: any) {
   
   const [timeLeft, setTimeLeft] = useState(exam.settings?.durationMinutes * 60 || 3600);
   const [violations, setViolations] = useState({ tabSwitches: 0, fullScreenExits: 0 });
-  const [isFullscreen, setIsFullscreen] = useState(false);
+  // iPhone Safari has no Fullscreen API for pages; there the fullscreen rule
+  // cannot be enforced, so start as "fullscreen" instead of locking the test.
+  const [isFullscreen, setIsFullscreen] = useState(() =>
+    typeof document !== 'undefined' && !(document.fullscreenEnabled && document.documentElement?.requestFullscreen));
+  // Phones: the question palette opens as a slide-in panel.
+  const [showPalette, setShowPalette] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [result, setResult] = useState(null);
@@ -464,14 +469,18 @@ export default function PublicExamPlayer({ exam, questions, token }: any) {
   });
 
   return (
-    <div className="flex h-screen bg-white overflow-hidden select-none font-sans">
+    <div className="flex h-[100dvh] bg-white overflow-hidden select-none font-sans">
       {exam.security?.enableProctoring && <canvas ref={canvasRef} className="hidden" />}
 
       <div className="flex-1 flex flex-col h-full overflow-hidden border-r border-gray-300">
-        <header className="bg-[#1c75b8] text-white h-[60px] flex items-center px-6 z-10 flex-shrink-0">
-          <div className="font-bold text-xl truncate w-full tracking-wide">
+        <header className="bg-[#1c75b8] text-white h-[60px] flex items-center gap-3 px-4 md:px-6 z-10 flex-shrink-0">
+          <div className="font-bold text-base md:text-xl truncate w-full tracking-wide">
              {exam.settings?.title || exam.title || 'Online Assessment'}
           </div>
+          <button type="button" onClick={() => setShowPalette(true)}
+            className="md:hidden shrink-0 rounded border border-white/60 px-3 py-1.5 text-xs font-bold uppercase">
+            {t('exam.palette.open')}
+          </button>
         </header>
 
         <main className="flex-1 overflow-y-auto relative bg-white">
@@ -552,7 +561,7 @@ export default function PublicExamPlayer({ exam, questions, token }: any) {
            </div>
         </main>
         
-        <div className="bg-[#f5f5f5] p-3 flex justify-between items-center border-t border-gray-300 flex-shrink-0 shadow-[0_-2px_5px_rgba(0,0,0,0.05)]">
+        <div className="bg-[#f5f5f5] p-3 flex flex-wrap gap-2 justify-between items-center border-t border-gray-300 flex-shrink-0 shadow-[0_-2px_5px_rgba(0,0,0,0.05)]">
            <div className="flex flex-wrap gap-2">
              <button className="bg-[#5cb85c] hover:bg-[#4cae4c] text-white rounded-[3px] text-[13px] px-4 py-2 font-bold shadow-sm transition-colors uppercase tracking-tight" onClick={() => handleSaveAndNext(currentQuestion._id)}>
                Save & Next
@@ -578,7 +587,11 @@ export default function PublicExamPlayer({ exam, questions, token }: any) {
         </div>
       </div>
 
-      <aside className="w-[320px] bg-[#eef1f8] flex flex-col flex-shrink-0 z-20">
+      {showPalette && <div className="fixed inset-0 bg-black/40 z-30 md:hidden" onClick={() => setShowPalette(false)} aria-hidden />}
+      <aside className={`${showPalette ? 'fixed inset-y-0 right-0 z-40 flex shadow-2xl overflow-y-auto' : 'hidden'} md:static md:z-20 md:flex md:shadow-none w-[85vw] max-w-[320px] md:w-[320px] bg-[#eef1f8] flex-col flex-shrink-0`}>
+         <button type="button" onClick={() => setShowPalette(false)} className="md:hidden self-end m-2 rounded bg-white px-3 py-1 text-xs font-bold text-gray-700 border border-gray-300">
+           {t('exam.palette.close')}
+         </button>
          <div className="bg-white flex flex-col border-b border-gray-300 p-3 pb-2 shadow-sm">
            {exam.security?.enableProctoring && (
              <div className="w-full bg-black rounded overflow-hidden relative mb-3 flex-shrink-0 border border-gray-200" style={{ height: '140px' }}>
@@ -691,7 +704,7 @@ export default function PublicExamPlayer({ exam, questions, token }: any) {
                return (
                  <button
                    key={q._id}
-                   onClick={() => setCurrentQIdx(i)}
+                   onClick={() => { setCurrentQIdx(i); setShowPalette(false); }}
                    className={`w-full aspect-square flex items-center justify-center text-[13px] font-bold border transition-all ${styleClass} ${isActive ? 'ring-[3px] ring-blue-300 scale-105' : 'hover:opacity-90'}`}
                  >
                    {innerContent}

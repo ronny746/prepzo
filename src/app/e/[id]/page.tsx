@@ -7,7 +7,7 @@ import { publicAPI } from '@/api/publicAPI';
 import { Card } from '@/components/ui';
 import { Input } from '@/components/forms';
 import { Button } from '@/components/ui/Button';
-import { User, Mail, Phone, Clock, FileText, CheckCircle2, ShieldAlert } from 'lucide-react';
+import { User, Mail, Phone, Clock, FileText, CheckCircle2 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import PublicExamPlayer from './PublicExamPlayer';
 
@@ -27,15 +27,6 @@ export default function PublicExam() {
   const [submitting, setSubmitting] = useState(false);
   const [sessionToken, setSessionToken] = useState(null);
   const [examStarted, setExamStarted] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-
   useEffect(() => {
     fetchExamDetails();
   }, [id]);
@@ -75,17 +66,6 @@ export default function PublicExam() {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600"></div>
-      </div>
-    );
-  }
-
-  if (isMobile) {
-    return (
-      <div className="flex flex-col justify-center items-center h-screen bg-gray-900 text-white p-6 text-center space-y-6">
-        <ShieldAlert className="w-20 h-20 text-danger-500" />
-        <h1 className="text-3xl font-bold">Mobile Access Restricted</h1>
-        <p className="text-gray-300 max-w-md">This test cannot be taken on a mobile device. Please switch to a laptop, desktop, or a device with a larger screen to start the test.</p>
-        <Button variant="primary" size="lg" onClick={() => router.push('/')}>Go to Homepage</Button>
       </div>
     );
   }

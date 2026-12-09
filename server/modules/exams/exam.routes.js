@@ -6,7 +6,7 @@ const { requireRole } = require('../../middlewares/rbac.middleware');
 const { ROLES } = require('../../config/constants');
 const upload = require('../../middlewares/upload.middleware');
 const uploadMemory = require('../../middlewares/uploadMemory.middleware');
-const { checkAccess, checkExamAccess } = require('../../middlewares/contentAccess.middleware');
+const { checkExamAccess } = require('../../middlewares/contentAccess.middleware');
 
 router.use(authMiddleware);
 
@@ -95,7 +95,7 @@ router.get(
 router.get(
   '/student/my-exams',
   requireRole([ROLES.STUDENT]),
-  checkAccess('testSeries'),
+  // Plan check is inside the handler: free public tests are listed for everyone.
   ExamController.getStudentExams
 );
 

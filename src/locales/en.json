@@ -231,6 +231,10 @@
     },
     "multipleCorrect": {
       "hint": "One or more options may be correct. Select all that apply."
+    },
+    "palette": {
+      "open": "Questions",
+      "close": "Close"
     }
   }
 }

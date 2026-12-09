@@ -518,19 +518,40 @@ exports.getLiveMonitoringData = async (req, res) => {
 
 // --- Student APIs ---
 
+/**
+ * Mongo filter for a student's exam list: exams assigned to their batches
+ * (only with Test Series access) plus FREE public exams, which have no batch
+ * and are open to every logged-in student. PAID public exams stay link-only,
+ * so the list never skips their payment.
+ * @param {*} instituteId
+ * @param {Array} classIds batch ids the student is in
+ * @param {boolean} hasTestSeries whether the student's plan includes Test Series
+ * @returns {object|null} filter, or null when the student may see nothing
+ */
+const buildStudentExamFilter = (instituteId, classIds, hasTestSeries) => {
+  const or = [{ examType: 'PUBLIC', accessMode: 'FREE' }];
+  if (hasTestSeries) or.unshift({ assignedBatches: { $in: classIds } });
+  return { institute: instituteId, status: 'PUBLISHED', $or: or };
+};
+exports.buildStudentExamFilter = buildStudentExamFilter;
+
 exports.getStudentExams = async (req, res) => {
   try {
     const Batch = require('../batches/batches.model');
+    const { getStudentAccess } = require('../../middlewares/contentAccess.middleware');
     const studentClasses = await Batch.find({ students: req.user.userId }).select('_id');
     const classIds = studentClasses.map(c => c._id);
+    const access = await getStudentAccess(req.user.userId);
 
-    const exams = await Exam.find({
-      institute: req.user.instituteId,
-      status: 'PUBLISHED',
-      assignedBatches: { $in: classIds }
-    })
-    .select('title settings security status totalQuestions totalMarks examType assignedBatches')
+    const exams = await Exam.find(buildStudentExamFilter(req.user.instituteId, classIds, Boolean(access.testSeries)))
+    .select('title settings security status totalQuestions totalMarks examType assignedBatches accessMode')
     .sort({ 'settings.startTime': 1 });
+
+    // Without Test Series and with no free public test, keep the old "not in
+    // your plan" reply so the app still shows its upgrade message.
+    if (!access.testSeries && exams.length === 0) {
+      return res.status(403).json({ success: false, message: 'You do not have access to Test Series in your current plan.' });
+    }
 
     const ExamSubmission = require('./exam-submission.model');
     const submissions = await ExamSubmission.find({ student: req.user.userId });
