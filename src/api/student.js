@@ -34,6 +34,7 @@ export const studentAPI = {
   
   // Exams
   getExams: () => axiosInstance.get('/exams/student/my-exams'),
+  getRevision: () => axiosInstance.get('/revision'),
   getExamAnalysis: (id) => axiosInstance.get(`/exams/${id}/analysis`),
   startExam: (id) => axiosInstance.post(`/exams/${id}/start`),
   saveAnswer: (id, data) => axiosInstance.post(`/exams/${id}/save-answer`, data),

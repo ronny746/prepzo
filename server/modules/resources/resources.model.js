@@ -14,7 +14,9 @@ const resourceSchema = new mongoose.Schema({
   type: { type: String, enum: ['NOTES', 'PAST_PAPER', 'VIDEO', 'SYLLABUS', 'FOLDER'], required: true },
   fileUrl: { type: String, required: function() { return this.type !== 'FOLDER'; } },
   folderPath: { type: String, default: '/' },
-  isActive: { type: Boolean, default: true }
+  isActive: { type: Boolean, default: true },
+  // Revision section of one class (CLASS_11 / CLASS_12 / DROPPER); null = normal material.
+  revisionClass: { type: String, enum: ['CLASS_11', 'CLASS_12', 'DROPPER', null], default: null }
 }, { timestamps: true });
 
 module.exports = mongoose.model('Resource', resourceSchema);

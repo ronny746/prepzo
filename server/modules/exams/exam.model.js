@@ -46,6 +46,13 @@ const examSchema = new mongoose.Schema({
     enum: ['FREE', 'PAID'],
     default: 'PAID'
   },
+  // Set when this item belongs to the Revision section of one class
+  // (CLASS_11 / CLASS_12 / DROPPER); null for normal content.
+  revisionClass: {
+    type: String,
+    enum: ['CLASS_11', 'CLASS_12', 'DROPPER', null],
+    default: null
+  },
   accessPrice: {
     type: Number,
     min: 0,

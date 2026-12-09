@@ -22,7 +22,10 @@ async function getTeacherCourseAndBatchIds(reqUser) {
   return { teacherCourseIds, teacherBatchIds, teacherBatches };
 }
 
+const { toRevisionClass } = require('../revision/revision.classes');
+
 exports.createResource = async (reqUser, payload) => {
+  payload.revisionClass = toRevisionClass(payload.revisionClass);
   let path = payload.folderPath || '/';
   if (!path.startsWith('/')) path = '/' + path;
   if (!path.endsWith('/')) path = path + '/';
@@ -443,6 +446,7 @@ exports.updateResource = async (reqUser, resourceId, payload) => {
   }
   
   if (payload.folderPath !== undefined) resource.folderPath = payload.folderPath;
+  if (payload.revisionClass !== undefined) resource.revisionClass = toRevisionClass(payload.revisionClass);
   
   if (payload.isActive !== undefined) {
     resource.isActive = payload.isActive;

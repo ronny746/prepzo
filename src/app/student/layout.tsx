@@ -1,7 +1,8 @@
 "use client";
 
 import { DashboardLayout, Sidebar, Topbar } from '@/components/layout/index.jsx';
-import { Home, FileCheck, Video, LineChart, BookOpen, LayoutList, MessageSquare, ShieldAlert, CreditCard, Sparkles, Calendar, LifeBuoy } from 'lucide-react';
+import { Home, FileCheck, Video, LineChart, BookOpen, LayoutList, MessageSquare, ShieldAlert, CreditCard, Sparkles, Calendar, LifeBuoy, BookMarked } from 'lucide-react';
+import { t } from '@/lib/i18n';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ProfileCompletionModal } from '@/components/ProfileCompletionModal';
@@ -155,6 +156,7 @@ export default function StudentLayout({ children }) {
       items: [
         { icon: Sparkles, label: 'Daily Practice (DPP)', to: '/student/dpp' },
         { icon: FileCheck, label: 'Online Tests', to: '/student/exams' },
+        { icon: BookMarked, label: t('student.revision.title'), to: '/student/revision' },
       ]
     }
   ];
@@ -165,7 +167,9 @@ export default function StudentLayout({ children }) {
     (pathname.includes('/student/live-classes') && !access.liveClasses) ||
     (pathname.includes('/student/timetable') && !access.liveClasses) ||
     ((pathname.includes('/student/dpp') || pathname.includes('/student/practice')) && !access.dpps) ||
-    (pathname.includes('/student/exams') && !access.testSeries)
+    // Only the test list needs the plan; a test's own pages are checked by the
+    // server, so free and revision tests still open without Test Series.
+    (pathname === '/student/exams' && !access.testSeries)
   );
 
   return (

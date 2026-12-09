@@ -1,5 +1,6 @@
 "use client";
 
+import { t } from '@/lib/i18n';
 import { useState, useEffect, useRef } from 'react';
 import { useRouter, useParams, useSearchParams } from 'next/navigation';
 
@@ -27,6 +28,7 @@ export default function ExamBuilder() {
     examType: 'INTERNAL',
     accessMode: 'PAID',
     accessPrice: 0,
+    revisionClass: '',
     assignedClasses: [],
     settings: {
       startTime: '',
@@ -273,6 +275,7 @@ export default function ExamBuilder() {
         examType: data.exam.examType || 'INTERNAL',
         accessMode: data.exam.accessMode || 'PAID',
         accessPrice: data.exam.accessPrice || 0,
+        revisionClass: data.exam.revisionClass || '',
         assignedClasses: data.exam.assignedBatches?.map(c => typeof c === 'object' ? c._id : c) || [],
         settings: {
           startTime: formatDateForInput(data.exam.settings.startTime),
@@ -702,6 +705,22 @@ export default function ExamBuilder() {
               </label>
             </div>
             {examData.accessMode === 'PAID' && <Input label="Standalone test price (optional)" type="number" min="0" value={examData.accessPrice} onChange={(e) => setExamData({ ...examData, accessPrice: Number(e.target.value) || 0 })} />}
+          </div>
+
+          <div className="space-y-3">
+            <h3 className="text-lg font-semibold border-b pb-2">{t('admin.revision.heading')}</h3>
+            <p className="text-sm text-gray-500">{t('admin.revision.examHelp')}</p>
+            <select
+              aria-label={t('admin.revision.heading')}
+              value={examData.revisionClass || ''}
+              onChange={(e) => setExamData({ ...examData, revisionClass: e.target.value })}
+              className="w-full md:w-80 rounded-lg border border-gray-300 px-3 py-2.5 text-sm"
+            >
+              <option value="">{t('admin.revision.none')}</option>
+              <option value="CLASS_11">{t('admin.revision.class11')}</option>
+              <option value="CLASS_12">{t('admin.revision.class12')}</option>
+              <option value="DROPPER">{t('admin.revision.dropper')}</option>
+            </select>
           </div>
 
           <div className="space-y-4">

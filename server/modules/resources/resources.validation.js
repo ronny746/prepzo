@@ -15,5 +15,6 @@ exports.createResourceSchema = Joi.object({
     then: Joi.optional().allow('', null),
     otherwise: Joi.required()
   }),
-  folderPath: Joi.string().allow('', null).optional()
+  folderPath: Joi.string().allow('', null).optional(),
+  revisionClass: Joi.string().valid('CLASS_11', 'CLASS_12', 'DROPPER').allow('', null).optional()
 });

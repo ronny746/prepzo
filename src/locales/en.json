@@ -95,6 +95,16 @@
       "saveFailed": "Could not save the coupon.",
       "empty": "No coupons yet.",
       "allCourses": "All courses · no expiry · unlimited uses"
+    },
+    "revision": {
+      "heading": "Revision section",
+      "examHelp": "Show this test in the Revision section of one class only. Revision tests do not appear in the normal test list.",
+      "materialHelp": "Show this material in the Revision section of one class.",
+      "none": "Not a revision item",
+      "class11": "Class 11",
+      "class12": "Class 12",
+      "dropper": "Dropper",
+      "badge": "Revision"
     }
   },
   "student": {
@@ -122,6 +132,23 @@
       "unavailable": "Support contact details are not available yet.",
       "paymentTitle": "Payment done but course not unlocked?",
       "paymentBody": "Contact us with your transaction ID (shown under Transactions & Fees). We will sort it out quickly."
+    },
+    "revision": {
+      "title": "Revision",
+      "subtitle": "Revision tests and materials for {className}",
+      "noClass": "Add your class to your profile to see revision content.",
+      "setClass": "Update profile",
+      "tests": "Tests",
+      "materials": "Materials",
+      "noTests": "No revision tests yet.",
+      "noMaterials": "No revision materials yet.",
+      "testMeta": "{questions} questions · {marks} marks · {minutes} min",
+      "score": "Score: {score} / {total}",
+      "viewResult": "View result",
+      "start": "Start test",
+      "resume": "Resume test",
+      "notOpen": "Not open now",
+      "loadFailed": "Could not load revision content."
     }
   },
   "course": {

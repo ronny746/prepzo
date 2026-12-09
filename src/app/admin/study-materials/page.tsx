@@ -1,5 +1,6 @@
 "use client";
 
+import { t } from '@/lib/i18n';
 import { useState, useEffect, useMemo } from 'react';
 import { 
   BookOpen, 
@@ -52,6 +53,7 @@ export default function AdminStudyMaterialsPage() {
   const [showRenameModal, setShowRenameModal] = useState(false);
   const [materialToRename, setMaterialToRename] = useState<any>(null);
   const [newTitle, setNewTitle] = useState('');
+  const [newRevisionClass, setNewRevisionClass] = useState('');
   const [selectedCourseIds, setSelectedCourseIds] = useState<string[]>([]);
   
   // Assign to Courses Modal
@@ -78,7 +80,8 @@ export default function AdminStudyMaterialsPage() {
     description: '',
     fileUrl: '',
     courseIds: [] as string[],
-    isBankMaterial: true
+    isBankMaterial: true,
+    revisionClass: ''
   });
 
   const fetchData = async () => {
@@ -124,6 +127,7 @@ export default function AdminStudyMaterialsPage() {
   const handleEditClick = (item: any) => {
     setMaterialToRename(item);
     setNewTitle(item.title || '');
+    setNewRevisionClass(item.revisionClass || '');
     setNewBatchId(item.batchId?._id || item.batchId || 'all');
     setNewBatchIds(item.batchIds?.map((b: any) => b?._id || b) || []);
     setSelectedCourseIds(item.courseIds?.map((c: any) => c?._id || c) || []);
@@ -162,6 +166,7 @@ export default function AdminStudyMaterialsPage() {
       setUploading(true);
       await adminAPI.updateResource(materialToRename._id || materialToRename.id, { 
         title: newTitle.trim(),
+        revisionClass: newRevisionClass || null,
         batchId: newBatchIds.length === 0 ? null : newBatchId === 'all' ? null : newBatchId,
         batchIds: newBatchIds,
         courseIds: selectedCourseIds
@@ -248,7 +253,8 @@ export default function AdminStudyMaterialsPage() {
         description: '',
         fileUrl: '',
         courseIds: [],
-        isBankMaterial: true
+        isBankMaterial: true,
+        revisionClass: ''
       });
       fetchData();
     } catch (err: any) {
@@ -405,7 +411,8 @@ export default function AdminStudyMaterialsPage() {
                 description: '',
                 fileUrl: '',
                 courseIds: initialCourseIds,
-                isBankMaterial: true
+                isBankMaterial: true,
+                revisionClass: ''
               });
               setShowUploadModal(true);
             }}>
@@ -712,6 +719,16 @@ export default function AdminStudyMaterialsPage() {
               />
             </FormField>
 
+            <FormField label={t('admin.revision.heading')}>
+              <select className="form-input" value={newRevisionClass} onChange={(e) => setNewRevisionClass(e.target.value)}>
+                <option value="">{t('admin.revision.none')}</option>
+                <option value="CLASS_11">{t('admin.revision.class11')}</option>
+                <option value="CLASS_12">{t('admin.revision.class12')}</option>
+                <option value="DROPPER">{t('admin.revision.dropper')}</option>
+              </select>
+              <p className="mt-1 text-xs text-gray-500">{t('admin.revision.materialHelp')}</p>
+            </FormField>
+
             <FormField label="Assigned Courses">
               <div className="max-h-44 overflow-y-auto p-2.5 border border-gray-200 rounded-xl space-y-1.5">
                 {courses.map(c => {
@@ -811,6 +828,16 @@ export default function AdminStudyMaterialsPage() {
                   );
                 })}
               </div>
+            </FormField>
+
+            <FormField label={t('admin.revision.heading')}>
+              <select className="form-input" value={formData.revisionClass} onChange={(e) => setFormData({ ...formData, revisionClass: e.target.value })}>
+                <option value="">{t('admin.revision.none')}</option>
+                <option value="CLASS_11">{t('admin.revision.class11')}</option>
+                <option value="CLASS_12">{t('admin.revision.class12')}</option>
+                <option value="DROPPER">{t('admin.revision.dropper')}</option>
+              </select>
+              <p className="mt-1 text-xs text-gray-500">{t('admin.revision.materialHelp')}</p>
             </FormField>
 
             <FormField label="Description (Optional)">

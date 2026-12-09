@@ -5,6 +5,7 @@ const { getTopicFlag } = require('../prepzo-portal/portal.rules');
 const FlagService = require('../performance-flags/performance-flags.service');
 const { createRemedialSessions } = require('../prepzo-portal/remedial.service');
 const { gradeAnswer, findStudentAnswer, answerHasValue } = require('./answer-grading');
+const { toRevisionClass } = require('../revision/revision.classes');
 
 // questionImageUrl (set by the Prepzo paper import) was never shown by the app
 // or the web player, so graph/diagram questions had no picture. Put it into
@@ -245,9 +246,10 @@ const getQuestionAverageTimes = async (examId) => {
 
 exports.createExam = async (req, res) => {
   try {
-    const { title, description, examType, assignedBatches, settings, security, accessMode, accessPrice } = req.body;
+    const { title, description, examType, assignedBatches, settings, security, accessMode, accessPrice, revisionClass } = req.body;
     
     const exam = new Exam({
+      revisionClass: toRevisionClass(revisionClass),
       title,
       description,
       examType,
@@ -275,10 +277,13 @@ exports.createExam = async (req, res) => {
 
 exports.updateExam = async (req, res) => {
   try {
-    const { title, description, examType, assignedBatches, settings, security, status, accessMode, accessPrice } = req.body;
+    const { title, description, examType, assignedBatches, settings, security, status, accessMode, accessPrice, revisionClass } = req.body;
+    const update = { title, description, examType, assignedBatches, settings, security, status, accessMode: accessMode === 'FREE' ? 'FREE' : 'PAID', accessPrice: Number(accessPrice) || 0 };
+    // Older admin screens do not send revisionClass; leave the tag alone then.
+    if (revisionClass !== undefined) update.revisionClass = toRevisionClass(revisionClass);
     const exam = await Exam.findOneAndUpdate(
       { _id: req.params.id, institute: req.user.instituteId },
-      { title, description, examType, assignedBatches, settings, security, status, accessMode: accessMode === 'FREE' ? 'FREE' : 'PAID', accessPrice: Number(accessPrice) || 0 },
+      update,
       { new: true }
     );
     if (!exam) return res.status(404).json({ success: false, message: 'Exam not found' });
@@ -531,7 +536,8 @@ exports.getLiveMonitoringData = async (req, res) => {
 const buildStudentExamFilter = (instituteId, classIds, hasTestSeries) => {
   const or = [{ examType: 'PUBLIC', accessMode: 'FREE' }];
   if (hasTestSeries) or.unshift({ assignedBatches: { $in: classIds } });
-  return { institute: instituteId, status: 'PUBLISHED', $or: or };
+  // Revision tests are listed in the Revision section instead (null also matches a missing field).
+  return { institute: instituteId, status: 'PUBLISHED', revisionClass: null, $or: or };
 };
 exports.buildStudentExamFilter = buildStudentExamFilter;
 
