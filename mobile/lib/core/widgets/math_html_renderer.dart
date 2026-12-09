@@ -54,6 +54,8 @@ class _MathHtmlRendererState extends State<MathHtmlRenderer> {
   Timer? _revealTimer;
   late String _prepared;
   late bool _usesWebView;
+  // Simple inline HTML (sub/sup/b/i/br) drawn natively; null otherwise.
+  List<SimpleHtmlRun>? _runs;
 
   String get _cacheKey =>
       '${widget.baseFontSize}|${widget.interactive}|${_prepared.hashCode}|${_prepared.length}';
@@ -66,7 +68,9 @@ class _MathHtmlRendererState extends State<MathHtmlRenderer> {
 
   void _setUp() {
     final raw = widget.htmlContent;
-    _usesWebView = needsWebView(raw);
+    final markup = needsWebView(raw);
+    _runs = markup ? simpleHtmlRuns(raw) : null;
+    _usesWebView = markup && _runs == null;
     _prepared = _usesWebView
         ? prepareQuestionHtml(raw, webUrl: AppConfig.webUrl)
         : plainQuestionText(raw);
@@ -252,6 +256,8 @@ mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;pad
 
   @override
   Widget build(BuildContext context) {
+    final runs = _runs;
+    if (runs != null) return _richText(runs);
     if (!_usesWebView) {
       return Text(
         _prepared,
@@ -284,6 +290,39 @@ mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;pad
       ),
     );
     return widget.interactive ? view : IgnorePointer(child: view);
+  }
+}
+
+extension on _MathHtmlRendererState {
+  Widget _richText(List<SimpleHtmlRun> runs) {
+    final size = widget.baseFontSize;
+    TextStyle styleFor(SimpleHtmlRun r, double fontSize) => TextStyle(
+      fontSize: fontSize,
+      height: r.sub || r.sup ? 1.0 : 1.5,
+      color: widget.fontColor,
+      fontWeight: r.bold ? FontWeight.w700 : null,
+      fontStyle: r.italic ? FontStyle.italic : null,
+    );
+    return Text.rich(
+      TextSpan(
+        children: [
+          for (final r in runs)
+            if (r.sub || r.sup)
+              // Lowered/raised smaller text, kept on the line's baseline.
+              WidgetSpan(
+                alignment: PlaceholderAlignment.baseline,
+                baseline: TextBaseline.alphabetic,
+                child: Transform.translate(
+                  offset: Offset(0, r.sub ? size * 0.28 : -size * 0.42),
+                  child: Text(r.text, style: styleFor(r, size * 0.72)),
+                ),
+              )
+            else
+              TextSpan(text: r.text, style: styleFor(r, size)),
+        ],
+      ),
+      style: TextStyle(fontSize: size, height: 1.5, color: widget.fontColor),
+    );
   }
 }
 

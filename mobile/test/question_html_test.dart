@@ -161,4 +161,29 @@ void main() {
       );
     });
   });
+
+  group('simpleHtmlRuns (native drawing, no WebView)', () {
+    test('chemistry subscripts and entities are drawn natively', () {
+      final runs = simpleHtmlRuns(
+        'N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2NO<sub>2</sub>(g); K<sub>c</sub> &gt; 1',
+      )!;
+      expect(runs.map((r) => r.text).join(), 'N2O4(g) ⇌ 2NO2(g); Kc > 1');
+      expect(runs.where((r) => r.sub).map((r) => r.text).toList(), ['2', '4', '2', 'c']);
+    });
+
+    test('superscripts, bold, line breaks', () {
+      final runs = simpleHtmlRuns('10<sup>−3</sup> M<br><b>Statement-2</b>')!;
+      expect(runs.firstWhere((r) => r.sup).text, '−3');
+      expect(runs.any((r) => r.text == '\n'), isTrue);
+      expect(runs.firstWhere((r) => r.bold).text, 'Statement-2');
+    });
+
+    test('maths, images and TeX still use the WebView', () {
+      expect(simpleHtmlRuns('<span class="math-equation"><math><mn>1</mn></math></span>'), isNull);
+      expect(simpleHtmlRuns('Graph:<br><img src="https://x/y.png">'), isNull);
+      expect(simpleHtmlRuns(r'\(\dfrac{a}{b}\)'), isNull);
+      expect(simpleHtmlRuns('<table><tr><td>1</td></tr></table>'), isNull);
+      expect(simpleHtmlRuns('&unknownentity;'), isNull);
+    });
+  });
 }

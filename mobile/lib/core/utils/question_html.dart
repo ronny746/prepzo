@@ -322,3 +322,143 @@ String plainQuestionText(String content) => content
     .replaceAll(RegExp(r'<br\s*/?>', caseSensitive: false), '\n')
     .replaceAll(RegExp(r'<[^>]*>'), '')
     .trim();
+
+/// One piece of text from simple question HTML, with its inline style.
+class SimpleHtmlRun {
+  const SimpleHtmlRun(
+    this.text, {
+    this.bold = false,
+    this.italic = false,
+    this.sub = false,
+    this.sup = false,
+  });
+
+  final String text;
+  final bool bold;
+  final bool italic;
+  final bool sub;
+  final bool sup;
+}
+
+const Set<String> _simpleTags = {
+  'sub',
+  'sup',
+  'b',
+  'strong',
+  'i',
+  'em',
+  'u',
+  'br',
+  'p',
+  'div',
+  'span',
+};
+const Map<String, String> _namedEntities = {
+  'gt': '>',
+  'lt': '<',
+  'amp': '&',
+  'nbsp': ' ',
+  'quot': '"',
+  'apos': "'",
+  'rarr': '→',
+  'larr': '←',
+  'harr': '↔',
+  'deg': '°',
+  'times': '×',
+  'minus': '−',
+  'alpha': 'α',
+  'beta': 'β',
+  'Delta': 'Δ',
+};
+
+/// Runs for HTML that only uses simple inline tags (sub, sup, b, i, br, p,
+/// span) and plain entities, so it can be drawn natively. Returns null when
+/// the content needs the WebView (MathML, TeX, images, tables, vectors...).
+///
+/// Why: a WebView per question and per option (each loading MathJax) made
+/// the test screen slow on phones; most chemistry text only needs N₂O₄-style
+/// subscripts.
+List<SimpleHtmlRun>? simpleHtmlRuns(String content) {
+  if (RegExp(r'\\|\$|\u20D7').hasMatch(content) ||
+      _proseVectorRe.hasMatch(content)) {
+    return null;
+  }
+  final runs = <SimpleHtmlRun>[];
+  var bold = 0, italic = 0, sub = 0, sup = 0;
+  final tagRe = RegExp(
+    r'<(/?)([a-zA-Z][a-zA-Z0-9]*)\b[^>]*?(/?)>|<!--[\s\S]*?-->',
+  );
+  var last = 0;
+
+  String? decode(String text) {
+    var ok = true;
+    final out = text.replaceAllMapped(
+      RegExp(r'&(#x[0-9a-fA-F]+|#[0-9]+|[a-zA-Z]+);'),
+      (m) {
+        final e = m.group(1)!;
+        if (e.startsWith('#x')) {
+          return String.fromCharCode(int.parse(e.substring(2), radix: 16));
+        }
+        if (e.startsWith('#')) {
+          return String.fromCharCode(int.parse(e.substring(1)));
+        }
+        final v = _namedEntities[e];
+        if (v == null) ok = false;
+        return v ?? m.group(0)!;
+      },
+    );
+    return ok ? out : null;
+  }
+
+  bool addText(String raw) {
+    if (raw.isEmpty) return true;
+    if (raw.contains('<') || raw.contains('>')) return false;
+    // Source line breaks are spaces in HTML.
+    final decoded = decode(raw.replaceAll(RegExp(r'\s+'), ' '));
+    if (decoded == null) return false;
+    runs.add(
+      SimpleHtmlRun(
+        decoded,
+        bold: bold > 0,
+        italic: italic > 0,
+        sub: sub > 0,
+        sup: sup > 0,
+      ),
+    );
+    return true;
+  }
+
+  for (final m in tagRe.allMatches(content)) {
+    if (!addText(content.substring(last, m.start))) return null;
+    last = m.end;
+    if (m.group(2) == null) continue; // comment
+    final closing = m.group(1) == '/';
+    final tag = m.group(2)!.toLowerCase();
+    if (!_simpleTags.contains(tag)) return null;
+    final d = closing ? -1 : 1;
+    switch (tag) {
+      case 'b' || 'strong':
+        bold += d;
+      case 'i' || 'em':
+        italic += d;
+      case 'sub':
+        sub += d;
+      case 'sup':
+        sup += d;
+      case 'br':
+        runs.add(const SimpleHtmlRun('\n'));
+      case 'p' || 'div':
+        if (closing) runs.add(const SimpleHtmlRun('\n'));
+    }
+  }
+  if (!addText(content.substring(last))) return null;
+
+  // Trim leading/trailing blank lines and spaces.
+  while (runs.isNotEmpty && runs.first.text.trim().isEmpty) {
+    runs.removeAt(0);
+  }
+  while (runs.isNotEmpty && runs.last.text.trim().isEmpty) {
+    runs.removeLast();
+  }
+  return runs;
+}
