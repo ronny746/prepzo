@@ -49,6 +49,7 @@
                 <data android:pathPrefix="/course/" />
                 <data android:pathPrefix="/student/course/" />
                 <data android:pathPrefix="/checkout/" />
+                <data android:pathPrefix="/e/" />
             </intent-filter>
         </activity>
         <!-- Don't delete the meta-data below.

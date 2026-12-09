@@ -2,6 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:lms/core/config/app_config.dart';
+import 'package:lms/core/network/api_client.dart';
+import 'package:lms/core/storage/session_storage.dart';
+import 'package:lms/features/exams/data/repositories/exams_repository.dart';
+import 'package:lms/features/exams/presentation/screens/exam_player_screen.dart';
 import 'package:lms/features/courses/data/repositories/courses_repository.dart';
 import 'package:lms/routes/app_router.dart';
 
@@ -14,6 +18,7 @@ import 'package:lms/routes/app_router.dart';
 ///   `https://theprepzo.com/student/course/<id>`
 ///   `https://theprepzo.com/checkout/<id>`
 ///   `https://theprepzo.com/explore-courses`   (course catalogue)
+///   `https://theprepzo.com/e/<examId>`   (public test link: opens the test)
 ///
 /// A link that arrives before the student is signed in waits until the
 /// student home screen calls [markReady].
@@ -65,7 +70,7 @@ class DeepLinkService {
   static void markNotReady() => _ready = false;
 
   static void handle(Uri? uri) {
-    if (uri == null || target(uri) == null) return;
+    if (uri == null || (target(uri) == null && examTarget(uri) == null)) return;
     if (!_ready) {
       _pending = uri;
       return;
@@ -94,6 +99,34 @@ class DeepLinkService {
     return null;
   }
 
+  /// Exam id of a public test link (`/e/<id>`), or null for other links.
+  @visibleForTesting
+  static String? examTarget(Uri uri) {
+    if (!(uri.scheme == 'https' || uri.scheme == 'http')) return null;
+    if (!_hosts.contains(uri.host.toLowerCase())) return null;
+    final parts = uri.pathSegments.where((p) => p.isNotEmpty).toList();
+    if (parts.length < 2 || parts[0].toLowerCase() != 'e') return null;
+    return _objectId.hasMatch(parts[1]) ? parts[1] : null;
+  }
+
+  /// Opens a public test in the app's exam player. Free public tests are in
+  /// the student's exam list; if this one is not (ended, paid, other
+  /// institute), the exam list opens instead.
+  static Future<void> _openExam(NavigatorState nav, String examId) async {
+    try {
+      final token = (await SessionStorage.create()).getAccessToken() ?? '';
+      final exams = await ExamsRepository(apiClient: ApiClient()).getStudentExams(token);
+      final matches = exams.where((e) => e.id == examId);
+      if (matches.isNotEmpty) {
+        nav.push(MaterialPageRoute(builder: (_) => ExamPlayerScreen(exam: matches.first)));
+        return;
+      }
+    } catch (_) {
+      // Fall through to the exam list.
+    }
+    nav.pushNamed(AppRoutes.studentExams);
+  }
+
   /// Public web link for a course, used by the share button.
   static String courseUrl({required String id, String? slug}) {
     final ref = (slug != null && slug.trim().isNotEmpty) ? slug.trim() : id;
@@ -102,6 +135,11 @@ class DeepLinkService {
 
   static Future<void> _open(Uri uri) async {
     final nav = _navigatorKey?.currentState;
+    final examId = examTarget(uri);
+    if (nav != null && examId != null) {
+      await _openExam(nav, examId);
+      return;
+    }
     final ref = target(uri);
     if (nav == null || ref == null) return;
     if (ref.isEmpty) {

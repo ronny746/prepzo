@@ -18,6 +18,15 @@ void main() {
     expect(t('https://theprepzo.com/explore-courses'), '');
   });
 
+  test('public test links map to the exam id', () {
+    String? e(String url) => DeepLinkService.examTarget(Uri.parse(url));
+    expect(e('https://theprepzo.com/e/6b190c9f55c3b185b0f74a03'), '6b190c9f55c3b185b0f74a03');
+    expect(e('https://www.theprepzo.com/e/6b190c9f55c3b185b0f74a03?x=1'), '6b190c9f55c3b185b0f74a03');
+    expect(e('https://theprepzo.com/e/not-an-id'), isNull);
+    expect(e('https://example.com/e/6b190c9f55c3b185b0f74a03'), isNull);
+    expect(DeepLinkService.target(Uri.parse('https://theprepzo.com/e/6b190c9f55c3b185b0f74a03')), isNull);
+  });
+
   test('other sites and pages are ignored', () {
     expect(t('https://example.com/explore-courses/x'), isNull);
     expect(t('https://theprepzo.com/privacy-policy'), isNull);
