@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:lms/features/authentication/presentation/bloc/auth_bloc.dart';
+import 'package:lms/features/exams/data/repositories/exams_repository.dart';
+import 'package:lms/features/exams/presentation/cubit/exams_cubit.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lms/features/authentication/presentation/forgot_password_screen.dart';
 import 'package:lms/features/authentication/presentation/login_screen.dart';
 import 'package:lms/features/authentication/presentation/otp_verification_screen.dart';
@@ -135,7 +139,19 @@ class AppRouter {
       case AppRoutes.studentResults:
         return _buildRoute(const StudentResultsScreen(), settings);
       case AppRoutes.studentExams:
-        return _buildRoute(const StudentExamsScreen(), settings);
+        // Opened on its own (e.g. from a test link), outside the home tabs
+        // that normally provide ExamsCubit, so give it its own cubit.
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => BlocProvider(
+            create: (ctx) =>
+                ExamsCubit(examsRepository: ctx.read<ExamsRepository>())
+                  ..loadStudentExams(
+                    ctx.read<AuthBloc>().state.session?.accessToken ?? '',
+                  ),
+            child: const StudentExamsScreen(),
+          ),
+        );
       case AppRoutes.revision:
         return _buildRoute(const RevisionScreen(), settings);
       case AppRoutes.parentSetup:
