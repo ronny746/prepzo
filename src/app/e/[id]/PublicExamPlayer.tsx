@@ -277,7 +277,22 @@ export default function PublicExamPlayer({ exam, questions, token }: any) {
   // typed answer. The server grades it from subjectiveAnswerText/numericAnswer.
   const isTypedQuestion = (q) => !q?.options?.length || ['INTEGER', 'NUMERICAL', 'FILL_BLANKS', 'SUBJECTIVE'].includes(q?.type);
   const hasTypedValue = (ans) => String(ans?.subjectiveAnswerText ?? '').trim() !== '';
-  const isAnswered = (ans) => Boolean(ans?.selectedOptionId) || hasTypedValue(ans);
+  const isAnswered = (ans) => Boolean(ans?.selectedOptionId) || (ans?.selectedOptionIds?.length > 0) || hasTypedValue(ans);
+
+  // Multiple-correct: toggle an option in selectedOptionIds (graded server-side
+  // as all-or-nothing against the options marked correct).
+  const handleMultiToggle = (questionId, optionId) => {
+    const newAnswers = [...(submission?.answers || [])];
+    const existingIdx = newAnswers.findIndex(a => a.questionId === questionId);
+    const current = existingIdx > -1 ? (newAnswers[existingIdx].selectedOptionIds || []) : [];
+    const next = current.includes(optionId) ? current.filter(id => id !== optionId) : [...current, optionId];
+    if (existingIdx > -1) {
+      newAnswers[existingIdx] = { ...newAnswers[existingIdx], selectedOptionIds: next };
+    } else {
+      newAnswers.push({ questionId, selectedOptionId: null, selectedOptionIds: next, status: 'NOT_ANSWERED' });
+    }
+    setSubmission({ ...submission, answers: newAnswers });
+  };
 
   const handleTypedChange = (questionId, value) => {
     const newAnswers = [...(submission?.answers || [])];
@@ -341,6 +356,7 @@ export default function PublicExamPlayer({ exam, questions, token }: any) {
     
     if (existingIdx !== -1) {
       newAnswers[existingIdx].selectedOptionId = null;
+      newAnswers[existingIdx].selectedOptionIds = [];
       newAnswers[existingIdx].subjectiveAnswerText = '';
       newAnswers[existingIdx].numericAnswer = '';
       newAnswers[existingIdx].status = 'NOT_ANSWERED';
@@ -495,9 +511,15 @@ export default function PublicExamPlayer({ exam, questions, token }: any) {
                 </div>
               ) : (
               <div className="space-y-3 flex-1 ml-4">
+                {currentQuestion.type === 'MULTIPLE_CORRECT' && (
+                  <p className="text-xs text-amber-800 font-semibold bg-amber-50 border border-amber-200 rounded px-2.5 py-1 inline-block">{t('exam.multipleCorrect.hint')}</p>
+                )}
                 {currentQuestion.options?.map((opt, idx) => {
                   const optionLabel = opt.label || String.fromCharCode(65 + idx);
-                  const isSelected = currentAnswer?.selectedOptionId === opt._id;
+                  const isMulti = currentQuestion.type === 'MULTIPLE_CORRECT';
+                  const isSelected = isMulti
+                    ? Boolean(currentAnswer?.selectedOptionIds?.includes(opt._id))
+                    : currentAnswer?.selectedOptionId === opt._id;
                   return (
                     <label 
                       key={opt._id}
@@ -508,11 +530,11 @@ export default function PublicExamPlayer({ exam, questions, token }: any) {
                       }`}
                     >
                       <input 
-                        type="radio" 
+                        type={isMulti ? 'checkbox' : 'radio'}
                         name="question_option" 
                         className="w-4 h-4 mt-1.5 text-[#1c75b8] border-gray-400 focus:ring-[#1c75b8] cursor-pointer shrink-0"
                         checked={isSelected}
-                        onChange={() => handleOptionSelect(currentQuestion._id, opt._id)}
+                        onChange={() => (isMulti ? handleMultiToggle(currentQuestion._id, opt._id) : handleOptionSelect(currentQuestion._id, opt._id))}
                       />
                       <span className={`w-6 h-6 rounded flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 border select-none transition-colors ${
                         isSelected 

@@ -151,6 +151,9 @@ exports.submitPublicExam = async (req, res) => {
         }
         return {
           questionId: q._id,
+          // Keep the picks too: multiple-correct and other option types also land here.
+          selectedOptionId: input.selectedOptionId,
+          selectedOptionIds: input.selectedOptionIds || [],
           subjectiveAnswerText: input.subjectiveAnswerText,
           status: studentAns.status,
           isCorrect: verdict.attempted && verdict.gradable && verdict.isCorrect,
