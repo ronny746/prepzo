@@ -5,6 +5,7 @@ import ImageZoomModal from '@/components/ui/ImageZoomModal';
 import BasicCalculator from '@/components/exams/BasicCalculator';
 import { publicAPI } from '@/api/publicAPI';
 import toast from 'react-hot-toast';
+import { t } from '@/lib/i18n';
 
 export default function PublicExamPlayer({ exam, questions, token }: any) {
   const [submission, setSubmission] = useState<{ answers: any[] }>({ answers: [] });
@@ -272,6 +273,23 @@ export default function PublicExamPlayer({ exam, questions, token }: any) {
     setSubmission({ ...submission, answers: newAnswers });
   };
 
+  // Questions without real options (integer, numerical, subjective) take a
+  // typed answer. The server grades it from subjectiveAnswerText/numericAnswer.
+  const isTypedQuestion = (q) => !q?.options?.length || ['INTEGER', 'NUMERICAL', 'FILL_BLANKS', 'SUBJECTIVE'].includes(q?.type);
+  const hasTypedValue = (ans) => String(ans?.subjectiveAnswerText ?? '').trim() !== '';
+  const isAnswered = (ans) => Boolean(ans?.selectedOptionId) || hasTypedValue(ans);
+
+  const handleTypedChange = (questionId, value) => {
+    const newAnswers = [...(submission?.answers || [])];
+    const existingIdx = newAnswers.findIndex(a => a.questionId === questionId);
+    if (existingIdx > -1) {
+      newAnswers[existingIdx] = { ...newAnswers[existingIdx], subjectiveAnswerText: value, numericAnswer: value };
+    } else {
+      newAnswers.push({ questionId, selectedOptionId: null, subjectiveAnswerText: value, numericAnswer: value, status: 'NOT_ANSWERED' });
+    }
+    setSubmission({ ...submission, answers: newAnswers });
+  };
+
   const goToNext = () => {
     if (currentQIdx < questions.length - 1) {
       const nextIdx = currentQIdx + 1;
@@ -303,13 +321,13 @@ export default function PublicExamPlayer({ exam, questions, token }: any) {
 
   const handleSaveAndNext = (qId) => {
     const ans = submission?.answers?.find(a => a.questionId === qId);
-    if (ans?.selectedOptionId) updateStatusAndNext(qId, 'ANSWERED');
+    if (isAnswered(ans)) updateStatusAndNext(qId, 'ANSWERED');
     else updateStatusAndNext(qId, 'NOT_ANSWERED');
   };
 
   const handleSaveAndMarkReview = (qId) => {
     const ans = submission?.answers?.find(a => a.questionId === qId);
-    if (ans?.selectedOptionId) updateStatusAndNext(qId, 'ANSWERED_AND_MARKED_FOR_REVIEW');
+    if (isAnswered(ans)) updateStatusAndNext(qId, 'ANSWERED_AND_MARKED_FOR_REVIEW');
     else toast.error('Please select an option first to Save & Mark for Review');
   };
 
@@ -323,6 +341,8 @@ export default function PublicExamPlayer({ exam, questions, token }: any) {
     
     if (existingIdx !== -1) {
       newAnswers[existingIdx].selectedOptionId = null;
+      newAnswers[existingIdx].subjectiveAnswerText = '';
+      newAnswers[existingIdx].numericAnswer = '';
       newAnswers[existingIdx].status = 'NOT_ANSWERED';
       setSubmission({ ...submission, answers: newAnswers });
     }
@@ -459,6 +479,21 @@ export default function PublicExamPlayer({ exam, questions, token }: any) {
 
               <div className="prose max-w-none text-gray-900 text-base mb-8 font-medium leading-relaxed question-content" dangerouslySetInnerHTML={{ __html: currentQuestion.questionText }} />
 
+              {isTypedQuestion(currentQuestion) ? (
+                <div className="max-w-md ml-4 space-y-2">
+                  <label htmlFor="typed-answer" className="block text-sm font-bold text-gray-700">{t('exam.typedAnswer.label')}</label>
+                  <input
+                    id="typed-answer"
+                    type="text"
+                    autoComplete="off"
+                    maxLength={64}
+                    value={currentAnswer?.subjectiveAnswerText ?? ''}
+                    onChange={(e) => handleTypedChange(currentQuestion._id, e.target.value)}
+                    placeholder={t('exam.typedAnswer.placeholder')}
+                    className="w-full text-lg font-semibold px-4 py-2.5 border-2 border-[#1c75b8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1c75b8]/30 text-gray-900 bg-gray-50"
+                  />
+                </div>
+              ) : (
               <div className="space-y-3 flex-1 ml-4">
                 {currentQuestion.options?.map((opt, idx) => {
                   const optionLabel = opt.label || String.fromCharCode(65 + idx);
@@ -491,6 +526,7 @@ export default function PublicExamPlayer({ exam, questions, token }: any) {
                   );
                 })}
               </div>
+              )}
            </div>
         </main>
         

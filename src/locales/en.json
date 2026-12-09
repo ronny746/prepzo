@@ -223,5 +223,11 @@
       "enrolFreeButton": "Enrol free with coupon",
       "enrolledFree": "Coupon applied. You are enrolled!"
     }
+  },
+  "exam": {
+    "typedAnswer": {
+      "label": "Type your answer",
+      "placeholder": "Enter your answer (e.g. 2, 0.45, -1.5)"
+    }
   }
 }
