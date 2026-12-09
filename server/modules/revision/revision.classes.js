@@ -27,4 +27,17 @@ const classKeyFor = (studentClass) => {
   return null;
 };
 
-module.exports = { REVISION_CLASSES, toRevisionClass, classKeyFor };
+/**
+ * Mongo filter for the revision tests a student sees: every FREE revision test,
+ * plus PAID ones tagged for the student's class.
+ * @param {*} instituteId
+ * @param {string|null} classKey from classKeyFor
+ * @returns {object}
+ */
+const revisionExamFilter = (instituteId, classKey) => {
+  const or = [{ accessMode: 'FREE' }];
+  if (classKey) or.push({ revisionClass: classKey });
+  return { institute: instituteId, status: 'PUBLISHED', revisionClass: { $in: REVISION_CLASSES }, $or: or };
+};
+
+module.exports = { REVISION_CLASSES, toRevisionClass, classKeyFor, revisionExamFilter };

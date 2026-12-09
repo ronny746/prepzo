@@ -48,6 +48,8 @@ export default function StudentRevisionPage() {
   }
 
   const subtitle = data.classKey ? t('student.revision.subtitle', { className: t(CLASS_LABEL[data.classKey]) }) : t('student.revision.noClass');
+  // Free revision tests reach every student, so the tabs show even without a class.
+  const showTabs = Boolean(data.classKey) || data.exams.length > 0;
   const tabBtn = (key: 'tests' | 'materials', label: string, count: number) => (
     <button type="button" onClick={() => setTab(key)} aria-pressed={tab === key}
       className={`rounded-lg px-5 py-2 text-sm font-semibold transition-colors ${tab === key ? 'bg-white text-primary-700 shadow' : 'text-gray-500 hover:text-gray-700'}`}>
@@ -58,7 +60,7 @@ export default function StudentRevisionPage() {
   return (
     <div className="space-y-6">
       <PageHeader title={t('student.revision.title')} subtitle={subtitle} />
-      {data.classKey && (
+      {showTabs && (
         <>
           <div className="flex w-fit rounded-xl bg-gray-100 p-1">
             {tabBtn('tests', t('student.revision.tests'), data.exams.length)}
@@ -118,7 +120,7 @@ export default function StudentRevisionPage() {
         </>
       )}
       {!data.classKey && (
-        <div className="flex flex-col items-center gap-3 py-12 text-center text-gray-500">
+        <div className={`flex flex-col items-center gap-3 text-center text-gray-500 ${showTabs ? 'py-4' : 'py-12'}`}>
           <BookMarked className="h-10 w-10 text-gray-300" aria-hidden />
           <Button variant="outline" onClick={() => router.push('/student/profile')}>{t('student.revision.setClass')}</Button>
         </div>

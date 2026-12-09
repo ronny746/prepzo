@@ -1,11 +1,10 @@
 const mongoose = require('mongoose');
-const { classKeyFor } = require('./revision.classes');
+const { classKeyFor, revisionExamFilter } = require('./revision.classes');
 
 /**
- * GET /revision — the signed-in student's Revision section: revision tests and
- * revision materials tagged for the class on their profile. Revision items are
- * open to every student of that class (no batch needed); a PAID revision test
- * still checks the plan when it is started.
+ * GET /revision — the signed-in student's Revision section. A FREE revision
+ * test is shown to every student; a PAID one only to students of its class
+ * (it still checks the plan when started). Materials follow the class.
  */
 exports.getMyRevision = async (req, res) => {
   try {
@@ -17,18 +16,17 @@ exports.getMyRevision = async (req, res) => {
     const user = await User.findById(req.user.userId).select('metadata');
     const studentClass = user?.metadata?.studentClass || '';
     const classKey = classKeyFor(studentClass);
-    if (!classKey) {
-      return res.status(200).json({ success: true, data: { classKey: null, studentClass, exams: [], materials: [] } });
-    }
     const instituteId = new mongoose.Types.ObjectId(String(req.user.instituteId));
 
     const [exams, materials, submissions] = await Promise.all([
-      Exam.find({ institute: instituteId, status: 'PUBLISHED', revisionClass: classKey })
+      Exam.find(revisionExamFilter(instituteId, classKey))
         .select('title settings security status totalQuestions totalMarks examType accessMode revisionClass')
         .sort({ createdAt: -1 }),
-      Resource.find({ instituteId, isActive: true, revisionClass: classKey, type: { $ne: 'FOLDER' } })
-        .select('title description type fileUrl folderPath createdAt revisionClass')
-        .sort({ createdAt: -1 }),
+      classKey
+        ? Resource.find({ instituteId, isActive: true, revisionClass: classKey, type: { $ne: 'FOLDER' } })
+            .select('title description type fileUrl folderPath createdAt revisionClass')
+            .sort({ createdAt: -1 })
+        : [],
       ExamSubmission.find({ student: req.user.userId }).select('exam status score'),
     ]);
 

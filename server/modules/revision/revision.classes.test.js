@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { classKeyFor, toRevisionClass } = require('./revision.classes');
+const { classKeyFor, toRevisionClass, revisionExamFilter } = require('./revision.classes');
 
 test('student class text maps to a revision class', () => {
   assert.equal(classKeyFor('Class 11'), 'CLASS_11');
@@ -21,4 +21,11 @@ test('only known class keys are stored', () => {
   assert.equal(toRevisionClass('class_12'), null);
   assert.equal(toRevisionClass(''), null);
   assert.equal(toRevisionClass(undefined), null);
+});
+
+test('free revision tests go to every class, paid ones only to their class', () => {
+  const f = revisionExamFilter('inst', 'DROPPER');
+  assert.deepEqual(f.revisionClass, { $in: ['CLASS_11', 'CLASS_12', 'DROPPER'] });
+  assert.deepEqual(f.$or, [{ accessMode: 'FREE' }, { revisionClass: 'DROPPER' }]);
+  assert.deepEqual(revisionExamFilter('inst', null).$or, [{ accessMode: 'FREE' }]);
 });

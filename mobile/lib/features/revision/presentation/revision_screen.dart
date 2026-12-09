@@ -56,17 +56,20 @@ class _RevisionScreenState extends State<RevisionScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final data = _data;
+    // Free revision tests reach every student, so tabs show even without a class.
+    final showTabs =
+        data != null && (data.classKey != null || data.exams.isNotEmpty);
     return DefaultTabController(
       length: 2,
       child: Scaffold(
         backgroundColor: AppTheme.page(context),
         appBar: AppBar(
           title: Text(l.revisionTitle),
-          bottom: data?.classKey == null
+          bottom: !showTabs
               ? null
               : TabBar(
                   tabs: [
-                    Tab(text: '${l.revisionTabTests} (${data!.exams.length})'),
+                    Tab(text: '${l.revisionTabTests} (${data.exams.length})'),
                     Tab(
                       text:
                           '${l.revisionTabMaterials} (${data.materials.length})',
@@ -82,14 +85,16 @@ class _RevisionScreenState extends State<RevisionScreen> {
               )
             : data == null
             ? const Center(child: CircularProgressIndicator())
-            : data.classKey == null
+            : !showTabs
             ? _Message(text: l.revisionNoClass)
             : Column(
                 children: [
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
                     child: Text(
-                      l.revisionSubtitle(_className(l, data.classKey!)),
+                      data.classKey == null
+                          ? l.revisionNoClass
+                          : l.revisionSubtitle(_className(l, data.classKey!)),
                       style: TextStyle(
                         color: AppTheme.inkSoft(context),
                         fontWeight: FontWeight.w600,
@@ -236,8 +241,9 @@ class _RevisionScreenState extends State<RevisionScreen> {
     AppLocalizations l,
     RevisionData data,
   ) {
-    if (data.materials.isEmpty)
+    if (data.materials.isEmpty) {
       return _scrollableMessage(l.revisionNoMaterials);
+    }
     return ListView.separated(
       padding: const EdgeInsets.all(16),
       itemCount: data.materials.length,
