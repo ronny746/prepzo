@@ -42,7 +42,7 @@ export default function QuestionBanks() {
   const [topicQuestions, setTopicQuestions] = useState([]);
   const [loadingQuestions, setLoadingQuestions] = useState(false);
   
-  const [activeTab, setActiveTab] = useState('CLASS_FOLDERS'); // 'CLASS_FOLDERS' | 'FULL_PAPERS' | 'PART_PAPERS' | 'EXAM_PAPERS' | 'BANK_PAPERS'
+  const [activeTab, setActiveTab] = useState('CLASS_FOLDERS'); // 'CLASS_FOLDERS' | 'FULL_PAPERS' | 'PART_PAPERS' | 'EXAM_PAPERS' | 'BANK_PAPERS' | 'REVISION'
   const [fullPapers, setFullPapers] = useState([]);
   const [loadingFullPapers, setLoadingFullPapers] = useState(false);
   // fullPaperPath: Level 0: [], Level 1: [class], Level 2: [class, paper], Level 3: [class, paper, subject], Level 4: [class, paper, subject, chapter], Level 5: [class, paper, subject, chapter, topic]
@@ -721,8 +721,17 @@ export default function QuestionBanks() {
     setPath(path.slice(0, index + 1));
   };
 
+  // The class folder named "Revision" gets its own tab instead of a card in
+  // Class Folders. The tab reuses the Class Folders path, fixed at that class.
+  const revisionClass = classes.find(c => String(c.name || '').trim().toLowerCase() === 'revision');
+  const revisionCrumb = revisionClass ? { type: 'CLASS', id: revisionClass._id, name: revisionClass.name } : null;
+  const isFolderTab = activeTab === 'CLASS_FOLDERS' || activeTab === 'REVISION';
+  // Path length at the root of the active folder tab (Revision starts inside its class).
+  const folderRootDepth = activeTab === 'REVISION' ? 1 : 0;
+  const openRevisionTab = () => { setActiveTab('REVISION'); setPath(revisionCrumb ? [revisionCrumb] : []); };
+
   const handleBack = () => {
-    if (activeTab === 'CLASS_FOLDERS' && path.length > 0) {
+    if (isFolderTab && path.length > folderRootDepth) {
       setPath(path.slice(0, -1));
     } else if (activeTab === 'FULL_PAPERS' && fullPaperPath.length > 0) {
       setFullPaperPath(fullPaperPath.slice(0, -1));
@@ -750,8 +759,8 @@ export default function QuestionBanks() {
       };
     });
 
-    // Compute display classes
-    const displayClasses = classes.map(cls => {
+    // Compute display classes (the Revision class lives in its own tab)
+    const displayClasses = classes.filter(cls => cls._id !== revisionClass?._id).map(cls => {
       const classSubjects = displaySubjects.filter(sub => {
         const subClassId = sub.class?._id || sub.class;
         return subClassId === cls._id;
@@ -1483,7 +1492,7 @@ export default function QuestionBanks() {
     );
   };
 
-  const hasActivePath = (activeTab === 'CLASS_FOLDERS' && path.length > 0) || 
+  const hasActivePath = (isFolderTab && path.length > folderRootDepth) || 
                         (activeTab === 'FULL_PAPERS' && fullPaperPath.length > 0) || 
                         (activeTab === 'PART_PAPERS' && partPaperPath.length > 0) ||
                         ((activeTab === 'EXAM_PAPERS' || activeTab === 'BANK_PAPERS') && examPaperPath.length > 0);
@@ -1498,7 +1507,7 @@ export default function QuestionBanks() {
             <a href="/sample-template.docx" download>
               <Button variant="secondary" icon={FileText}>Sample Format</Button>
             </a>
-            {activeTab === 'CLASS_FOLDERS' && path.length >= 2 && (
+            {isFolderTab && path.length >= 2 && (
               <Button 
                 icon={Upload} 
                 onClick={() => router.push(`/admin/question-banks/create?classId=${path[0].id}&subjectId=${path[1].id}`)}
@@ -1506,7 +1515,7 @@ export default function QuestionBanks() {
                 Edit / Upload Questions
               </Button>
             )}
-            {activeTab === 'CLASS_FOLDERS' && path.length === 1 && (
+            {isFolderTab && path.length === 1 && (
               <Button 
                 icon={Upload} 
                 onClick={() => router.push(`/admin/question-banks/create?classId=${path[0].id}`)}
@@ -1630,6 +1639,16 @@ export default function QuestionBanks() {
             >
               Bank Papers
             </button>
+            <button
+              className={`px-6 py-2 rounded-md font-medium text-sm transition-all ${
+                activeTab === 'REVISION'
+                  ? 'bg-white shadow text-primary-600'
+                  : 'text-gray-500 hover:text-gray-700'
+              }`}
+              onClick={openRevisionTab}
+            >
+              {t('admin.questionBanks.revisionTab')}
+            </button>
           </div>
         )}
 
@@ -1647,7 +1666,27 @@ export default function QuestionBanks() {
           )}
 
           <div className="flex items-center flex-wrap gap-y-1">
-            {activeTab === 'CLASS_FOLDERS' ? (
+            {activeTab === 'REVISION' ? (
+              <>
+                <button
+                  onClick={() => setPath(revisionCrumb ? [revisionCrumb] : [])}
+                  className={`flex items-center ${path.length <= 1 ? 'font-bold text-primary-700' : 'text-gray-500 hover:text-primary-600'}`}
+                >
+                  {t('admin.questionBanks.revisionTab')}
+                </button>
+                {path.slice(1).map((crumb, i) => (
+                  <div key={crumb.id || i} className="flex items-center">
+                    <ChevronRight className="w-4 h-4 mx-2 text-gray-400" />
+                    <button
+                      onClick={() => navigateToCrumb(i + 1)}
+                      className={`${i + 1 === path.length - 1 ? 'font-bold text-primary-700' : 'text-gray-500 hover:text-primary-600'}`}
+                    >
+                      {crumb.name}
+                    </button>
+                  </div>
+                ))}
+              </>
+            ) : activeTab === 'CLASS_FOLDERS' ? (
               <>
                 <button 
                   onClick={() => setPath([])}
@@ -1736,7 +1775,9 @@ export default function QuestionBanks() {
           <div className="py-12 text-center text-gray-500">Loading folders...</div>
         ) : (
           <div className="min-h-[400px]">
-            {activeTab === 'CLASS_FOLDERS' ? (
+            {activeTab === 'REVISION' && !revisionClass ? (
+              <div className="py-12 text-center text-gray-500">{t('admin.questionBanks.revisionEmpty')}</div>
+            ) : isFolderTab ? (
               <>
                 {path.length === 0 && renderRoot()}
                 {path.length === 1 && renderClassSubjects(path[0].id)}

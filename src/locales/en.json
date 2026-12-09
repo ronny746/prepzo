@@ -25,7 +25,9 @@
       }
     },
     "questionBanks": {
-      "createExam": "Create Exam"
+      "createExam": "Create Exam",
+      "revisionTab": "Revision",
+      "revisionEmpty": "No Revision folder yet. Create a class folder named \"Revision\" to add revision questions."
     },
     "login": {
       "featureStudents": "Manage students & faculty"
