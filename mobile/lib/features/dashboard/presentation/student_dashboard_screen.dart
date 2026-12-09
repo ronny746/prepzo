@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:lms/l10n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:lms/core/theme/app_theme.dart';
@@ -1302,6 +1303,15 @@ class _QuickAccessGrid extends StatelessWidget {
           accentColor: const Color(0xFF4F46E5), // Indigo
           category: 'DPPs',
           tabIndex: 1,
+        ),
+        // Revision is open to every student (content follows their class).
+        _buildAccessCard(
+          context,
+          title: AppLocalizations.of(context)!.revisionTitle,
+          subtitle: AppLocalizations.of(context)!.revisionTileSubtitle,
+          icon: PhosphorIcons.bookmarksBold,
+          accentColor: const Color(0xFFE5A00D), // Prepzo amber
+          route: AppRoutes.revision,
         ),
         if (access.liveClasses)
           _buildAccessCard(

@@ -345,6 +345,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coupon applied. You are enrolled!'**
   String get couponEnrolledFree;
+
+  /// No description provided for @revisionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Revision'**
+  String get revisionTitle;
+
+  /// No description provided for @revisionTileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Class tests & notes'**
+  String get revisionTileSubtitle;
+
+  /// No description provided for @revisionTabTests.
+  ///
+  /// In en, this message translates to:
+  /// **'Tests'**
+  String get revisionTabTests;
+
+  /// No description provided for @revisionTabMaterials.
+  ///
+  /// In en, this message translates to:
+  /// **'Materials'**
+  String get revisionTabMaterials;
+
+  /// No description provided for @revisionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Revision for {className}'**
+  String revisionSubtitle(String className);
+
+  /// No description provided for @revisionClass11.
+  ///
+  /// In en, this message translates to:
+  /// **'Class 11'**
+  String get revisionClass11;
+
+  /// No description provided for @revisionClass12.
+  ///
+  /// In en, this message translates to:
+  /// **'Class 12'**
+  String get revisionClass12;
+
+  /// No description provided for @revisionDropper.
+  ///
+  /// In en, this message translates to:
+  /// **'Dropper'**
+  String get revisionDropper;
+
+  /// No description provided for @revisionNoTests.
+  ///
+  /// In en, this message translates to:
+  /// **'No revision tests yet.'**
+  String get revisionNoTests;
+
+  /// No description provided for @revisionNoMaterials.
+  ///
+  /// In en, this message translates to:
+  /// **'No revision materials yet.'**
+  String get revisionNoMaterials;
+
+  /// No description provided for @revisionNoClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your class in your profile to see revision tests and notes.'**
+  String get revisionNoClass;
+
+  /// No description provided for @revisionLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load revision. Check your internet and try again.'**
+  String get revisionLoadFailed;
+
+  /// No description provided for @revisionRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get revisionRetry;
+
+  /// No description provided for @revisionStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start test'**
+  String get revisionStart;
+
+  /// No description provided for @revisionResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get revisionResume;
+
+  /// No description provided for @revisionViewResult.
+  ///
+  /// In en, this message translates to:
+  /// **'View result'**
+  String get revisionViewResult;
+
+  /// No description provided for @revisionNotOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Not open now'**
+  String get revisionNotOpen;
+
+  /// No description provided for @revisionTestMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'{questions} Qs · {marks} marks · {minutes} min'**
+  String revisionTestMeta(int questions, String marks, int minutes);
+
+  /// No description provided for @revisionScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Score: {score} / {total}'**
+  String revisionScore(String score, String total);
 }
 
 class _AppLocalizationsDelegate

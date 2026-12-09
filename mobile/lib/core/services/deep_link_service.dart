@@ -6,6 +6,7 @@ import 'package:lms/core/network/api_client.dart';
 import 'package:lms/core/storage/session_storage.dart';
 import 'package:lms/features/exams/data/repositories/exams_repository.dart';
 import 'package:lms/features/exams/presentation/screens/exam_player_screen.dart';
+import 'package:lms/features/revision/data/revision_repository.dart';
 import 'package:lms/features/courses/data/repositories/courses_repository.dart';
 import 'package:lms/routes/app_router.dart';
 
@@ -116,7 +117,16 @@ class DeepLinkService {
     try {
       final token = (await SessionStorage.create()).getAccessToken() ?? '';
       final exams = await ExamsRepository(apiClient: ApiClient()).getStudentExams(token);
-      final matches = exams.where((e) => e.id == examId);
+      var matches = exams.where((e) => e.id == examId);
+      if (matches.isEmpty) {
+        // Revision tests are listed in the Revision section, not my-exams.
+        final revision = await RevisionRepository().getMyRevision(token);
+        matches = revision.exams.where((e) => e.id == examId);
+        if (matches.isEmpty && revision.exams.isNotEmpty) {
+          nav.pushNamed(AppRoutes.revision);
+          return;
+        }
+      }
       if (matches.isNotEmpty) {
         nav.push(MaterialPageRoute(builder: (_) => ExamPlayerScreen(exam: matches.first)));
         return;

@@ -26,6 +26,7 @@ import 'package:lms/features/student/presentation/screens/student_schedule_scree
 import 'package:lms/features/student/presentation/screens/student_results_screen.dart';
 import 'package:lms/features/student/presentation/screens/parent_setup_screen.dart';
 import 'package:lms/features/exams/presentation/screens/student_exams_screen.dart';
+import 'package:lms/features/revision/presentation/revision_screen.dart';
 
 import 'package:lms/features/authentication/presentation/complete_profile_screen.dart';
 import 'package:lms/features/courses/presentation/screens/courses_catalog_screen.dart';
@@ -60,6 +61,7 @@ class AppRoutes {
   static const studentSchedule = '/student-schedule';
   static const studentResults = '/student-results';
   static const studentExams = '/student-exams';
+  static const revision = '/revision';
   static const parentSetup = '/parent-setup';
   static const courses = '/courses';
   static const courseDetail = '/course-detail';
@@ -134,6 +136,8 @@ class AppRouter {
         return _buildRoute(const StudentResultsScreen(), settings);
       case AppRoutes.studentExams:
         return _buildRoute(const StudentExamsScreen(), settings);
+      case AppRoutes.revision:
+        return _buildRoute(const RevisionScreen(), settings);
       case AppRoutes.parentSetup:
         return _buildRoute(const ParentSetupScreen(), settings);
       case AppRoutes.courses:

@@ -158,4 +158,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get couponEnrolledFree => 'Coupon applied. You are enrolled!';
+
+  @override
+  String get revisionTitle => 'Revision';
+
+  @override
+  String get revisionTileSubtitle => 'Class tests & notes';
+
+  @override
+  String get revisionTabTests => 'Tests';
+
+  @override
+  String get revisionTabMaterials => 'Materials';
+
+  @override
+  String revisionSubtitle(String className) {
+    return 'Revision for $className';
+  }
+
+  @override
+  String get revisionClass11 => 'Class 11';
+
+  @override
+  String get revisionClass12 => 'Class 12';
+
+  @override
+  String get revisionDropper => 'Dropper';
+
+  @override
+  String get revisionNoTests => 'No revision tests yet.';
+
+  @override
+  String get revisionNoMaterials => 'No revision materials yet.';
+
+  @override
+  String get revisionNoClass =>
+      'Add your class in your profile to see revision tests and notes.';
+
+  @override
+  String get revisionLoadFailed =>
+      'Could not load revision. Check your internet and try again.';
+
+  @override
+  String get revisionRetry => 'Try again';
+
+  @override
+  String get revisionStart => 'Start test';
+
+  @override
+  String get revisionResume => 'Resume';
+
+  @override
+  String get revisionViewResult => 'View result';
+
+  @override
+  String get revisionNotOpen => 'Not open now';
+
+  @override
+  String revisionTestMeta(int questions, String marks, int minutes) {
+    return '$questions Qs · $marks marks · $minutes min';
+  }
+
+  @override
+  String revisionScore(String score, String total) {
+    return 'Score: $score / $total';
+  }
 }

@@ -99,5 +99,54 @@
   },
   "couponCheckFailed": "Could not check the coupon. Please try again.",
   "couponEnrolFree": "Enrol free with coupon",
-  "couponEnrolledFree": "Coupon applied. You are enrolled!"
+  "couponEnrolledFree": "Coupon applied. You are enrolled!",
+  "revisionTitle": "Revision",
+  "revisionTileSubtitle": "Class tests & notes",
+  "revisionTabTests": "Tests",
+  "revisionTabMaterials": "Materials",
+  "revisionSubtitle": "Revision for {className}",
+  "@revisionSubtitle": {
+    "placeholders": {
+      "className": {
+        "type": "String"
+      }
+    }
+  },
+  "revisionClass11": "Class 11",
+  "revisionClass12": "Class 12",
+  "revisionDropper": "Dropper",
+  "revisionNoTests": "No revision tests yet.",
+  "revisionNoMaterials": "No revision materials yet.",
+  "revisionNoClass": "Add your class in your profile to see revision tests and notes.",
+  "revisionLoadFailed": "Could not load revision. Check your internet and try again.",
+  "revisionRetry": "Try again",
+  "revisionStart": "Start test",
+  "revisionResume": "Resume",
+  "revisionViewResult": "View result",
+  "revisionNotOpen": "Not open now",
+  "revisionTestMeta": "{questions} Qs · {marks} marks · {minutes} min",
+  "@revisionTestMeta": {
+    "placeholders": {
+      "questions": {
+        "type": "int"
+      },
+      "marks": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "revisionScore": "Score: {score} / {total}",
+  "@revisionScore": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  }
 }
