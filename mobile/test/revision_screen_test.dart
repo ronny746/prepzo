@@ -35,14 +35,14 @@ class _Repo implements RevisionRepository {
             },
             {
               '_id': 'e2',
-              'title': 'Science Ch 1 test',
+              'title': 'Class 10 Science Chapter 1: Chemical Reactions',
               'revisionSubject': 'SCIENCE',
             },
           ],
           'materials': [
             {
               '_id': 'm1',
-              'title': 'Science Ch 1 notes',
+              'title': 'Class 10 Science Chapter 1: Chemical Reactions (Notes)',
               'type': 'NOTES',
               'fileUrl': '/api/v1/resources/stream/m1',
               'revisionSubject': 'SCIENCE',
@@ -80,17 +80,22 @@ void main() {
 
     await tester.tap(find.text('Class 10'));
     await tester.pumpAndSettle();
-    expect(find.text('Real Numbers'), findsOneWidget);
-    expect(find.text('Class 10 Maths Chapter 1'), findsOneWidget);
-    expect(find.text('Science Ch 1 test'), findsNothing);
+    expect(find.text('Chapter 1: Real Numbers'), findsOneWidget);
+    expect(find.text('Notes'), findsNothing);
 
+    // Notes and test of the same chapter share one card.
     await tester.tap(find.text('Science'));
     await tester.pumpAndSettle();
-    expect(find.text('Science Ch 1 test'), findsOneWidget);
+    expect(find.text('Chapter 1: Chemical Reactions'), findsOneWidget);
+    expect(find.text('Notes'), findsOneWidget);
+    expect(find.text('Start test'), findsOneWidget);
 
-    await tester.tap(find.text('Materials (1)'));
+    // The class button opens the list; picking a class reloads the page.
+    await tester.tap(find.text('Class 10'));
     await tester.pumpAndSettle();
-    expect(find.text('Science Ch 1 notes'), findsOneWidget);
+    await tester.tap(find.text('Class 9'));
+    await tester.pumpAndSettle();
+    expect(find.text('Science'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

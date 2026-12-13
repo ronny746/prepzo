@@ -352,29 +352,35 @@ abstract class AppLocalizations {
   /// **'Revision'**
   String get revisionTitle;
 
+  /// No description provided for @revisionChapterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {number}: {name}'**
+  String revisionChapterTitle(int number, String name);
+
+  /// No description provided for @revisionNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get revisionNotes;
+
+  /// No description provided for @revisionVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get revisionVideo;
+
+  /// No description provided for @revisionTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get revisionTest;
+
   /// No description provided for @revisionTileSubtitle.
   ///
   /// In en, this message translates to:
   /// **'Class tests & notes'**
   String get revisionTileSubtitle;
-
-  /// No description provided for @revisionTabTests.
-  ///
-  /// In en, this message translates to:
-  /// **'Tests'**
-  String get revisionTabTests;
-
-  /// No description provided for @revisionTabMaterials.
-  ///
-  /// In en, this message translates to:
-  /// **'Materials'**
-  String get revisionTabMaterials;
-
-  /// No description provided for @revisionSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Revision for {className}'**
-  String revisionSubtitle(String className);
 
   /// No description provided for @revisionClass11.
   ///
@@ -393,18 +399,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dropper'**
   String get revisionDropper;
-
-  /// No description provided for @revisionNoTests.
-  ///
-  /// In en, this message translates to:
-  /// **'No revision tests yet.'**
-  String get revisionNoTests;
-
-  /// No description provided for @revisionNoMaterials.
-  ///
-  /// In en, this message translates to:
-  /// **'No revision materials yet.'**
-  String get revisionNoMaterials;
 
   /// No description provided for @revisionNoClass.
   ///

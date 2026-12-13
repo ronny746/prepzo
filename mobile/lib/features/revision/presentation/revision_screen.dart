@@ -1,21 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lms/core/theme/app_theme.dart';
-import 'package:lms/core/utils/split_title.dart';
 import 'package:lms/core/utils/student_class.dart';
 import 'package:lms/core/widgets/resource_viewer_screen.dart';
 import 'package:lms/features/authentication/presentation/bloc/auth_bloc.dart';
 import 'package:lms/features/exams/data/models/exams_models.dart';
 import 'package:lms/features/exams/presentation/screens/exam_player_screen.dart';
 import 'package:lms/features/exams/presentation/screens/parent_exam_analysis_screen.dart';
+import 'package:lms/features/revision/data/revision_chapter.dart';
 import 'package:lms/features/revision/data/revision_models.dart';
 import 'package:lms/features/revision/data/revision_repository.dart';
 import 'package:lms/features/resources/data/models/resource.dart';
 import 'package:lms/l10n/app_localizations.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-/// Revision section: revision tests and materials for the student's class,
-/// one tab per subject, each with Tests and Materials. Normal tests and study material stay in their own screens.
+/// Revision section for the student's class: one tab per subject, and in it one
+/// card per chapter with its notes and tests together. Normal tests and study
+/// material stay in their own screens.
 class RevisionScreen extends StatefulWidget {
   const RevisionScreen({super.key, this.repository});
 
@@ -30,8 +31,6 @@ class _RevisionScreenState extends State<RevisionScreen> {
   late final _repository = widget.repository ?? RevisionRepository();
   RevisionData? _data;
   bool _failed = false;
-  bool _showMaterials = false;
-  bool _pickingClass = false;
   bool _savingClass = false;
 
   @override
@@ -61,7 +60,6 @@ class _RevisionScreenState extends State<RevisionScreen> {
     try {
       await _repository.saveClass(token, value);
       await _load();
-      if (mounted) setState(() => _pickingClass = false);
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -72,6 +70,28 @@ class _RevisionScreenState extends State<RevisionScreen> {
     } finally {
       if (mounted) setState(() => _savingClass = false);
     }
+  }
+
+  Future<void> _changeClass() async {
+    final value = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      backgroundColor: AppTheme.card(context),
+      builder: (sheet) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+          child: SizedBox(
+            width: double.infinity,
+            child: _classOptions(
+              AppLocalizations.of(sheet)!,
+              AppLocalizations.of(sheet)!.revisionChangeClass,
+              (v) => Navigator.pop(sheet, v),
+            ),
+          ),
+        ),
+      ),
+    );
+    if (value != null && mounted) await _saveClass(value);
   }
 
   String _className(AppLocalizations l, String key) => switch (key) {
@@ -96,9 +116,7 @@ class _RevisionScreenState extends State<RevisionScreen> {
     final l = AppLocalizations.of(context)!;
     final data = _data;
     final hasClass = data?.classKey != null;
-    final subjects = hasClass && !_pickingClass
-        ? data!.subjectTabs
-        : const <String>[];
+    final subjects = hasClass ? data!.subjectTabs : const <String>[];
     return DefaultTabController(
       // The controller's length is fixed, so a new class needs a new one.
       key: ValueKey(subjects.join()),
@@ -108,16 +126,47 @@ class _RevisionScreenState extends State<RevisionScreen> {
         appBar: AppBar(
           title: Text(l.revisionTitle),
           actions: [
-            if (hasClass && !_pickingClass)
-              TextButton(
-                onPressed: () => setState(() => _pickingClass = true),
-                child: Text(l.revisionChangeClass),
+            if (hasClass)
+              Padding(
+                padding: const EdgeInsets.only(right: 12),
+                child: TextButton.icon(
+                  onPressed: _savingClass ? null : _changeClass,
+                  style: TextButton.styleFrom(
+                    foregroundColor: AppTheme.brandInk(context),
+                    backgroundColor: AppTheme.brandInk(
+                      context,
+                    ).withValues(alpha: 0.08),
+                    shape: const StadiumBorder(),
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                  ),
+                  iconAlignment: IconAlignment.end,
+                  icon: PhosphorIcon(
+                    PhosphorIcons.caretDownBold,
+                    size: 12,
+                    semanticLabel: l.revisionChangeClass,
+                  ),
+                  label: Text(_className(l, data!.classKey!)),
+                ),
               ),
           ],
           bottom: subjects.isEmpty
               ? null
               : TabBar(
-                  isScrollable: subjects.length > 3,
+                  isScrollable: true,
+                  tabAlignment: TabAlignment.start,
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  dividerColor: AppTheme.line(context),
+                  indicatorSize: TabBarIndicatorSize.label,
+                  labelColor: AppTheme.brandInk(context),
+                  unselectedLabelColor: AppTheme.inkSoft(context),
+                  labelStyle: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800,
+                  ),
+                  unselectedLabelStyle: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                  ),
                   tabs: [
                     for (final s in subjects) Tab(text: _subjectName(l, s)),
                   ],
@@ -131,7 +180,7 @@ class _RevisionScreenState extends State<RevisionScreen> {
               )
             : data == null
             ? const Center(child: CircularProgressIndicator())
-            : !hasClass || _pickingClass
+            : !hasClass
             ? _classPicker(context, l, data)
             : subjects.isEmpty
             ? RefreshIndicator(
@@ -141,32 +190,47 @@ class _RevisionScreenState extends State<RevisionScreen> {
                 ),
               )
             : TabBarView(
-                children: [
-                  for (final s in subjects) _subjectPage(context, l, data, s),
-                ],
+                children: [for (final s in subjects) _subjectPage(l, data, s)],
               ),
       ),
     );
   }
 
+  // Full page, for a student whose class is not set or has no Revision.
   Widget _classPicker(
     BuildContext context,
     AppLocalizations l,
     RevisionData data,
+  ) => ListView(
+    padding: const EdgeInsets.all(20),
+    children: [
+      _classOptions(
+        l,
+        data.studentClass.trim().isNotEmpty
+            ? l.revisionNoClassContent(data.studentClass)
+            : l.revisionNoClass,
+        _saveClass,
+      ),
+    ],
+  );
+
+  Widget _classOptions(
+    AppLocalizations l,
+    String heading,
+    ValueChanged<String> onPick,
   ) {
-    final current = toStudentClass(data.studentClass);
-    final unsupported =
-        data.classKey == null && data.studentClass.trim().isNotEmpty;
-    return ListView(
-      padding: const EdgeInsets.all(16),
+    final current = toStudentClass(_data?.studentClass ?? '');
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          unsupported
-              ? l.revisionNoClassContent(data.studentClass)
-              : l.revisionNoClass,
+          heading,
           style: TextStyle(
-            color: AppTheme.inkSoft(context),
-            fontWeight: FontWeight.w600,
+            fontSize: 16,
+            height: 1.35,
+            color: AppTheme.ink(context),
+            fontWeight: FontWeight.w700,
           ),
         ),
         const SizedBox(height: 16),
@@ -178,7 +242,28 @@ class _RevisionScreenState extends State<RevisionScreen> {
               ChoiceChip(
                 label: Text(studentClassLabel(l, value)),
                 selected: current == value,
-                onSelected: _savingClass ? null : (_) => _saveClass(value),
+                showCheckmark: false,
+                selectedColor: AppTheme.primary,
+                backgroundColor: AppTheme.card(context),
+                side: BorderSide(
+                  color: current == value
+                      ? AppTheme.primary
+                      : AppTheme.line(context),
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 10,
+                ),
+                labelStyle: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  color: current == value
+                      ? Colors.white
+                      : AppTheme.ink(context),
+                ),
+                onSelected: _savingClass ? null : (_) => onPick(value),
               ),
           ],
         ),
@@ -186,249 +271,21 @@ class _RevisionScreenState extends State<RevisionScreen> {
     );
   }
 
-  Widget _subjectPage(
-    BuildContext context,
-    AppLocalizations l,
-    RevisionData data,
-    String subject,
-  ) {
-    final exams = data.examsIn(subject);
-    final materials = data.materialsIn(subject);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
-          child: Text(
-            l.revisionSubtitle(_className(l, data.classKey!)),
-            style: TextStyle(
-              color: AppTheme.inkSoft(context),
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: SegmentedButton<bool>(
-            showSelectedIcon: false,
-            segments: [
-              ButtonSegment(
-                value: false,
-                label: Text('${l.revisionTabTests} (${exams.length})'),
-              ),
-              ButtonSegment(
-                value: true,
-                label: Text('${l.revisionTabMaterials} (${materials.length})'),
-              ),
-            ],
-            selected: {_showMaterials},
-            onSelectionChanged: (v) => setState(() => _showMaterials = v.first),
-          ),
-        ),
-        Expanded(
-          child: RefreshIndicator(
-            onRefresh: _load,
-            child: _showMaterials
-                ? _materials(context, l, materials)
-                : _tests(context, l, exams),
-          ),
-        ),
-      ],
+  Widget _subjectPage(AppLocalizations l, RevisionData data, String subject) {
+    final chapters = groupByChapter(
+      data.examsIn(subject),
+      data.materialsIn(subject),
     );
-  }
-
-  Widget _tests(
-    BuildContext context,
-    AppLocalizations l,
-    List<ExamModel> exams,
-  ) {
-    if (exams.isEmpty) return _scrollableMessage(l.revisionNoTests);
-    final now = DateTime.now();
-    return ListView.separated(
-      padding: const EdgeInsets.all(16),
-      itemCount: exams.length,
-      separatorBuilder: (_, _) => const SizedBox(height: 12),
-      itemBuilder: (context, i) {
-        final exam = exams[i];
-        final status = exam.submissionStatus.toUpperCase();
-        final done = status == 'SUBMITTED' || status == 'AUTO_SUBMITTED';
-        final inProgress = status == 'IN_PROGRESS';
-        final notYet = exam.startTime != null && now.isBefore(exam.startTime!);
-        final ended = exam.endTime != null && now.isAfter(exam.endTime!);
-        final open = !notYet && !ended;
-        return Card(
-          elevation: 0,
-          color: AppTheme.card(context),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-            side: BorderSide(color: AppTheme.soft(context)),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _title(context, exam.title),
-                const SizedBox(height: 4),
-                Text(
-                  l.revisionTestMeta(
-                    exam.totalQuestions ?? 0,
-                    exam.totalMarks.toString(),
-                    exam.durationMinutes,
-                  ),
-                  style: const TextStyle(
-                    color: Color(0xFF64748B),
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                if (done && exam.score != null) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    l.revisionScore(
-                      exam.score.toString(),
-                      exam.totalMarks.toString(),
-                    ),
-                    style: TextStyle(
-                      color: AppTheme.primary,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ],
-                const SizedBox(height: 10),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: ElevatedButton.icon(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppTheme.primary,
-                      foregroundColor: Colors.white,
-                      elevation: 0,
-                    ),
-                    onPressed: done
-                        ? () => Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) =>
-                                  ParentExamAnalysisScreen(examId: exam.id),
-                            ),
-                          )
-                        : (open || inProgress)
-                        ? () => Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => ExamPlayerScreen(exam: exam),
-                            ),
-                          ).then((_) => _load())
-                        : null,
-                    icon: PhosphorIcon(
-                      done
-                          ? PhosphorIcons.chartLineUpBold
-                          : PhosphorIcons.playBold,
-                      size: 14,
-                    ),
-                    label: Text(
-                      done
-                          ? l.revisionViewResult
-                          : inProgress
-                          ? l.revisionResume
-                          : open
-                          ? l.revisionStart
-                          : l.revisionNotOpen,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _materials(
-    BuildContext context,
-    AppLocalizations l,
-    List<Resource> materials,
-  ) {
-    if (materials.isEmpty) {
-      return _scrollableMessage(l.revisionNoMaterials);
-    }
-    return ListView.separated(
-      padding: const EdgeInsets.all(16),
-      itemCount: materials.length,
-      separatorBuilder: (_, _) => const SizedBox(height: 10),
-      itemBuilder: (context, i) {
-        final m = materials[i];
-        final isVideo = m.type == 'VIDEO';
-        return Material(
-          color: AppTheme.card(context),
-          borderRadius: BorderRadius.circular(16),
-          child: ListTile(
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
-              side: BorderSide(color: AppTheme.soft(context)),
-            ),
-            leading: PhosphorIcon(
-              isVideo ? PhosphorIcons.playCircleFill : PhosphorIcons.filePdf,
-              color: isVideo ? AppTheme.primary : AppTheme.error,
-            ),
-            title: _title(context, m.title),
-            subtitle: (m.description ?? '').isEmpty
-                ? null
-                : Text(
-                    m.description!,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-            trailing: const PhosphorIcon(
-              PhosphorIcons.caretRight,
-              size: 16,
-              color: Colors.grey,
-            ),
-            onTap: m.fileUrl.isEmpty
-                ? null
-                : () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => ResourceViewerScreen(
-                        url: m.fileUrl,
-                        title: m.title,
-                        type: m.type,
-                      ),
-                    ),
-                  ),
-          ),
-        );
-      },
-    );
-  }
-
-  // The class and chapter number small on top, the chapter name below it.
-  Widget _title(BuildContext context, String title) {
-    final (:name, :series) = splitTitle(title);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (series != null) ...[
-          Text(
-            series,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              color: AppTheme.inkSoft(context),
-            ),
-          ),
-          const SizedBox(height: 2),
-        ],
-        Text(
-          name,
-          style: TextStyle(
-            fontWeight: FontWeight.w800,
-            fontSize: 16,
-            color: AppTheme.ink(context),
-          ),
-        ),
-      ],
+    return RefreshIndicator(
+      onRefresh: _load,
+      child: ListView.separated(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+        itemCount: chapters.length,
+        separatorBuilder: (_, _) => const SizedBox(height: 14),
+        itemBuilder: (_, i) =>
+            _ChapterCard(chapter: chapters[i], onChanged: _load),
+      ),
     );
   }
 
@@ -469,4 +326,265 @@ class _Message extends StatelessWidget {
       ),
     ),
   );
+}
+
+class _ChapterCard extends StatelessWidget {
+  const _ChapterCard({required this.chapter, required this.onChanged});
+
+  final RevisionChapter chapter;
+
+  /// Called after a test closes, to show its new status and score.
+  final VoidCallback onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final about = chapter.materials
+        .map((m) => (m.description ?? '').trim())
+        .firstWhere((d) => d.isNotEmpty, orElse: () => '');
+    return Material(
+      color: AppTheme.card(context),
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: AppTheme.line(context)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  chapter.number == null
+                      ? chapter.name
+                      : l.revisionChapterTitle(chapter.number!, chapter.name),
+                  style: TextStyle(
+                    fontSize: 18,
+                    height: 1.25,
+                    fontWeight: FontWeight.w800,
+                    color: AppTheme.ink(context),
+                  ),
+                ),
+                if (about.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    about,
+                    style: TextStyle(
+                      fontSize: 13,
+                      height: 1.4,
+                      color: AppTheme.inkSoft(context),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          for (final m in chapter.materials) ...[
+            Divider(height: 1, color: AppTheme.line(context)),
+            _materialRow(context, l, m),
+          ],
+          for (final t in chapter.tests) ...[
+            Divider(height: 1, color: AppTheme.line(context)),
+            _testRow(context, l, t),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _iconBox(BuildContext context, IconData icon, Color color) =>
+      Container(
+        width: 42,
+        height: 42,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: PhosphorIcon(icon, color: color, size: 20),
+      );
+
+  TextStyle _rowTitle(BuildContext context) => TextStyle(
+    fontSize: 15,
+    fontWeight: FontWeight.w700,
+    color: AppTheme.ink(context),
+  );
+
+  TextStyle _rowMeta(BuildContext context) => TextStyle(
+    fontSize: 12.5,
+    height: 1.4,
+    fontWeight: FontWeight.w500,
+    color: AppTheme.inkSoft(context),
+  );
+
+  Widget _materialRow(BuildContext context, AppLocalizations l, Resource m) {
+    final isVideo = m.type == 'VIDEO';
+    return InkWell(
+      onTap: m.fileUrl.isEmpty
+          ? null
+          : () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => ResourceViewerScreen(
+                  url: m.fileUrl,
+                  title: m.title,
+                  type: m.type,
+                ),
+              ),
+            ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        child: Row(
+          children: [
+            _iconBox(
+              context,
+              isVideo ? PhosphorIcons.playCircleFill : PhosphorIcons.filePdf,
+              AppTheme.error,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    isVideo ? l.revisionVideo : l.revisionNotes,
+                    style: _rowTitle(context),
+                  ),
+                  // Several files in one chapter need their own names.
+                  if (chapter.materials.length > 1)
+                    Text(m.title, style: _rowMeta(context)),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            PhosphorIcon(
+              PhosphorIcons.caretRightBold,
+              size: 16,
+              color: AppTheme.inkSoft(context),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _testRow(BuildContext context, AppLocalizations l, ExamModel exam) {
+    final now = DateTime.now();
+    final status = exam.submissionStatus.toUpperCase();
+    final done = status == 'SUBMITTED' || status == 'AUTO_SUBMITTED';
+    final inProgress = status == 'IN_PROGRESS';
+    final open =
+        (exam.startTime == null || !now.isBefore(exam.startTime!)) &&
+        (exam.endTime == null || !now.isAfter(exam.endTime!));
+    final canPlay = open || inProgress;
+    final brand = AppTheme.brandInk(context);
+
+    void play() => Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => ExamPlayerScreen(exam: exam)),
+    ).then((_) => onChanged());
+    void result() => Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ParentExamAnalysisScreen(examId: exam.id),
+      ),
+    );
+
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(12),
+    );
+    const size = Size.fromHeight(46);
+    // The theme's button styles name no font, so take the app's text style.
+    final base = Theme.of(context).textTheme.labelLarge ?? const TextStyle();
+    final colour = done
+        ? brand
+        : canPlay
+        ? Colors.white
+        : AppTheme.inkSoft(context);
+    final label = base.copyWith(
+      fontSize: 15,
+      fontWeight: FontWeight.w700,
+      color: colour,
+    );
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              _iconBox(context, PhosphorIcons.clipboardTextBold, brand),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l.revisionTest, style: _rowTitle(context)),
+                    if (chapter.tests.length > 1)
+                      Text(exam.title, style: _rowMeta(context)),
+                    Text(
+                      l.revisionTestMeta(
+                        exam.totalQuestions ?? 0,
+                        exam.totalMarks.toString(),
+                        exam.durationMinutes,
+                      ),
+                      style: _rowMeta(context),
+                    ),
+                  ],
+                ),
+              ),
+              if (done && exam.score != null) ...[
+                const SizedBox(width: 8),
+                Text(
+                  l.revisionScore(
+                    exam.score.toString(),
+                    exam.totalMarks.toString(),
+                  ),
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w800,
+                    color: brand,
+                  ),
+                ),
+              ],
+            ],
+          ),
+          const SizedBox(height: 12),
+          if (done)
+            OutlinedButton(
+              onPressed: result,
+              style: OutlinedButton.styleFrom(
+                minimumSize: size,
+                shape: shape,
+                foregroundColor: brand,
+                side: BorderSide(color: brand.withValues(alpha: 0.4)),
+              ),
+              child: Text(l.revisionViewResult, style: label),
+            )
+          else
+            FilledButton(
+              onPressed: canPlay ? play : null,
+              style: FilledButton.styleFrom(
+                minimumSize: size,
+                shape: shape,
+                backgroundColor: AppTheme.primary,
+                foregroundColor: Colors.white,
+              ),
+              child: Text(
+                inProgress
+                    ? l.revisionResume
+                    : open
+                    ? l.revisionStart
+                    : l.revisionNotOpen,
+                style: label,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 }

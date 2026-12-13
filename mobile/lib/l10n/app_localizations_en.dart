@@ -163,18 +163,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get revisionTitle => 'Revision';
 
   @override
-  String get revisionTileSubtitle => 'Class tests & notes';
-
-  @override
-  String get revisionTabTests => 'Tests';
-
-  @override
-  String get revisionTabMaterials => 'Materials';
-
-  @override
-  String revisionSubtitle(String className) {
-    return 'Revision for $className';
+  String revisionChapterTitle(int number, String name) {
+    return 'Chapter $number: $name';
   }
+
+  @override
+  String get revisionNotes => 'Notes';
+
+  @override
+  String get revisionVideo => 'Video';
+
+  @override
+  String get revisionTest => 'Test';
+
+  @override
+  String get revisionTileSubtitle => 'Class tests & notes';
 
   @override
   String get revisionClass11 => 'Class 11';
@@ -184,12 +187,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get revisionDropper => 'Dropper';
-
-  @override
-  String get revisionNoTests => 'No revision tests yet.';
-
-  @override
-  String get revisionNoMaterials => 'No revision materials yet.';
 
   @override
   String get revisionNoClass =>

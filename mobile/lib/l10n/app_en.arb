@@ -101,22 +101,20 @@
   "couponEnrolFree": "Enrol free with coupon",
   "couponEnrolledFree": "Coupon applied. You are enrolled!",
   "revisionTitle": "Revision",
-  "revisionTileSubtitle": "Class tests & notes",
-  "revisionTabTests": "Tests",
-  "revisionTabMaterials": "Materials",
-  "revisionSubtitle": "Revision for {className}",
-  "@revisionSubtitle": {
+  "revisionChapterTitle": "Chapter {number}: {name}",
+  "@revisionChapterTitle": {
     "placeholders": {
-      "className": {
-        "type": "String"
-      }
+      "number": { "type": "int" },
+      "name": { "type": "String" }
     }
   },
+  "revisionNotes": "Notes",
+  "revisionVideo": "Video",
+  "revisionTest": "Test",
+  "revisionTileSubtitle": "Class tests & notes",
   "revisionClass11": "Class 11",
   "revisionClass12": "Class 12",
   "revisionDropper": "Dropper",
-  "revisionNoTests": "No revision tests yet.",
-  "revisionNoMaterials": "No revision materials yet.",
   "revisionNoClass": "Choose your class to see its revision tests and notes.",
   "revisionLoadFailed": "Could not load revision. Check your internet and try again.",
   "revisionRetry": "Try again",

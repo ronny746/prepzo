@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lms/core/utils/student_class.dart';
+import 'package:lms/features/revision/data/revision_chapter.dart';
 import 'package:lms/features/revision/data/revision_models.dart';
 
 void main() {
@@ -61,6 +62,34 @@ void main() {
     expect(data.materialsIn('MATHS').single.id, 'm1');
     expect(data.materialsIn('SCIENCE'), isEmpty);
     expect(data.examsIn('OTHER').single.id, 'e3');
+  });
+
+  test('notes and tests of one chapter are grouped, in chapter order', () {
+    final data = RevisionData.fromJson({
+      'classKey': 'CLASS_10',
+      'exams': [
+        {'_id': 'e0', 'title': '11 Revision Set 1'},
+        {'_id': 'e10', 'title': 'Class 10 Maths Chapter 10: Circles'},
+        {'_id': 'e1', 'title': 'Class 10 Maths Ch 1: Real Numbers'},
+      ],
+      'materials': [
+        {
+          '_id': 'm1',
+          'title': 'Class 10 Maths Chapter 1: Real Numbers (Notes)',
+        },
+        {'_id': 'm2', 'title': 'Notes'},
+      ],
+    });
+    final chapters = groupByChapter(data.exams, data.materials);
+    expect(chapters.map((c) => c.number), [1, 10, null, null]);
+    expect(chapters.map((c) => c.name), [
+      'Real Numbers',
+      'Circles',
+      '11 Revision Set 1',
+      'Notes',
+    ]);
+    expect(chapters.first.tests.single.id, 'e1');
+    expect(chapters.first.materials.single.id, 'm1');
   });
 
   test('older free-text classes map to a class option', () {
