@@ -26,6 +26,8 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import toast from 'react-hot-toast';
+import { t } from '@/lib/i18n';
+import { STUDENT_CLASS_OPTIONS, toStudentClass } from '@/lib/revision';
 
 const EXAM_GOALS = [
   {
@@ -65,14 +67,6 @@ const EXAM_GOALS = [
   }
 ];
 
-const CLASSES = [
-  { id: "Class 9", label: "Class 9" },
-  { id: "Class 10", label: "Class 10" },
-  { id: "Class 11", label: "Class 11" },
-  { id: "Class 12", label: "Class 12" },
-  { id: "Dropper", label: "12th Pass / Dropper" }
-];
-
 const MEDIUMS = [
   { id: "Hinglish", label: "Hinglish (Hindi + English)" },
   { id: "English", label: "English" },
@@ -96,7 +90,7 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
   // Student Preferences modal & state
   const [isPrefModalOpen, setIsPrefModalOpen] = useState(false);
   const [prefGoal, setPrefGoal] = useState<string>(user?.metadata?.targetExam || 'NEET');
-  const [prefClass, setPrefClass] = useState<string>(user?.metadata?.studentClass || 'Class 11');
+  const [prefClass, setPrefClass] = useState<string>(toStudentClass(user?.metadata?.studentClass));
   const [prefMedium, setPrefMedium] = useState<string>(user?.metadata?.medium || 'Hinglish');
   const [savingPrefs, setSavingPrefs] = useState(false);
 
@@ -113,7 +107,7 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
         profilePictureUrl: user.profilePictureUrl || ''
       });
       if (user.metadata?.targetExam) setPrefGoal(user.metadata.targetExam);
-      if (user.metadata?.studentClass) setPrefClass(user.metadata.studentClass);
+      setPrefClass(toStudentClass(user.metadata?.studentClass));
       if (user.metadata?.medium) setPrefMedium(user.metadata.medium);
     }
   }, [user]);
@@ -239,6 +233,10 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
 
   const handleSavePreferences = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!prefClass) {
+      toast.error(t('student.profile.classRequired'));
+      return;
+    }
     setSavingPrefs(true);
     try {
       const token = localStorage.getItem('token');
@@ -399,7 +397,7 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
               </div>
               <div className="min-w-0">
                 <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Class / Level</p>
-                <h4 className="text-sm font-black text-gray-900 truncate mt-0.5">{user?.metadata?.studentClass || 'Class 11'}</h4>
+                <h4 className="text-sm font-black text-gray-900 truncate mt-0.5">{user?.metadata?.studentClass || t('student.profile.classNotSet')}</h4>
                 <p className="text-[11px] text-gray-500 truncate">Academic Grade</p>
               </div>
             </div>
@@ -648,20 +646,20 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
                     <Layers size={14} className="text-[#E5A00D]" /> 2. Select Your Class / Grade
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                    {CLASSES.map((cls) => {
-                      const isSelected = prefClass === cls.id;
+                    {STUDENT_CLASS_OPTIONS.map((cls) => {
+                      const isSelected = prefClass === cls.value;
                       return (
                         <button
-                          key={cls.id}
+                          key={cls.value}
                           type="button"
-                          onClick={() => setPrefClass(cls.id)}
+                          onClick={() => setPrefClass(cls.value)}
                           className={`py-3 px-3 rounded-xl text-xs font-black border transition-all text-center flex items-center justify-center gap-1.5 ${
                             isSelected
                               ? "bg-[#025036] text-[#E5A00D] border-[#025036] shadow-md ring-2 ring-[#E5A00D]/40"
                               : "bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100"
                           }`}
                         >
-                          {cls.label}
+                          {t(cls.label)}
                           {isSelected && <Check size={13} strokeWidth={3} />}
                         </button>
                       );

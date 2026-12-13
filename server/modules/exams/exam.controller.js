@@ -5,7 +5,7 @@ const { getTopicFlag } = require('../prepzo-portal/portal.rules');
 const FlagService = require('../performance-flags/performance-flags.service');
 const { createRemedialSessions } = require('../prepzo-portal/remedial.service');
 const { gradeAnswer, findStudentAnswer, answerHasValue } = require('./answer-grading');
-const { toRevisionClass } = require('../revision/revision.classes');
+const { toRevisionClass, toRevisionSubject } = require('../revision/revision.classes');
 
 // questionImageUrl (set by the Prepzo paper import) was never shown by the app
 // or the web player, so graph/diagram questions had no picture. Put it into
@@ -246,10 +246,11 @@ const getQuestionAverageTimes = async (examId) => {
 
 exports.createExam = async (req, res) => {
   try {
-    const { title, description, examType, assignedBatches, settings, security, accessMode, accessPrice, revisionClass } = req.body;
+    const { title, description, examType, assignedBatches, settings, security, accessMode, accessPrice, revisionClass, revisionSubject } = req.body;
     
     const exam = new Exam({
       revisionClass: toRevisionClass(revisionClass),
+      revisionSubject: toRevisionSubject(revisionSubject),
       title,
       description,
       examType,
@@ -277,10 +278,11 @@ exports.createExam = async (req, res) => {
 
 exports.updateExam = async (req, res) => {
   try {
-    const { title, description, examType, assignedBatches, settings, security, status, accessMode, accessPrice, revisionClass } = req.body;
+    const { title, description, examType, assignedBatches, settings, security, status, accessMode, accessPrice, revisionClass, revisionSubject } = req.body;
     const update = { title, description, examType, assignedBatches, settings, security, status, accessMode: accessMode === 'FREE' ? 'FREE' : 'PAID', accessPrice: Number(accessPrice) || 0 };
     // Older admin screens do not send revisionClass; leave the tag alone then.
     if (revisionClass !== undefined) update.revisionClass = toRevisionClass(revisionClass);
+    if (revisionSubject !== undefined) update.revisionSubject = toRevisionSubject(revisionSubject);
     const exam = await Exam.findOneAndUpdate(
       { _id: req.params.id, institute: req.user.instituteId },
       update,

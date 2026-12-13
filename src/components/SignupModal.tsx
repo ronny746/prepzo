@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Upload, CheckCircle2, User, Phone, Mail, MapPin, Building, GraduationCap, Image as ImageIcon, ChevronDown, Search } from "lucide-react";
 import toast from 'react-hot-toast';
+import { t } from '@/lib/i18n';
 
 const INDIAN_STATES = [
   "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat", 
@@ -296,6 +297,7 @@ export function SignupModal({ isOpen, onClose, onSwitchToLogin, redirectOnSucces
                             className="block w-full pl-9 pr-3 py-2.5 text-sm border border-gray-200 rounded-xl bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0033a0]/20 focus:border-[#0033a0] transition-all font-medium appearance-none"
                           >
                             <option value="" disabled>Select</option>
+                            <option value="10">{t('admin.revision.class10')}</option>
                             <option value="11">Class 11</option>
                             <option value="12">Class 12</option>
                             <option value="repeater">Repeater</option>

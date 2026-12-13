@@ -22,10 +22,11 @@ async function getTeacherCourseAndBatchIds(reqUser) {
   return { teacherCourseIds, teacherBatchIds, teacherBatches };
 }
 
-const { toRevisionClass } = require('../revision/revision.classes');
+const { toRevisionClass, toRevisionSubject, classKeyFor } = require('../revision/revision.classes');
 
 exports.createResource = async (reqUser, payload) => {
   payload.revisionClass = toRevisionClass(payload.revisionClass);
+  payload.revisionSubject = toRevisionSubject(payload.revisionSubject);
   let path = payload.folderPath || '/';
   if (!path.startsWith('/')) path = '/' + path;
   if (!path.endsWith('/')) path = path + '/';
@@ -447,6 +448,7 @@ exports.updateResource = async (reqUser, resourceId, payload) => {
   
   if (payload.folderPath !== undefined) resource.folderPath = payload.folderPath;
   if (payload.revisionClass !== undefined) resource.revisionClass = toRevisionClass(payload.revisionClass);
+  if (payload.revisionSubject !== undefined) resource.revisionSubject = toRevisionSubject(payload.revisionSubject);
   
   if (payload.isActive !== undefined) {
     resource.isActive = payload.isActive;
@@ -471,8 +473,14 @@ const STREAM_STAFF_ROLES = new Set([ROLES.ADMIN, ROLES.TEACHER]);
 
 const httpError = (message, statusCode) => Object.assign(new Error(message), { statusCode });
 
-// Learners may only stream a resource that GET /resources would list for them.
+// Learners may only stream a resource that GET /resources would list for them,
+// or a revision material of their own class (those are listed by GET /revision).
 async function assertLearnerCanSeeResource(reqUser, resource) {
+  if (resource.revisionClass && resource.isActive !== false && reqUser.role === 'student') {
+    const UserModel = require('../users/users.model');
+    const user = await UserModel.findById(reqUser.userId).select('metadata');
+    if (classKeyFor(user?.metadata?.studentClass) === resource.revisionClass) return;
+  }
   const visible = await exports.getResources(reqUser);
   if (!visible.some(r => String(r._id) === String(resource._id))) {
     throw httpError('You do not have access to this resource.', 403);

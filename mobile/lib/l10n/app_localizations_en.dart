@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -193,7 +194,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get revisionNoClass =>
-      'Add your class in your profile to see revision tests and notes.';
+      'Choose your class to see its revision tests and notes.';
 
   @override
   String get revisionLoadFailed =>
@@ -223,4 +224,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String revisionScore(String score, String total) {
     return 'Score: $score / $total';
   }
+
+  @override
+  String get revisionClass10 => 'Class 10';
+
+  @override
+  String get studentClass9 => 'Class 9';
+
+  @override
+  String get studentClassDropper => '12th Pass / Dropper';
+
+  @override
+  String get profileClassLabel => 'Class';
+
+  @override
+  String get profileClassHint => 'Select your class';
+
+  @override
+  String get revisionSubjectMaths => 'Maths';
+
+  @override
+  String get revisionSubjectScience => 'Science';
+
+  @override
+  String get revisionSubjectPhysics => 'Physics';
+
+  @override
+  String get revisionSubjectChemistry => 'Chemistry';
+
+  @override
+  String get revisionSubjectBiology => 'Biology';
+
+  @override
+  String get revisionSubjectOther => 'Other';
+
+  @override
+  String revisionNoClassContent(String className) {
+    return 'There is no revision content for $className yet.';
+  }
+
+  @override
+  String get revisionChangeClass => 'Change class';
+
+  @override
+  String get revisionClassSaveFailed =>
+      'Could not save your class. Please try again.';
 }

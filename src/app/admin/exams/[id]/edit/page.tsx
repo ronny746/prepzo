@@ -1,6 +1,7 @@
 "use client";
 
 import { t } from '@/lib/i18n';
+import { REVISION_CLASS_OPTIONS, REVISION_SUBJECT_OPTIONS } from '@/lib/revision';
 import { useState, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 
@@ -46,6 +47,7 @@ export default function ExamBuilder() {
     accessMode: 'PAID',
     accessPrice: 0,
     revisionClass: '',
+    revisionSubject: '',
     assignedClasses: [],
     settings: {
       startTime: '',
@@ -333,6 +335,7 @@ export default function ExamBuilder() {
         accessMode: data.exam.accessMode || 'PAID',
         accessPrice: data.exam.accessPrice || 0,
         revisionClass: data.exam.revisionClass || '',
+        revisionSubject: data.exam.revisionSubject || '',
         assignedClasses: data.exam.assignedBatches?.map(c => typeof c === 'object' ? c._id : c) || [],
         settings: {
           startTime: formatDateForInput(data.exam.settings.startTime),
@@ -785,10 +788,19 @@ export default function ExamBuilder() {
               className="w-full md:w-80 rounded-lg border border-gray-300 px-3 py-2.5 text-sm"
             >
               <option value="">{t('admin.revision.none')}</option>
-              <option value="CLASS_11">{t('admin.revision.class11')}</option>
-              <option value="CLASS_12">{t('admin.revision.class12')}</option>
-              <option value="DROPPER">{t('admin.revision.dropper')}</option>
+              {REVISION_CLASS_OPTIONS.map((o) => <option key={o.key} value={o.key}>{t(o.label)}</option>)}
             </select>
+            {examData.revisionClass && (
+              <select
+                aria-label={t('admin.revision.subjectHeading')}
+                value={examData.revisionSubject || ''}
+                onChange={(e) => setExamData({ ...examData, revisionSubject: e.target.value })}
+                className="block w-full md:w-80 rounded-lg border border-gray-300 px-3 py-2.5 text-sm"
+              >
+                <option value="">{t('admin.revision.subjectNone')}</option>
+                {REVISION_SUBJECT_OPTIONS.map((o) => <option key={o.key} value={o.key}>{t(o.label)}</option>)}
+              </select>
+            )}
           </div>
 
           <div className="space-y-4">

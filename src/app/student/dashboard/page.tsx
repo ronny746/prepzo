@@ -27,6 +27,8 @@ import { studentAPI } from '@/api/index.js';
 import StudentPerformanceCard from '@/components/StudentPerformanceCard';
 import { BannerCarousel } from '@/components/BannerCarousel';
 import { courseColor } from '@/lib/courseColor';
+import { t } from '@/lib/i18n';
+import { toStudentClass } from '@/lib/revision';
 
 const EXAM_GOALS = [
   { id: "NEET", title: "NEET UG", tagline: "Medical Entrance" },
@@ -143,7 +145,7 @@ export default function StudentDashboard() {
       parsedUser = JSON.parse(stored);
       setUser(parsedUser);
       if (parsedUser.metadata?.targetExam) setPrefGoal(parsedUser.metadata.targetExam);
-      if (parsedUser.metadata?.studentClass) setPrefClass(parsedUser.metadata.studentClass);
+      setPrefClass(toStudentClass(parsedUser.metadata?.studentClass) || 'Class 11');
       if (parsedUser.metadata?.medium) setPrefMedium(parsedUser.metadata.medium);
     }
 
@@ -295,7 +297,7 @@ export default function StudentDashboard() {
   };
 
   const currentGoal = user?.metadata?.targetExam || 'NEET';
-  const currentClass = user?.metadata?.studentClass || 'Class 11';
+  const currentClass = user?.metadata?.studentClass || t('student.profile.classNotSet');
   const currentMedium = user?.metadata?.medium || 'Hinglish';
 
   const matchesCurrentGoal = (course: any) => {

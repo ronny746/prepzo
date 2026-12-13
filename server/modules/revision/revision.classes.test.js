@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { classKeyFor, toRevisionClass, revisionExamFilter } = require('./revision.classes');
+const { classKeyFor, toRevisionClass, toRevisionSubject, revisionExamFilter } = require('./revision.classes');
 
 test('student class text maps to a revision class', () => {
   assert.equal(classKeyFor('Class 11'), 'CLASS_11');
@@ -13,7 +13,11 @@ test('student class text maps to a revision class', () => {
   assert.equal(classKeyFor('12th pass'), 'DROPPER');
   assert.equal(classKeyFor(''), null);
   assert.equal(classKeyFor(undefined), null);
-  assert.equal(classKeyFor('Class 10'), null);
+  assert.equal(classKeyFor('Class 10'), 'CLASS_10');
+  assert.equal(classKeyFor('10th'), 'CLASS_10');
+  assert.equal(classKeyFor('Class X'), 'CLASS_10');
+  assert.equal(classKeyFor('Class IX'), null);
+  assert.equal(classKeyFor('Class 9'), null);
 });
 
 test('only known class keys are stored', () => {
@@ -23,9 +27,12 @@ test('only known class keys are stored', () => {
   assert.equal(toRevisionClass(undefined), null);
 });
 
-test('free revision tests go to every class, paid ones only to their class', () => {
-  const f = revisionExamFilter('inst', 'DROPPER');
-  assert.deepEqual(f.revisionClass, { $in: ['CLASS_11', 'CLASS_12', 'DROPPER'] });
-  assert.deepEqual(f.$or, [{ accessMode: 'FREE' }, { revisionClass: 'DROPPER' }]);
-  assert.deepEqual(revisionExamFilter('inst', null).$or, [{ accessMode: 'FREE' }]);
+test('only known subject keys are stored', () => {
+  assert.equal(toRevisionSubject('SCIENCE'), 'SCIENCE');
+  assert.equal(toRevisionSubject('science'), null);
+  assert.equal(toRevisionSubject(undefined), null);
+});
+
+test('a student sees only the revision tests of their own class', () => {
+  assert.deepEqual(revisionExamFilter('inst', 'CLASS_10'), { institute: 'inst', status: 'PUBLISHED', revisionClass: 'CLASS_10' });
 });

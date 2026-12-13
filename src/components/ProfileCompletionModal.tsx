@@ -5,6 +5,8 @@ import { motion } from 'framer-motion';
 import { User, Mail, MapPin, Building, BookOpen } from 'lucide-react';
 import { studentAPI } from '@/api/student';
 import { toast } from 'react-hot-toast';
+import { t } from '@/lib/i18n';
+import { STUDENT_CLASS_OPTIONS, toStudentClass } from '@/lib/revision';
 
 export function ProfileCompletionModal({ user, onComplete }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -28,7 +30,7 @@ export function ProfileCompletionModal({ user, onComplete }) {
         lastName: user.lastName === '.' ? '' : user.lastName || '',
         email: user.email?.includes('@prepzo.com') ? '' : user.email || '',
         metadata: {
-          studentClass: user.metadata?.studentClass || '',
+          studentClass: toStudentClass(user.metadata?.studentClass),
           state: user.metadata?.state || '',
           city: user.metadata?.city || ''
         }
@@ -101,10 +103,13 @@ export function ProfileCompletionModal({ user, onComplete }) {
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-gray-700 uppercase mb-1.5">Target Class</label>
+              <label className="block text-xs font-bold text-gray-700 uppercase mb-1.5">{t('student.profile.classLabel')} <span className="text-red-500">*</span></label>
               <div className="relative">
                 <BookOpen className="absolute left-3.5 top-3.5 text-gray-400" size={18} />
-                <input value={form.metadata.studentClass} onChange={e => setForm({...form, metadata: {...form.metadata, studentClass: e.target.value}})} className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-indigo-500 outline-none transition-all font-medium" placeholder="e.g. 11th, Dropper" />
+                <select required aria-label={t('student.profile.classLabel')} value={form.metadata.studentClass} onChange={e => setForm({...form, metadata: {...form.metadata, studentClass: e.target.value}})} className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-indigo-500 outline-none transition-all font-medium">
+                  <option value="" disabled>{t('student.profile.classPlaceholder')}</option>
+                  {STUDENT_CLASS_OPTIONS.map((c) => <option key={c.value} value={c.value}>{t(c.label)}</option>)}
+                </select>
               </div>
             </div>
             <div>

@@ -117,7 +117,7 @@
   "revisionDropper": "Dropper",
   "revisionNoTests": "No revision tests yet.",
   "revisionNoMaterials": "No revision materials yet.",
-  "revisionNoClass": "Add your class in your profile to see revision tests and notes.",
+  "revisionNoClass": "Choose your class to see its revision tests and notes.",
   "revisionLoadFailed": "Could not load revision. Check your internet and try again.",
   "revisionRetry": "Try again",
   "revisionStart": "Start test",
@@ -148,5 +148,26 @@
         "type": "String"
       }
     }
-  }
+  },
+  "revisionClass10": "Class 10",
+  "studentClass9": "Class 9",
+  "studentClassDropper": "12th Pass / Dropper",
+  "profileClassLabel": "Class",
+  "profileClassHint": "Select your class",
+  "revisionSubjectMaths": "Maths",
+  "revisionSubjectScience": "Science",
+  "revisionSubjectPhysics": "Physics",
+  "revisionSubjectChemistry": "Chemistry",
+  "revisionSubjectBiology": "Biology",
+  "revisionSubjectOther": "Other",
+  "revisionNoClassContent": "There is no revision content for {className} yet.",
+  "@revisionNoClassContent": {
+    "placeholders": {
+      "className": {
+        "type": "String"
+      }
+    }
+  },
+  "revisionChangeClass": "Change class",
+  "revisionClassSaveFailed": "Could not save your class. Please try again."
 }

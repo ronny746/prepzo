@@ -409,7 +409,7 @@ abstract class AppLocalizations {
   /// No description provided for @revisionNoClass.
   ///
   /// In en, this message translates to:
-  /// **'Add your class in your profile to see revision tests and notes.'**
+  /// **'Choose your class to see its revision tests and notes.'**
   String get revisionNoClass;
 
   /// No description provided for @revisionLoadFailed.
@@ -459,6 +459,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Score: {score} / {total}'**
   String revisionScore(String score, String total);
+
+  /// No description provided for @revisionClass10.
+  ///
+  /// In en, this message translates to:
+  /// **'Class 10'**
+  String get revisionClass10;
+
+  /// No description provided for @studentClass9.
+  ///
+  /// In en, this message translates to:
+  /// **'Class 9'**
+  String get studentClass9;
+
+  /// No description provided for @studentClassDropper.
+  ///
+  /// In en, this message translates to:
+  /// **'12th Pass / Dropper'**
+  String get studentClassDropper;
+
+  /// No description provided for @profileClassLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get profileClassLabel;
+
+  /// No description provided for @profileClassHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your class'**
+  String get profileClassHint;
+
+  /// No description provided for @revisionSubjectMaths.
+  ///
+  /// In en, this message translates to:
+  /// **'Maths'**
+  String get revisionSubjectMaths;
+
+  /// No description provided for @revisionSubjectScience.
+  ///
+  /// In en, this message translates to:
+  /// **'Science'**
+  String get revisionSubjectScience;
+
+  /// No description provided for @revisionSubjectPhysics.
+  ///
+  /// In en, this message translates to:
+  /// **'Physics'**
+  String get revisionSubjectPhysics;
+
+  /// No description provided for @revisionSubjectChemistry.
+  ///
+  /// In en, this message translates to:
+  /// **'Chemistry'**
+  String get revisionSubjectChemistry;
+
+  /// No description provided for @revisionSubjectBiology.
+  ///
+  /// In en, this message translates to:
+  /// **'Biology'**
+  String get revisionSubjectBiology;
+
+  /// No description provided for @revisionSubjectOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get revisionSubjectOther;
+
+  /// No description provided for @revisionNoClassContent.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no revision content for {className} yet.'**
+  String revisionNoClassContent(String className);
+
+  /// No description provided for @revisionChangeClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Change class'**
+  String get revisionChangeClass;
+
+  /// No description provided for @revisionClassSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save your class. Please try again.'**
+  String get revisionClassSaveFailed;
 }
 
 class _AppLocalizationsDelegate

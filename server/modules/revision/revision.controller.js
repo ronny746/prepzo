@@ -2,9 +2,8 @@ const mongoose = require('mongoose');
 const { classKeyFor, revisionExamFilter } = require('./revision.classes');
 
 /**
- * GET /revision — the signed-in student's Revision section. A FREE revision
- * test is shown to every student; a PAID one only to students of its class
- * (it still checks the plan when started). Materials follow the class.
+ * GET /revision — the signed-in student's Revision section: the tests and
+ * materials of the class saved on the profile, nothing from other classes.
  */
 exports.getMyRevision = async (req, res) => {
   try {
@@ -19,12 +18,14 @@ exports.getMyRevision = async (req, res) => {
     const instituteId = new mongoose.Types.ObjectId(String(req.user.instituteId));
 
     const [exams, materials, submissions] = await Promise.all([
-      Exam.find(revisionExamFilter(instituteId, classKey))
-        .select('title settings security status totalQuestions totalMarks examType accessMode revisionClass')
-        .sort({ createdAt: -1 }),
+      classKey
+        ? Exam.find(revisionExamFilter(instituteId, classKey))
+            .select('title settings security status totalQuestions totalMarks examType accessMode revisionClass revisionSubject')
+            .sort({ createdAt: -1 })
+        : [],
       classKey
         ? Resource.find({ instituteId, isActive: true, revisionClass: classKey, type: { $ne: 'FOLDER' } })
-            .select('title description type fileUrl folderPath createdAt revisionClass')
+            .select('title description type fileUrl folderPath createdAt revisionClass revisionSubject')
             .sort({ createdAt: -1 })
         : [],
       ExamSubmission.find({ student: req.user.userId }).select('exam status score'),
@@ -37,7 +38,13 @@ exports.getMyRevision = async (req, res) => {
         const sub = submissions.find((s) => String(s.exam) === String(exam._id));
         return { ...exam.toObject(), submissionStatus: sub ? sub.status : 'NOT_STARTED', score: sub ? sub.score : null };
       }),
-      materials,
+      // PDFs go through our own stream endpoint, like GET /resources: it checks
+      // access and keeps the storage URL private. Videos need the real URL.
+      materials: materials.map((m) => {
+        const doc = m.toObject();
+        if (doc.type !== 'VIDEO') doc.fileUrl = `/api/v1/resources/stream/${doc._id}`;
+        return doc;
+      }),
     };
     return res.status(200).json({ success: true, data });
   } catch (error) {

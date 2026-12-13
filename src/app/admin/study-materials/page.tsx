@@ -1,6 +1,7 @@
 "use client";
 
 import { t } from '@/lib/i18n';
+import { REVISION_CLASS_OPTIONS, REVISION_SUBJECT_OPTIONS } from '@/lib/revision';
 import { useState, useEffect, useMemo } from 'react';
 import { 
   BookOpen, 
@@ -54,6 +55,7 @@ export default function AdminStudyMaterialsPage() {
   const [materialToRename, setMaterialToRename] = useState<any>(null);
   const [newTitle, setNewTitle] = useState('');
   const [newRevisionClass, setNewRevisionClass] = useState('');
+  const [newRevisionSubject, setNewRevisionSubject] = useState('');
   const [selectedCourseIds, setSelectedCourseIds] = useState<string[]>([]);
   
   // Assign to Courses Modal
@@ -81,7 +83,8 @@ export default function AdminStudyMaterialsPage() {
     fileUrl: '',
     courseIds: [] as string[],
     isBankMaterial: true,
-    revisionClass: ''
+    revisionClass: '',
+    revisionSubject: ''
   });
 
   const fetchData = async () => {
@@ -128,6 +131,7 @@ export default function AdminStudyMaterialsPage() {
     setMaterialToRename(item);
     setNewTitle(item.title || '');
     setNewRevisionClass(item.revisionClass || '');
+    setNewRevisionSubject(item.revisionSubject || '');
     setNewBatchId(item.batchId?._id || item.batchId || 'all');
     setNewBatchIds(item.batchIds?.map((b: any) => b?._id || b) || []);
     setSelectedCourseIds(item.courseIds?.map((c: any) => c?._id || c) || []);
@@ -167,6 +171,7 @@ export default function AdminStudyMaterialsPage() {
       await adminAPI.updateResource(materialToRename._id || materialToRename.id, { 
         title: newTitle.trim(),
         revisionClass: newRevisionClass || null,
+        revisionSubject: (newRevisionClass && newRevisionSubject) || null,
         batchId: newBatchIds.length === 0 ? null : newBatchId === 'all' ? null : newBatchId,
         batchIds: newBatchIds,
         courseIds: selectedCourseIds
@@ -254,7 +259,8 @@ export default function AdminStudyMaterialsPage() {
         fileUrl: '',
         courseIds: [],
         isBankMaterial: true,
-        revisionClass: ''
+        revisionClass: '',
+        revisionSubject: ''
       });
       fetchData();
     } catch (err: any) {
@@ -412,7 +418,8 @@ export default function AdminStudyMaterialsPage() {
                 fileUrl: '',
                 courseIds: initialCourseIds,
                 isBankMaterial: true,
-                revisionClass: ''
+                revisionClass: '',
+                revisionSubject: ''
               });
               setShowUploadModal(true);
             }}>
@@ -722,10 +729,14 @@ export default function AdminStudyMaterialsPage() {
             <FormField label={t('admin.revision.heading')}>
               <select className="form-input" value={newRevisionClass} onChange={(e) => setNewRevisionClass(e.target.value)}>
                 <option value="">{t('admin.revision.none')}</option>
-                <option value="CLASS_11">{t('admin.revision.class11')}</option>
-                <option value="CLASS_12">{t('admin.revision.class12')}</option>
-                <option value="DROPPER">{t('admin.revision.dropper')}</option>
+                {REVISION_CLASS_OPTIONS.map((o) => <option key={o.key} value={o.key}>{t(o.label)}</option>)}
               </select>
+              {newRevisionClass && (
+                <select aria-label={t('admin.revision.subjectHeading')} className="form-input mt-2" value={newRevisionSubject} onChange={(e) => setNewRevisionSubject(e.target.value)}>
+                  <option value="">{t('admin.revision.subjectNone')}</option>
+                  {REVISION_SUBJECT_OPTIONS.map((o) => <option key={o.key} value={o.key}>{t(o.label)}</option>)}
+                </select>
+              )}
               <p className="mt-1 text-xs text-gray-500">{t('admin.revision.materialHelp')}</p>
             </FormField>
 
@@ -833,10 +844,14 @@ export default function AdminStudyMaterialsPage() {
             <FormField label={t('admin.revision.heading')}>
               <select className="form-input" value={formData.revisionClass} onChange={(e) => setFormData({ ...formData, revisionClass: e.target.value })}>
                 <option value="">{t('admin.revision.none')}</option>
-                <option value="CLASS_11">{t('admin.revision.class11')}</option>
-                <option value="CLASS_12">{t('admin.revision.class12')}</option>
-                <option value="DROPPER">{t('admin.revision.dropper')}</option>
+                {REVISION_CLASS_OPTIONS.map((o) => <option key={o.key} value={o.key}>{t(o.label)}</option>)}
               </select>
+              {formData.revisionClass && (
+                <select aria-label={t('admin.revision.subjectHeading')} className="form-input mt-2" value={formData.revisionSubject} onChange={(e) => setFormData({ ...formData, revisionSubject: e.target.value })}>
+                  <option value="">{t('admin.revision.subjectNone')}</option>
+                  {REVISION_SUBJECT_OPTIONS.map((o) => <option key={o.key} value={o.key}>{t(o.label)}</option>)}
+                </select>
+              )}
               <p className="mt-1 text-xs text-gray-500">{t('admin.revision.materialHelp')}</p>
             </FormField>
 

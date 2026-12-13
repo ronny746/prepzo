@@ -104,7 +104,17 @@
       "class11": "Class 11",
       "class12": "Class 12",
       "dropper": "Dropper",
-      "badge": "Revision"
+      "badge": "Revision",
+      "class10": "Class 10",
+      "subjectHeading": "Revision subject",
+      "subjectNone": "No subject",
+      "subjects": {
+        "maths": "Maths",
+        "science": "Science",
+        "physics": "Physics",
+        "chemistry": "Chemistry",
+        "biology": "Biology"
+      }
     }
   },
   "student": {
@@ -136,8 +146,7 @@
     "revision": {
       "title": "Revision",
       "subtitle": "Revision tests and materials for {className}",
-      "noClass": "Add your class to your profile to see revision content.",
-      "setClass": "Update profile",
+      "noClass": "Choose your class to see its revision tests and notes.",
       "tests": "Tests",
       "materials": "Materials",
       "noTests": "No revision tests yet.",
@@ -148,7 +157,21 @@
       "start": "Start test",
       "resume": "Resume test",
       "notOpen": "Not open now",
-      "loadFailed": "Could not load revision content."
+      "loadFailed": "Could not load revision content.",
+      "noClassContent": "There is no revision content for {className} yet.",
+      "changeClass": "Change class",
+      "classSaved": "Class saved",
+      "classSaveFailed": "Could not save your class. Please try again.",
+      "otherSubject": "Other",
+      "subjectsLabel": "Subjects"
+    },
+    "profile": {
+      "classLabel": "Class",
+      "classPlaceholder": "Select your class",
+      "classNotSet": "Not set",
+      "classRequired": "Please select your class.",
+      "class9": "Class 9",
+      "dropper": "12th Pass / Dropper"
     }
   },
   "course": {

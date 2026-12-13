@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lms/core/theme/app_theme.dart';
+import 'package:lms/core/utils/student_class.dart';
 import 'package:lms/core/widgets/resource_viewer_screen.dart';
 import 'package:lms/features/authentication/presentation/bloc/auth_bloc.dart';
 import 'package:lms/features/exams/data/models/exams_models.dart';
@@ -8,11 +9,12 @@ import 'package:lms/features/exams/presentation/screens/exam_player_screen.dart'
 import 'package:lms/features/exams/presentation/screens/parent_exam_analysis_screen.dart';
 import 'package:lms/features/revision/data/revision_models.dart';
 import 'package:lms/features/revision/data/revision_repository.dart';
+import 'package:lms/features/resources/data/models/resource.dart';
 import 'package:lms/l10n/app_localizations.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 /// Revision section: revision tests and materials for the student's class,
-/// in two tabs. Normal tests and study material stay in their own screens.
+/// one tab per subject, each with Tests and Materials. Normal tests and study material stay in their own screens.
 class RevisionScreen extends StatefulWidget {
   const RevisionScreen({super.key});
 
@@ -23,6 +25,9 @@ class RevisionScreen extends StatefulWidget {
 class _RevisionScreenState extends State<RevisionScreen> {
   RevisionData? _data;
   bool _failed = false;
+  bool _showMaterials = false;
+  bool _pickingClass = false;
+  bool _savingClass = false;
 
   @override
   void initState() {
@@ -45,39 +50,75 @@ class _RevisionScreenState extends State<RevisionScreen> {
     }
   }
 
+  Future<void> _saveClass(String value) async {
+    final token = context.read<AuthBloc>().state.session?.accessToken ?? '';
+    setState(() => _savingClass = true);
+    try {
+      await RevisionRepository().saveClass(token, value);
+      await _load();
+      if (mounted) setState(() => _pickingClass = false);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.revisionClassSaveFailed),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _savingClass = false);
+    }
+  }
+
   String _className(AppLocalizations l, String key) => switch (key) {
+    'CLASS_10' => l.revisionClass10,
     'CLASS_11' => l.revisionClass11,
     'CLASS_12' => l.revisionClass12,
     'DROPPER' => l.revisionDropper,
     _ => key,
   };
 
+  String _subjectName(AppLocalizations l, String key) => switch (key) {
+    'MATHS' => l.revisionSubjectMaths,
+    'SCIENCE' => l.revisionSubjectScience,
+    'PHYSICS' => l.revisionSubjectPhysics,
+    'CHEMISTRY' => l.revisionSubjectChemistry,
+    'BIOLOGY' => l.revisionSubjectBiology,
+    _ => l.revisionSubjectOther,
+  };
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final data = _data;
-    // Free revision tests reach every student, so tabs show even without a class.
-    final showTabs =
-        data != null && (data.classKey != null || data.exams.isNotEmpty);
+    final hasClass = data?.classKey != null;
+    final subjects = hasClass && !_pickingClass
+        ? data!.subjectTabs
+        : const <String>[];
     return DefaultTabController(
-      length: 2,
+      // The controller's length is fixed, so a new class needs a new one.
+      key: ValueKey(subjects.join()),
+      length: subjects.length,
       child: Scaffold(
         backgroundColor: AppTheme.page(context),
         appBar: AppBar(
           title: Text(l.revisionTitle),
-          bottom: !showTabs
+          actions: [
+            if (hasClass && !_pickingClass)
+              TextButton(
+                onPressed: () => setState(() => _pickingClass = true),
+                child: Text(l.revisionChangeClass),
+              ),
+          ],
+          bottom: subjects.isEmpty
               ? null
               : TabBar(
+                  isScrollable: subjects.length > 3,
                   tabs: [
-                    Tab(text: '${l.revisionTabTests} (${data.exams.length})'),
-                    Tab(
-                      text:
-                          '${l.revisionTabMaterials} (${data.materials.length})',
-                    ),
+                    for (final s in subjects) Tab(text: _subjectName(l, s)),
                   ],
                 ),
         ),
-        body: _failed
+        body: _failed && data == null
             ? _Message(
                 text: l.revisionLoadFailed,
                 onRetry: _load,
@@ -85,39 +126,109 @@ class _RevisionScreenState extends State<RevisionScreen> {
               )
             : data == null
             ? const Center(child: CircularProgressIndicator())
-            : !showTabs
-            ? _Message(text: l.revisionNoClass)
-            : Column(
+            : !hasClass || _pickingClass
+            ? _classPicker(context, l, data)
+            : subjects.isEmpty
+            ? RefreshIndicator(
+                onRefresh: _load,
+                child: _scrollableMessage(
+                  l.revisionNoClassContent(_className(l, data.classKey!)),
+                ),
+              )
+            : TabBarView(
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                    child: Text(
-                      data.classKey == null
-                          ? l.revisionNoClass
-                          : l.revisionSubtitle(_className(l, data.classKey!)),
-                      style: TextStyle(
-                        color: AppTheme.inkSoft(context),
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    child: TabBarView(
-                      children: [
-                        RefreshIndicator(
-                          onRefresh: _load,
-                          child: _tests(context, l, data.exams),
-                        ),
-                        RefreshIndicator(
-                          onRefresh: _load,
-                          child: _materials(context, l, data),
-                        ),
-                      ],
-                    ),
-                  ),
+                  for (final s in subjects) _subjectPage(context, l, data, s),
                 ],
               ),
       ),
+    );
+  }
+
+  Widget _classPicker(
+    BuildContext context,
+    AppLocalizations l,
+    RevisionData data,
+  ) {
+    final current = toStudentClass(data.studentClass);
+    final unsupported =
+        data.classKey == null && data.studentClass.trim().isNotEmpty;
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Text(
+          unsupported
+              ? l.revisionNoClassContent(data.studentClass)
+              : l.revisionNoClass,
+          style: TextStyle(
+            color: AppTheme.inkSoft(context),
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: 16),
+        Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          children: [
+            for (final value in studentClassValues)
+              ChoiceChip(
+                label: Text(studentClassLabel(l, value)),
+                selected: current == value,
+                onSelected: _savingClass ? null : (_) => _saveClass(value),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _subjectPage(
+    BuildContext context,
+    AppLocalizations l,
+    RevisionData data,
+    String subject,
+  ) {
+    final exams = data.examsIn(subject);
+    final materials = data.materialsIn(subject);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
+          child: Text(
+            l.revisionSubtitle(_className(l, data.classKey!)),
+            style: TextStyle(
+              color: AppTheme.inkSoft(context),
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: SegmentedButton<bool>(
+            showSelectedIcon: false,
+            segments: [
+              ButtonSegment(
+                value: false,
+                label: Text('${l.revisionTabTests} (${exams.length})'),
+              ),
+              ButtonSegment(
+                value: true,
+                label: Text('${l.revisionTabMaterials} (${materials.length})'),
+              ),
+            ],
+            selected: {_showMaterials},
+            onSelectionChanged: (v) => setState(() => _showMaterials = v.first),
+          ),
+        ),
+        Expanded(
+          child: RefreshIndicator(
+            onRefresh: _load,
+            child: _showMaterials
+                ? _materials(context, l, materials)
+                : _tests(context, l, exams),
+          ),
+        ),
+      ],
     );
   }
 
@@ -239,17 +350,17 @@ class _RevisionScreenState extends State<RevisionScreen> {
   Widget _materials(
     BuildContext context,
     AppLocalizations l,
-    RevisionData data,
+    List<Resource> materials,
   ) {
-    if (data.materials.isEmpty) {
+    if (materials.isEmpty) {
       return _scrollableMessage(l.revisionNoMaterials);
     }
     return ListView.separated(
       padding: const EdgeInsets.all(16),
-      itemCount: data.materials.length,
+      itemCount: materials.length,
       separatorBuilder: (_, _) => const SizedBox(height: 10),
       itemBuilder: (context, i) {
-        final m = data.materials[i];
+        final m = materials[i];
         final isVideo = m.type == 'VIDEO';
         return Material(
           color: AppTheme.card(context),

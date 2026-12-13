@@ -47,10 +47,16 @@ const examSchema = new mongoose.Schema({
     default: 'PAID'
   },
   // Set when this item belongs to the Revision section of one class
-  // (CLASS_11 / CLASS_12 / DROPPER); null for normal content.
+  // (CLASS_10 / CLASS_11 / CLASS_12 / DROPPER); null for normal content.
   revisionClass: {
     type: String,
-    enum: ['CLASS_11', 'CLASS_12', 'DROPPER', null],
+    enum: ['CLASS_10', 'CLASS_11', 'CLASS_12', 'DROPPER', null],
+    default: null
+  },
+  // Subject tab inside the Revision section.
+  revisionSubject: {
+    type: String,
+    enum: ['MATHS', 'SCIENCE', 'PHYSICS', 'CHEMISTRY', 'BIOLOGY', null],
     default: null
   },
   accessPrice: {

@@ -15,8 +15,10 @@ const resourceSchema = new mongoose.Schema({
   fileUrl: { type: String, required: function() { return this.type !== 'FOLDER'; } },
   folderPath: { type: String, default: '/' },
   isActive: { type: Boolean, default: true },
-  // Revision section of one class (CLASS_11 / CLASS_12 / DROPPER); null = normal material.
-  revisionClass: { type: String, enum: ['CLASS_11', 'CLASS_12', 'DROPPER', null], default: null }
+  // Revision section of one class (CLASS_10 / CLASS_11 / CLASS_12 / DROPPER); null = normal material.
+  revisionClass: { type: String, enum: ['CLASS_10', 'CLASS_11', 'CLASS_12', 'DROPPER', null], default: null },
+  // Subject tab inside the Revision section.
+  revisionSubject: { type: String, enum: ['MATHS', 'SCIENCE', 'PHYSICS', 'CHEMISTRY', 'BIOLOGY', null], default: null }
 }, { timestamps: true });
 
 module.exports = mongoose.model('Resource', resourceSchema);

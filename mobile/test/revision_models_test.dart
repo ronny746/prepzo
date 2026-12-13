@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lms/core/utils/student_class.dart';
 import 'package:lms/features/revision/data/revision_models.dart';
 
 void main() {
@@ -40,5 +41,33 @@ void main() {
     expect(data.classKey, isNull);
     expect(data.exams, isEmpty);
     expect(data.materials, isEmpty);
+  });
+
+  test('items are grouped into subject tabs, untagged ones under Other', () {
+    final data = RevisionData.fromJson({
+      'classKey': 'CLASS_10',
+      'studentClass': 'Class 10',
+      'exams': [
+        {'_id': 'e1', 'title': 'Science test', 'revisionSubject': 'SCIENCE'},
+        {'_id': 'e2', 'title': 'Maths test', 'revisionSubject': 'MATHS'},
+        {'_id': 'e3', 'title': 'No subject'},
+      ],
+      'materials': [
+        {'_id': 'm1', 'title': 'Maths notes', 'revisionSubject': 'MATHS'},
+      ],
+    });
+    expect(data.subjectTabs, ['MATHS', 'SCIENCE', 'OTHER']);
+    expect(data.examsIn('MATHS').single.id, 'e2');
+    expect(data.materialsIn('MATHS').single.id, 'm1');
+    expect(data.materialsIn('SCIENCE'), isEmpty);
+    expect(data.examsIn('OTHER').single.id, 'e3');
+  });
+
+  test('older free-text classes map to a class option', () {
+    expect(toStudentClass('11th'), 'Class 11');
+    expect(toStudentClass('12th Repeater'), 'Dropper');
+    expect(toStudentClass('10'), 'Class 10');
+    expect(toStudentClass('Class IX'), 'Class 9');
+    expect(toStudentClass(''), isNull);
   });
 }

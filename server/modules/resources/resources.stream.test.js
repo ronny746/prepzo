@@ -40,3 +40,16 @@ test('parents only get resources of their children\'s batches', async (t) => {
   assert.deepEqual(resourceQuery.isActive, { $ne: false });
   assert.ok(Array.isArray(resourceQuery.$or), 'parent query is batch-scoped, not the admin view');
 });
+
+test('a revision PDF opens for its own class only', async (t) => {
+  const UserModel = require('../users/users.model');
+  const axios = require('axios');
+  let studentClass = 'Class 10';
+  t.mock.method(Resource, 'findOne', async () => ({ _id: 'r1', revisionClass: 'CLASS_10', fileUrl: 'https://bucket.s3.amazonaws.com/a.pdf' }));
+  t.mock.method(ResourcesService, 'getResources', async () => []);
+  t.mock.method(UserModel, 'findById', () => ({ select: async () => ({ metadata: { studentClass } }) }));
+  t.mock.method(axios, 'get', async () => ({ data: Buffer.from('%PDF'), headers: { 'content-type': 'application/pdf' } }));
+  assert.equal((await ResourcesService.streamResourcePdf(student, 'r1')).contentType, 'application/pdf');
+  studentClass = 'Class 11';
+  await assert.rejects(ResourcesService.streamResourcePdf(student, 'r1'), (e) => e.statusCode === 403);
+});

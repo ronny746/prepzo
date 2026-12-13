@@ -1,8 +1,10 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:lms/core/theme/app_theme.dart';
+import 'package:lms/core/utils/student_class.dart';
 import 'package:lms/l10n/app_localizations.dart';
 import 'package:lms/core/data/india_locations.dart';
 import 'package:lms/features/authentication/presentation/bloc/auth_bloc.dart';
@@ -28,12 +30,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   late TextEditingController _lastNameController;
   late TextEditingController _emailController;
   late TextEditingController _mobileController;
-  late TextEditingController _classController;
   late TextEditingController _cityController;
   late TextEditingController _stateController;
   late TextEditingController _addressController;
 
   String _gender = 'Male';
+  String? _studentClass;
   String? _avatarUrl;
   File? _localImageFile;
   bool _isSaving = false;
@@ -53,7 +55,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     _lastNameController = TextEditingController(text: last);
     _emailController = TextEditingController(text: profile?.email ?? '');
     _mobileController = TextEditingController(text: profile?.mobile ?? '');
-    _classController = TextEditingController(text: profile?.studentClass ?? '');
+    _studentClass = toStudentClass(profile?.studentClass);
     _cityController = TextEditingController(text: profile?.city ?? '');
     _stateController = TextEditingController(text: profile?.state ?? '');
     _addressController = TextEditingController(text: profile?.address ?? '');
@@ -80,7 +82,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     _lastNameController.dispose();
     _emailController.dispose();
     _mobileController.dispose();
-    _classController.dispose();
     _cityController.dispose();
     _stateController.dispose();
     _addressController.dispose();
@@ -290,7 +291,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           email: _emailController.text.trim(),
           mobile: _mobileController.text.trim(),
           gender: _gender,
-          studentClass: _classController.text.trim(),
+          studentClass: _studentClass ?? '',
           city: _cityController.text.trim(),
           stateName: _stateController.text.trim(),
           address: _addressController.text.trim(),
@@ -525,8 +526,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       decoration: const InputDecoration(
                         labelText: 'Mobile Number',
                         prefixIcon: PhosphorIcon(PhosphorIcons.phone, size: 18),
-                        helperText:
-                            'Note: Changing this will require you to log in with the new number next time.',
+                        helperText: 'Note: Changing this will require you to log in with the new number next time.',
                         helperMaxLines: 2,
                         helperStyle: TextStyle(
                           color: Color(0xFFEA580C),
@@ -536,15 +536,32 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       ),
                     ),
                     const SizedBox(height: 14),
-                    TextFormField(
-                      controller: _classController,
-                      decoration: const InputDecoration(
-                        labelText: 'Class',
-                        prefixIcon: PhosphorIcon(
+                    DropdownButtonFormField<String>(
+                      initialValue: _studentClass,
+                      hint: Text(
+                        AppLocalizations.of(context)!.profileClassHint,
+                      ),
+                      decoration: InputDecoration(
+                        labelText: AppLocalizations.of(context)!
+                            .profileClassLabel,
+                        prefixIcon: const PhosphorIcon(
                           PhosphorIcons.chalkboard,
                           size: 18,
                         ),
                       ),
+                      items: [
+                        for (final value in studentClassValues)
+                          DropdownMenuItem(
+                            value: value,
+                            child: Text(
+                              studentClassLabel(
+                                AppLocalizations.of(context)!,
+                                value,
+                              ),
+                            ),
+                          ),
+                      ],
+                      onChanged: (val) => setState(() => _studentClass = val),
                     ),
                     const SizedBox(height: 14),
                     DropdownButtonFormField<String>(
