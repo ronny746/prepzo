@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lms/core/theme/app_theme.dart';
+import 'package:lms/core/utils/split_title.dart';
 import 'package:lms/core/utils/student_class.dart';
 import 'package:lms/core/widgets/resource_viewer_screen.dart';
 import 'package:lms/features/authentication/presentation/bloc/auth_bloc.dart';
@@ -267,14 +268,7 @@ class _RevisionScreenState extends State<RevisionScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  exam.title,
-                  style: TextStyle(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 15,
-                    color: AppTheme.ink(context),
-                  ),
-                ),
+                _title(context, exam.title),
                 const SizedBox(height: 4),
                 Text(
                   l.revisionTestMeta(
@@ -378,13 +372,7 @@ class _RevisionScreenState extends State<RevisionScreen> {
               isVideo ? PhosphorIcons.playCircleFill : PhosphorIcons.filePdf,
               color: isVideo ? AppTheme.primary : AppTheme.error,
             ),
-            title: Text(
-              m.title,
-              style: TextStyle(
-                fontWeight: FontWeight.w800,
-                color: AppTheme.ink(context),
-              ),
-            ),
+            title: _title(context, m.title),
             subtitle: (m.description ?? '').isEmpty
                 ? null
                 : Text(
@@ -412,6 +400,35 @@ class _RevisionScreenState extends State<RevisionScreen> {
           ),
         );
       },
+    );
+  }
+
+  // The class and chapter number small on top, the chapter name below it.
+  Widget _title(BuildContext context, String title) {
+    final (:name, :series) = splitTitle(title);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (series != null) ...[
+          Text(
+            series,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: AppTheme.inkSoft(context),
+            ),
+          ),
+          const SizedBox(height: 2),
+        ],
+        Text(
+          name,
+          style: TextStyle(
+            fontWeight: FontWeight.w800,
+            fontSize: 16,
+            color: AppTheme.ink(context),
+          ),
+        ),
+      ],
     );
   }
 

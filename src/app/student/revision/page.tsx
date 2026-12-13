@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/Button.jsx';
 import ResourceViewerModal from '@/components/ui/ResourceViewerModal.jsx';
 import { studentAPI } from '@/api/index.js';
 import { t } from '@/lib/i18n';
-import { REVISION_CLASS_OPTIONS, REVISION_SUBJECT_OPTIONS, STUDENT_CLASS_OPTIONS, toStudentClass } from '@/lib/revision';
+import { REVISION_CLASS_OPTIONS, REVISION_SUBJECT_OPTIONS, STUDENT_CLASS_OPTIONS, toStudentClass, splitTitle } from '@/lib/revision';
 
 type RevisionExam = {
   _id: string; title: string; totalQuestions?: number; totalMarks?: number;
@@ -139,11 +139,13 @@ export default function StudentRevisionPage() {
           ) : (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
               {exams.map((exam) => {
+                const { name, series } = splitTitle(exam.title);
                 const done = exam.submissionStatus === 'SUBMITTED' || exam.submissionStatus === 'AUTO_SUBMITTED';
                 return (
                   <div key={exam._id} className="flex flex-col rounded-2xl border border-gray-200 bg-white p-5">
                     <span className="mb-2 w-fit rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-800">{t('admin.revision.badge')}</span>
-                    <h3 className="font-bold text-gray-900">{exam.title}</h3>
+                    {series && <p className="text-xs font-semibold text-gray-500">{series}</p>}
+                    <h3 className="text-lg font-bold text-gray-900">{name}</h3>
                     <p className="mt-1 text-sm text-gray-500">
                       {t('student.revision.testMeta', { questions: exam.totalQuestions || 0, marks: exam.totalMarks || 0, minutes: exam.settings?.durationMinutes || 0 })}
                     </p>
@@ -171,17 +173,21 @@ export default function StudentRevisionPage() {
             <p className="py-12 text-center text-gray-500">{t('student.revision.noMaterials')}</p>
           ) : (
             <ul className="divide-y divide-gray-100 rounded-2xl border border-gray-200 bg-white">
-              {materials.map((m) => (
+              {materials.map((m) => {
+                const { name, series } = splitTitle(m.title);
+                return (
                 <li key={m._id}>
                   <button type="button" onClick={() => setViewing(m)} className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-gray-50">
                     {m.type === 'VIDEO' ? <PlayCircle className="shrink-0 text-primary-600" aria-hidden /> : <FileText className="shrink-0 text-red-500" aria-hidden />}
                     <span className="min-w-0">
-                      <span className="block truncate font-semibold text-gray-900">{m.title}</span>
+                      {series && <span className="block text-xs font-semibold text-gray-500">{series}</span>}
+                      <span className="block font-semibold text-gray-900">{name}</span>
                       {m.description && <span className="block truncate text-xs text-gray-500">{m.description}</span>}
                     </span>
                   </button>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           ))}
         </>

@@ -39,3 +39,14 @@ export function toStudentClass(value?: string | null): string {
   if (/9|\bix(th)?\b/.test(s)) return 'Class 9';
   return '';
 }
+
+/**
+ * "Class 10 Maths Chapter 1: Real Numbers" -> the chapter name and the part
+ * before the colon, so a card can show the chapter name on its own line.
+ * A title without a colon comes back whole, with no series.
+ */
+export function splitTitle(title: string): { name: string; series: string } {
+  const i = title.indexOf(':');
+  if (i <= 0 || i >= title.length - 1) return { name: title, series: '' };
+  return { name: title.slice(i + 1).trim(), series: title.slice(0, i).trim() };
+}

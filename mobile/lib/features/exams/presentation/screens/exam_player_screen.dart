@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lms/core/utils/split_title.dart';
 import 'package:lms/core/theme/app_theme.dart';
 import 'package:lms/core/config/app_config.dart';
 import 'package:lms/core/services/call_state_service.dart';
@@ -1634,6 +1635,8 @@ class _ExamPlayerScreenState extends State<ExamPlayerScreen>
           endDrawer: _buildQuestionPalette(),
           appBar: AppBar(
             systemOverlayStyle: _examSystemUi,
+            // Room for a chapter name on two lines plus the series name.
+            toolbarHeight: 68,
             // "JEE Main Chapter Test: Limits" -> "Limits" on top, the series
             // name small underneath, so the bar never shows two bold lines.
             title: _ExamTitle(title: widget.exam.title),
@@ -2847,20 +2850,19 @@ class _ExamTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final i = title.indexOf(':');
-    final hasParts = i > 0 && i < title.length - 1;
-    final main = hasParts ? title.substring(i + 1).trim() : title;
-    final series = hasParts ? title.substring(0, i).trim() : null;
+    final (name: main, :series) = splitTitle(title);
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           main,
-          maxLines: 1,
+          // Long chapter names wrap instead of being cut off.
+          maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(
-            fontSize: 16,
+            fontSize: 15,
+            height: 1.2,
             fontWeight: FontWeight.w700,
             color: Color(0xFF0F172A),
           ),

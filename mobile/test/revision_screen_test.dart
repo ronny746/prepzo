@@ -27,7 +27,7 @@ class _Repo implements RevisionRepository {
           'exams': [
             {
               '_id': 'e1',
-              'title': 'Maths Ch 1 test',
+              'title': 'Class 10 Maths Chapter 1: Real Numbers',
               'totalQuestions': 25,
               'totalMarks': 25,
               'settings': {'durationMinutes': 30},
@@ -80,7 +80,8 @@ void main() {
 
     await tester.tap(find.text('Class 10'));
     await tester.pumpAndSettle();
-    expect(find.text('Maths Ch 1 test'), findsOneWidget);
+    expect(find.text('Real Numbers'), findsOneWidget);
+    expect(find.text('Class 10 Maths Chapter 1'), findsOneWidget);
     expect(find.text('Science Ch 1 test'), findsNothing);
 
     await tester.tap(find.text('Science'));
