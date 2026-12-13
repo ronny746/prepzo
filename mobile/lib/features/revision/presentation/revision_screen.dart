@@ -16,13 +16,17 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 /// Revision section: revision tests and materials for the student's class,
 /// one tab per subject, each with Tests and Materials. Normal tests and study material stay in their own screens.
 class RevisionScreen extends StatefulWidget {
-  const RevisionScreen({super.key});
+  const RevisionScreen({super.key, this.repository});
+
+  /// Replaced in tests; the real one is used otherwise.
+  final RevisionRepository? repository;
 
   @override
   State<RevisionScreen> createState() => _RevisionScreenState();
 }
 
 class _RevisionScreenState extends State<RevisionScreen> {
+  late final _repository = widget.repository ?? RevisionRepository();
   RevisionData? _data;
   bool _failed = false;
   bool _showMaterials = false;
@@ -38,7 +42,7 @@ class _RevisionScreenState extends State<RevisionScreen> {
   Future<void> _load() async {
     final token = context.read<AuthBloc>().state.session?.accessToken ?? '';
     try {
-      final data = await RevisionRepository().getMyRevision(token);
+      final data = await _repository.getMyRevision(token);
       if (!mounted) return;
       setState(() {
         _data = data;
@@ -54,7 +58,7 @@ class _RevisionScreenState extends State<RevisionScreen> {
     final token = context.read<AuthBloc>().state.session?.accessToken ?? '';
     setState(() => _savingClass = true);
     try {
-      await RevisionRepository().saveClass(token, value);
+      await _repository.saveClass(token, value);
       await _load();
       if (mounted) setState(() => _pickingClass = false);
     } catch (_) {

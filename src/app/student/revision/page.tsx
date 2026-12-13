@@ -121,7 +121,7 @@ export default function StudentRevisionPage() {
       )}
       {data.classKey && items.length > 0 && (
         <>
-          <div role="group" aria-label={t('student.revision.subjectsLabel')} className="flex gap-2 overflow-x-auto border-b border-gray-200">
+          <div role="group" aria-label={t('student.revision.subjectsLabel')} className="flex gap-2 overflow-x-auto overflow-y-hidden border-b border-gray-200">
             {subjectTabs.map((s) => (
               <button key={s.key} type="button" aria-pressed={activeSubject === s.key} onClick={() => setSubject(s.key)}
                 className={`-mb-px min-h-11 shrink-0 border-b-2 px-4 py-2 text-sm font-bold transition-colors ${activeSubject === s.key ? 'border-primary-600 text-primary-700' : 'border-transparent text-gray-500 hover:text-gray-700'}`}>

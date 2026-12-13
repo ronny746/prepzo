@@ -16,7 +16,7 @@ router.post(
   ResourcesController.createResource
 );
 
-const { checkAccess } = require('../../middlewares/contentAccess.middleware');
+const { checkAccess, checkResourceAccess } = require('../../middlewares/contentAccess.middleware');
 const requireDeveloperToken = require('../../middlewares/developer.middleware');
 
 router.get(
@@ -27,13 +27,13 @@ router.get(
 
 router.get(
   '/stream/:id',
-  checkAccess('studyMaterials'),
+  checkResourceAccess,
   ResourcesController.streamPdf
 );
 
 router.get(
   '/:id/stream',
-  checkAccess('studyMaterials'),
+  checkResourceAccess,
   ResourcesController.streamPdf
 );
 

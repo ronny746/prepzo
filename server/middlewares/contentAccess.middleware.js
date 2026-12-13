@@ -86,8 +86,24 @@ const checkExamAccess = async (req, res, next) => {
   }
 };
 
+// Revision notes of the student's own class are free; every other material
+// keeps the Study Materials plan check.
+const checkResourceAccess = async (req, res, next) => {
+  try {
+    const Resource = require('../modules/resources/resources.model');
+    const { isOwnRevisionMaterial } = require('../modules/resources/resources.service');
+    const resource = await Resource.findOne({ _id: req.params.id, instituteId: req.user.instituteId }).select('revisionClass isActive');
+    if (await isOwnRevisionMaterial(req.user, resource)) return next();
+    return checkAccess('studyMaterials')(req, res, next);
+  } catch (err) {
+    console.error('Resource Access Check Error:', err);
+    return errorResponse(res, 'Internal Server Error during access check', null, 500);
+  }
+};
+
 module.exports = {
   checkAccess,
+  checkResourceAccess,
   getStudentAccess,
   getMyAccess,
   checkExamAccess

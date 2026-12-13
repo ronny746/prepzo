@@ -473,14 +473,26 @@ const STREAM_STAFF_ROLES = new Set([ROLES.ADMIN, ROLES.TEACHER]);
 
 const httpError = (message, statusCode) => Object.assign(new Error(message), { statusCode });
 
+/**
+ * Whether this is an active revision material of the student's own class
+ * (listed by GET /revision). Those are free: no plan or batch is needed.
+ * @param {{userId: string, role: string}} reqUser
+ * @param {object|null} resource
+ * @returns {Promise<boolean>}
+ */
+async function isOwnRevisionMaterial(reqUser, resource) {
+  if (!resource?.revisionClass || resource.isActive === false) return false;
+  if (String(reqUser.role).toLowerCase() !== 'student') return false;
+  const UserModel = require('../users/users.model');
+  const user = await UserModel.findById(reqUser.userId).select('metadata');
+  return classKeyFor(user?.metadata?.studentClass) === resource.revisionClass;
+}
+exports.isOwnRevisionMaterial = isOwnRevisionMaterial;
+
 // Learners may only stream a resource that GET /resources would list for them,
-// or a revision material of their own class (those are listed by GET /revision).
+// or a revision material of their own class.
 async function assertLearnerCanSeeResource(reqUser, resource) {
-  if (resource.revisionClass && resource.isActive !== false && reqUser.role === 'student') {
-    const UserModel = require('../users/users.model');
-    const user = await UserModel.findById(reqUser.userId).select('metadata');
-    if (classKeyFor(user?.metadata?.studentClass) === resource.revisionClass) return;
-  }
+  if (await isOwnRevisionMaterial(reqUser, resource)) return;
   const visible = await exports.getResources(reqUser);
   if (!visible.some(r => String(r._id) === String(resource._id))) {
     throw httpError('You do not have access to this resource.', 403);
