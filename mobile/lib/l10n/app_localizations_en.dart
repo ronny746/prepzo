@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -269,4 +268,65 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get revisionClassSaveFailed =>
       'Could not save your class. Please try again.';
+
+  @override
+  String get homeTools => 'Quick access';
+
+  @override
+  String get homeToolDpp => 'DPP';
+
+  @override
+  String get homeToolCourses => 'Courses';
+
+  @override
+  String get homeToolLive => 'Live class';
+
+  @override
+  String get homeToolDoubt => 'Ask doubt';
+
+  @override
+  String get homeToolAttendance => 'Attendance';
+
+  @override
+  String get homeToolFees => 'Fees';
+
+  @override
+  String get homeActiveTest => 'Active test';
+
+  @override
+  String get homePerformance => 'My performance';
+
+  @override
+  String get homeViewDetails => 'View details';
+
+  @override
+  String get homeOverallAccuracy => 'Overall accuracy';
+
+  @override
+  String homeCorrectOf(int correct, int attempted) {
+    return '$correct of $attempted answers correct';
+  }
+
+  @override
+  String get homeSubjectAccuracy => 'Accuracy by subject';
+
+  @override
+  String get homeSubjectAccuracyEmpty =>
+      'Submit your first test to see accuracy by subject.';
+
+  @override
+  String get homeKpiExams => 'Tests';
+
+  @override
+  String get homeKpiDpps => 'DPPs';
+
+  @override
+  String get homeKpiPapers => 'Practice papers';
+
+  @override
+  String get homePerformanceEmpty => 'Performance will appear here';
+
+  @override
+  String get homePerformanceEmptyHint =>
+      'Complete a test to see your accuracy and subject results.';
 }

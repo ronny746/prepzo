@@ -4,6 +4,7 @@ import 'package:lms/l10n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:lms/core/theme/app_theme.dart';
+import 'package:lms/core/utils/split_title.dart';
 import 'package:lms/core/utils/subject_name.dart';
 import 'package:lms/core/widgets/app_scaffold.dart';
 import 'package:lms/features/dashboard/data/models/dashboard_models.dart';
@@ -99,6 +100,7 @@ class _StudentDashboardScreenState extends State<StudentDashboardScreen> {
           );
         }
 
+        final l = AppLocalizations.of(context)!;
         final activeExam = _findStartableExam(
           context.watch<ExamsCubit>().state.exams,
         );
@@ -132,22 +134,17 @@ class _StudentDashboardScreenState extends State<StudentDashboardScreen> {
                       _MentorSessionCard(sessions: data.mentorSessions),
                       SizedBox(height: 18.h),
                     ],
-                    _buildSectionHeader(
-                      context,
-                      'My Performance',
-                      actionLabel: 'View Details',
-                      onActionTap: () => Navigator.pushNamed(
-                        context,
-                        AppRoutes.studentResults,
-                      ),
-                    ),
-                    _PerformanceDashboardCard(
-                      performanceData: data.performanceData,
-                    ),
+                    // What a student opens most comes first, so it is on
+                    // screen without scrolling; results and courses follow.
+                    _buildSectionHeader(context, l.homeTools),
+                    const _QuickAccessGrid(),
                     SizedBox(height: 18.h),
 
-                    // Available Courses Section from Web Portal
-                    const _AvailableCoursesList(),
+                    if (activeExam != null) ...[
+                      _buildSectionHeader(context, l.homeActiveTest),
+                      _ActiveExamCard(exam: activeExam),
+                      SizedBox(height: 18.h),
+                    ],
 
                     // Live Classes Section
                     BlocBuilder<LiveClassesCubit, LiveClassesState>(
@@ -177,17 +174,22 @@ class _StudentDashboardScreenState extends State<StudentDashboardScreen> {
                       },
                     ),
 
-                    _buildSectionHeader(context, 'Quick Access Tools'),
-                    // Only tools the student's courses allow (QA 7.3). The old
-                    // check guessed from the batch name ("test", "shakti").
-                    _QuickAccessGrid(access: data.access),
+                    _buildSectionHeader(
+                      context,
+                      l.homePerformance,
+                      actionLabel: l.homeViewDetails,
+                      onActionTap: () => Navigator.pushNamed(
+                        context,
+                        AppRoutes.studentResults,
+                      ),
+                    ),
+                    _PerformanceDashboardCard(
+                      performanceData: data.performanceData,
+                    ),
                     SizedBox(height: 18.h),
 
-                    if (activeExam != null) ...[
-                      _buildSectionHeader(context, 'Active Test'),
-                      _ActiveExamCard(exam: activeExam),
-                      SizedBox(height: 18.h),
-                    ],
+                    // Available Courses Section from Web Portal
+                    const _AvailableCoursesList(),
 
                     // _buildSectionHeader(
                     //   context,
@@ -603,9 +605,7 @@ class _MentorSessionCard extends StatelessWidget {
               end: Alignment.bottomRight,
             ),
             borderRadius: BorderRadius.circular(20.r),
-            border: Border.all(
-              color: AppTheme.accent.withValues(alpha: 0.55),
-            ),
+            border: Border.all(color: AppTheme.accent.withValues(alpha: 0.55)),
             boxShadow: [
               BoxShadow(
                 color: AppTheme.primary.withValues(alpha: isDark ? 0.28 : 0.20),
@@ -918,10 +918,24 @@ class _PromotionBannerState extends State<_PromotionBanner> {
   int _currentPage = 0;
   Timer? _timer;
 
+  // With several banners the next one peeks in from the right.
+  static const double _peekFraction = 0.88;
+  double get _fraction => widget.banners.length > 1 ? _peekFraction : 1;
+
+  @override
+  void didUpdateWidget(covariant _PromotionBanner oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (_pageController.viewportFraction != _fraction) {
+      _pageController.dispose();
+      _pageController = PageController(viewportFraction: _fraction);
+      _currentPage = 0;
+    }
+  }
+
   @override
   void initState() {
     super.initState();
-    _pageController = PageController();
+    _pageController = PageController(viewportFraction: _fraction);
     _startAutoScroll();
   }
 
@@ -955,84 +969,54 @@ class _PromotionBannerState extends State<_PromotionBanner> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     if (widget.banners.isEmpty) {
-      return Container(
-        width: double.infinity,
-        height: 130.h,
-        decoration: BoxDecoration(
-          color: isDark ? const Color(0xFF0F172A) : const Color(0xFF060D1E),
-          borderRadius: BorderRadius.circular(16.r),
-        ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(16.r),
-          child: Image.asset(
-            'assets/images/lms_banner.webp',
-            width: double.infinity,
-            height: double.infinity,
-            fit: BoxFit.contain,
-          ),
-        ),
-      );
+      return _frame(isDark, _fallbackImage());
     }
 
     return Column(
       children: [
-        SizedBox(
-          width: double.infinity,
-          height: 130.h,
-          child: PageView.builder(
-            controller: _pageController,
-            itemCount: widget.banners.length,
-            onPageChanged: (index) {
-              setState(() {
-                _currentPage = index;
-              });
-            },
-            itemBuilder: (context, index) {
-              final banner = widget.banners[index];
-              return GestureDetector(
-                onTap: () async {
-                  if (banner.linkUrl != null && banner.linkUrl!.isNotEmpty) {
-                    final uri = Uri.tryParse(banner.linkUrl!);
-                    if (uri != null && await url_launcher.canLaunchUrl(uri)) {
-                      await url_launcher.launchUrl(uri);
-                    }
-                  }
-                },
-                child: Container(
-                  margin: EdgeInsets.symmetric(horizontal: 4.w),
-                  decoration: BoxDecoration(
-                    color: isDark
-                        ? const Color(0xFF0F172A)
-                        : const Color(0xFF060D1E),
-                    borderRadius: BorderRadius.circular(16.r),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(
-                          alpha: isDark ? 0.3 : 0.08,
-                        ),
-                        blurRadius: 10,
-                        offset: Offset(0, 3.h),
-                      ),
-                    ],
+        LayoutBuilder(
+          builder: (context, box) => SizedBox(
+            // Banners are drawn 16:9; the frame has the same shape, so the
+            // artwork fills it with no bars at the sides.
+            height: box.maxWidth * _fraction * 9 / 16,
+            child: PageView.builder(
+              controller: _pageController,
+              padEnds: false,
+              clipBehavior: Clip.none,
+              itemCount: widget.banners.length,
+              onPageChanged: (index) => setState(() => _currentPage = index),
+              itemBuilder: (context, index) {
+                final banner = widget.banners[index];
+                return Padding(
+                  padding: EdgeInsets.only(
+                    right: widget.banners.length > 1 ? 10.w : 0,
                   ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(16.r),
-                    child: Image.network(
-                      banner.imageUrl,
-                      width: double.infinity,
-                      height: double.infinity,
-                      fit: BoxFit.contain,
-                      errorBuilder: (context, error, stackTrace) => Image.asset(
-                        'assets/images/lms_banner.webp',
-                        width: double.infinity,
-                        height: double.infinity,
-                        fit: BoxFit.contain,
+                  child: Semantics(
+                    button: true,
+                    image: true,
+                    label: banner.title,
+                    child: GestureDetector(
+                      onTap: () async {
+                        final uri = Uri.tryParse(banner.linkUrl ?? '');
+                        if (uri != null &&
+                            uri.hasScheme &&
+                            await url_launcher.canLaunchUrl(uri)) {
+                          await url_launcher.launchUrl(uri);
+                        }
+                      },
+                      child: _frame(
+                        isDark,
+                        Image.network(
+                          banner.imageUrl,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, _, _) => _fallbackImage(),
+                        ),
                       ),
                     ),
                   ),
-                ),
-              );
-            },
+                );
+              },
+            ),
           ),
         ),
         if (widget.banners.length > 1) ...[
@@ -1058,6 +1042,23 @@ class _PromotionBannerState extends State<_PromotionBanner> {
       ],
     );
   }
+
+  // The bundled picture is square, so it keeps its own navy at the sides.
+  Widget _fallbackImage() => ColoredBox(
+    color: const Color(0xFF060D1E),
+    child: Image.asset('assets/images/lms_banner.webp', fit: BoxFit.contain),
+  );
+
+  Widget _frame(bool isDark, Widget image) => AspectRatio(
+    aspectRatio: 16 / 9,
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(16.r),
+      child: ColoredBox(
+        color: isDark ? AppTheme.darkSurface : const Color(0xFFE2E8F0),
+        child: image,
+      ),
+    ),
+  );
 }
 
 class _ClassScheduleList extends StatelessWidget {
@@ -1266,198 +1267,152 @@ class _ClassScheduleList extends StatelessWidget {
   }
 }
 
-class _QuickAccessGrid extends StatelessWidget {
-  const _QuickAccessGrid({required this.access});
+class _Tool {
+  const _Tool(this.label, this.icon, this.color, this.onTap);
 
-  final StudentFeatureAccess access;
+  final String label;
+  final IconData icon;
+  final Color color;
+  final VoidCallback onTap;
+}
+
+/// All tools in one card, four to a row, so every one is visible at a glance.
+class _QuickAccessGrid extends StatelessWidget {
+  const _QuickAccessGrid();
+
+  static const _perRow = 4;
 
   @override
   Widget build(BuildContext context) {
-    // Tiles for plan-locked areas are hidden (not disabled); Courses, Doubt
-    // and Fees are never gated.
+    final l = AppLocalizations.of(context)!;
+    // Tools for plan-locked areas are hidden (not disabled), using the courses
+    // the student has; DPP, Revision, Doubt and Fees are never gated.
     final access = context.select<StudentDashboardCubit, StudentAccess>(
       (c) => c.state.access,
     );
-    return GridView.count(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      crossAxisCount: 2,
-      childAspectRatio: 2.25,
-      crossAxisSpacing: 10.w,
-      mainAxisSpacing: 10.h,
-      children: [
-        if (access.studyMaterials)
-          _buildAccessCard(
-            context,
-            title: 'Courses',
-            subtitle: 'Videos & Notes',
-            icon: PhosphorIcons.bookOpenBold,
-            accentColor: const Color(0xFF0033A0), // Deep Blue
-            route: AppRoutes.courses,
-          ),
-        _buildAccessCard(
-          context,
-          title: 'DPP',
-          subtitle: 'Daily Practice',
-          icon: PhosphorIcons.clipboardTextBold,
-          accentColor: const Color(0xFF4F46E5), // Indigo
-          category: 'DPPs',
-          tabIndex: 1,
+    void open(String route) => Navigator.pushNamed(context, route);
+    final tools = [
+      _Tool(
+        l.revisionTitle,
+        PhosphorIcons.bookmarksBold,
+        const Color(0xFFB7791F),
+        () => open(AppRoutes.revision),
+      ),
+      _Tool(
+        l.homeToolDpp,
+        PhosphorIcons.clipboardTextBold,
+        const Color(0xFF4F46E5),
+        () {
+          context.read<ExamsCubit>().changeCategory('DPPs');
+          context
+              .findAncestorStateOfType<MainLayoutScreenState>()
+              ?.setSelectedIndex(1);
+        },
+      ),
+      if (access.studyMaterials)
+        _Tool(
+          l.homeToolCourses,
+          PhosphorIcons.bookOpenBold,
+          const Color(0xFF0033A0),
+          () => open(AppRoutes.courses),
         ),
-        // Revision is open to every student (content follows their class).
-        _buildAccessCard(
-          context,
-          title: AppLocalizations.of(context)!.revisionTitle,
-          subtitle: AppLocalizations.of(context)!.revisionTileSubtitle,
-          icon: PhosphorIcons.bookmarksBold,
-          accentColor: const Color(0xFFE5A00D), // Prepzo amber
-          route: AppRoutes.revision,
+      if (access.liveClasses)
+        _Tool(
+          l.homeToolLive,
+          PhosphorIcons.videoCameraBold,
+          const Color(0xFFDC2626),
+          () => open(AppRoutes.liveClasses),
         ),
-        if (access.liveClasses)
-          _buildAccessCard(
-            context,
-            title: 'Live Class',
-            subtitle: 'Join Live Now',
-            icon: PhosphorIcons.videoCameraBold,
-            accentColor: const Color(0xFFDC2626), // Red
-            route: AppRoutes.liveClasses,
-          ),
-        _buildAccessCard(
+      _Tool(
+        l.homeToolDoubt,
+        PhosphorIcons.chatsCircleBold,
+        const Color(0xFFC2570C),
+        () => Navigator.push(
           context,
-          title: 'Ask Doubt',
-          subtitle: 'Instant Help',
-          icon: PhosphorIcons.chatsCircleBold,
-          accentColor: const Color(0xFFD97706), // Amber
-          onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const DoubtSessionScreen(),
+          MaterialPageRoute(builder: (_) => const DoubtSessionScreen()),
+        ),
+      ),
+      if (access.attendance)
+        _Tool(
+          l.homeToolAttendance,
+          PhosphorIcons.calendarCheckBold,
+          const Color(0xFF059669),
+          () => open(AppRoutes.attendance),
+        ),
+      _Tool(
+        l.homeToolFees,
+        PhosphorIcons.receiptBold,
+        const Color(0xFF8B5CF6),
+        () => open(AppRoutes.fees),
+      ),
+    ];
+
+    return Material(
+      color: AppTheme.card(context),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16.r),
+        side: BorderSide(color: AppTheme.line(context)),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 6.h),
+        child: Column(
+          children: [
+            for (var i = 0; i < tools.length; i += _perRow)
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (var j = i; j < i + _perRow; j++)
+                    Expanded(
+                      child: j < tools.length
+                          ? _tile(context, tools[j])
+                          : const SizedBox.shrink(),
+                    ),
+                ],
               ),
-            );
-          },
+          ],
         ),
-        if (access.attendance)
-          _buildAccessCard(
-            context,
-            title: 'Attendance',
-            subtitle: 'My Register',
-            icon: PhosphorIcons.calendarCheckBold,
-            accentColor: const Color(0xFF059669), // Emerald
-            route: AppRoutes.attendance,
-          ),
-        _buildAccessCard(
-          context,
-          title: 'Fees',
-          subtitle: 'Receipts & Due',
-          icon: PhosphorIcons.receiptBold,
-          accentColor: const Color(0xFF8B5CF6), // Purple
-          route: AppRoutes.fees,
-        ),
-      ],
+      ),
     );
   }
 
-  Widget _buildAccessCard(
-    BuildContext context, {
-    required String title,
-    required String subtitle,
-    required IconData icon,
-    required Color accentColor,
-    int? tabIndex,
-    String? route,
-    String? category,
-    VoidCallback? onTap,
-  }) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    return Material(
-      color: isDark ? AppTheme.darkSurface : Colors.white,
-      borderRadius: BorderRadius.circular(14.r),
-      clipBehavior: Clip.antiAlias,
+  Widget _tile(BuildContext context, _Tool tool) {
+    final isDark = AppTheme.isDarkOf(context);
+    // The deeper tool colours disappear on the dark card; lift them.
+    final color = isDark
+        ? Color.lerp(tool.color, Colors.white, 0.45)!
+        : tool.color;
+    return Semantics(
+      button: true,
       child: InkWell(
-        onTap: () {
-          if (onTap != null) {
-            onTap();
-            return;
-          }
-          if (category != null) {
-            context.read<ExamsCubit>().changeCategory(category);
-          }
-          if (tabIndex != null) {
-            context
-                .findAncestorStateOfType<MainLayoutScreenState>()
-                ?.setSelectedIndex(tabIndex);
-          } else if (route != null) {
-            Navigator.pushNamed(context, route);
-          }
-        },
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14.r),
-            border: Border.all(
-              color: isDark
-                  ? Colors.white.withValues(alpha: 0.08)
-                  : const Color(0xFFE2E8F0),
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.02),
-                blurRadius: 6,
-                offset: Offset(0, 2.h),
-              ),
-            ],
-          ),
-          child: Row(
+        onTap: tool.onTap,
+        borderRadius: BorderRadius.circular(12.r),
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 2.w),
+          child: Column(
             children: [
               Container(
-                width: 36.w,
-                height: 36.w,
+                width: 46.w,
+                height: 46.w,
+                alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: accentColor.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(10.r),
+                  color: color.withValues(alpha: isDark ? 0.18 : 0.1),
+                  borderRadius: BorderRadius.circular(14.r),
                 ),
-                child: Center(
-                  child: PhosphorIcon(icon, color: accentColor, size: 19.sp),
-                ),
+                child: PhosphorIcon(tool.icon, color: color, size: 22.sp),
               ),
-              SizedBox(width: 8.w),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 11.5.sp,
-                        color: isDark ? Colors.white : const Color(0xFF0F172A),
-                        letterSpacing: -0.2,
-                      ),
-                    ),
-                    SizedBox(height: 1.5.h),
-                    Text(
-                      subtitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w500,
-                        fontSize: 9.sp,
-                        color: isDark
-                            ? Colors.white60
-                            : const Color(0xFF64748B),
-                      ),
-                    ),
-                  ],
+              SizedBox(height: 6.h),
+              Text(
+                tool.label,
+                maxLines: 2,
+                textAlign: TextAlign.center,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 10.5.sp,
+                  height: 1.2,
+                  fontWeight: FontWeight.w700,
+                  color: AppTheme.ink(context),
                 ),
-              ),
-              PhosphorIcon(
-                PhosphorIcons.caretRightBold,
-                size: 11.sp,
-                color: isDark ? Colors.white30 : const Color(0xFFCBD5E1),
               ),
             ],
           ),
@@ -1473,6 +1428,7 @@ class _PerformanceDashboardCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     final summary = performanceData['dashboardSummary'] is Map
@@ -1519,7 +1475,7 @@ class _PerformanceDashboardCard extends StatelessWidget {
             ),
             SizedBox(height: 8.h),
             Text(
-              'Performance will appear here',
+              l.homePerformanceEmpty,
               style: TextStyle(
                 fontWeight: FontWeight.w700,
                 color: isDark ? Colors.white : const Color(0xFF1F2937),
@@ -1527,7 +1483,7 @@ class _PerformanceDashboardCard extends StatelessWidget {
             ),
             SizedBox(height: 4.h),
             Text(
-              'Complete an exam to see your actual accuracy and subject insights.',
+              l.homePerformanceEmptyHint,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 12.sp,
@@ -1601,14 +1557,6 @@ class _PerformanceDashboardCard extends StatelessWidget {
 
     final displaySubjects = subjectAccuracies.take(4).toList();
 
-    const List<Color> subjectColors = [
-      Color(0xFF10B981), // Emerald
-      Color(0xFFF59E0B), // Amber
-      Color(0xFF6366F1), // Indigo
-      Color(0xFF8B5CF6), // Violet
-      Color(0xFF0EA5E9), // Sky Blue
-    ];
-
     final counts = summary['counts'] is Map
         ? summary['counts'] as Map<String, dynamic>
         : <String, dynamic>{};
@@ -1667,15 +1615,14 @@ class _PerformanceDashboardCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'OVERALL ACCURACY',
+                      l.homeOverallAccuracy,
                       style: TextStyle(
-                        fontSize: 8.sp,
-                        fontWeight: FontWeight.bold,
-                        color: const Color(0xFF9CA3AF),
-                        letterSpacing: 0.8,
+                        fontSize: 10.sp,
+                        fontWeight: FontWeight.w700,
+                        color: AppTheme.inkSoft(context),
                       ),
                     ),
-                    SizedBox(height: 6.h),
+                    SizedBox(height: 4.h),
                     Text(
                       overallAccuracyStr,
                       style: TextStyle(
@@ -1685,37 +1632,16 @@ class _PerformanceDashboardCard extends StatelessWidget {
                         letterSpacing: -1.0,
                       ),
                     ),
-                    SizedBox(height: 8.h),
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 8.w,
-                        vertical: 3.h,
+                    if (totalAttemptedAll > 0)
+                      Text(
+                        l.homeCorrectOf(totalCorrectAll, totalAttemptedAll),
+                        style: TextStyle(
+                          fontSize: 10.sp,
+                          height: 1.3,
+                          fontWeight: FontWeight.w500,
+                          color: AppTheme.inkSoft(context),
+                        ),
                       ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFECFDF5),
-                        borderRadius: BorderRadius.circular(20.r),
-                        border: Border.all(color: const Color(0xFFA7F3D0)),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.trending_up,
-                            color: const Color(0xFF059669),
-                            size: 11.sp,
-                          ),
-                          SizedBox(width: 4.w),
-                          Text(
-                            'Overall Accuracy',
-                            style: TextStyle(
-                              color: const Color(0xFF059669),
-                              fontSize: 8.5.sp,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
                   ],
                 ),
               ),
@@ -1734,12 +1660,11 @@ class _PerformanceDashboardCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'SUBJECT ACCURACY',
+                      l.homeSubjectAccuracy,
                       style: TextStyle(
-                        fontSize: 8.sp,
-                        fontWeight: FontWeight.bold,
-                        color: const Color(0xFF9CA3AF),
-                        letterSpacing: 0.8,
+                        fontSize: 10.sp,
+                        fontWeight: FontWeight.w700,
+                        color: AppTheme.inkSoft(context),
                       ),
                     ),
                     SizedBox(height: 8.h),
@@ -1747,7 +1672,6 @@ class _PerformanceDashboardCard extends StatelessWidget {
                       ...displaySubjects.asMap().entries.map((entry) {
                         final idx = entry.key;
                         final item = entry.value;
-                        final color = subjectColors[idx % subjectColors.length];
                         return Padding(
                           padding: EdgeInsets.only(
                             bottom: idx == displaySubjects.length - 1 ? 0 : 5.h,
@@ -1756,7 +1680,8 @@ class _PerformanceDashboardCard extends StatelessWidget {
                             isDark,
                             item.key,
                             item.value,
-                            color,
+                            // One colour: the length shows the score.
+                            AppTheme.brandInk(context),
                           ),
                         );
                       })
@@ -1764,9 +1689,9 @@ class _PerformanceDashboardCard extends StatelessWidget {
                       Padding(
                         padding: EdgeInsets.only(top: 4.h),
                         child: Text(
-                          'Subject accuracy will appear after your first submitted assessment.',
+                          l.homeSubjectAccuracyEmpty,
                           style: TextStyle(
-                            fontSize: 9.sp,
+                            fontSize: 10.sp,
                             color: isDark
                                 ? Colors.white60
                                 : const Color(0xFF6B7280),
@@ -1792,7 +1717,7 @@ class _PerformanceDashboardCard extends StatelessWidget {
               _buildBottomKpi(
                 context,
                 isDark: isDark,
-                label: 'Live Exams',
+                label: l.homeKpiExams,
                 value: '$liveExams',
                 icon: PhosphorIcons.videoConference,
                 // Practice tab (index 1); pushing studentExams crashed (no ExamsCubit).
@@ -1803,7 +1728,7 @@ class _PerformanceDashboardCard extends StatelessWidget {
               _buildBottomKpi(
                 context,
                 isDark: isDark,
-                label: 'DPPs',
+                label: l.homeKpiDpps,
                 value: '$dpps',
                 icon: PhosphorIcons.target,
                 onTap: () {
@@ -1816,7 +1741,7 @@ class _PerformanceDashboardCard extends StatelessWidget {
               _buildBottomKpi(
                 context,
                 isDark: isDark,
-                label: 'Practice Papers',
+                label: l.homeKpiPapers,
                 value: '$practicePapers',
                 icon: PhosphorIcons.clipboardText,
                 // Practice tab (index 1); pushing studentExams crashed (no ExamsCubit).
@@ -1850,7 +1775,7 @@ class _PerformanceDashboardCard extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 9.sp,
+                  fontSize: 10.5.sp,
                   fontWeight: FontWeight.bold,
                   color: isDark
                       ? Colors.white.withValues(alpha: 0.9)
@@ -1861,9 +1786,9 @@ class _PerformanceDashboardCard extends StatelessWidget {
             Text(
               '${accuracyPct.toStringAsFixed(1)}%',
               style: TextStyle(
-                fontSize: 8.sp,
-                fontWeight: FontWeight.bold,
-                color: Colors.grey,
+                fontSize: 10.sp,
+                fontWeight: FontWeight.w700,
+                color: isDark ? Colors.white70 : const Color(0xFF475569),
               ),
             ),
           ],
@@ -1916,16 +1841,16 @@ class _PerformanceDashboardCard extends StatelessWidget {
                 Text(
                   value,
                   style: TextStyle(
-                    fontSize: 10.sp,
-                    fontWeight: FontWeight.bold,
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w800,
                     color: isDark ? Colors.white : const Color(0xFF111827),
                   ),
                 ),
                 Text(
                   label,
                   style: TextStyle(
-                    fontSize: 7.5.sp,
-                    color: Colors.grey,
+                    fontSize: 9.5.sp,
+                    color: isDark ? Colors.white70 : const Color(0xFF475569),
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -1945,130 +1870,51 @@ class _ActiveExamCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final l = AppLocalizations.of(context)!;
+    final (:name, :series) = splitTitle(exam.title);
+    final meta = TextStyle(
+      fontSize: 10.5.sp,
+      fontWeight: FontWeight.w500,
+      color: AppTheme.inkSoft(context),
+    );
     return Container(
       padding: EdgeInsets.all(14.w),
       decoration: BoxDecoration(
-        color: isDark ? AppTheme.darkSurface : Colors.white,
-        borderRadius: BorderRadius.circular(14.r),
-        border: Border.all(
-          color: isDark
-              ? Colors.white.withValues(alpha: 0.05)
-              : const Color(0xFFE5E7EB),
-          width: 0.8,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 10,
-            offset: Offset(0, 3.h),
-          ),
-        ],
+        color: AppTheme.card(context),
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(color: AppTheme.line(context)),
       ),
       child: Row(
         children: [
-          SizedBox(
-            width: 64.w,
-            child: Column(
-              children: [
-                Container(
-                  height: 48.w,
-                  width: 48.w,
-                  decoration: BoxDecoration(
-                    color: AppTheme.primary.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(12.r),
-                  ),
-                  child: PhosphorIcon(
-                    PhosphorIcons.clipboardText,
-                    color: AppTheme.primary,
-                    size: 22.sp,
-                  ),
-                ),
-                SizedBox(height: 4.h),
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
-                  decoration: BoxDecoration(
-                    color: AppTheme.primary.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(8.r),
-                  ),
-                  child: Text(
-                    'Active now',
-                    style: TextStyle(
-                      color: AppTheme.primary,
-                      fontSize: 7.sp,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          SizedBox(width: 14.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  exam.title,
+                  name,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontWeight: FontWeight.w800,
-                    fontSize: 12.sp,
-                    color: isDark ? Colors.white : const Color(0xFF111827),
-                    letterSpacing: -0.3,
+                    fontSize: 13.sp,
+                    height: 1.25,
+                    color: AppTheme.ink(context),
                   ),
                 ),
+                if (series != null) Text(series, style: meta),
                 SizedBox(height: 4.h),
-                Row(
-                  children: [
-                    PhosphorIcon(
-                      PhosphorIcons.calendar,
-                      size: 10.sp,
-                      color: const Color(0xFF9CA3AF),
-                    ),
-                    SizedBox(width: 4.w),
-                    Flexible(
-                      child: Text(
-                        exam.subjectName.isNotEmpty
-                            ? exam.subjectName
-                            : 'All subjects',
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 9.sp,
-                          color: const Color(0xFF9CA3AF),
-                        ),
-                      ),
-                    ),
-                    SizedBox(width: 10.w),
-                    PhosphorIcon(
-                      PhosphorIcons.clock,
-                      size: 10.sp,
-                      color: const Color(0xFF9CA3AF),
-                    ),
-                    SizedBox(width: 4.w),
-                    Text(
-                      '${exam.durationMinutes} min',
-                      style: TextStyle(
-                        fontSize: 9.sp,
-                        color: const Color(0xFF9CA3AF),
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 8.h),
-                Row(
-                  children: [
-                    _buildPillBadge(
-                      isDark,
-                      '${exam.totalQuestions ?? exam.questions.length} Questions',
-                    ),
-                    SizedBox(width: 4.w),
-                    _buildPillBadge(isDark, '${exam.totalMarks} Marks'),
-                  ],
+                Text(
+                  l.revisionTestMeta(
+                    exam.totalQuestions ?? exam.questions.length,
+                    exam.totalMarks.toString(),
+                    exam.durationMinutes,
+                  ),
+                  style: meta,
                 ),
               ],
             ),
           ),
-          SizedBox(width: 8.w),
+          SizedBox(width: 12.w),
           ElevatedButton(
             onPressed: () async {
               // MainLayoutScreen reloads Home, the exam list and Progress
@@ -2081,37 +1927,18 @@ class _ActiveExamCard extends StatelessWidget {
               backgroundColor: AppTheme.primary,
               foregroundColor: Colors.white,
               elevation: 0,
-              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+              minimumSize: Size(64.w, 44),
+              padding: EdgeInsets.symmetric(horizontal: 14.w),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10.r),
+                borderRadius: BorderRadius.circular(12.r),
               ),
             ),
             child: Text(
-              'Start',
-              style: TextStyle(fontSize: 10.sp, fontWeight: FontWeight.bold),
+              l.revisionStart,
+              style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w700),
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildPillBadge(bool isDark, String label) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 2.h),
-      decoration: BoxDecoration(
-        color: isDark
-            ? Colors.white.withValues(alpha: 0.04)
-            : const Color(0xFFF3F4F6),
-        borderRadius: BorderRadius.circular(6.r),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          color: isDark ? Colors.white70 : const Color(0xFF6B7280),
-          fontSize: 7.sp,
-          fontWeight: FontWeight.bold,
-        ),
       ),
     );
   }

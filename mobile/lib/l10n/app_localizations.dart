@@ -543,6 +543,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not save your class. Please try again.'**
   String get revisionClassSaveFailed;
+
+  /// No description provided for @homeTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick access'**
+  String get homeTools;
+
+  /// No description provided for @homeToolDpp.
+  ///
+  /// In en, this message translates to:
+  /// **'DPP'**
+  String get homeToolDpp;
+
+  /// No description provided for @homeToolCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses'**
+  String get homeToolCourses;
+
+  /// No description provided for @homeToolLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live class'**
+  String get homeToolLive;
+
+  /// No description provided for @homeToolDoubt.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask doubt'**
+  String get homeToolDoubt;
+
+  /// No description provided for @homeToolAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get homeToolAttendance;
+
+  /// No description provided for @homeToolFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees'**
+  String get homeToolFees;
+
+  /// No description provided for @homeActiveTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Active test'**
+  String get homeActiveTest;
+
+  /// No description provided for @homePerformance.
+  ///
+  /// In en, this message translates to:
+  /// **'My performance'**
+  String get homePerformance;
+
+  /// No description provided for @homeViewDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'View details'**
+  String get homeViewDetails;
+
+  /// No description provided for @homeOverallAccuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall accuracy'**
+  String get homeOverallAccuracy;
+
+  /// No description provided for @homeCorrectOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{correct} of {attempted} answers correct'**
+  String homeCorrectOf(int correct, int attempted);
+
+  /// No description provided for @homeSubjectAccuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'Accuracy by subject'**
+  String get homeSubjectAccuracy;
+
+  /// No description provided for @homeSubjectAccuracyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit your first test to see accuracy by subject.'**
+  String get homeSubjectAccuracyEmpty;
+
+  /// No description provided for @homeKpiExams.
+  ///
+  /// In en, this message translates to:
+  /// **'Tests'**
+  String get homeKpiExams;
+
+  /// No description provided for @homeKpiDpps.
+  ///
+  /// In en, this message translates to:
+  /// **'DPPs'**
+  String get homeKpiDpps;
+
+  /// No description provided for @homeKpiPapers.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice papers'**
+  String get homeKpiPapers;
+
+  /// No description provided for @homePerformanceEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Performance will appear here'**
+  String get homePerformanceEmpty;
+
+  /// No description provided for @homePerformanceEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete a test to see your accuracy and subject results.'**
+  String get homePerformanceEmptyHint;
 }
 
 class _AppLocalizationsDelegate

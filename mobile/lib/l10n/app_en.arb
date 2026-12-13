@@ -169,5 +169,30 @@
     }
   },
   "revisionChangeClass": "Change class",
-  "revisionClassSaveFailed": "Could not save your class. Please try again."
+  "revisionClassSaveFailed": "Could not save your class. Please try again.",
+  "homeTools": "Quick access",
+  "homeToolDpp": "DPP",
+  "homeToolCourses": "Courses",
+  "homeToolLive": "Live class",
+  "homeToolDoubt": "Ask doubt",
+  "homeToolAttendance": "Attendance",
+  "homeToolFees": "Fees",
+  "homeActiveTest": "Active test",
+  "homePerformance": "My performance",
+  "homeViewDetails": "View details",
+  "homeOverallAccuracy": "Overall accuracy",
+  "homeCorrectOf": "{correct} of {attempted} answers correct",
+  "@homeCorrectOf": {
+    "placeholders": {
+      "correct": { "type": "int" },
+      "attempted": { "type": "int" }
+    }
+  },
+  "homeSubjectAccuracy": "Accuracy by subject",
+  "homeSubjectAccuracyEmpty": "Submit your first test to see accuracy by subject.",
+  "homeKpiExams": "Tests",
+  "homeKpiDpps": "DPPs",
+  "homeKpiPapers": "Practice papers",
+  "homePerformanceEmpty": "Performance will appear here",
+  "homePerformanceEmptyHint": "Complete a test to see your accuracy and subject results."
 }
