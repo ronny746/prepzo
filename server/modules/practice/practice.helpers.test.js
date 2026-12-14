@@ -69,3 +69,11 @@ test('a snapshot keeps the picture and zero negative marks', () => {
   assert.match(snap.questionText, /y\.png/);
   assert.equal(gradeStored({ selectedOptionId: 'aw' }, snap), -0);
 });
+
+test('hand-written options get ids that a saved answer keeps and grades', () => {
+  const { coerceAnswerInput: coerce } = require('../exams/answer-grading');
+  const snap = toPracticeQuestion({ type: 'MCQ', questionText: 'x', options: [{ text: 'a', isCorrect: true }, { _id: 'opt_0_1', text: 'b' }] }, 0);
+  const saved = coerce({ selectedOptionId: snap.options[0]._id });
+  assert.equal(gradeStored(saved, snap), 4);
+  assert.equal(gradeStored(coerce({ selectedOptionId: snap.options[1]._id }), snap), -1);
+});

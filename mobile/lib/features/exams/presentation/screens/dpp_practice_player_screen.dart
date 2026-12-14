@@ -1028,7 +1028,9 @@ class _DppPracticePlayerScreenState extends State<DppPracticePlayerScreen> {
                         onChanged: (val) =>
                             _onTextAnswerChanged(_currentQuestionIndex, val),
                       ),
+                    // After submitting, the solution box below says the same.
                     if (_isInteractivePractice &&
+                        !_isSubmitted &&
                         _practiceFeedback.containsKey(
                           _currentQuestionIndex,
                         )) ...[
@@ -1176,6 +1178,9 @@ class _DppPracticePlayerScreenState extends State<DppPracticePlayerScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     if (!_isSubmitted &&
+                        !_lockedPracticeAnswers.contains(
+                          _currentQuestionIndex,
+                        ) &&
                         _answers[_currentQuestionIndex] != null)
                       OutlinedButton.icon(
                         onPressed: _clearResponse,

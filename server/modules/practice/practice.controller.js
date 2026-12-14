@@ -491,24 +491,14 @@ exports.createManualSession = async (req, res) => {
     // 1. If question objects were explicitly passed (manually written)
     if (Array.isArray(questions) && questions.length > 0) {
       questions.forEach((q, idx) => {
-        const marks = Number(q.marks) || 4;
-        totalMarks += marks;
+        const snapshot = toPracticeQuestion(q, idx);
+        totalMarks += snapshot.marks;
         finalQuestions.push({
+          ...snapshot,
           questionId: q.questionId || q._id || `manual_${Date.now()}_${idx}`,
-          questionText: q.questionText,
-          type: q.type || 'MCQ',
           difficulty: q.difficulty || difficulty || 'Medium',
           subjectName: q.subjectName || subject || 'General',
           topicName: q.topicName || topic || 'General',
-          marks: marks,
-          negativeMarks: Number(q.negativeMarks) || 1,
-          options: (q.options || []).map((opt, oIdx) => ({
-            _id: opt._id || `opt_${idx}_${oIdx}`,
-            text: opt.text || '',
-            isCorrect: Boolean(opt.isCorrect)
-          })),
-          correctAnswerText: q.correctAnswerText || '',
-          explanation: q.explanation || ''
         });
       });
     }
@@ -525,24 +515,13 @@ exports.createManualSession = async (req, res) => {
 
       matched.forEach((m, idx) => {
         const q = m.questions;
-        const marks = Number(q.marks) || 4;
-        totalMarks += marks;
+        const snapshot = toPracticeQuestion(q, idx);
+        totalMarks += snapshot.marks;
         finalQuestions.push({
-          questionId: q._id ? q._id.toString() : `qb_${idx}`,
-          questionText: q.questionText,
-          type: q.type || 'MCQ',
+          ...snapshot,
           difficulty: q.difficulty || difficulty || 'Medium',
           subjectName: q.subjectName || subject || 'General',
           topicName: q.topicName || topic || 'General',
-          marks: marks,
-          negativeMarks: Number(q.negativeMarks) || 1,
-          options: (q.options || []).map((opt, oIdx) => ({
-            _id: opt._id ? opt._id.toString() : `opt_${idx}_${oIdx}`,
-            text: opt.text,
-            isCorrect: Boolean(opt.isCorrect)
-          })),
-          correctAnswerText: q.correctAnswerText || '',
-          explanation: q.explanation || ''
         });
       });
     }

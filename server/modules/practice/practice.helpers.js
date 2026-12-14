@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const { coerceAnswerInput, isAttempted, gradeAnswer, findStudentAnswer } = require('../exams/answer-grading');
 
 /** Statuses that mean the student committed an answer (not just viewed/marked). */
@@ -47,6 +48,13 @@ const withImage = (text, url) => {
   return src && !html.includes(src) ? `${html}<p><img src="${src.replace(/"/g, '&quot;')}" alt="Question figure" /></p>` : html;
 };
 
+// Saving an answer keeps only ObjectId option ids (anything else is taken for a
+// typed answer), so options a teacher wrote by hand must get one here or every
+// pick would be marked wrong.
+const optionId = (opt) => (opt._id && mongoose.Types.ObjectId.isValid(String(opt._id))
+  ? String(opt._id)
+  : String(new mongoose.Types.ObjectId()));
+
 /**
  * Snapshot of a bank or exam question as stored in a practice session. The
  * session has no picture fields, so pictures go into the HTML.
@@ -63,8 +71,8 @@ const toPracticeQuestion = (question, idx) => ({
   topicName: question.topic?.name || question.topicName || 'General',
   marks: numberOr(question.marks, 4) || 4,
   negativeMarks: numberOr(question.negativeMarks, 1),
-  options: (question.options || []).map((opt, oIdx) => ({
-    _id: opt._id ? String(opt._id) : `opt_${idx}_${oIdx}`,
+  options: (question.options || []).map((opt) => ({
+    _id: optionId(opt),
     text: withImage(opt.text, opt.imageUrl),
     isCorrect: Boolean(opt.isCorrect),
   })),
