@@ -450,4 +450,84 @@ class AppLocalizationsEn extends AppLocalizations {
   String analysisHours(int h, int m) {
     return '${h}h ${m}m';
   }
+
+  @override
+  String get analysisYourAnswer => 'Your answer';
+
+  @override
+  String get analysisCorrectAnswer => 'Correct answer';
+
+  @override
+  String get analysisSolution => 'Solution';
+
+  @override
+  String get practiceOwnTitle => 'Practise on your own';
+
+  @override
+  String get practiceOwnBody =>
+      'Choose a chapter or a test you have taken. Each answer is checked at once, with its solution.';
+
+  @override
+  String get practiceStart => 'Start practice';
+
+  @override
+  String get practiceStartFailed =>
+      'Could not start the practice. Please try again.';
+
+  @override
+  String get practiceLoadFailed =>
+      'Could not load the chapters. Check your internet and try again.';
+
+  @override
+  String get practiceNothingYet =>
+      'There is nothing to practise yet. Submit a test and its questions will appear here.';
+
+  @override
+  String get practiceChooseChapter => 'Chapter or test';
+
+  @override
+  String get practiceHowMany => 'Number of questions';
+
+  @override
+  String get practiceReview => 'Review';
+
+  @override
+  String get practiceResume => 'Resume';
+
+  @override
+  String get practiceInProgress => 'In progress';
+
+  @override
+  String get practiceClose => 'Close';
+
+  @override
+  String get practiceSeeSolutions => 'See solutions';
+
+  @override
+  String get analysisPractise => 'Practise wrong and skipped questions';
+
+  @override
+  String practiceQuestionCount(int count) {
+    return '$count questions';
+  }
+
+  @override
+  String practiceMistakesOnly(int count) {
+    return 'Only wrong and skipped ($count)';
+  }
+
+  @override
+  String practiceDoneTitle(int correct, int total) {
+    return '$correct of $total correct';
+  }
+
+  @override
+  String practiceScore(int score, int total) {
+    return 'Score: $score out of $total';
+  }
+
+  @override
+  String practiceCorrectAnswer(String answer) {
+    return 'Correct answer: $answer';
+  }
 }

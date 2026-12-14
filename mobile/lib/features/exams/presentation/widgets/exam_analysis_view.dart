@@ -4,6 +4,7 @@ import 'package:lms/core/utils/split_title.dart';
 import 'package:lms/features/exams/data/models/exams_models.dart';
 import 'package:lms/features/exams/presentation/widgets/analysis_common.dart';
 import 'package:lms/features/exams/presentation/widgets/analysis_question_card.dart';
+import 'package:lms/features/exams/presentation/widgets/start_practice.dart';
 import 'package:lms/l10n/app_localizations.dart';
 
 enum _Filter { all, correct, wrong, skipped }
@@ -22,9 +23,19 @@ TopicLevel topicLevelOf(ExamAnalysisStatsModel stats) {
 /// The result page, top to bottom: score, subjects, topics, difficulty and
 /// every question with its solution. Nothing is folded away.
 class ExamAnalysisView extends StatefulWidget {
-  const ExamAnalysisView({super.key, required this.analysis});
+  const ExamAnalysisView({
+    super.key,
+    required this.analysis,
+    this.practiceExamId,
+  });
 
   final ParentExamAnalysisModel analysis;
+
+  /// Set for the student's own result: offers practice of the questions not
+  /// answered correctly. Null for a parent.
+  final String? practiceExamId;
+
+  static const practiceCount = 20;
 
   @override
   State<ExamAnalysisView> createState() => _ExamAnalysisViewState();
@@ -57,6 +68,7 @@ class _ExamAnalysisViewState extends State<ExamAnalysisView> {
     final l = AppLocalizations.of(context)!;
     final a = widget.analysis;
     final subjects = a.subjectStats.keys.toList();
+    final notCorrect = a.details.where((q) => !q.isCorrect).length;
     final inSubject = subjects.length > 1
         ? a.details.where((q) => q.subjectName == _subject).toList()
         : a.details;
@@ -75,6 +87,18 @@ class _ExamAnalysisViewState extends State<ExamAnalysisView> {
           sliver: SliverList.list(
             children: [
               _ScoreCard(analysis: a),
+              if (widget.practiceExamId != null && notCorrect > 0) ...[
+                const SizedBox(height: 12),
+                PracticeButton(
+                  label: l.analysisPractise,
+                  onStart: () => startSelfPractice(
+                    context,
+                    examId: widget.practiceExamId!,
+                    numberOfQuestions: ExamAnalysisView.practiceCount,
+                    mistakesOnly: true,
+                  ),
+                ),
+              ],
               if (subjects.length > 1) ...[
                 _heading(l.analysisSubjects),
                 _group([
@@ -444,14 +468,15 @@ class _ScoreCard extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Expanded(
+        flex: 2,
         child: Text(
           label,
           style: TextStyle(fontSize: 14, color: AppTheme.inkSoft(context)),
         ),
       ),
       const SizedBox(width: 12),
-      Flexible(
-        flex: 2,
+      Expanded(
+        flex: 3,
         child: Text(
           value,
           textAlign: TextAlign.end,

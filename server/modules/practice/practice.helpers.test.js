@@ -38,3 +38,34 @@ test('computeAnswerCounts tallies correct, wrong, attempted and is 0-safe', () =
   assert.deepEqual(computeAnswerCounts({}), { correctCount: 0, wrongCount: 0, attemptedCount: 0, totalQuestions: 0 });
   assert.equal(computeAnswerCounts({ totalQuestions: 10, answers: [] }).totalQuestions, 10);
 });
+
+const { pickPracticeQuestions, toPracticeQuestion, gradeStoredAnswer: gradeStored } = require('./practice.helpers');
+
+const bankMcq = (id, extra = {}) => ({
+  _id: id, type: 'MCQ', questionText: id,
+  options: [{ _id: `${id}r`, isCorrect: true }, { _id: `${id}w`, isCorrect: false }], ...extra,
+});
+const idsOf = (list) => list.map((q) => q._id);
+
+test('practising mistakes gives wrong questions first, then skipped, never right ones', () => {
+  const questions = ['a', 'b', 'c'].map((id) => bankMcq(id));
+  const answers = [{ questionId: 'a', selectedOptionId: 'ar' }, { questionId: 'c', selectedOptionId: 'cw' }];
+  assert.deepEqual(idsOf(pickPracticeQuestions({ questions, answers, limit: 10 })), ['c', 'b']);
+});
+
+test('solved questions are skipped until all are solved', () => {
+  const questions = ['a', 'b'].map((id) => bankMcq(id));
+  assert.deepEqual(idsOf(pickPracticeQuestions({ questions, solvedIds: new Set(['a']), limit: 10 })), ['b']);
+  assert.equal(pickPracticeQuestions({ questions, solvedIds: new Set(['a', 'b']), limit: 10 }).length, 2);
+});
+
+test('questions that cannot be checked at once are left out', () => {
+  const questions = [bankMcq('a'), { _id: 'n', type: 'NUMERICAL', correctAnswerText: '' }, bankMcq('m', { type: 'MULTIPLE_CORRECT' }), { _id: 'k', type: 'NUMERICAL', correctAnswerText: '4' }];
+  assert.deepEqual(idsOf(pickPracticeQuestions({ questions, limit: 10 })).sort(), ['a', 'k']);
+});
+
+test('a snapshot keeps the picture and zero negative marks', () => {
+  const snap = toPracticeQuestion(bankMcq('a', { questionImageUrl: 'https://x/y.png', marks: 1, negativeMarks: 0 }), 0);
+  assert.match(snap.questionText, /y\.png/);
+  assert.equal(gradeStored({ selectedOptionId: 'aw' }, snap), -0);
+});

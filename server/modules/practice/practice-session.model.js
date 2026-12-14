@@ -38,6 +38,16 @@ const practiceSessionSchema = new mongoose.Schema({
     type: Boolean,
     default: false,
   },
+  // Started by the student on their own (POST /practice/self), from sourceExam:
+  // a revision chapter of their class or a test they have submitted.
+  selfPractice: {
+    type: Boolean,
+    default: false,
+  },
+  sourceExam: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'OnlineExam',
+  },
   filters: {
     subject: String,
     chapter: String,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lms/core/theme/app_theme.dart';
+import 'package:lms/core/utils/question_html.dart';
 import 'package:lms/core/widgets/math_html_renderer.dart';
 import 'package:lms/features/exams/data/models/exams_models.dart';
 import 'package:lms/features/exams/presentation/widgets/analysis_common.dart';
@@ -30,9 +31,138 @@ class AnalysisQuestionCard extends StatelessWidget {
         ua.selectedOptionIds.contains(option.id);
   }
 
+  /// True when [MathHtmlRenderer] draws [html] as native text.
+  static bool _isNative(String html) =>
+      !needsWebView(html) || simpleHtmlRuns(html) != null;
+
+  /// Plain text and sub/superscripts everywhere: the card is then drawn with
+  /// widgets. Native text cannot show the boxes of [_cardHtml].
+  bool get _drawsNative =>
+      question.questionImageUrl == null &&
+      _isNative(question.questionText) &&
+      _isNative(question.explanation) &&
+      _isNative(question.correctAnswerText) &&
+      question.options.every((o) => o.imageUrl == null && _isNative(o.text));
+
+  Widget _nativeCard(BuildContext context, AppLocalizations l) {
+    final ink = AppTheme.ink(context);
+    Widget text(String html, {double size = 15}) =>
+        MathHtmlRenderer(htmlContent: html, baseFontSize: size, fontColor: ink);
+    Widget small(String value, Color color) => Text(
+      value,
+      style: TextStyle(
+        fontSize: 12.5,
+        fontWeight: FontWeight.w700,
+        color: color,
+      ),
+    );
+    Widget box({Color? color, required Widget child}) => Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(top: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: color?.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: color ?? AppTheme.line(context),
+          width: color == null ? 1 : 1.5,
+        ),
+      ),
+      child: child,
+    );
+
+    final typed = question.userAnswer?.typedAnswer ?? '';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        text(question.questionText),
+        const SizedBox(height: 4),
+        if (question.isTypedAnswer) ...[
+          box(
+            color: typed.isEmpty
+                ? null
+                : question.isCorrect
+                ? AnalysisColors.correct
+                : AnalysisColors.wrong,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                small(l.analysisYourAnswer, AppTheme.inkSoft(context)),
+                Text(
+                  typed.isEmpty ? l.analysisNotAttempted : typed,
+                  style: TextStyle(fontSize: 15, color: ink),
+                ),
+              ],
+            ),
+          ),
+          if (question.correctAnswerText.trim().isNotEmpty)
+            box(
+              color: AnalysisColors.correct,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  small(l.analysisCorrectAnswer, AnalysisColors.correct),
+                  text(question.correctAnswerText.trim()),
+                ],
+              ),
+            ),
+        ] else
+          for (final option in question.options)
+            () {
+              final selected = _isSelected(option);
+              final color = option.isCorrect
+                  ? AnalysisColors.correct
+                  : selected
+                  ? AnalysisColors.wrong
+                  : null;
+              return box(
+                color: color,
+                child: Row(
+                  children: [
+                    if (color != null) ...[
+                      Icon(
+                        option.isCorrect
+                            ? Icons.check_rounded
+                            : Icons.close_rounded,
+                        size: 18,
+                        color: color,
+                      ),
+                      const SizedBox(width: 8),
+                    ],
+                    Expanded(child: text(option.text)),
+                    if (selected) ...[
+                      const SizedBox(width: 8),
+                      small(l.analysisYourAnswer, AppTheme.inkSoft(context)),
+                    ],
+                  ],
+                ),
+              );
+            }(),
+        if (question.explanation.trim().isNotEmpty)
+          Container(
+            width: double.infinity,
+            margin: const EdgeInsets.only(top: 12),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: AppTheme.soft(context),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                small(l.analysisSolution, AppTheme.brandInk(context)),
+                const SizedBox(height: 4),
+                text(question.explanation, size: 14),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+
   /// Question, options and solution in ONE html page (one WebView per card
   /// instead of one per option), so maths-heavy reviews stay light.
-  String _cardHtml() {
+  String _cardHtml(AppLocalizations l) {
     final b = StringBuffer('<div>${question.questionText}</div>');
     final img = question.questionImageUrl;
     if (img != null && !question.questionText.contains(img)) b.write(_img(img));
@@ -47,14 +177,14 @@ class AnalysisQuestionCard extends StatelessWidget {
       b.write(
         '<div style="margin-top:10px;border:1.5px solid $border;background:$bg;'
         'border-radius:12px;padding:8px 12px;color:#0F172A">'
-        '<div style="font-size:11px;font-weight:700;color:#64748B">YOUR ANSWER</div>'
-        '<div style="font-weight:700">${answered ? _escape(typed!) : 'Not answered'}</div></div>',
+        '<div style="font-size:12.5px;font-weight:700;color:#64748B">${l.analysisYourAnswer}</div>'
+        '<div style="font-weight:700">${answered ? _escape(typed!) : l.analysisNotAttempted}</div></div>',
       );
       if (correctText.isNotEmpty) {
         b.write(
           '<div style="margin-top:8px;border:1.5px solid #10B981;background:#ECFDF5;'
           'border-radius:12px;padding:8px 12px;color:#0F172A">'
-          '<div style="font-size:11px;font-weight:700;color:#059669">CORRECT ANSWER</div>'
+          '<div style="font-size:12.5px;font-weight:700;color:#059669">${l.analysisCorrectAnswer}</div>'
           '<div style="font-weight:700">$correctText</div></div>',
         );
       }
@@ -78,7 +208,7 @@ class AnalysisQuestionCard extends StatelessWidget {
             ? '<span style="color:#DC2626;font-weight:800">&#10007;&nbsp;</span>'
             : '';
         final tag = selected
-            ? '<span style="font-size:10px;font-weight:700;color:#64748B">&nbsp;(your answer)</span>'
+            ? '<span style="font-size:12px;font-weight:700;color:#64748B">&nbsp;(${l.analysisYourAnswer})</span>'
             : '';
         final optImg =
             option.imageUrl != null && !option.text.contains(option.imageUrl!)
@@ -96,9 +226,9 @@ class AnalysisQuestionCard extends StatelessWidget {
       b.write(
         '<div style="margin-top:12px;padding:12px;border-radius:14px;'
         'background:rgba(201,148,32,0.06);border:1px solid rgba(201,148,32,0.2)">'
-        '<div style="font-size:10px;font-weight:900;letter-spacing:0.5px;'
-        'color:#B7791F;margin-bottom:4px">EXPLANATION</div>'
-        '<div style="font-size:13px">${question.explanation}</div></div>',
+        '<div style="font-size:12.5px;font-weight:700;'
+        'color:#B7791F;margin-bottom:4px">${l.analysisSolution}</div>'
+        '<div style="font-size:14px">${question.explanation}</div></div>',
       );
     }
     return b.toString();
@@ -171,11 +301,14 @@ class AnalysisQuestionCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          MathHtmlRenderer(
-            htmlContent: _cardHtml(),
-            baseFontSize: 15,
-            fontColor: AppTheme.ink(context),
-          ),
+          if (_drawsNative)
+            _nativeCard(context, l)
+          else
+            MathHtmlRenderer(
+              htmlContent: _cardHtml(l),
+              baseFontSize: 15,
+              fontColor: AppTheme.ink(context),
+            ),
         ],
       ),
     );

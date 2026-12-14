@@ -101,7 +101,28 @@ const checkResourceAccess = async (req, res, next) => {
   }
 };
 
+// Practice a student started on their own is free; teacher DPPs keep the DPP
+// plan check. Without a session id (history) a student whose plan has no DPPs
+// still gets the sessions they started themselves.
+const checkPracticeAccess = async (req, res, next) => {
+  try {
+    if (String(req.user.role).toLowerCase() !== 'student') return next();
+    if (req.params.id) {
+      const PracticeSession = require('../modules/practice/practice-session.model');
+      const own = await PracticeSession.exists({ _id: req.params.id, student: req.user.userId, selfPractice: true });
+      if (own) return next();
+      return checkAccess('dpps')(req, res, next);
+    }
+    req.selfPracticeOnly = !(await getStudentAccess(req.user.userId)).dpps;
+    return next();
+  } catch (err) {
+    console.error('Practice Access Check Error:', err);
+    return errorResponse(res, 'Internal Server Error during access check', null, 500);
+  }
+};
+
 module.exports = {
+  checkPracticeAccess,
   checkAccess,
   checkResourceAccess,
   getStudentAccess,

@@ -3,7 +3,7 @@ const QuestionBank = require('../exams/question-bank.model');
 const UserModel = require('../users/users.model');
 const InstituteModel = require('../institutes/institutes.model');
 const mongoose = require('mongoose');
-const { COMMITTED_STATUSES, coerceAnswerInput, computeAnswerCounts, gradeStoredAnswer } = require('./practice.helpers');
+const { COMMITTED_STATUSES, coerceAnswerInput, computeAnswerCounts, gradeStoredAnswer, isPractisable, toPracticeQuestion, pickPracticeQuestions } = require('./practice.helpers');
 const { gradeAnswer, isAttempted } = require('../exams/answer-grading');
 
 // Get available subjects, chapters, and topics for the student's institute
@@ -80,7 +80,103 @@ exports.getFilters = async (req, res) => {
   }
 };
 
-// Generate a new DPP or Practice Session
+/** Tests a student may practise from, newest first: the revision chapters of
+ *  their class and every test they submitted whose results are open. */
+const findPracticeSources = async (user) => {
+  const Exam = require('../exams/exam.model');
+  const ExamSubmission = require('../exams/exam-submission.model');
+  const { resultsLockedUntil } = require('../exams/exam.controller');
+  const { classKeyFor, revisionExamFilter } = require('../revision/revision.classes');
+
+  const profile = await UserModel.findById(user.userId).select('metadata');
+  const classKey = classKeyFor(profile?.metadata?.studentClass);
+  const submissions = await ExamSubmission.find({
+    student: user.userId,
+    status: { $in: ['SUBMITTED', 'AUTO_SUBMITTED'] },
+  });
+  const fields = 'title settings status revisionSubject totalQuestions';
+  const [revision, submitted] = await Promise.all([
+    classKey ? Exam.find(revisionExamFilter(user.instituteId, classKey)).select(fields).sort({ createdAt: -1 }) : [],
+    Exam.find({ _id: { $in: submissions.map((s) => s.exam) }, institute: user.instituteId }).select(fields).sort({ createdAt: -1 }),
+  ]);
+  const byId = new Map([...revision, ...submitted].map((exam) => [String(exam._id), exam]));
+  return [...byId.values()]
+    .filter((exam) => !resultsLockedUntil(exam))
+    .map((exam) => ({
+      exam,
+      isRevision: revision.some((r) => r.id === exam.id),
+      submission: submissions.find((s) => String(s.exam) === exam.id) || null,
+    }));
+};
+
+/** GET /practice/sources — what the student can practise on their own. */
+exports.getSelfPracticeSources = async (req, res) => {
+  try {
+    const ExamQuestion = require('../exams/exam-question.model');
+    const sources = await findPracticeSources(req.user);
+    const questions = await ExamQuestion.find({ exam: { $in: sources.map((s) => s.exam._id) } })
+      .select('exam type options._id options.text options.isCorrect correctAnswerText').lean();
+    const data = sources.map(({ exam, isRevision, submission }) => {
+      const own = questions.filter((q) => String(q.exam) === exam.id);
+      return {
+        examId: exam.id,
+        title: exam.title,
+        subject: exam.revisionSubject || '',
+        isRevision,
+        totalQuestions: own.filter(isPractisable).length,
+        // Wrong + skipped in the submitted test; 0 when not taken yet.
+        mistakes: submission ? pickPracticeQuestions({ questions: own, answers: submission.answers, limit: own.length }).length : 0,
+      };
+    }).filter((s) => s.totalQuestions > 0);
+    return res.status(200).json({ success: true, data });
+  } catch (error) {
+    console.error('Error fetching practice sources:', error);
+    return res.status(500).json({ success: false, message: 'Server error fetching practice.' });
+  }
+};
+
+/** POST /practice/self { examId, mistakesOnly, numberOfQuestions } */
+exports.startSelfPractice = async (req, res) => {
+  try {
+    const { examId, mistakesOnly, numberOfQuestions } = req.body;
+    const source = (await findPracticeSources(req.user)).find((s) => s.exam.id === String(examId));
+    if (!source || (mistakesOnly && !source.submission)) {
+      return res.status(404).json({ success: false, message: 'This chapter or test is not open for practice.' });
+    }
+    const ExamQuestion = require('../exams/exam-question.model');
+    const [questions, earlier] = await Promise.all([
+      ExamQuestion.find({ exam: source.exam._id }).populate('subject topic', 'name').lean(),
+      PracticeSession.find({ student: req.user.userId, sourceExam: source.exam._id }).select('answers.questionId answers.isCorrect').lean(),
+    ]);
+    const solvedIds = new Set(earlier.flatMap((s) => (s.answers || []).filter((a) => a.isCorrect).map((a) => a.questionId)));
+    const picked = pickPracticeQuestions({
+      questions,
+      answers: mistakesOnly ? source.submission.answers : null,
+      solvedIds,
+      limit: Math.min(50, Math.max(1, parseInt(numberOfQuestions, 10) || 10)),
+    }).map(toPracticeQuestion);
+    if (picked.length === 0) {
+      return res.status(404).json({ success: false, message: 'There are no questions left to practise here.' });
+    }
+    const session = await PracticeSession.create({
+      student: req.user.userId,
+      institute: req.user.instituteId,
+      sessionType: 'PRACTICE',
+      title: source.exam.title,
+      selfPractice: true,
+      sourceExam: source.exam._id,
+      filters: { subject: picked[0].subjectName, topics: [] },
+      questions: picked,
+      totalQuestions: picked.length,
+      totalMarks: picked.reduce((sum, q) => sum + q.marks, 0),
+    });
+    return res.status(201).json({ success: true, data: { _id: session._id, title: session.title, totalQuestions: session.totalQuestions, totalMarks: session.totalMarks } });
+  } catch (error) {
+    console.error('Error starting self practice:', error);
+    return res.status(500).json({ success: false, message: 'Server error starting practice.' });
+  }
+};
+
 // Generate a new DPP or Practice Session
 exports.generateSession = async (req, res) => {
   try {
@@ -257,25 +353,13 @@ exports.generateSession = async (req, res) => {
     let totalMarks = 0;
     const embeddedQuestions = sampledQuestions.map((q, idx) => {
       const question = q.questions;
-      const marks = Number(question.marks) || 4;
-      totalMarks += marks;
-      
+      const snapshot = toPracticeQuestion(question, idx);
+      totalMarks += snapshot.marks;
       return {
-        questionId: question._id ? question._id.toString() : `q_${idx}`,
-        questionText: question.questionText,
-        type: question.type || 'MCQ',
+        ...snapshot,
         difficulty: question.difficulty || difficulty || 'Medium',
         subjectName: question.subjectName || subject || 'General',
         topicName: question.topicName || (requestedTopics[idx % requestedTopics.length] || topic || 'General'),
-        marks: marks,
-        negativeMarks: Number(question.negativeMarks) || 1,
-        options: (question.options || []).map((opt, oIdx) => ({
-          _id: opt._id ? opt._id.toString() : `opt_${idx}_${oIdx}`,
-          text: opt.text,
-          isCorrect: Boolean(opt.isCorrect)
-        })),
-        correctAnswerText: question.correctAnswerText || '',
-        explanation: question.explanation || ''
       };
     });
     
@@ -816,6 +900,7 @@ exports.getHistory = async (req, res) => {
     }
 
     if (sessionType) query.sessionType = sessionType;
+    if (req.selfPracticeOnly) query.selfPractice = true;
     
     // Answers/questions are needed only to derive counts; they are stripped from the payload below.
     const docs = await PracticeSession.find(query)

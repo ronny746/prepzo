@@ -849,6 +849,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{h}h {m}m'**
   String analysisHours(int h, int m);
+
+  /// No description provided for @analysisYourAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer'**
+  String get analysisYourAnswer;
+
+  /// No description provided for @analysisCorrectAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct answer'**
+  String get analysisCorrectAnswer;
+
+  /// No description provided for @analysisSolution.
+  ///
+  /// In en, this message translates to:
+  /// **'Solution'**
+  String get analysisSolution;
+
+  /// No description provided for @practiceOwnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Practise on your own'**
+  String get practiceOwnTitle;
+
+  /// No description provided for @practiceOwnBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a chapter or a test you have taken. Each answer is checked at once, with its solution.'**
+  String get practiceOwnBody;
+
+  /// No description provided for @practiceStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start practice'**
+  String get practiceStart;
+
+  /// No description provided for @practiceStartFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start the practice. Please try again.'**
+  String get practiceStartFailed;
+
+  /// No description provided for @practiceLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the chapters. Check your internet and try again.'**
+  String get practiceLoadFailed;
+
+  /// No description provided for @practiceNothingYet.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to practise yet. Submit a test and its questions will appear here.'**
+  String get practiceNothingYet;
+
+  /// No description provided for @practiceChooseChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter or test'**
+  String get practiceChooseChapter;
+
+  /// No description provided for @practiceHowMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of questions'**
+  String get practiceHowMany;
+
+  /// No description provided for @practiceReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get practiceReview;
+
+  /// No description provided for @practiceResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get practiceResume;
+
+  /// No description provided for @practiceInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get practiceInProgress;
+
+  /// No description provided for @practiceClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get practiceClose;
+
+  /// No description provided for @practiceSeeSolutions.
+  ///
+  /// In en, this message translates to:
+  /// **'See solutions'**
+  String get practiceSeeSolutions;
+
+  /// No description provided for @analysisPractise.
+  ///
+  /// In en, this message translates to:
+  /// **'Practise wrong and skipped questions'**
+  String get analysisPractise;
+
+  /// No description provided for @practiceQuestionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} questions'**
+  String practiceQuestionCount(int count);
+
+  /// No description provided for @practiceMistakesOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only wrong and skipped ({count})'**
+  String practiceMistakesOnly(int count);
+
+  /// No description provided for @practiceDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{correct} of {total} correct'**
+  String practiceDoneTitle(int correct, int total);
+
+  /// No description provided for @practiceScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Score: {score} out of {total}'**
+  String practiceScore(int score, int total);
+
+  /// No description provided for @practiceCorrectAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct answer: {answer}'**
+  String practiceCorrectAnswer(String answer);
 }
 
 class _AppLocalizationsDelegate

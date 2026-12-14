@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:lms/core/network/api_client.dart';
 import 'package:lms/features/exams/data/models/exams_models.dart';
+import 'package:lms/features/exams/data/models/practice_source.dart';
 
 class ExamsRepository {
   ExamsRepository({required ApiClient apiClient}) : _apiClient = apiClient;
@@ -236,6 +237,40 @@ class ExamsRepository {
     return response['data'] is Map<String, dynamic>
         ? response['data'] as Map<String, dynamic>
         : <String, dynamic>{};
+  }
+
+  /// Chapters and submitted tests the student can practise on their own.
+  Future<List<PracticeSource>> getPracticeSources(String token) async {
+    final response = await _apiClient.get(
+      '/student/practice/sources',
+      token: token,
+    );
+    final data = response['data'];
+    return [
+      if (data is List)
+        for (final item in data)
+          if (item is Map) PracticeSource.fromJson(item),
+    ];
+  }
+
+  /// Starts a practice session the student chose; returns its id and title.
+  Future<({String id, String title})> startSelfPractice(
+    String token, {
+    required String examId,
+    required int numberOfQuestions,
+    bool mistakesOnly = false,
+  }) async {
+    final response = await _apiClient.post(
+      '/student/practice/self',
+      token: token,
+      data: {
+        'examId': examId,
+        'mistakesOnly': mistakesOnly,
+        'numberOfQuestions': numberOfQuestions,
+      },
+    );
+    final data = response['data'] as Map;
+    return (id: data['_id'].toString(), title: data['title'].toString());
   }
 
   Future<Map<String, dynamic>> getPracticeSession(

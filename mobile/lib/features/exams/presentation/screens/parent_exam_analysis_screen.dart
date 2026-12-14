@@ -42,7 +42,12 @@ class ParentExamAnalysisScreen extends StatelessWidget {
         body: BlocBuilder<ParentExamAnalysisCubit, ParentExamAnalysisState>(
           builder: (context, state) {
             final analysis = state.analysis;
-            if (analysis != null) return ExamAnalysisView(analysis: analysis);
+            if (analysis != null) {
+              return ExamAnalysisView(
+                analysis: analysis,
+                practiceExamId: childId == null ? examId : null,
+              );
+            }
             if (state.status != ParentExamAnalysisStatus.failure) {
               return const Center(child: CircularProgressIndicator());
             }

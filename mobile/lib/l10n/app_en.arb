@@ -330,5 +330,68 @@
         "type": "int"
       }
     }
+  },
+  "analysisYourAnswer": "Your answer",
+  "analysisCorrectAnswer": "Correct answer",
+  "analysisSolution": "Solution",
+  "practiceOwnTitle": "Practise on your own",
+  "practiceOwnBody": "Choose a chapter or a test you have taken. Each answer is checked at once, with its solution.",
+  "practiceStart": "Start practice",
+  "practiceStartFailed": "Could not start the practice. Please try again.",
+  "practiceLoadFailed": "Could not load the chapters. Check your internet and try again.",
+  "practiceNothingYet": "There is nothing to practise yet. Submit a test and its questions will appear here.",
+  "practiceChooseChapter": "Chapter or test",
+  "practiceHowMany": "Number of questions",
+  "practiceReview": "Review",
+  "practiceResume": "Resume",
+  "practiceInProgress": "In progress",
+  "practiceClose": "Close",
+  "practiceSeeSolutions": "See solutions",
+  "analysisPractise": "Practise wrong and skipped questions",
+  "practiceQuestionCount": "{count} questions",
+  "@practiceQuestionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceMistakesOnly": "Only wrong and skipped ({count})",
+  "@practiceMistakesOnly": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceDoneTitle": "{correct} of {total} correct",
+  "@practiceDoneTitle": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceScore": "Score: {score} out of {total}",
+  "@practiceScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceCorrectAnswer": "Correct answer: {answer}",
+  "@practiceCorrectAnswer": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
   }
 }

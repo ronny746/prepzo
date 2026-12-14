@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lms/core/theme/app_theme.dart';
+import 'package:lms/core/utils/split_title.dart';
+import 'package:lms/l10n/app_localizations.dart';
 import 'package:lms/features/exams/data/answer_payload.dart';
 import 'package:lms/features/exams/data/models/exams_models.dart';
 import 'package:lms/features/exams/data/repositories/exams_repository.dart';
@@ -66,7 +68,14 @@ class _DppPracticePlayerScreenState extends State<DppPracticePlayerScreen> {
   /// True when the question is rendered as option cards (see build()).
   bool _usesOptionCards(Map question) {
     final type = (question['type'] ?? 'MCQ').toString().toUpperCase();
-    return type == 'MCQ' || type == 'TRUE_FALSE';
+    // Assertion-reason, match-the-column and similar types are answered by
+    // picking an option too. Several-correct needs its own control.
+    return type == 'MCQ' ||
+        type == 'TRUE_FALSE' ||
+        (!isNumericQuestionType(type) &&
+            type != 'MULTIPLE_CORRECT' &&
+            question['options'] is List &&
+            (question['options'] as List).isNotEmpty);
   }
 
   /// Wire-format answer fields for [answer] on [question] (see answer_payload).
@@ -421,6 +430,72 @@ class _DppPracticePlayerScreenState extends State<DppPracticePlayerScreen> {
     }
   }
 
+  List<Map<String, dynamic>> _finalAnswers() => [
+    for (final MapEntry(key: index, value: answer) in _answers.entries)
+      if (index < _questions.length)
+        () {
+          final question = _questions[index] as Map;
+          final fields = _answerFields(question, answer);
+          final qId = _getQuestionId(question);
+          return {
+            'questionId': qId,
+            ...fields,
+            'status': resolveAnswerStatus(
+              status: 'ANSWERED',
+              answer: answer,
+              fields: fields,
+            ),
+            'timeSpentSeconds': _timeSpentPerQuestion[qId] ?? 0,
+          };
+        }(),
+  ];
+
+  /// Score, correct, wrong and skipped right after submitting.
+  Future<void> _showResult() {
+    final l = AppLocalizations.of(context)!;
+    final answered = _backendAnswers.whereType<Map>().where(
+      (a) => a['isCorrect'] == true || _hasAnswer(a),
+    );
+    final correct = answered.where((a) => a['isCorrect'] == true).length;
+    final wrong = answered.length - correct;
+    return showDialog<void>(
+      context: context,
+      builder: (ctx) => Theme(
+        data: AppTheme.lightTheme,
+        child: AlertDialog(
+          title: Text(l.practiceDoneTitle(correct, _questions.length)),
+          content: Text(
+            '${l.practiceScore(_score, _totalMarks)}\n'
+            '${l.analysisCounts(correct, wrong, _questions.length - correct - wrong)}',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(ctx);
+                Navigator.of(context).pop();
+              },
+              child: Text(l.practiceClose),
+            ),
+            FilledButton(
+              onPressed: () {
+                Navigator.pop(ctx);
+                setState(() => _currentQuestionIndex = 0);
+              },
+              child: Text(l.practiceSeeSolutions),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  static bool _hasAnswer(Map answer) =>
+      (answer['selectedOptionId']?.toString() ?? '').isNotEmpty ||
+      (answer['numericAnswer']?.toString() ?? '').isNotEmpty ||
+      (answer['subjectiveAnswerText']?.toString() ?? '').isNotEmpty ||
+      (answer['selectedOptionIds'] is List &&
+          (answer['selectedOptionIds'] as List).isNotEmpty);
+
   Future<void> _submitSession() async {
     if (_isSubmitting) return;
     setState(() => _isSubmitting = true);
@@ -428,12 +503,16 @@ class _DppPracticePlayerScreenState extends State<DppPracticePlayerScreen> {
 
     try {
       if (!widget.exam.id.startsWith('custom-')) {
-        final res = await context
-            .read<ExamsRepository>()
-            .submitPracticeSession(token, widget.exam.id, {
-              'totalTimeSpentSeconds': _totalTimeSpentSeconds,
-              'timeSpentPerQuestion': _timeSpentPerQuestion,
-            });
+        final res = await context.read<ExamsRepository>().submitPracticeSession(
+          token,
+          widget.exam.id,
+          {
+            'totalTimeSpentSeconds': _totalTimeSpentSeconds,
+            'timeSpentPerQuestion': _timeSpentPerQuestion,
+            // Also answers chosen but not yet checked or saved.
+            'answers': _finalAnswers(),
+          },
+        );
         final data = res['data'] is Map ? res['data'] as Map : res;
         _stopwatchTimer?.cancel();
         setState(() {
@@ -450,13 +529,8 @@ class _DppPracticePlayerScreenState extends State<DppPracticePlayerScreen> {
       }
 
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              '${_isDpp ? "DPP" : "Practice session"} submitted successfully!',
-            ),
-          ),
-        );
+        // The dialog runs on its own so the spinner stops at once.
+        unawaited(_showResult());
       }
     } catch (e) {
       if (mounted) {
@@ -617,7 +691,12 @@ class _DppPracticePlayerScreenState extends State<DppPracticePlayerScreen> {
         endDrawer: _buildQuestionPalette(),
         appBar: AppBar(
           systemOverlayStyle: _dppSystemUi,
-          title: Text(widget.exam.title, style: TextStyle(fontSize: 14)),
+          title: Text(
+            splitTitle(widget.exam.title).name,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 14, height: 1.2),
+          ),
           leading: IconButton(
             icon: const Icon(Icons.arrow_back_rounded),
             onPressed: () => _handlePauseAndExit(_isSubmitted),
@@ -767,7 +846,7 @@ class _DppPracticePlayerScreenState extends State<DppPracticePlayerScreen> {
                       QuestionImage(url: imageUrl),
                     ],
                     const SizedBox(height: 24),
-                    if (questionType == 'MCQ' || questionType == 'TRUE_FALSE')
+                    if (_usesOptionCards(question))
                       ...options.asMap().entries.map((entry) {
                         final optIndex = entry.key;
                         final opt = entry.value;
@@ -958,6 +1037,26 @@ class _DppPracticePlayerScreenState extends State<DppPracticePlayerScreen> {
                         _practiceFeedback[_currentQuestionIndex]!,
                       ),
                     ],
+                    if (!_usesOptionCards(question) &&
+                        (_isSubmitted ||
+                            _practiceFeedback.containsKey(
+                              _currentQuestionIndex,
+                            )) &&
+                        (question['correctAnswerText']?.toString().trim() ?? '')
+                            .isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 12),
+                        child: Text(
+                          AppLocalizations.of(context)!.practiceCorrectAnswer(
+                            question['correctAnswerText'].toString().trim(),
+                          ),
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF059669),
+                          ),
+                        ),
+                      ),
                     if (_isSubmitted) ...[
                       // Solution & Explanation Box (Always rendered when submitted, matching web portal)
                       (() {
@@ -1353,7 +1452,7 @@ class _DppPracticePlayerScreenState extends State<DppPracticePlayerScreen> {
                   Color textColor = isAnswered ? Colors.white : Colors.black87;
 
                   if (_isSubmitted) {
-                    if (ansObj is Map && ansObj['selectedOptionId'] != null) {
+                    if (ansObj is Map && _hasAnswer(ansObj)) {
                       if (ansObj['isCorrect'] == true) {
                         btnBg = const Color(0xFF22C55E); // Green
                         textColor = Colors.white;

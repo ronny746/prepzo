@@ -13,6 +13,7 @@ import 'package:lms/features/exams/presentation/cubit/exams_cubit.dart';
 import 'package:lms/features/exams/presentation/screens/dpp_practice_player_screen.dart';
 import 'package:lms/features/exams/presentation/screens/exam_player_screen.dart';
 import 'package:lms/features/exams/presentation/screens/parent_exam_analysis_screen.dart';
+import 'package:lms/features/exams/presentation/widgets/start_practice.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class StudentExamsScreen extends StatefulWidget {
@@ -46,6 +47,17 @@ class _StudentExamsScreenState extends State<StudentExamsScreen>
     WidgetsBinding.instance.addObserver(this);
     _tabController = TabController(length: 2, vsync: this);
     _handleRefresh();
+    _openAskedTab(context.read<ExamsCubit>().state);
+  }
+
+  /// Home's DPP buttons ask for the DPP tab through the cubit; the request is
+  /// cleared once used so the next tap works again.
+  void _openAskedTab(ExamsState state) {
+    if (state.selectedCategory != 'DPPs') return;
+    _tabController.index = 1;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) context.read<ExamsCubit>().changeCategory('All');
+    });
   }
 
   @override
@@ -129,7 +141,9 @@ class _StudentExamsScreenState extends State<StudentExamsScreen>
           ],
         ),
       ),
-      body: BlocBuilder<ExamsCubit, ExamsState>(
+      body: BlocConsumer<ExamsCubit, ExamsState>(
+        listenWhen: (a, b) => a.selectedCategory != b.selectedCategory,
+        listener: (_, state) => _openAskedTab(state),
         builder: (context, state) {
           if (state.status == ExamsStatus.loading && state.exams.isEmpty) {
             return const Center(
@@ -161,18 +175,23 @@ class _StudentExamsScreenState extends State<StudentExamsScreen>
 
     // Chips come from the loaded tests so they never offer an empty subject.
     // Built before filtering so the chip row stays stable while searching.
-    final examSubjects = exams
-        .map((e) => e.subjectName.trim())
-        .where((n) => n.isNotEmpty)
-        .toSet()
-        .toList()
-      ..sort();
-    final hasSelectedSubject = _examSelectedSubject == ResultStrings.allSubjects ||
+    final examSubjects =
+        exams
+            .map((e) => e.subjectName.trim())
+            .where((n) => n.isNotEmpty)
+            .toSet()
+            .toList()
+          ..sort();
+    final hasSelectedSubject =
+        _examSelectedSubject == ResultStrings.allSubjects ||
         examSubjects.contains(_examSelectedSubject);
-    final activeSubject =
-        hasSelectedSubject ? _examSelectedSubject : ResultStrings.allSubjects;
+    final activeSubject = hasSelectedSubject
+        ? _examSelectedSubject
+        : ResultStrings.allSubjects;
     if (activeSubject != ResultStrings.allSubjects) {
-      exams = exams.where((e) => e.subjectName.trim() == activeSubject).toList();
+      exams = exams
+          .where((e) => e.subjectName.trim() == activeSubject)
+          .toList();
     }
 
     // Search query filter (combines with the subject chip above)
@@ -186,19 +205,6 @@ class _StudentExamsScreenState extends State<StudentExamsScreen>
           )
           .toList();
     }
-
-    if (_examSelectedSubject != 'All') {
-      exams = exams
-          .where((e) => e.subjectName == _examSelectedSubject)
-          .toList();
-    }
-
-    final subjects = <String>{
-      'All',
-      ...state.exams
-          .where((e) => e.subjectName.trim().isNotEmpty)
-          .map((e) => e.subjectName),
-    }.toList();
 
     // Completed vs Active toggle
     final completedExams = exams.where((e) {
@@ -246,40 +252,6 @@ class _StudentExamsScreenState extends State<StudentExamsScreen>
               ),
               SizedBox(height: 12.h),
             ],
-
-            SizedBox(
-              height: 38.h,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                itemCount: subjects.length,
-                separatorBuilder: (_, __) => SizedBox(width: 8.w),
-                itemBuilder: (context, index) {
-                  final subject = subjects[index];
-                  final selected = subject == _examSelectedSubject;
-                  return ChoiceChip(
-                    label: Text(subject),
-                    selected: selected,
-                    onSelected: (_) =>
-                        setState(() => _examSelectedSubject = subject),
-                    selectedColor: AppTheme.primary,
-                    backgroundColor: AppTheme.card(context),
-                    labelStyle: TextStyle(
-                      color: selected
-                          ? Colors.white
-                          : AppTheme.inkSoft(context),
-                      fontSize: 11.sp,
-                      fontWeight: FontWeight.w700,
-                    ),
-                    side: BorderSide(
-                      color: selected
-                          ? AppTheme.primary
-                          : const Color(0xFFE2E8F0),
-                    ),
-                  );
-                },
-              ),
-            ),
-            SizedBox(height: 12.h),
 
             // Toggle: Active & Upcoming vs Completed
             Container(
@@ -602,11 +574,19 @@ class _StudentExamsScreenState extends State<StudentExamsScreen>
   // ==========================================
   // TAB 2: TEACHER DPPS VIEW (MATCHING WEB PORTAL)
   // ==========================================
+  static String _createdAt(dynamic item) =>
+      item is Map ? item['createdAt']?.toString() ?? '' : '';
+
   Widget _buildDppsTab(ExamsState state) {
-    final List<dynamic> allDpps = state.dppHistory;
+    final l = AppLocalizations.of(context)!;
+    // Practice the student started and teacher DPPs, newest first.
+    final List<dynamic> allDpps = [
+      ...state.practiceHistory,
+      ...state.dppHistory,
+    ]..sort((a, b) => _createdAt(b).compareTo(_createdAt(a)));
 
     // Separate Teacher Assigned DPPs vs General DPPs
-    final teacherDpps = allDpps.where((item) {
+    final teacherDpps = state.dppHistory.where((item) {
       final Map<String, dynamic> map = item is Map
           ? Map<String, dynamic>.from(item)
           : {};
@@ -684,6 +664,46 @@ class _StudentExamsScreenState extends State<StudentExamsScreen>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: AppTheme.card(context),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: AppTheme.line(context)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l.practiceOwnTitle,
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w800,
+                      color: AppTheme.ink(context),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    l.practiceOwnBody,
+                    style: TextStyle(
+                      fontSize: 14,
+                      height: 1.4,
+                      color: AppTheme.inkSoft(context),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  PracticeButton(
+                    label: l.practiceStart,
+                    onStart: () async {
+                      await showStartPracticeSheet(context);
+                      if (mounted) await _handleRefresh();
+                    },
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(height: 14.h),
+
             // KPI Stat Cards Row
             _buildDppStatsRow(
               assignedTotal: teacherDpps.length,
@@ -1222,7 +1242,6 @@ class _StudentExamsScreenState extends State<StudentExamsScreen>
     return seen.isEmpty ? const [] : (seen.toList()..sort());
   }
 
-
   Widget _buildDppHistoryView({
     required List<dynamic> allDpps,
     required List<String> subjects,
@@ -1297,6 +1316,8 @@ class _StudentExamsScreenState extends State<StudentExamsScreen>
 
               final title =
                   dppMap['title']?.toString() ?? 'DPP Practice Session';
+              final isDone =
+                  dppMap['status']?.toString().toUpperCase() == 'COMPLETED';
               final filters = dppMap['filters'] is Map
                   ? dppMap['filters'] as Map
                   : {};
@@ -1304,14 +1325,14 @@ class _StudentExamsScreenState extends State<StudentExamsScreen>
                   (filters['subject'] ?? dppMap['subject'] ?? 'General')
                       .toString();
               final score = dppMap['score']?.toString() ?? '0';
-              final totalMarks =
-                  dppMap['totalMarks']?.toString() ?? '40';
+              final totalMarks = dppMap['totalMarks']?.toString() ?? '40';
               final countAcc = practiceAccuracy(dppMap);
               final percentage = countAcc != null
                   ? countAcc.toStringAsFixed(0)
                   : (dppMap['percentage'] ?? dppMap['accuracy'] ?? '0')
-                      .toString();
-              final dateStr = dppMap['createdAt']?.toString() ??
+                        .toString();
+              final dateStr =
+                  dppMap['createdAt']?.toString() ??
                   dppMap['date']?.toString() ??
                   '';
 
@@ -1354,7 +1375,7 @@ class _StudentExamsScreenState extends State<StudentExamsScreen>
                               fontSize: 12.5.sp,
                               color: AppTheme.ink(context),
                             ),
-                            maxLines: 1,
+                            maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                           ),
                           SizedBox(height: 2.h),
@@ -1387,7 +1408,11 @@ class _StudentExamsScreenState extends State<StudentExamsScreen>
                           Row(
                             children: [
                               Text(
-                                '$score / $totalMarks',
+                                isDone
+                                    ? '$score / $totalMarks'
+                                    : AppLocalizations.of(
+                                        context,
+                                      )!.practiceInProgress,
                                 style: TextStyle(
                                   fontSize: 11.sp,
                                   fontWeight: FontWeight.w800,
@@ -1395,27 +1420,28 @@ class _StudentExamsScreenState extends State<StudentExamsScreen>
                                 ),
                               ),
                               SizedBox(width: 8.w),
-                              Container(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 5.w,
-                                  vertical: 1.5.h,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: accBg,
-                                  borderRadius: BorderRadius.circular(4.r),
-                                  border: Border.all(
-                                    color: accColor.withValues(alpha: 0.3),
+                              if (isDone)
+                                Container(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 5.w,
+                                    vertical: 1.5.h,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: accBg,
+                                    borderRadius: BorderRadius.circular(4.r),
+                                    border: Border.all(
+                                      color: accColor.withValues(alpha: 0.3),
+                                    ),
+                                  ),
+                                  child: Text(
+                                    '$percentage%',
+                                    style: TextStyle(
+                                      color: accColor,
+                                      fontWeight: FontWeight.w800,
+                                      fontSize: 8.5.sp,
+                                    ),
                                   ),
                                 ),
-                                child: Text(
-                                  '$percentage%',
-                                  style: TextStyle(
-                                    color: accColor,
-                                    fontWeight: FontWeight.w800,
-                                    fontSize: 8.5.sp,
-                                  ),
-                                ),
-                              ),
                             ],
                           ),
                         ],
@@ -1445,7 +1471,7 @@ class _StudentExamsScreenState extends State<StudentExamsScreen>
                             builder: (context) =>
                                 DppPracticePlayerScreen(exam: mockExam),
                           ),
-                        );
+                        ).then((_) => _handleRefresh());
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF0C8044),
@@ -1462,7 +1488,9 @@ class _StudentExamsScreenState extends State<StudentExamsScreen>
                         elevation: 0,
                       ),
                       child: Text(
-                        'Review',
+                        isDone
+                            ? AppLocalizations.of(context)!.practiceReview
+                            : AppLocalizations.of(context)!.practiceResume,
                         style: TextStyle(
                           fontSize: 11.sp,
                           fontWeight: FontWeight.w700,
