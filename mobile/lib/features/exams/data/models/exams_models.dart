@@ -477,6 +477,8 @@ class ParentExamAnalysisModel {
     this.topicStats = const {},
     this.difficultyStats = const {},
     this.submissionStatus = '',
+    this.examTitle = '',
+    this.secondsOnQuestions = 0,
   });
 
   final List<ExamAnalysisDetailModel> details;
@@ -488,6 +490,11 @@ class ParentExamAnalysisModel {
   final Map<String, ExamAnalysisStatsModel> topicStats;
   final Map<String, ExamAnalysisStatsModel> difficultyStats;
   final String submissionStatus;
+  final String examTitle;
+
+  /// Time spent with a question open. [totalTime] is start-to-submit and runs
+  /// on while the app is closed, so it can be days for a resumed test.
+  final int secondsOnQuestions;
 
   factory ParentExamAnalysisModel.fromJson(Map<String, dynamic> json) {
     final detailsJson = json['details'] as List? ?? [];
@@ -507,6 +514,13 @@ class ParentExamAnalysisModel {
       submissionStatus: json['submission'] is Map
           ? json['submission']['status']?.toString() ?? ''
           : '',
+      examTitle: json['examTitle']?.toString() ?? '',
+      secondsOnQuestions: json['timingStats'] is Map
+          ? int.tryParse(
+                  json['timingStats']['totalSeconds']?.toString() ?? '',
+                ) ??
+                0
+          : 0,
     );
   }
 
@@ -537,6 +551,15 @@ class ExamAnalysisStatsModel {
 
   final int totalQuestions, attempted, correct, wrong, accuracy;
   final num totalMarks, score;
+
+  int get skipped => totalQuestions - attempted;
+
+  /// Right answers out of the marked ones; null when nothing was answered.
+  /// Worked out here too, so it is right with an older server.
+  int? get answeredAccuracy {
+    final marked = correct + wrong;
+    return marked == 0 ? null : (correct / marked * 100).round();
+  }
 
   factory ExamAnalysisStatsModel.fromJson(Map<String, dynamic> json) {
     int asInt(String key) => int.tryParse(json[key]?.toString() ?? '') ?? 0;
@@ -573,6 +596,8 @@ class ExamAnalysisDetailModel {
     this.questionImageUrl,
     this.correctAnswerText = '',
     this.attempted,
+    this.gradable = true,
+    this.timeSeconds = 0,
   });
 
   final String questionId;
@@ -595,6 +620,19 @@ class ExamAnalysisDetailModel {
 
   /// Server's verdict on whether the student answered; null on old servers.
   final bool? attempted;
+
+  /// False when the question has no answer key to mark against.
+  final bool gradable;
+  final int timeSeconds;
+
+  /// Skipped unless the student actually answered. A question only marked for
+  /// review (no answer) is skipped, not wrong.
+  bool get wasAnswered {
+    if (attempted != null) return attempted!;
+    final ua = userAnswer;
+    if (ua == null) return false;
+    return ua.hasValue || isCorrect || marksObtained != 0;
+  }
 
   /// True for questions answered by typing rather than picking an option.
   bool get isTypedAnswer {
@@ -656,6 +694,10 @@ class ExamAnalysisDetailModel {
       ),
       correctAnswerText: json['correctAnswerText']?.toString() ?? '',
       attempted: json['attempted'] is bool ? json['attempted'] as bool : null,
+      gradable: json['gradable'] != false,
+      timeSeconds:
+          num.tryParse(json['studentTimeSeconds']?.toString() ?? '')?.round() ??
+          0,
     );
   }
 }

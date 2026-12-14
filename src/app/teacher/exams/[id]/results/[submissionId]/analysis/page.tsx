@@ -9,6 +9,7 @@ import { Card } from '@/components/ui/index.jsx';
 import { Button } from '@/components/ui/Button.jsx';
 import { teacherAPI as adminAPI } from '@/api/teacher.js';
 import toast from 'react-hot-toast';
+import { t } from '@/lib/i18n';
 
 export default function AdminExamAnalysis() {
   const { id, submissionId } = useParams();
@@ -137,6 +138,7 @@ export default function AdminExamAnalysis() {
                 const badgeColor = 
                   status === 'Strong' ? 'bg-success-100 text-success-800 border-success-200' :
                   status === 'Medium' ? 'bg-amber-100 text-amber-800 border-amber-200' :
+                  status === 'NotAttempted' ? 'bg-gray-100 text-gray-700 border-gray-200' :
                   'bg-rose-100 text-rose-800 border-rose-200';
 
                 return (
@@ -148,7 +150,7 @@ export default function AdminExamAnalysis() {
                       </div>
                     </div>
                     <span className={`px-2.5 py-1 text-xs font-bold rounded-full border ${badgeColor}`}>
-                      {status}
+                      {status === 'NotAttempted' ? t('analysis.notAttempted') : status}
                     </span>
                   </div>
                 );
@@ -176,7 +178,7 @@ export default function AdminExamAnalysis() {
             const subjectName = (q.subject && typeof q.subject === 'object') ? q.subject.name : (q.subject || 'General');
             return activeSubject ? subjectName === activeSubject : true;
           }).map((q, index) => {
-            const isAttempted = q.userAnswer && q.userAnswer.status !== 'NOT_ANSWERED';
+            const isAttempted = q.attempted ?? (q.userAnswer && q.userAnswer.status !== 'NOT_ANSWERED');
             const isCorrect = q.isCorrect;
 
             return (

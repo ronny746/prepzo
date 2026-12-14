@@ -326,4 +326,128 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get homePerformanceEmptyHint =>
       'Complete a test to see your accuracy and subject results.';
+
+  @override
+  String get analysisTitle => 'Test result';
+
+  @override
+  String get analysisLoadFailed =>
+      'Could not load the result. Please try again.';
+
+  @override
+  String get analysisCorrect => 'Correct';
+
+  @override
+  String get analysisWrong => 'Wrong';
+
+  @override
+  String get analysisSkipped => 'Skipped';
+
+  @override
+  String get analysisNotMarked => 'Not marked';
+
+  @override
+  String get analysisAccuracy => 'Accuracy';
+
+  @override
+  String get analysisTime => 'Time on questions';
+
+  @override
+  String get analysisSubjects => 'Subjects';
+
+  @override
+  String get analysisTopics => 'Topics';
+
+  @override
+  String get analysisDifficulty => 'Difficulty';
+
+  @override
+  String get analysisQuestions => 'Questions and solutions';
+
+  @override
+  String get analysisAll => 'All';
+
+  @override
+  String get analysisEasy => 'Easy';
+
+  @override
+  String get analysisMediumLevel => 'Medium';
+
+  @override
+  String get analysisHard => 'Hard';
+
+  @override
+  String get analysisStrong => 'Strong';
+
+  @override
+  String get analysisWeak => 'Weak';
+
+  @override
+  String get analysisNotAttempted => 'Not attempted';
+
+  @override
+  String get analysisShowLess => 'Show less';
+
+  @override
+  String get analysisNoQuestions => 'No questions here.';
+
+  @override
+  String analysisQuestionNumber(int number) {
+    return 'Question $number';
+  }
+
+  @override
+  String analysisSubmittedOn(String date) {
+    return 'Submitted on $date';
+  }
+
+  @override
+  String analysisAutoSubmittedOn(String date) {
+    return 'Submitted automatically on $date';
+  }
+
+  @override
+  String analysisOutOf(String total) {
+    return 'out of $total marks';
+  }
+
+  @override
+  String analysisMarks(String score, String total) {
+    return '$score / $total marks';
+  }
+
+  @override
+  String analysisPercent(int percent) {
+    return '$percent% accuracy';
+  }
+
+  @override
+  String analysisAccuracyOf(int percent, int correct, int answered) {
+    return '$percent% ($correct of $answered answered)';
+  }
+
+  @override
+  String analysisCounts(int correct, int wrong, int skipped) {
+    return '$correct correct · $wrong wrong · $skipped skipped';
+  }
+
+  @override
+  String analysisShowAllTopics(int count) {
+    return 'Show all $count topics';
+  }
+
+  @override
+  String analysisSeconds(int s) {
+    return '${s}s';
+  }
+
+  @override
+  String analysisMinutes(int m, int s) {
+    return '${m}m ${s}s';
+  }
+
+  @override
+  String analysisHours(int h, int m) {
+    return '${h}h ${m}m';
+  }
 }

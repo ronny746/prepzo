@@ -651,6 +651,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Complete a test to see your accuracy and subject results.'**
   String get homePerformanceEmptyHint;
+
+  /// No description provided for @analysisTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Test result'**
+  String get analysisTitle;
+
+  /// No description provided for @analysisLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the result. Please try again.'**
+  String get analysisLoadFailed;
+
+  /// No description provided for @analysisCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get analysisCorrect;
+
+  /// No description provided for @analysisWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong'**
+  String get analysisWrong;
+
+  /// No description provided for @analysisSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get analysisSkipped;
+
+  /// No description provided for @analysisNotMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not marked'**
+  String get analysisNotMarked;
+
+  /// No description provided for @analysisAccuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'Accuracy'**
+  String get analysisAccuracy;
+
+  /// No description provided for @analysisTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time on questions'**
+  String get analysisTime;
+
+  /// No description provided for @analysisSubjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Subjects'**
+  String get analysisSubjects;
+
+  /// No description provided for @analysisTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Topics'**
+  String get analysisTopics;
+
+  /// No description provided for @analysisDifficulty.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficulty'**
+  String get analysisDifficulty;
+
+  /// No description provided for @analysisQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions and solutions'**
+  String get analysisQuestions;
+
+  /// No description provided for @analysisAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get analysisAll;
+
+  /// No description provided for @analysisEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get analysisEasy;
+
+  /// No description provided for @analysisMediumLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get analysisMediumLevel;
+
+  /// No description provided for @analysisHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard'**
+  String get analysisHard;
+
+  /// No description provided for @analysisStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong'**
+  String get analysisStrong;
+
+  /// No description provided for @analysisWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak'**
+  String get analysisWeak;
+
+  /// No description provided for @analysisNotAttempted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not attempted'**
+  String get analysisNotAttempted;
+
+  /// No description provided for @analysisShowLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get analysisShowLess;
+
+  /// No description provided for @analysisNoQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'No questions here.'**
+  String get analysisNoQuestions;
+
+  /// No description provided for @analysisQuestionNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {number}'**
+  String analysisQuestionNumber(int number);
+
+  /// No description provided for @analysisSubmittedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted on {date}'**
+  String analysisSubmittedOn(String date);
+
+  /// No description provided for @analysisAutoSubmittedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted automatically on {date}'**
+  String analysisAutoSubmittedOn(String date);
+
+  /// No description provided for @analysisOutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'out of {total} marks'**
+  String analysisOutOf(String total);
+
+  /// No description provided for @analysisMarks.
+  ///
+  /// In en, this message translates to:
+  /// **'{score} / {total} marks'**
+  String analysisMarks(String score, String total);
+
+  /// No description provided for @analysisPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% accuracy'**
+  String analysisPercent(int percent);
+
+  /// No description provided for @analysisAccuracyOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% ({correct} of {answered} answered)'**
+  String analysisAccuracyOf(int percent, int correct, int answered);
+
+  /// No description provided for @analysisCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{correct} correct · {wrong} wrong · {skipped} skipped'**
+  String analysisCounts(int correct, int wrong, int skipped);
+
+  /// No description provided for @analysisShowAllTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all {count} topics'**
+  String analysisShowAllTopics(int count);
+
+  /// No description provided for @analysisSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{s}s'**
+  String analysisSeconds(int s);
+
+  /// No description provided for @analysisMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{m}m {s}s'**
+  String analysisMinutes(int m, int s);
+
+  /// No description provided for @analysisHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{h}h {m}m'**
+  String analysisHours(int h, int m);
 }
 
 class _AppLocalizationsDelegate

@@ -286,5 +286,8 @@
       "open": "Questions",
       "close": "Close"
     }
+  },
+  "analysis": {
+    "notAttempted": "Not attempted"
   }
 }

@@ -192,5 +192,143 @@
   "homeKpiDpps": "DPPs",
   "homeKpiPapers": "Practice papers",
   "homePerformanceEmpty": "Performance will appear here",
-  "homePerformanceEmptyHint": "Complete a test to see your accuracy and subject results."
+  "homePerformanceEmptyHint": "Complete a test to see your accuracy and subject results.",
+  "analysisTitle": "Test result",
+  "analysisLoadFailed": "Could not load the result. Please try again.",
+  "analysisCorrect": "Correct",
+  "analysisWrong": "Wrong",
+  "analysisSkipped": "Skipped",
+  "analysisNotMarked": "Not marked",
+  "analysisAccuracy": "Accuracy",
+  "analysisTime": "Time on questions",
+  "analysisSubjects": "Subjects",
+  "analysisTopics": "Topics",
+  "analysisDifficulty": "Difficulty",
+  "analysisQuestions": "Questions and solutions",
+  "analysisAll": "All",
+  "analysisEasy": "Easy",
+  "analysisMediumLevel": "Medium",
+  "analysisHard": "Hard",
+  "analysisStrong": "Strong",
+  "analysisWeak": "Weak",
+  "analysisNotAttempted": "Not attempted",
+  "analysisShowLess": "Show less",
+  "analysisNoQuestions": "No questions here.",
+  "analysisQuestionNumber": "Question {number}",
+  "@analysisQuestionNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "analysisSubmittedOn": "Submitted on {date}",
+  "@analysisSubmittedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "analysisAutoSubmittedOn": "Submitted automatically on {date}",
+  "@analysisAutoSubmittedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "analysisOutOf": "out of {total} marks",
+  "@analysisOutOf": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "analysisMarks": "{score} / {total} marks",
+  "@analysisMarks": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "analysisPercent": "{percent}% accuracy",
+  "@analysisPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "analysisAccuracyOf": "{percent}% ({correct} of {answered} answered)",
+  "@analysisAccuracyOf": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "correct": {
+        "type": "int"
+      },
+      "answered": {
+        "type": "int"
+      }
+    }
+  },
+  "analysisCounts": "{correct} correct \u00b7 {wrong} wrong \u00b7 {skipped} skipped",
+  "@analysisCounts": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "wrong": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "analysisShowAllTopics": "Show all {count} topics",
+  "@analysisShowAllTopics": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "analysisSeconds": "{s}s",
+  "@analysisSeconds": {
+    "placeholders": {
+      "s": {
+        "type": "int"
+      }
+    }
+  },
+  "analysisMinutes": "{m}m {s}s",
+  "@analysisMinutes": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      },
+      "s": {
+        "type": "int"
+      }
+    }
+  },
+  "analysisHours": "{h}h {m}m",
+  "@analysisHours": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  }
 }

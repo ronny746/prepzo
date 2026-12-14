@@ -22,6 +22,16 @@ const inlineQuestionImages = (qObj) => {
 };
 exports.inlineQuestionImages = inlineQuestionImages;
 
+/**
+ * Share of the marked answers that are right, 0-100. Skipped questions do not
+ * count (they lower the score, not the accuracy), the same rule the Progress
+ * page uses; answers with no key to mark against do not count either.
+ */
+const accuracyOf = (stats) => {
+  const marked = stats.correct + stats.wrong;
+  return marked > 0 ? Math.round((stats.correct / marked) * 100) : 0;
+};
+
 const calculateAnalysisData = (submission, questions, averageTimeByQuestion = new Map()) => {
   let totalMarks = 0;
   let score = 0;
@@ -55,8 +65,13 @@ const calculateAnalysisData = (submission, questions, averageTimeByQuestion = ne
     subjectStats[subject].totalQuestions++;
     subjectStats[subject].totalMarks += q.marks || 0;
 
+    // Pages group questions by subject.name; keep it equal to the stats key
+    // for questions that only carry the subject or topic as text.
+    if (!qObj.subject?.name) qObj.subject = { name: subject };
+
     // Initialize Topic stats
     const topic = q.topic?.name || q.topicName || 'General';
+    if (!qObj.topic?.name) qObj.topic = { name: topic };
     if (!topicStats[topic]) {
       topicStats[topic] = {
         totalQuestions: 0,
@@ -167,6 +182,7 @@ const calculateAnalysisData = (submission, questions, averageTimeByQuestion = ne
     }
     
     qObj.attempted = attempted;
+    qObj.gradable = gradable;
     qObj.isCorrect = isCorrect;
     qObj.marksObtained = marksObtained;
     return qObj;
@@ -175,8 +191,11 @@ const calculateAnalysisData = (submission, questions, averageTimeByQuestion = ne
   // Calculate accuracies and weak/strong tags for topics
   for (let topic in topicStats) {
     const stats = topicStats[topic];
-    stats.accuracy = stats.totalQuestions > 0 ? Math.round((stats.correct / stats.totalQuestions) * 100) : 0;
-    if (stats.accuracy >= 70) {
+    stats.accuracy = accuracyOf(stats);
+    if (stats.attempted === 0) {
+      // Nothing answered says nothing about how well the topic is known.
+      stats.status = 'NotAttempted';
+    } else if (stats.accuracy >= 70) {
       stats.status = 'Strong';
     } else if (stats.accuracy >= 50) {
       stats.status = 'Medium';
@@ -188,7 +207,7 @@ const calculateAnalysisData = (submission, questions, averageTimeByQuestion = ne
   // Calculate accuracies for difficulty levels
   for (let diff in difficultyStats) {
     const stats = difficultyStats[diff];
-    stats.accuracy = stats.totalQuestions > 0 ? Math.round((stats.correct / stats.totalQuestions) * 100) : 0;
+    stats.accuracy = accuracyOf(stats);
   }
 
   // Calculate accuracies for nested stats
@@ -196,7 +215,7 @@ const calculateAnalysisData = (submission, questions, averageTimeByQuestion = ne
     for (let top in nestedStats[subj]) {
       for (let df in nestedStats[subj][top]) {
         const stats = nestedStats[subj][top][df];
-        stats.accuracy = stats.totalQuestions > 0 ? Math.round((stats.correct / stats.totalQuestions) * 100) : 0;
+        stats.accuracy = accuracyOf(stats);
       }
     }
   }
@@ -212,6 +231,7 @@ const calculateAnalysisData = (submission, questions, averageTimeByQuestion = ne
     timingStats: { ...timingStats, averageSeconds: timingStats.recorded > 0 ? Math.round(timingStats.totalSeconds / timingStats.recorded) : 0 }
   };
 };
+exports.calculateAnalysisData = calculateAnalysisData;
 
 // Seconds the attempt took. totalTimeTaken was never stored, so the
 // analysis always reported 0; derive it from the attempt start/end.
@@ -668,7 +688,8 @@ exports.getParentExamAnalysis = async (req, res) => {
       return res.status(404).json({ success: false, message: 'No completed submission found for this exam' });
     }
 
-    const lockedUntil = resultsLockedUntil(await Exam.findById(examId).select('settings'));
+    const exam = await Exam.findById(examId).select('settings title');
+    const lockedUntil = resultsLockedUntil(exam);
     if (lockedUntil) {
       return res.status(403).json({ success: false, message: `Results will be available after ${lockedUntil.toISOString()}`, resultsAvailableAt: lockedUntil });
     }
@@ -685,6 +706,7 @@ exports.getParentExamAnalysis = async (req, res) => {
       success: true,
       data: {
         submission,
+        examTitle: exam?.title || '',
         subjectStats: analysis.subjectStats,
         topicStats: analysis.topicStats,
         difficultyStats: analysis.difficultyStats,
@@ -719,7 +741,8 @@ exports.getExamAnalysis = async (req, res) => {
       return res.status(404).json({ success: false, message: 'No completed submission found for this exam' });
     }
 
-    const lockedUntil = resultsLockedUntil(await Exam.findById(examId).select('settings'));
+    const exam = await Exam.findById(examId).select('settings title');
+    const lockedUntil = resultsLockedUntil(exam);
     if (lockedUntil) {
       return res.status(403).json({ success: false, message: `Results will be available after ${lockedUntil.toISOString()}`, resultsAvailableAt: lockedUntil });
     }
@@ -736,6 +759,7 @@ exports.getExamAnalysis = async (req, res) => {
       success: true,
       data: {
         submission,
+        examTitle: exam?.title || '',
         subjectStats: analysis.subjectStats,
         topicStats: analysis.topicStats,
         difficultyStats: analysis.difficultyStats,

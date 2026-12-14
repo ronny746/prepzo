@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/Button.jsx';
 import { parentAPI } from '@/api/parent';
 import toast from 'react-hot-toast';
 import { cn } from '@/utils/helpers';
+import { t } from '@/lib/i18n';
 
 export default function ChildExamAnalysis() {
   const { id: examId, childId } = useParams();
@@ -196,6 +197,7 @@ export default function ChildExamAnalysis() {
                 const badgeColor = 
                   status === 'Strong' ? 'bg-success/10 text-success border-success/20' :
                   status === 'Medium' ? 'bg-warning/10 text-warning border-warning/20' :
+                  status === 'NotAttempted' ? 'bg-surface-100 text-surface-600 border-surface-200' :
                   'bg-danger/10 text-danger border-danger/20';
 
                 return (
@@ -207,7 +209,7 @@ export default function ChildExamAnalysis() {
                       </div>
                     </div>
                     <span className={cn("px-2.5 py-1 text-xs font-bold rounded-full border", badgeColor)}>
-                      {status}
+                      {status === 'NotAttempted' ? t('analysis.notAttempted') : status}
                     </span>
                   </div>
                 );
@@ -227,7 +229,7 @@ export default function ChildExamAnalysis() {
             const subjectName = (q.subject && typeof q.subject === 'object') ? q.subject.name : (q.subject || 'General');
             return subjectName === activeSubject;
           }).map((q, index) => {
-            const isAttempted = q.userAnswer && q.userAnswer.status !== 'NOT_ANSWERED';
+            const isAttempted = q.attempted ?? (q.userAnswer && q.userAnswer.status !== 'NOT_ANSWERED');
             const isCorrect = q.isCorrect;
 
             return (

@@ -27,6 +27,7 @@ import { Card } from '@/components/ui/index.jsx';
 import { Button } from '@/components/ui/Button.jsx';
 import { studentAPI } from '@/api/index.js';
 import toast from 'react-hot-toast';
+import { t } from '@/lib/i18n';
 
 export default function ExamAnalysis() {
   const { id } = useParams();
@@ -365,16 +366,18 @@ export default function ExamAnalysis() {
                     <div className="p-5 border-t border-gray-100 bg-white rounded-b-xl space-y-4">
                     {Object.keys(nestedStats[subject]).map(topic => {
                       const topicAcc = data.topicStats[topic]?.accuracy || 0;
-                      const isWeak = topicAcc < 50 || data.topicStats[topic]?.status === 'Weak';
+                      const notAttempted = !data.topicStats[topic]?.attempted;
+                      const isWeak = !notAttempted && topicAcc < 50;
                       
                       return (
                         <div key={topic} className="bg-gray-50 rounded-xl p-4 border border-gray-100">
                           <div className="flex justify-between items-center mb-4 pb-2 border-b border-gray-200">
                             <h5 className="font-bold text-gray-800 text-lg flex items-center gap-2">
                               {topic}
+                              {notAttempted && <span className="text-xs font-semibold bg-gray-100 text-gray-600 px-2 py-0.5 rounded border border-gray-200">{t('analysis.notAttempted')}</span>}
                               {isWeak && <span className="text-[10px] uppercase font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded border border-rose-200">Weak</span>}
                             </h5>
-                            <span className="text-sm font-bold text-gray-600">Accuracy: <span className={isWeak ? 'text-rose-600' : 'text-success-600'}>{topicAcc}%</span></span>
+                            <span className="text-sm font-bold text-gray-600">Accuracy: <span className={notAttempted ? 'text-gray-500' : isWeak ? 'text-rose-600' : 'text-success-600'}>{notAttempted ? '–' : `${topicAcc}%`}</span></span>
                           </div>
                           
                           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -396,7 +399,7 @@ export default function ExamAnalysis() {
                                 const ans = q.userAnswer;
                                 if (!ans) {
                                   unvisited++;
-                                } else if (ans.status === 'NOT_ANSWERED') {
+                                } else if (!(q.attempted ?? ans.status !== 'NOT_ANSWERED')) {
                                   skipped++;
                                 } else {
                                   if (q.isCorrect) correct++;
