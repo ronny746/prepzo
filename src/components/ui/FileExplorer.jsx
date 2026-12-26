@@ -16,7 +16,8 @@ import {
   Lock,
   Unlock,
   CheckCircle2,
-  BookOpen
+  BookOpen,
+  ClipboardList
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button.jsx';
 import { cn } from '@/utils/helpers.js';
@@ -64,7 +65,9 @@ export function FileExplorer({
     return {
       // Numeric, so "Chapter 2" comes before "Chapter 10".
       folders: currentFolders.sort((a, b) => (a.title || '').localeCompare(b.title || '', undefined, { numeric: true })),
-      currentFiles: currentFiles.sort((a, b) => (a.title || '').localeCompare(b.title || '', undefined, { numeric: true }))
+      // On equal titles the chapter's notes come before its test.
+      currentFiles: currentFiles.sort((a, b) => (a.title || '').localeCompare(b.title || '', undefined, { numeric: true })
+        || Number(a.type === 'TEST') - Number(b.type === 'TEST'))
     };
   }, [files, currentPath]);
 
@@ -82,6 +85,7 @@ export function FileExplorer({
   const getFileIcon = (type) => {
     switch(type) {
       case 'VIDEO': return <Video className="w-14 h-14 text-red-500 fill-red-100" strokeWidth={1.5} />;
+      case 'TEST': return <ClipboardList className="w-14 h-14 text-primary-700" strokeWidth={1.5} />;
       case 'NOTES': return <FileText className="w-14 h-14 text-blue-500 fill-blue-100" strokeWidth={1.5} />;
       default: return <FileIcon className="w-14 h-14 text-gray-500 fill-gray-100" strokeWidth={1.5} />;
     }
@@ -385,7 +389,7 @@ export function FileExplorer({
                   )}>
                      <div className="flex items-center gap-3">
                         <div className="bg-white p-1.5 rounded shrink-0 shadow-sm flex items-center justify-center">
-                           {file.type === 'VIDEO' ? <Video className="w-5 h-5 text-red-500 fill-red-100" /> : <FileText className="w-5 h-5 text-red-500 fill-red-100" />}
+                           {file.type === 'VIDEO' ? <Video className="w-5 h-5 text-red-500 fill-red-100" /> : file.type === 'TEST' ? <ClipboardList className="w-5 h-5 text-primary-700" /> : <FileText className="w-5 h-5 text-red-500 fill-red-100" />}
                         </div>
                         <span className="text-[15px] font-medium text-white line-clamp-2 w-full" title={file.title}>
                           {chapter ? chapter.name : file.title} {file.isActive === false && "(Unpublished)"}
@@ -393,8 +397,8 @@ export function FileExplorer({
                      </div>
                      <div className="flex items-center justify-between mt-1.5 pl-11">
                        <span className="text-[11px] text-primary-100/80 line-clamp-1 font-medium">
-                         {chapter?.series || file.type} • {
-                           chapter ? file.type : assignedCourses.length > 0 
+                         {chapter?.series || file.kindLabel || file.type} • {
+                           file.note ? (chapter?.series ? `${file.kindLabel} • ${file.note}` : file.note) : chapter ? file.type : assignedCourses.length > 0 
                              ? `${assignedCourses.length} Course${assignedCourses.length > 1 ? 's' : ''}` 
                              : ((file.batchId?.name || file.subjectId?.name) ? (file.batchId?.name || 'Global') : 'Material Bank')
                          }

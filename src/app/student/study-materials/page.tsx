@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo } from 'react';
+import { useRouter } from 'next/navigation';
 import { 
   BookOpen, 
   Folder, 
@@ -21,9 +22,31 @@ import ResourceViewerModal from '@/components/ui/ResourceViewerModal.jsx';
 import { studentAPI } from '@/api/index.js';
 import toast from 'react-hot-toast';
 import { FileExplorer } from '@/components/ui/FileExplorer.jsx';
+import { Button } from '@/components/ui/Button.jsx';
+import { Modal, ModalHeader, ModalBody, ModalFooter } from '@/components/modals/index.jsx';
+import { canPlay, isSubmitted, withTests, type StudyTest } from '@/lib/studyTests';
+import { t } from '@/lib/i18n';
+
+const testMeta = (test: StudyTest) => t('student.revision.testMeta', {
+  questions: test.totalQuestions || 0, marks: test.totalMarks || 0, minutes: test.settings?.durationMinutes || 0,
+});
+
+/** Line under a test's name: its score once taken, else its size. */
+const testNote = (test: StudyTest) => {
+  if (isSubmitted(test)) {
+    return test.score != null
+      ? t('student.study.scoreShort', { score: test.score, total: test.totalMarks || 0 })
+      : t('student.revision.viewResult');
+  }
+  if (test.submissionStatus === 'IN_PROGRESS') return t('student.revision.resume');
+  return canPlay(test) ? testMeta(test) : t('student.revision.notOpen');
+};
 
 export default function StudentStudyMaterialsPage() {
+  const router = useRouter();
   const [loading, setLoading] = useState(true);
+  const [tests, setTests] = useState<StudyTest[]>([]);
+  const [startingTest, setStartingTest] = useState<StudyTest | null>(null);
   const [data, setData] = useState<any[]>([]);
   const [selectedResource, setSelectedResource] = useState<any>(null);
   const [selectedSection, setSelectedSection] = useState<string>(''); // batchId
@@ -35,13 +58,23 @@ export default function StudentStudyMaterialsPage() {
   const fetchData = async () => {
     try {
       setLoading(true);
-      const [res, batchRes] = await Promise.all([
-        studentAPI.getResources(),
-        studentAPI.getMyBatches()
+      const [res, batchRes, testRes] = await Promise.all([
+        // A plan with only tests is refused the notes list: it still has its tests.
+        studentAPI.getResources().catch((error: any) => {
+          if (error?.response?.status === 403) return { data: { data: [] } };
+          throw error;
+        }),
+        studentAPI.getMyBatches(),
+        // Notes stay usable when the tests list fails.
+        studentAPI.getStudyTests().catch(() => {
+          toast.error(t('student.study.testsFailed'));
+          return { data: { data: [] } };
+        })
       ]);
       const resources = res.data?.data || [];
       const batches = batchRes.data?.data || [];
       setData(resources);
+      setTests(testRes.data?.data || []);
       setUserBatches(batches);
       if (batches.length > 0 && !selectedSection) {
         setSelectedSection(batches[0]._id || batches[0].id);
@@ -123,6 +156,21 @@ export default function StudentStudyMaterialsPage() {
     });
   }, [data, selectedSection]);
 
+  const items = useMemo(
+    () => withTests(filteredData, tests, String(selectedSection))
+      .map((item: any) => (item.type === 'TEST' ? { ...item, kindLabel: t('student.study.testKind'), note: testNote(item) } : item)),
+    [filteredData, tests, selectedSection],
+  );
+
+  const openItem = (item: any) => {
+    if (item.type !== 'TEST') setSelectedResource(item);
+    else if (isSubmitted(item)) router.push(`/student/exams/${item._id}/analysis`);
+    else if (!canPlay(item)) toast.error(t('student.revision.notOpen'));
+    // The test page starts the timer as it opens, so a new test is confirmed first.
+    else if (item.submissionStatus === 'IN_PROGRESS') router.push(`/student/exams/${item._id}/play`);
+    else setStartingTest(item);
+  };
+
   if (loading) {
     return (
       <div className="space-y-6 animate-fade-in p-6">
@@ -135,7 +183,7 @@ export default function StudentStudyMaterialsPage() {
     );
   }
 
-  const unlockedFilesCount = filteredData.filter(d => d.type !== 'FOLDER').length;
+  const unlockedFilesCount = items.filter(d => d.type !== 'FOLDER').length;
   const courseName = selectedBatch?.courseId 
     ? (typeof selectedBatch.courseId === 'object' ? selectedBatch.courseId.name : 'Course Curriculum')
     : null;
@@ -186,8 +234,8 @@ export default function StudentStudyMaterialsPage() {
                   <CheckCircle2 size={20} />
                 </div>
                 <div>
-                  <p className="text-[11px] font-bold text-gray-300 uppercase tracking-wider">Available Notes</p>
-                  <p className="text-lg font-black text-white leading-tight">{unlockedFilesCount} Unlocked</p>
+                  <p className="text-[11px] font-bold text-gray-300 uppercase tracking-wider">{t('student.study.available')}</p>
+                  <p className="text-lg font-black text-white leading-tight">{t('student.study.availableCount', { count: unlockedFilesCount })}</p>
                 </div>
               </div>
             </div>
@@ -255,22 +303,22 @@ export default function StudentStudyMaterialsPage() {
 
         {/* Drive Content */}
         <div className="flex-1 bg-white rounded-3xl border border-gray-200/80 shadow-sm overflow-hidden flex flex-col min-w-0">
-          {filteredData.length === 0 ? (
+          {items.length === 0 ? (
             <div className="flex-1 flex flex-col items-center justify-center p-8 text-center bg-gray-50/50">
               <div className="w-16 h-16 rounded-3xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 mb-4 shadow-sm">
                 <Lock size={28} />
               </div>
-              <h3 className="text-lg font-black text-gray-900">No Materials Unlocked Yet</h3>
+              <h3 className="text-lg font-black text-gray-900">{t('student.study.emptyTitle')}</h3>
               <p className="text-xs text-gray-500 mt-1.5 max-w-md leading-relaxed font-medium">
-                Your faculty will unlock study notes, DPPs, and video modules for <b>{selectedBatch?.name || 'this batch'}</b> as you progress through each chapter in class.
+                {t('student.study.emptyBody', { batch: selectedBatch?.name || t('student.study.thisBatch') })}
               </p>
             </div>
           ) : (
             <FileExplorer 
-              files={filteredData} 
+              files={items} 
               currentPath={currentPath}
               onNavigate={setCurrentPath}
-              onView={(file) => setSelectedResource(file)}
+              onView={openItem}
               readOnly={true}
             />
           )}
@@ -284,6 +332,21 @@ export default function StudentStudyMaterialsPage() {
           hideDownload={true}
         />
       )}
+
+      <Modal isOpen={!!startingTest} onClose={() => setStartingTest(null)} size="sm">
+        {startingTest && (
+          <>
+            <ModalHeader title={startingTest.title} subtitle={testMeta(startingTest)} onClose={() => setStartingTest(null)} />
+            <ModalBody>
+              <p className="text-sm text-gray-700">{t('student.study.beforeStart')}</p>
+            </ModalBody>
+            <ModalFooter>
+              <Button variant="outline" onClick={() => setStartingTest(null)}>{t('student.study.cancel')}</Button>
+              <Button variant="primary" onClick={() => router.push(`/student/exams/${startingTest._id}/play`)}>{t('student.revision.start')}</Button>
+            </ModalFooter>
+          </>
+        )}
+      </Modal>
     </div>
   );
 }

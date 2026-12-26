@@ -226,6 +226,18 @@
       "otherSubject": "Other",
       "subjectsLabel": "Subjects"
     },
+    "study": {
+      "testKind": "Test",
+      "scoreShort": "Score {score} / {total}",
+      "testsFailed": "Could not load your tests. Please refresh the page.",
+      "available": "Notes & tests",
+      "availableCount": "{count} available",
+      "emptyTitle": "Nothing here yet",
+      "emptyBody": "Notes and tests for {batch} will appear here once your teachers add them.",
+      "thisBatch": "this batch",
+      "beforeStart": "Your timer starts as soon as you tap Start test.",
+      "cancel": "Not now"
+    },
     "profile": {
       "classLabel": "Class",
       "classPlaceholder": "Select your class",
