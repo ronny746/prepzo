@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { HomeBanners } from "@/components/home/HomeBanners";
 import { HomeCourses } from "@/components/home/HomeCourses";
 import { LoginModal } from "@/components/LoginModal";
@@ -32,6 +32,19 @@ const GOLD = "inline-flex min-h-[3.25rem] items-center gap-2 rounded-xl bg-[#ffc
 export default function LandingPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
+
+  // Other pages, and an expired session, send people to /?login=true.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("login") !== "true") return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the address is only known in the browser
+    setLoginOpen(true);
+  }, []);
+
+  const closeLogin = () => {
+    setLoginOpen(false);
+    // Without this, a refresh would open the box again.
+    if (window.location.search.includes("login=true")) window.history.replaceState(null, "", "/");
+  };
 
   return (
     // `clip`, not `hidden`: a hidden overflow would stop the header from sticking.
@@ -152,7 +165,7 @@ export default function LandingPage() {
           </div>
         </div>
       </footer>
-      <LoginModal isOpen={loginOpen} onClose={() => setLoginOpen(false)} />
+      <LoginModal isOpen={loginOpen} onClose={closeLogin} />
     </main>
   );
 }
