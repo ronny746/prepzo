@@ -1,41 +1,36 @@
 import React from 'react';
-import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
+import { SiteFooter } from '@/components/home/SiteFooter';
+import { SiteHeader } from '@/components/home/SiteHeader';
 
 export default function RefundCancellation() {
   return (
     <div className="min-h-screen bg-white font-inter">
       {/* Header Banner */}
-      <div className="bg-primary py-16 px-4 md:px-8 relative text-white">
+      <SiteHeader />
+      <div className="bg-primary-100 py-10 sm:py-14 px-5 md:px-8">
         <div className="max-w-4xl mx-auto">
-          <Link href="/">
-            <Button variant="ghost" size="sm" className="text-white hover:bg-white/20 mb-8 -ml-2" icon={ArrowLeft}>
-              Back to Home
-            </Button>
-          </Link>
-          <h1 className="text-4xl md:text-5xl font-black font-display tracking-tight mb-4">Refund & Cancellation Policy</h1>
-          <p className="text-primary-100 text-lg md:text-xl">RBI (Regulation of Payment Aggregators) Directions, 2025</p>
+          <h1 className="text-[2.25rem] leading-tight sm:text-5xl font-semibold tracking-tight mb-3">Refund & Cancellation Policy</h1>
+          <p className="text-lg text-gray-700">RBI (Regulation of Payment Aggregators) Directions, 2025</p>
           <div className="mt-6 flex flex-wrap gap-4 text-sm">
-            <span className="bg-primary-800 px-3 py-1.5 rounded-full font-medium">Effective Date: 02 June 2026</span>
-            <span className="bg-primary-800 px-3 py-1.5 rounded-full font-medium">Refund Window: 7 Calendar Days</span>
+            <span className="bg-white text-primary-700 px-3 py-1.5 rounded-md font-medium">Effective Date: 02 June 2026</span>
+            <span className="bg-white text-primary-700 px-3 py-1.5 rounded-md font-medium">Refund Window: 7 Calendar Days</span>
           </div>
         </div>
       </div>
 
       {/* Content */}
-      <div className="max-w-4xl mx-auto px-4 md:px-8 py-16 text-gray-700 text-lg leading-relaxed">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mt-8 mb-6">1. Scope & Applicability</h2>
+      <div className="max-w-4xl mx-auto px-5 md:px-8 py-10 sm:py-14 text-gray-700 leading-8">
+        <h2 className="text-xl md:text-2xl font-semibold text-ink mt-8 mb-6">1. Scope & Applicability</h2>
         <p className="mb-6">
           This Refund & Cancellation Policy applies to all fee payments made by students, parents, or guardians of Prepzo (hereinafter "the Institute") for courses, programs, test series, study materials, or any other services offered through online payment modes including UPI, credit/debit card, net banking, and digital wallets processed via Easebuzz, our RBI-authorised Payment Aggregator partner.
         </p>
-        <div className="bg-blue-50 border-l-4 border-blue-500 p-6 my-8 rounded-r-lg">
+        <div className="bg-secondary-50 p-6 my-8 rounded-2xl">
           <p className="text-blue-900 m-0">
             <strong className="font-bold">RBI Compliance Notice:</strong> As mandated under the RBI Master Direction on Regulation of Payment Aggregators, 2025, refund policies must be disclosed upfront to payers before the transaction is initiated. By proceeding with payment on https://prepzo.com, the payer confirms they have read and accepted this policy in full.
           </p>
         </div>
 
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mt-12 mb-6">2. Refund Eligibility & Amounts</h2>
+        <h2 className="text-xl md:text-2xl font-semibold text-ink mt-12 mb-6">2. Refund Eligibility & Amounts</h2>
         <p className="mb-6">Refund requests must be submitted within 7 calendar days from the date of successful payment. Eligibility is determined based on the timing of the request and the number of sessions attended:</p>
         
         <div className="overflow-x-auto my-8 border border-gray-200 rounded-xl">
@@ -72,7 +67,7 @@ export default function RefundCancellation() {
           </table>
         </div>
 
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mt-12 mb-6">3. RBI-Mandated Refund Routing</h2>
+        <h2 className="text-xl md:text-2xl font-semibold text-ink mt-12 mb-6">3. RBI-Mandated Refund Routing</h2>
         <ul className="list-disc pl-8 mb-8 space-y-3">
           <li>All approved refunds will be credited exclusively to the original payment source — the same card, UPI ID, bank account, or wallet used at the time of the original payment. Refund to any alternate instrument or account is not permitted under RBI guidelines.</li>
           <li>Payment gateway convenience fees, transaction charges, or GST levied at the time of payment are non-refundable.</li>
@@ -86,7 +81,7 @@ export default function RefundCancellation() {
           </p>
         </div>
 
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mt-12 mb-6">4. Non-Refundable Situations</h2>
+        <h2 className="text-xl md:text-2xl font-semibold text-ink mt-12 mb-6">4. Non-Refundable Situations</h2>
         <p className="mb-4">Refunds will not be issued under the following circumstances:</p>
         <ul className="list-disc pl-8 mb-8 space-y-3">
           <li>Refund request submitted after the 7-day window has elapsed from the date of payment.</li>
@@ -98,7 +93,7 @@ export default function RefundCancellation() {
           <li>Fees for short-term workshops, seminars, crash courses, or single-day events.</li>
         </ul>
 
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mt-12 mb-6">5. Refund Process & Timelines</h2>
+        <h2 className="text-xl md:text-2xl font-semibold text-ink mt-12 mb-6">5. Refund Process & Timelines</h2>
         <div className="space-y-6 my-8">
           <div className="flex border-l-4 border-primary-500 pl-6 py-2 bg-primary-50 rounded-r-lg">
             <div>
@@ -129,7 +124,7 @@ export default function RefundCancellation() {
           <strong className="text-gray-700">Timeline Notice:</strong> Total refund turnaround is approximately 10–12 business days from the date of approval. Actual credit to the payer's account may vary based on the student's bank or card issuer processing timelines. Easebuzz settlement timelines are governed by RBI's prescribed T+n framework.
         </p>
 
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mt-12 mb-6">6. Dispute Resolution & Grievance Redressal</h2>
+        <h2 className="text-xl md:text-2xl font-semibold text-ink mt-12 mb-6">6. Dispute Resolution & Grievance Redressal</h2>
         <p className="mb-6">As required by the RBI Master Direction 2025, a documented 3-level dispute resolution mechanism is in place:</p>
         
         <div className="space-y-6 my-8">
@@ -156,7 +151,7 @@ export default function RefundCancellation() {
           </div>
         </div>
 
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mt-12 mb-6">7. Special Circumstances & Exceptions</h2>
+        <h2 className="text-xl md:text-2xl font-semibold text-ink mt-12 mb-6">7. Special Circumstances & Exceptions</h2>
         <p className="mb-4">Exceptions outside the standard 7-day refund window may be considered at the sole discretion of the management in the following cases:</p>
         <ul className="list-disc pl-8 mb-6 space-y-3">
           <li>Documented medical emergency of the student (original doctor's certificate or hospital records required).</li>
@@ -165,18 +160,19 @@ export default function RefundCancellation() {
         </ul>
         <p className="mb-8">In such cases, the Institute may offer a full refund, partial refund, or course transfer credit. The decision of the management is final and binding.</p>
 
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mt-12 mb-6">8. Course Transfer Policy</h2>
+        <h2 className="text-xl md:text-2xl font-semibold text-ink mt-12 mb-6">8. Course Transfer Policy</h2>
         <p className="mb-12">
           As an alternative to a monetary refund, students may opt to transfer enrollment to a different batch or course of equal or lesser value within 15 days of the original payment date. A one-time administrative transfer fee of ₹200 may apply. Transfer requests are subject to seat availability.
         </p>
 
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mt-12 mb-6">Declaration & Acceptance</h2>
+        <h2 className="text-xl md:text-2xl font-semibold text-ink mt-12 mb-6">Declaration & Acceptance</h2>
         <div className="bg-gray-100 p-8 rounded-xl border border-gray-200 text-gray-800">
           <p className="mb-0 leading-relaxed">
             By completing payment on https://prepzo.com, the student and/or guardian acknowledges having read, understood, and accepted this Refund Policy in its entirety. This policy is subject to revision; the latest version is always available on our official website. All disputes are subject to the jurisdiction of courts in India & UAE.
           </p>
         </div>
       </div>
+      <SiteFooter />
     </div>
   );
 }

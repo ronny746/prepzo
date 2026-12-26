@@ -213,7 +213,7 @@ function PaymentStatusContent() {
                   {courseId ? (
                     <Link
                       href={`/student/course/${courseId}${tabQuery}`}
-                      className="w-full py-3.5 px-4 rounded-xl text-white font-bold text-sm bg-primary hover:from-emerald-700 hover:to-teal-700 transition-all shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2"
+                      className="w-full py-3.5 px-4 rounded-xl text-white font-bold text-sm bg-primary hover:from-emerald-700 hover:to-teal-700 transition-all shadow-sm flex items-center justify-center gap-2"
                     >
                       <BookOpen size={18} />
                       Go to Course
@@ -232,7 +232,7 @@ function PaymentStatusContent() {
                   {courseId ? (
                     <Link
                       href={`/course/${courseId}`}
-                      className="w-full py-3.5 px-4 rounded-xl text-white font-bold text-sm bg-red-600 hover:from-red-700 hover:to-rose-700 transition-all shadow-lg shadow-red-600/20 flex items-center justify-center gap-2"
+                      className="w-full py-3.5 px-4 rounded-xl text-white font-bold text-sm bg-red-600 hover:from-red-700 hover:to-rose-700 transition-all shadow-sm flex items-center justify-center gap-2"
                     >
                       <RefreshCw size={18} />
                       Retry Payment

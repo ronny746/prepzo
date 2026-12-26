@@ -73,7 +73,7 @@ export function CouponField({ courseId, applied, onChange }: { courseId: string;
           autoComplete="off"
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `coupon-err-${courseId}` : undefined}
-          className="min-w-0 flex-1 rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm font-semibold uppercase text-gray-900 placeholder:normal-case placeholder:font-normal placeholder:tracking-normal focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+          className="min-w-0 flex-1 rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-gray-900 placeholder:normal-case placeholder:font-normal placeholder:tracking-normal focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
         />
         <button type="button" onClick={apply} disabled={!code.trim() || busy}
           className="inline-flex items-center gap-1.5 rounded-xl border border-primary px-4 text-sm font-bold text-ink hover:bg-emerald-50 disabled:opacity-50">

@@ -1,10 +1,11 @@
 "use client";
 
+import { SiteFooter } from "@/components/home/SiteFooter";
+import { SiteHeader } from "@/components/home/SiteHeader";
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import PrepzoLogo from "@/components/PrepzoLogo";
 import { ArrowRight, CheckCircle2, User, Phone, Mail, GraduationCap } from "lucide-react";
 import { useRouter } from "next/navigation";
 
@@ -31,30 +32,19 @@ export default function FreeTrialPage() {
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col font-sans">
-      {/* Navbar */}
-      <header className="bg-white shadow-sm border-b border-gray-200 py-4 px-6 flex items-center justify-between z-10">
-        <Link href="/" className="py-1">
-          <PrepzoLogo variant="dark" size="md" />
-        </Link>
-        <Link href="/" className="text-sm font-semibold text-gray-500 hover:text-gray-900 transition-colors">
-          Back to Home
-        </Link>
-      </header>
+      <SiteHeader />
 
       {/* Main Content */}
       <main className="flex-1 flex items-center justify-center p-6 relative overflow-hidden">
-        {/* Decorative background */}
-        <div className="absolute top-0 left-0 w-full h-[300px]" style={{ background: "#0A7A55" }} />
 
-        <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-5 bg-white rounded-3xl shadow-2xl overflow-hidden z-10 relative">
+        <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-5 bg-white rounded-3xl shadow-sm overflow-hidden z-10 relative">
           
           {/* Left Panel: Info */}
-          <div className="lg:col-span-2 p-10 text-white relative flex flex-col justify-between" style={{ background: "linear-gradient(180deg, #e8470a 0%, #d97706 100%)" }}>
-            <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='2' fill='white'/%3E%3C/svg%3E\")", backgroundSize: "20px 20px" }} />
+          <div className="lg:col-span-2 p-7 sm:p-10 bg-primary-100 flex flex-col justify-between">
             
             <div className="relative z-10">
               <h2 className="text-3xl font-black mb-4 leading-tight">Start Your<br/>7-Day Free Trial</h2>
-              <p className="text-white/80 font-medium mb-8">Experience the best NEET preparation platform with complete access to all features.</p>
+              <p className="text-gray-700 mb-8">Experience the best NEET preparation platform with complete access to all features.</p>
               
               <ul className="space-y-4">
                 {[
@@ -64,8 +54,8 @@ export default function FreeTrialPage() {
                   "AI Performance Analytics",
                   "1-on-1 Doubt Resolution"
                 ].map((item, idx) => (
-                  <li key={idx} className="flex items-center gap-3 font-semibold text-sm text-white/90">
-                    <CheckCircle2 className="w-5 h-5 text-white" />
+                  <li key={idx} className="flex items-center gap-3 font-semibold text-gray-800">
+                    <CheckCircle2 className="w-5 h-5 text-primary" />
                     {item}
                   </li>
                 ))}
@@ -75,7 +65,7 @@ export default function FreeTrialPage() {
           </div>
 
           {/* Right Panel: Form */}
-          <div className="lg:col-span-3 p-10 sm:p-12">
+          <div className="lg:col-span-3 p-6 sm:p-12">
             <div className="max-w-md mx-auto">
               <h3 className="text-2xl font-black text-gray-900 mb-2">Claim Your Free Access</h3>
               <p className="text-gray-500 text-sm mb-8">Enter your details below to activate your 7-day free trial instantly. No credit card required.</p>
@@ -83,7 +73,7 @@ export default function FreeTrialPage() {
               <form onSubmit={handleSubmit} className="space-y-5">
                 {/* Name */}
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 uppercase mb-2">Full Name</label>
+                  <label className="block text-xs font-bold text-gray-700 mb-2">Full Name</label>
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                       <User className="w-5 h-5 text-gray-400" />
@@ -102,7 +92,7 @@ export default function FreeTrialPage() {
                 {/* Phone & Target Year */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-bold text-gray-700 uppercase mb-2">Phone Number</label>
+                    <label className="block text-xs font-bold text-gray-700 mb-2">Phone Number</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                         <Phone className="w-5 h-5 text-gray-400" />
@@ -118,7 +108,7 @@ export default function FreeTrialPage() {
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-gray-700 uppercase mb-2">Target Year</label>
+                    <label className="block text-xs font-bold text-gray-700 mb-2">Target Year</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                         <GraduationCap className="w-5 h-5 text-gray-400" />
@@ -138,7 +128,7 @@ export default function FreeTrialPage() {
 
                 {/* Email */}
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 uppercase mb-2">Email Address</label>
+                  <label className="block text-xs font-bold text-gray-700 mb-2">Email Address</label>
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                       <Mail className="w-5 h-5 text-gray-400" />
@@ -161,7 +151,7 @@ export default function FreeTrialPage() {
                   type="submit"
                   disabled={isSubmitting}
                   className="w-full mt-4 flex items-center justify-center gap-2 py-4 rounded-xl font-bold text-white transition-all disabled:opacity-70 disabled:cursor-not-allowed"
-                  style={{ background: "#0A7A55", boxShadow: "0 8px 25px rgba(0,51,160,0.25)" }}
+                  style={{ background: "#0A7A55" }}
                 >
                   {isSubmitting ? (
                     <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -181,6 +171,7 @@ export default function FreeTrialPage() {
 
         </div>
       </main>
+      <SiteFooter />
     </div>
   );
 }

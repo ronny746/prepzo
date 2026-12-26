@@ -489,7 +489,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}
             transition={{ type: "spring", duration: 0.35 }}
-            className="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100 z-10 my-6"
+            className="relative w-full max-w-4xl bg-white rounded-3xl shadow-sm overflow-hidden border border-gray-100 z-10 my-6"
           >
             {/* Close Button */}
             <button
@@ -508,15 +508,13 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                 }}
               >
                 {/* Decorative Elements */}
-                <div className="absolute -top-24 -left-24 w-64 h-64 bg-accent-100 rounded-full blur-3xl pointer-events-none" />
-                <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
 
                 {/* Top Logo */}
                 <div className="relative z-10">
                   <div className="flex items-center gap-3 mb-6">
                     <PrepzoLogo variant="light" size="lg" />
                   </div>
-                  <h3 className="text-2xl font-black text-white leading-tight mb-2">
+                  <h3 className="text-2xl font-semibold text-white leading-tight mb-2">
                     India&apos;s Premier Learning Ecosystem
                   </h3>
                   <p className="text-white/85 text-xs leading-relaxed">
@@ -564,7 +562,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                   >
                     {/* Header */}
                     <div className="mb-6">
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-ink text-xs font-bold uppercase mb-2">
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-ink text-xs font-bold mb-2">
                         <Sparkles className="w-3.5 h-3.5 text-accent-700" />
                         Secure sign in
                       </div>
@@ -609,7 +607,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                             role="tab"
                             aria-selected={loginMode === mode}
                             onClick={() => setLoginMode(mode)}
-                            className={`px-3 py-1.5 rounded-full border transition-all ${loginMode === mode ? "border-primary bg-primary text-white" : "border-gray-200 text-gray-600 hover:border-gray-300"}`}
+                            className={`px-3 py-1.5 rounded-lg border transition-colors ${loginMode === mode ? "border-primary bg-primary text-white" : "border-gray-200 text-gray-600 hover:border-gray-300"}`}
                           >
                             {label}
                           </button>
@@ -620,12 +618,12 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                     {showPasswordLogin && loginMode === "password" ? (
                       <form noValidate onSubmit={handlePasswordLogin} className="space-y-4">
                         <div>
-                          <label htmlFor="pw-identifier" className="block text-xs font-bold text-ink uppercase mb-1.5">Roll No or mobile number</label>
+                          <label htmlFor="pw-identifier" className="block text-xs font-bold text-ink mb-1.5">Roll No or mobile number</label>
                           <input id="pw-identifier" type="text" autoComplete="username" autoFocus value={identifier} onChange={(e) => setIdentifier(e.target.value)} placeholder="e.g. 482913" className="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-primary focus:outline-none text-base font-bold text-ink placeholder-gray-400 bg-gray-50/50 transition-all" />
                         </div>
                         <div>
                           <div className="flex items-center justify-between mb-1.5">
-                            <label htmlFor="pw-password" className="block text-xs font-bold text-ink uppercase ">Password</label>
+                            <label htmlFor="pw-password" className="block text-xs font-bold text-ink ">Password</label>
                             <button type="button" onClick={openForgotPassword} className="text-xs font-bold text-accent-700 hover:text-primary">Forgot password?</button>
                           </div>
                           <div className="relative">
@@ -636,7 +634,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                         <button
                           type="submit"
                           disabled={isLoading}
-                          className="w-full py-4 rounded-2xl font-black text-white text-sm transition-all hover:opacity-95 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed shadow-xl shadow-blue-950/20 flex items-center justify-center gap-2"
+                          className="w-full py-4 rounded-lg font-semibold text-white text-base transition-all hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed shadow-sm flex items-center justify-center gap-2"
                           style={{ background: "#0A7A55" }}
                         >
                           {isLoading ? <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /><span>Signing in...</span></> : <><span>Login</span><ArrowRight className="w-4 h-4" /></>}
@@ -653,7 +651,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                       className="space-y-5"
                     >
                       <div>
-                        <label className="block text-xs font-bold text-ink uppercase mb-1.5">
+                        <label className="block text-xs font-bold text-ink mb-1.5">
                           Registered mobile number
                         </label>
                         <div className="relative flex items-center">
@@ -677,7 +675,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                       <button
                         type="submit"
                         disabled={!phone.trim() || isLoading}
-                        className="w-full py-4 rounded-2xl font-black text-white text-sm transition-all hover:opacity-95 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed shadow-xl shadow-blue-950/20 flex items-center justify-center gap-2"
+                        className="w-full py-4 rounded-lg font-semibold text-white text-base transition-all hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed shadow-sm flex items-center justify-center gap-2"
                         style={{ background: "#0A7A55" }}
                       >
                         {isLoading ? <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /><span>Sending OTP...</span></> : <><span>Send OTP</span><ArrowRight className="w-4 h-4" /></>}
@@ -714,34 +712,34 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                     {fpStage === "request" ? (
                       <form noValidate onSubmit={requestResetOtp} className="space-y-4">
                         <div>
-                          <label htmlFor="fp-identifier" className="block text-xs font-bold text-ink uppercase mb-1.5">Roll No or mobile number</label>
+                          <label htmlFor="fp-identifier" className="block text-xs font-bold text-ink mb-1.5">Roll No or mobile number</label>
                           <input id="fp-identifier" type="text" autoFocus value={identifier} onChange={(e) => setIdentifier(e.target.value)} placeholder="e.g. 482913" className="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-primary focus:outline-none text-base font-bold text-ink placeholder-gray-400 bg-gray-50/50 transition-all" />
                         </div>
-                        <button type="submit" disabled={isLoading} className="w-full py-4 rounded-2xl font-black text-white text-sm disabled:opacity-50 flex items-center justify-center gap-2" style={{ background: "#0A7A55" }}>
+                        <button type="submit" disabled={isLoading} className="w-full py-4 rounded-lg font-semibold text-white text-base disabled:opacity-50 flex items-center justify-center gap-2" style={{ background: "#0A7A55" }}>
                           {isLoading ? <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /><span>Sending OTP...</span></> : <><span>Send OTP</span><ArrowRight className="w-4 h-4" /></>}
                         </button>
                       </form>
                     ) : (
                       <form noValidate onSubmit={handleResetPassword} className="space-y-4">
                         <div>
-                          <label htmlFor="fp-otp" className="block text-xs font-bold text-ink uppercase mb-1.5">6-digit OTP</label>
+                          <label htmlFor="fp-otp" className="block text-xs font-bold text-ink mb-1.5">6-digit OTP</label>
                           <input id="fp-otp" type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} autoFocus value={fpOtp} onChange={(e) => setFpOtp(e.target.value.replace(/\D/g, ""))} placeholder="Enter OTP" className="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-primary focus:outline-none text-base font-bold text-ink placeholder-gray-400 bg-gray-50/50 " />
                           <button type="button" disabled={isLoading || resendIn > 0} onClick={() => void requestResetOtp()} className="mt-2 text-xs font-bold text-ink hover:text-accent-700 disabled:text-gray-400">
                             {resendIn > 0 ? `Resend OTP in ${resendIn}s` : "Resend OTP"}
                           </button>
                         </div>
                         <div>
-                          <label htmlFor="fp-new" className="block text-xs font-bold text-ink uppercase mb-1.5">New password</label>
+                          <label htmlFor="fp-new" className="block text-xs font-bold text-ink mb-1.5">New password</label>
                           <input id="fp-new" type={showPassword ? "text" : "password"} autoComplete="new-password" value={fpPassword} onChange={(e) => setFpPassword(e.target.value)} placeholder="At least 6 characters" className="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-primary focus:outline-none text-base font-bold text-ink placeholder-gray-400 bg-gray-50/50" />
                         </div>
                         <div>
-                          <label htmlFor="fp-confirm" className="block text-xs font-bold text-ink uppercase mb-1.5">Confirm password</label>
+                          <label htmlFor="fp-confirm" className="block text-xs font-bold text-ink mb-1.5">Confirm password</label>
                           <input id="fp-confirm" type={showPassword ? "text" : "password"} autoComplete="new-password" value={fpConfirm} onChange={(e) => setFpConfirm(e.target.value)} placeholder="Type it again" className="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-primary focus:outline-none text-base font-bold text-ink placeholder-gray-400 bg-gray-50/50" />
                           <label className="mt-2 flex items-center gap-2 text-xs font-semibold text-gray-600">
                             <input type="checkbox" checked={showPassword} onChange={(e) => setShowPassword(e.target.checked)} /> Show passwords
                           </label>
                         </div>
-                        <button type="submit" disabled={isLoading} className="w-full py-4 rounded-2xl font-black text-white text-sm disabled:opacity-50 flex items-center justify-center gap-2" style={{ background: "#0A7A55" }}>
+                        <button type="submit" disabled={isLoading} className="w-full py-4 rounded-lg font-semibold text-white text-base disabled:opacity-50 flex items-center justify-center gap-2" style={{ background: "#0A7A55" }}>
                           {isLoading ? <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /><span>Saving...</span></> : <><span>Set password &amp; login</span><ArrowRight className="w-4 h-4" /></>}
                         </button>
                       </form>
@@ -779,7 +777,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
 
                     <form noValidate onSubmit={handleMobileOtpLogin} className="space-y-6">
                       <div>
-                        <label htmlFor="mobile-login-otp" className="block text-xs font-bold text-ink uppercase mb-1.5">6-digit OTP</label>
+                        <label htmlFor="mobile-login-otp" className="block text-xs font-bold text-ink mb-1.5">6-digit OTP</label>
                         <input id="mobile-login-otp" type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} autoFocus value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))} placeholder="Enter 6-digit OTP" className="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-primary focus:outline-none text-base font-bold text-ink placeholder-gray-400 bg-gray-50/50 transition-all " />
                         <button type="button" disabled={isLoading} onClick={() => void requestMobileOtp(phone)} className="mt-2 text-xs font-bold text-ink hover:text-accent-700 disabled:opacity-50">Resend OTP</button>
                       </div>
@@ -788,7 +786,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                       <button
                         type="submit"
                         disabled={!/^\d{6}$/.test(otp) || isLoading}
-                        className="w-full py-3.5 rounded-xl font-bold text-white text-sm transition-all hover:opacity-95 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed shadow-md flex items-center justify-center gap-2"
+                        className="w-full py-3.5 rounded-xl font-bold text-white text-sm transition-all hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed shadow-md flex items-center justify-center gap-2"
                         style={{ background: "#0A7A55" }}
                       >
                         {isLoading ? (
@@ -817,7 +815,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                     exit={{ opacity: 0, x: -20 }}
                   >
                     <div className="mb-5">
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-100 border border-accent/30 text-accent-700 text-xs font-bold uppercase mb-1.5">
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-100 border border-accent/30 text-accent-700 text-xs font-bold mb-1.5">
                         <Sparkles className="w-3.5 h-3.5 text-accent-700" />
                         One last step
                       </div>
@@ -877,7 +875,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                       <button
                         type="submit"
                         disabled={isLoading}
-                        className="w-full py-3.5 rounded-xl font-black text-white text-sm transition-all hover:opacity-95 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed shadow-md flex items-center justify-center gap-2 mt-2"
+                        className="w-full py-3.5 rounded-xl font-semibold text-white text-sm transition-all hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed shadow-md flex items-center justify-center gap-2 mt-2"
                         style={{ background: "#0A7A55" }}
                       >
                         {isLoading ? (
@@ -898,7 +896,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                   >
                     {/* Header */}
                     <div className="mb-4">
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-100 border border-accent/30 text-accent-700 text-xs font-bold uppercase mb-1.5">
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-100 border border-accent/30 text-accent-700 text-xs font-bold mb-1.5">
                         <Sparkles className="w-3.5 h-3.5 text-accent-700" />
                         Profile Setup
                       </div>
@@ -914,7 +912,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {/* Full Name Input */}
                         <div>
-                          <label className="block text-xs font-bold text-ink uppercase mb-1">
+                          <label className="block text-xs font-bold text-ink mb-1">
                             Full Name <span className="text-red-500">*</span>
                           </label>
                           <div className="relative">
@@ -933,7 +931,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
 
                         {/* Email Address Input (Gmail) */}
                         <div>
-                          <label className="block text-xs font-bold text-ink uppercase mb-1">
+                          <label className="block text-xs font-bold text-ink mb-1">
                             Email <span className="text-red-500">*</span>
                           </label>
                           <div className="relative">
@@ -953,7 +951,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                       {/* 1. Target Exam / Goal Selection */}
                       <div>
                         <div className="flex items-center justify-between mb-1.5">
-                          <label className="text-xs font-bold text-ink uppercase flex items-center gap-1.5">
+                          <label className="text-xs font-bold text-ink flex items-center gap-1.5">
                             <Compass className="w-3.5 h-3.5 text-accent-700" />
                             1. Select Target Exam
                           </label>
@@ -1004,7 +1002,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
 
                       {/* 2. Select Class / Grade */}
                       <div>
-                        <label className="text-xs font-bold text-ink uppercase mb-1.5 flex items-center gap-1.5">
+                        <label className="text-xs font-bold text-ink mb-1.5 flex items-center gap-1.5">
                           <Layers className="w-3.5 h-3.5 text-accent-700" />
                           2. Select Your Class
                         </label>
@@ -1031,7 +1029,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
 
                       {/* 3. Preferred Language / Medium */}
                       <div>
-                        <label className="text-xs font-bold text-ink uppercase mb-1.5 flex items-center gap-1.5">
+                        <label className="text-xs font-bold text-ink mb-1.5 flex items-center gap-1.5">
                           <Globe className="w-3.5 h-3.5 text-accent-700" />
                           3. Preferred Language
                         </label>
@@ -1060,7 +1058,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                       <button
                         type="submit"
                         disabled={!fullName.trim() || !email.trim() || isLoading}
-                        className="w-full py-3.5 rounded-xl font-black text-white text-sm transition-all hover:opacity-95 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed shadow-md flex items-center justify-center gap-2 mt-4"
+                        className="w-full py-3.5 rounded-xl font-semibold text-white text-sm transition-all hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed shadow-md flex items-center justify-center gap-2 mt-4"
                         style={{ background: "#0A7A55" }}
                       >
                         {isLoading ? (

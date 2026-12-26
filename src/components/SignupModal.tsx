@@ -195,7 +195,7 @@ export function SignupModal({ isOpen, onClose, onSwitchToLogin, redirectOnSucces
                   <form onSubmit={handleSubmit} className="space-y-5">
                     {/* Name */}
                     <div>
-                      <label className="block text-xs font-bold text-gray-700 uppercase mb-1.5">Full Name</label>
+                      <label className="block text-xs font-bold text-gray-700 mb-1.5">Full Name</label>
                       <div className="relative">
                         <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                           <User className="w-4 h-4 text-gray-400" />
@@ -213,7 +213,7 @@ export function SignupModal({ isOpen, onClose, onSwitchToLogin, redirectOnSucces
 
                     {/* Phone & OTP */}
                     <div>
-                      <label className="block text-xs font-bold text-gray-700 uppercase mb-1.5">Mobile Number</label>
+                      <label className="block text-xs font-bold text-gray-700 mb-1.5">Mobile Number</label>
                       <div className="flex gap-2">
                         <div className="relative flex-1">
                           <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
@@ -266,7 +266,7 @@ export function SignupModal({ isOpen, onClose, onSwitchToLogin, redirectOnSucces
 
                     {/* Email */}
                     <div>
-                      <label className="block text-xs font-bold text-gray-700 uppercase mb-1.5">Email Address</label>
+                      <label className="block text-xs font-bold text-gray-700 mb-1.5">Email Address</label>
                       <div className="relative">
                         <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                           <Mail className="w-4 h-4 text-gray-400" />
@@ -285,7 +285,7 @@ export function SignupModal({ isOpen, onClose, onSwitchToLogin, redirectOnSucces
                     {/* Class & State */}
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-bold text-gray-700 uppercase mb-1.5">Class</label>
+                        <label className="block text-xs font-bold text-gray-700 mb-1.5">Class</label>
                         <div className="relative">
                           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <GraduationCap className="w-4 h-4 text-gray-400" />
@@ -306,7 +306,7 @@ export function SignupModal({ isOpen, onClose, onSwitchToLogin, redirectOnSucces
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold text-gray-700 uppercase mb-1.5">State</label>
+                        <label className="block text-xs font-bold text-gray-700 mb-1.5">State</label>
                         <div className="relative" ref={stateDropdownRef}>
                           <div 
                             onClick={() => setIsStateDropdownOpen(!isStateDropdownOpen)}
@@ -327,7 +327,7 @@ export function SignupModal({ isOpen, onClose, onSwitchToLogin, redirectOnSucces
                                 initial={{ opacity: 0, y: -10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, y: -10 }}
-                                className="absolute z-50 w-full mt-2 bg-white border border-gray-200 rounded-xl shadow-xl overflow-hidden"
+                                className="absolute z-50 w-full mt-2 bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden"
                               >
                                 <div className="p-2 border-b border-gray-100 relative">
                                   <Search className="w-4 h-4 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2" />
@@ -367,7 +367,7 @@ export function SignupModal({ isOpen, onClose, onSwitchToLogin, redirectOnSucces
 
                     {/* City */}
                     <div>
-                      <label className="block text-xs font-bold text-gray-700 uppercase mb-1.5">City</label>
+                      <label className="block text-xs font-bold text-gray-700 mb-1.5">City</label>
                       <div className="relative">
                         <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                           <Building className="w-4 h-4 text-gray-400" />
@@ -385,7 +385,7 @@ export function SignupModal({ isOpen, onClose, onSwitchToLogin, redirectOnSucces
 
                     {/* Photo Upload (Optional) */}
                     <div>
-                      <label className="block text-xs font-bold text-gray-700 uppercase mb-1.5">Profile Photo (Optional)</label>
+                      <label className="block text-xs font-bold text-gray-700 mb-1.5">Profile Photo (Optional)</label>
                       <input
                         type="file"
                         accept="image/*"
@@ -418,7 +418,7 @@ export function SignupModal({ isOpen, onClose, onSwitchToLogin, redirectOnSucces
                     <button
                       type="submit"
                       disabled={!otpSent || isLoading}
-                      className="w-full py-3.5 rounded-xl font-black text-white text-sm transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-70 disabled:hover:scale-100 shadow-md flex items-center justify-center gap-2"
+                      className="w-full py-3.5 rounded-xl font-black text-white text-sm transition-all disabled:opacity-70 disabled:hover:scale-100 shadow-md flex items-center justify-center gap-2"
                       style={{ background: "#0A7A55" }}
                     >
                       {isLoading ? (

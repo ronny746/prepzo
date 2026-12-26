@@ -29,6 +29,7 @@ import { t } from '@/lib/i18n';
 import { toast } from 'react-hot-toast';
 import { motion, AnimatePresence } from 'framer-motion';
 import { LoginModal } from '@/components/LoginModal';
+import { courseClassLabel } from '@/lib/courseClass';
 import PrepzoLogo from '@/components/PrepzoLogo';
 
 const loadRazorpayScript = () => {
@@ -269,7 +270,7 @@ export default function CheckoutClient() {
     return (
       <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center text-white animate-bounce shadow-xl">
+          <div className="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center text-white animate-bounce shadow-sm">
             <BookOpen size={24} />
           </div>
           <p className="text-sm font-semibold text-gray-600">Loading Order Summary...</p>
@@ -281,7 +282,7 @@ export default function CheckoutClient() {
   if (!course) {
     return (
       <div className="min-h-screen bg-[#F8FAFC] flex flex-col items-center justify-center p-6">
-        <div className="bg-white rounded-3xl p-8 max-w-md w-full text-center shadow-xl border border-gray-100 space-y-4">
+        <div className="bg-white rounded-3xl p-8 max-w-md w-full text-center shadow-sm border border-gray-100 space-y-4">
           <div className="w-16 h-16 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto">
             <X size={32} />
           </div>
@@ -301,22 +302,22 @@ export default function CheckoutClient() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-gray-900 font-sans pb-16">
       {/* Header */}
-      <header className="sticky top-0 z-40 bg-ink/60 border-b border-white/10 text-white">
+      <header className="sticky top-0 z-40 bg-white border-b border-gray-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <button
             onClick={() => router.back()}
-            className="flex items-center gap-2 text-xs font-semibold text-white/80 hover:text-white transition-colors py-2 px-3 rounded-xl hover:bg-white/10"
+            className="flex items-center gap-2 min-h-11 text-sm font-semibold text-gray-700 hover:text-primary-700 transition-colors px-3 rounded-lg hover:bg-primary-50"
           >
             <ArrowLeft size={16} />
             <span>Back to Course</span>
           </button>
 
           <Link href="/" className="flex items-center gap-2">
-            <PrepzoLogo variant="light" size="sm" />
+            <PrepzoLogo variant="dark" size="md" />
           </Link>
 
-          <div className="flex items-center gap-2 text-xs font-semibold text-accent-700 bg-white/10 px-3 py-1.5 rounded-full border border-white/10">
-            <ShieldCheck size={16} className="text-accent-700" />
+          <div className="flex items-center gap-2 text-sm font-semibold text-primary-700">
+            <ShieldCheck size={16} className="text-primary" />
             <span className="hidden sm:inline">256-Bit SSL Secured</span>
           </div>
         </div>
@@ -328,10 +329,6 @@ export default function CheckoutClient() {
         {/* Title Banner */}
         <div className="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-ink text-xs font-bold mb-2">
-              <Sparkles size={14} className="text-accent-700" />
-              <span>Final Enrollment Step</span>
-            </div>
             <h1 className="text-2xl sm:text-3xl font-black text-ink tracking-tight">Review Order & Complete Enrollment</h1>
             <p className="text-xs sm:text-sm text-gray-500 mt-1">Verify your selected course details and unlock instant batch access upon payment.</p>
           </div>
@@ -353,17 +350,16 @@ export default function CheckoutClient() {
           <div className="lg:col-span-7 space-y-6">
             
             {/* Course Card */}
-            <div className="bg-white rounded-3xl p-6 sm:p-7 shadow-xl shadow-slate-200/50 border border-gray-100 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-amber-400 rounded-full blur-2xl pointer-events-none" />
+            <div className="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-gray-100 relative overflow-hidden">
               
               <div className="flex items-start justify-between gap-4 mb-4">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-primary text-white">
+                  <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-primary text-white">
                     {course.targetExam || 'IIT-JEE / NEET'}
                   </span>
-                  {course.targetClass && (
+                  {courseClassLabel(course) && (
                     <span className="px-3 py-1 rounded-full text-xs font-bold bg-gray-100 text-gray-700">
-                      Class {course.targetClass}
+                      {courseClassLabel(course)}
                     </span>
                   )}
                 </div>
@@ -386,7 +382,7 @@ export default function CheckoutClient() {
               {/* Quick Specs */}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-4 border-t border-gray-100">
                 <div className="bg-gray-50/80 rounded-2xl p-3 border border-gray-100">
-                  <span className="text-xs font-bold text-gray-400 uppercase block">Duration</span>
+                  <span className="text-xs font-bold text-gray-400 block">Duration</span>
                   <span className="text-xs font-black text-gray-900 mt-0.5 flex items-center gap-1">
                     <Clock size={13} className="text-accent-700" />
                     {calculateDuration(course.startDate, course.endDate, 'Full Academic Year')}
@@ -394,7 +390,7 @@ export default function CheckoutClient() {
                 </div>
 
                 <div className="bg-gray-50/80 rounded-2xl p-3 border border-gray-100">
-                  <span className="text-xs font-bold text-gray-400 uppercase block">Language</span>
+                  <span className="text-xs font-bold text-gray-400 block">Language</span>
                   <span className="text-xs font-black text-gray-900 mt-0.5 flex items-center gap-1">
                     <BookOpen size={13} className="text-accent-700" />
                     {course.language || 'Hinglish / English'}
@@ -402,7 +398,7 @@ export default function CheckoutClient() {
                 </div>
 
                 <div className="bg-gray-50/80 rounded-2xl p-3 border border-gray-100 col-span-2 sm:col-span-1">
-                  <span className="text-xs font-bold text-gray-400 uppercase block">Mode</span>
+                  <span className="text-xs font-bold text-gray-400 block">Mode</span>
                   <span className="text-xs font-black text-gray-900 mt-0.5 flex items-center gap-1">
                     <Video size={13} className="text-accent-700" />
                     Live & Recorded
@@ -412,7 +408,7 @@ export default function CheckoutClient() {
             </div>
 
             {/* Included Features Checklist */}
-            <div className="bg-white rounded-3xl p-6 sm:p-7 shadow-xl shadow-slate-200/50 border border-gray-100 space-y-4">
+            <div className="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-gray-100 space-y-4">
               <h3 className="font-bold text-ink text-base flex items-center gap-2">
                 <Award size={18} className="text-accent-700" />
                 <span>Everything Included in Your Subscription</span>
@@ -441,9 +437,9 @@ export default function CheckoutClient() {
             </div>
 
             {/* Upgrade Banner Card */}
-            <div className="bg-primary rounded-3xl p-6 text-white flex items-center justify-between gap-4 shadow-xl border border-white/10">
+            <div className="bg-primary rounded-3xl p-6 text-white flex items-center justify-between gap-4 shadow-sm border border-white/10">
               <div className="space-y-1">
-                <span className="text-xs font-black uppercase text-white">Need A Different Program?</span>
+                <span className="text-xs font-black text-white">Need A Different Program?</span>
                 <h4 className="font-bold text-base text-white">Explore Other Batches & Target Programs</h4>
                 <p className="text-xs text-white/70">Compare fee, faculty, and schedules before confirming payment.</p>
               </div>
@@ -459,7 +455,7 @@ export default function CheckoutClient() {
 
           {/* Right Column: Order Summary & Checkout Action */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-7 shadow-xl shadow-slate-200/50 border border-gray-100 sticky top-24 space-y-6">
+            <div className="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-gray-100 sticky top-24 space-y-6">
               
               <div className="border-b border-gray-100 pb-4 flex items-center justify-between">
                 <div>
@@ -554,7 +550,7 @@ export default function CheckoutClient() {
 
               {/* User Account Info */}
               <div className="rounded-2xl bg-gray-50 p-4 border border-gray-100 text-xs space-y-1.5">
-                <span className="text-xs font-bold text-gray-400 uppercase block">Student Account</span>
+                <span className="text-xs font-bold text-gray-400 block">Student Account</span>
                 {user ? (
                   <div className="flex items-center justify-between">
                     <div>
@@ -575,7 +571,7 @@ export default function CheckoutClient() {
               <button
                 onClick={handlePayNow}
                 disabled={paying || (payableAmount <= 0 && !couponMakesFree)}
-                className="w-full py-4 rounded-2xl text-white font-black text-base transition-all shadow-xl shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 group disabled:opacity-50"
+                className="w-full py-4 rounded-2xl text-white font-black text-base transition-all shadow-sm flex items-center justify-center gap-2 group disabled:opacity-50"
                 style={{ background: '#0A7A55' }}
               >
                 {paying ? (
@@ -668,12 +664,12 @@ export default function CheckoutClient() {
                       >
                         <div className="space-y-1.5 flex-1">
                           <div className="flex items-center gap-2">
-                            <span className="px-2.5 py-0.5 rounded-full text-xs font-black uppercase bg-primary text-white">
+                            <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-primary text-white">
                               {item.targetExam || 'General'}
                             </span>
-                            {item.targetClass && (
+                            {courseClassLabel(item) && (
                               <span className="text-xs font-bold text-white/85">
-                                Class {item.targetClass}
+                                {courseClassLabel(item)}
                               </span>
                             )}
                             {isSelected && (

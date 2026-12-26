@@ -59,7 +59,7 @@ function countdown(target: Date, today: string) {
 function DateBlock({ d, emphasis }: { d: Date; emphasis: boolean }) {
   return (
     <div className={`flex w-14 shrink-0 flex-col items-center self-start rounded-xl py-2 ${emphasis ? 'bg-primary text-white' : 'bg-white text-primary-700 ring-1 ring-primary/12'}`}>
-      <span className="text-xs font-bold uppercase opacity-80">{fmt(d, { month: 'short' })}</span>
+      <span className="text-xs font-bold opacity-80">{fmt(d, { month: 'short' })}</span>
       <span className="text-xl font-extrabold leading-tight tabular-nums">{fmt(d, { day: 'numeric' })}</span>
       <span className="text-xs font-semibold opacity-75">{fmt(d, { weekday: 'short' })}</span>
     </div>
@@ -206,7 +206,7 @@ export function TestSchedulePlanner({ schedule }: { schedule?: PlannerSchedule |
                               <div key={s} className="flex items-start gap-2">
                                 <span aria-hidden className={`mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full ${SUBJECT_DOT[j % SUBJECT_DOT.length]}`} />
                                 <div className="min-w-0 text-sm leading-snug">
-                                  <dt className="text-xs font-bold uppercase text-slate-500">{s}</dt>
+                                  <dt className="text-xs font-bold text-slate-500">{s}</dt>
                                   <dd className="text-slate-800">{cells[j] || '—'}</dd>
                                 </div>
                               </div>

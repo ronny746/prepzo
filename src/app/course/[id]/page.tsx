@@ -9,6 +9,7 @@ import { TestSchedulePlanner } from '@/components/course/TestSchedulePlanner';
 import { ShaktiPlanner, isJoshJeeCourse } from '@/components/course/ShaktiPlanner';
 import { CouponField, type AppliedCoupon } from '@/components/checkout/CouponField';
 import { 
+  Calendar,
   BookOpen, 
   Clock, 
   CheckCircle2, 
@@ -189,7 +190,7 @@ function RazorpayPaymentModal({ course, onClose, onAuthError }: { course: any; o
         <div className="p-6 sm:p-7">
           <div className="rounded-2xl border border-gray-200/80 bg-gray-50/80 p-5 mb-6 space-y-3">
             <div>
-              <span className="text-xs font-bold text-ink uppercase ">Selected Batch</span>
+              <span className="text-xs font-bold text-ink ">Selected Batch</span>
               <h4 className="font-bold text-gray-900 text-base leading-tight mt-0.5">{course.name}</h4>
             </div>
             <div className="flex justify-between items-center pt-3 border-t border-gray-200 border-dashed">
@@ -209,7 +210,7 @@ function RazorpayPaymentModal({ course, onClose, onAuthError }: { course: any; o
           </div>
 
           <button onClick={handlePay} disabled={loading}
-            className="w-full py-4 rounded-2xl text-white font-black text-base transition-all shadow-xl shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2"
+            className="w-full py-4 rounded-2xl text-white font-black text-base transition-all shadow-sm flex items-center justify-center gap-2"
             style={{ background: '#0A7A55' }}>
             {loading ? (
               <>
@@ -635,7 +636,6 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
       ];
 
   const isJeeSeries = /jee/i.test(String(course.targetExam || '')) || isJoshJeeCourse(course);
-  const scheduleEyebrow = `${isJeeSeries ? 'Josh schedule' : 'Course schedule'} · ${course.targetExam || 'Exam preparation'}`;
   const scheduleTitle = isJeeSeries ? 'Build your exam power, date by date.' : 'Build your exam preparation, step by step.';
   const scheduleSubtitle = isJeeSeries
     ? 'One ladder from chapter tests to part tests to full mocks, planned around both JEE Main sessions.'
@@ -645,7 +645,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
     : ['Live course schedule', 'Chapter practice', 'Full-length assessments'];
 
   return (
-    <div className="min-h-screen bg-[#F4F6F9] font-sans pb-24 text-gray-900">
+    <div className="min-h-screen bg-gray-50 font-sans pb-24 text-gray-900">
       <LoginModal
         isOpen={isLoginModalOpen}
         redirectOnSuccess={false}
@@ -661,51 +661,42 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
       />
 
       {/* Top Main Navbar */}
-      <header className="sticky top-0 inset-x-0 z-50 bg-primary text-white shadow-md border-b border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Link href="/" className="flex items-center py-1">
-              <PrepzoLogo variant="light" size="sm" />
-            </Link>
-            <div className="hidden md:flex items-center text-xs text-white/85 gap-2 border-l border-gray-700 pl-4">
-              <span>Study Portal</span>
-              <span>/</span>
-              <span className="text-white font-semibold">{course.targetExam || 'Batches'}</span>
-              <span>/</span>
-              <span className="text-white/85 truncate max-w-[200px]">{course.name}</span>
-            </div>
-          </div>
+      <header className="sticky top-0 inset-x-0 z-50 border-b border-gray-200 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+          <Link href="/" className="flex items-center py-1">
+            <PrepzoLogo variant="dark" size="md" />
+          </Link>
 
-          <div className="flex items-center gap-3">
-            <button 
-              onClick={() => router.push('/')} 
-              className="text-xs font-semibold text-white/85 hover:text-white transition-colors px-3 py-1.5 rounded-lg hover:bg-white/10 hidden sm:block"
+          <div className="flex items-center gap-1 sm:gap-2">
+            <button
+              onClick={() => router.push('/')}
+              className="hidden min-h-11 rounded-lg px-3.5 font-medium text-gray-700 transition-colors hover:bg-primary-50 hover:text-primary-700 sm:block"
             >
               Back to Home
             </button>
             <button
               onClick={() => router.push('/explore-courses')}
-              className="text-xs font-semibold text-white/85 hover:text-white transition-colors px-3 py-1.5 rounded-lg hover:bg-white/10 hidden sm:block"
+              className="hidden min-h-11 rounded-lg px-3.5 font-medium text-gray-700 transition-colors hover:bg-primary-50 hover:text-primary-700 sm:block"
             >
               Explore Courses
             </button>
-            
+
             {user ? (
-              <div className="flex items-center gap-3">
-                <button 
-                  onClick={() => router.push(`/${user.role}/dashboard`)} 
-                  className="text-xs font-bold text-ink bg-accent hover:bg-[#C98B0B] px-4 py-2 rounded-xl transition-all shadow-md flex items-center gap-1.5"
+              <>
+                <button
+                  onClick={() => router.push(`/${user.role}/dashboard`)}
+                  className="min-h-11 whitespace-nowrap rounded-lg bg-primary px-4 font-semibold text-white transition-colors hover:bg-primary-700 sm:px-5"
                 >
                   Go to Portal
                 </button>
-                <button onClick={handleLogout} className="p-2 text-white/85 hover:text-red-400 transition-colors rounded-xl hover:bg-white/10" title="Logout">
-                  <LogOut size={16} />
+                <button onClick={handleLogout} className="grid h-11 w-11 place-items-center rounded-lg text-gray-600 transition-colors hover:bg-red-50 hover:text-red-700" title="Logout" aria-label="Logout">
+                  <LogOut size={18} />
                 </button>
-              </div>
+              </>
             ) : (
-              <button 
-                onClick={() => setIsLoginModalOpen(true)} 
-                className="text-xs font-bold text-ink bg-accent hover:bg-[#C98B0B] px-4 py-2 rounded-xl transition-all shadow-md"
+              <button
+                onClick={() => setIsLoginModalOpen(true)}
+                className="min-h-11 whitespace-nowrap rounded-lg bg-primary px-4 font-semibold text-white transition-colors hover:bg-primary-700 sm:px-5"
               >
                 Login / Register
               </button>
@@ -714,96 +705,49 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
         </div>
       </header>
 
-      {/* Course hero banner */}
-      <section className="bg-primary text-white pt-8 pb-10 border-b border-gray-800 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-accent-100 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
-        <div className="absolute bottom-0 left-1/3 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="space-y-4 max-w-3xl">
-              {/* Badges / Tags Bar */}
-              <div className="flex flex-wrap items-center gap-2.5">
-                {course.targetExam && (
-                  <span className="px-3 py-1 rounded-lg text-xs font-black uppercase bg-accent text-ink shadow-sm">
-                    {course.targetExam}
-                  </span>
-                )}
-                {courseClassLabel(course) && (
-                  <span className="px-3 py-1 rounded-lg text-xs font-bold bg-white/15 text-white border border-white/20">
-                    {courseClassLabel(course)}
-                  </span>
-                )}
-                {course.medium && (
-                  <span className="px-3 py-1 rounded-lg text-xs font-bold bg-white/10 text-gray-200 border border-white/15">
-                    {course.medium} Medium
-                  </span>
-                )}
-                {course.badge && (
-                  <span className="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                    {course.badge}
-                  </span>
-                )}
-                {isEnrolled && (
-                  <span className="px-3 py-1 rounded-lg text-xs font-black bg-emerald-500 text-white shadow-sm flex items-center gap-1">
-                    <CheckCircle2 size={13} /> Enrolled
-                  </span>
-                )}
-              </div>
-
-              {/* Josh-style schedule headline */}
-              <p className="text-xs sm:text-xs font-black uppercase text-white">{scheduleEyebrow}</p>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
-                {scheduleTitle}
-              </h1>
-
-              <p className="text-sm sm:text-base text-white/85 font-medium leading-relaxed max-w-2xl">{scheduleSubtitle}</p>
-              <p className="text-base sm:text-lg text-white/90 font-bold">{course.name}</p>
-
-              {course.subtitle && (
-                <p className="text-sm sm:text-base text-white/85 font-medium leading-relaxed max-w-2xl">
-                  {course.subtitle}
-                </p>
+      {/* Course name first: it is what the student came for. */}
+      <section className="bg-primary-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-11 flex flex-col lg:flex-row lg:items-center justify-between gap-7">
+          <div className="max-w-3xl">
+            <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+              {course.targetExam && <span className="rounded-md bg-accent px-2.5 py-1 text-ink">{course.targetExam}</span>}
+              {courseClassLabel(course) && <span className="rounded-md bg-white px-2.5 py-1 text-primary-700">{courseClassLabel(course)}</span>}
+              {course.medium && <span className="rounded-md bg-white px-2.5 py-1 text-primary-700">{course.medium} Medium</span>}
+              {course.badge && <span className="rounded-md bg-white px-2.5 py-1 text-primary-700">{course.badge}</span>}
+              {isEnrolled && (
+                <span className="flex items-center gap-1 rounded-md bg-primary px-2.5 py-1 text-white">
+                  <CheckCircle2 size={14} /> Enrolled
+                </span>
               )}
-
-              {/* Key metadata chips */}
-              <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-white/85 font-medium">
-                {scheduleChips.map((chip) => (
-                  <div key={chip} className="flex items-center gap-1.5 bg-black/30 px-3 py-1.5 rounded-lg border border-white/10">
-                    <Sparkles size={14} className="text-white" />
-                    <span>{chip}</span>
-                  </div>
-                ))}
-                <div className="flex items-center gap-1.5 bg-black/30 px-3 py-1.5 rounded-lg border border-white/10">
-                  <Clock size={14} className="text-white" />
-                  <span>Duration: <strong className="text-white">{durationStr}</strong></span>
-                </div>
-                {course.startDate && (
-                  <div className="flex items-center gap-1.5 bg-black/30 px-3 py-1.5 rounded-lg border border-white/10">
-                    <Sparkles size={14} className="text-white" />
-                    <span>Starts: <strong className="text-white">{new Date(course.startDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</strong></span>
-                  </div>
-                )}
-                <div className="flex items-center gap-1.5 bg-black/30 px-3 py-1.5 rounded-lg border border-white/10">
-                  <Video size={14} className="text-white" />
-                  <span>Live & Recorded Lectures</span>
-                </div>
-              </div>
             </div>
 
-            {/* Quick Hero CTA for Enrolled users */}
-            {isEnrolled && (
-              <div className="lg:self-center shrink-0">
-                <button
-                  onClick={() => router.push(`/student/batches`)}
-                  className="px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm transition-all shadow-lg flex items-center gap-2"
-                >
-                  <Play size={18} fill="currentColor" />
-                  <span>Go to My Classroom</span>
-                </button>
-              </div>
-            )}
+            <h1 className="mt-4 text-balance text-[2rem] sm:text-[2.75rem] font-semibold tracking-tight leading-[1.15]">{course.name}</h1>
+            {course.subtitle && <p className="mt-3 text-lg leading-8 text-gray-700">{course.subtitle}</p>}
+            <p className="mt-4 text-lg font-semibold text-primary-700">{scheduleTitle}</p>
+            <p className="mt-1 max-w-2xl leading-7 text-gray-700">{scheduleSubtitle}</p>
+
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2.5 text-gray-700">
+              {scheduleChips.map((chip) => (
+                <li key={chip} className="flex items-center gap-2"><CheckCircle2 size={17} className="text-primary" />{chip}</li>
+              ))}
+              <li className="flex items-center gap-2"><Clock size={17} className="text-primary" /><span>Duration: <strong>{durationStr}</strong></span></li>
+              {course.startDate && (
+                <li className="flex items-center gap-2"><Calendar size={17} className="text-primary" /><span>Starts: <strong>{new Date(course.startDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</strong></span></li>
+              )}
+              <li className="flex items-center gap-2"><Video size={17} className="text-primary" />Live & Recorded Lectures</li>
+            </ul>
           </div>
+
+          {/* Quick CTA for enrolled users */}
+          {isEnrolled && (
+            <button
+              onClick={() => router.push(`/student/batches`)}
+              className="flex min-h-[3.25rem] shrink-0 items-center gap-2 self-start rounded-lg bg-primary px-6 text-lg font-semibold text-white transition-colors hover:bg-primary-700 lg:self-center"
+            >
+              <Play size={18} fill="currentColor" />
+              <span>Go to My Classroom</span>
+            </button>
+          )}
         </div>
       </section>
 
@@ -813,37 +757,37 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
           <nav className="flex items-center space-x-1 sm:space-x-8 overflow-x-auto no-scrollbar">
             <button
               onClick={() => setActiveTab('description')}
-              className={`py-4 px-2 sm:px-3 text-xs sm:text-sm font-black border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
+              className={`min-h-[3.25rem] px-3 text-sm sm:text-base font-semibold border-b-[3px] transition-colors flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'description'
-                  ? 'border-primary text-ink'
+                  ? 'border-primary text-primary-700'
                   : 'border-transparent text-gray-500 hover:text-gray-900'
               }`}
             >
-              <BookOpen size={16} className={activeTab === 'description' ? 'text-accent-700' : ''} />
+              <BookOpen size={16} className={activeTab === 'description' ? 'text-primary' : ''} />
               <span>Overview & Description</span>
             </button>
 
             <button
               onClick={() => setActiveTab('classroom')}
-              className={`py-4 px-2 sm:px-3 text-xs sm:text-sm font-black border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
+              className={`min-h-[3.25rem] px-3 text-sm sm:text-base font-semibold border-b-[3px] transition-colors flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'classroom'
-                  ? 'border-primary text-ink'
+                  ? 'border-primary text-primary-700'
                   : 'border-transparent text-gray-500 hover:text-gray-900'
               }`}
             >
-              <Layers size={16} className={activeTab === 'classroom' ? 'text-accent-700' : ''} />
+              <Layers size={16} className={activeTab === 'classroom' ? 'text-primary' : ''} />
               <span>Classroom / Subjects</span>
             </button>
 
             <button
               onClick={() => setActiveTab('test-series')}
-              className={`py-4 px-2 sm:px-3 text-xs sm:text-sm font-black border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
+              className={`min-h-[3.25rem] px-3 text-sm sm:text-base font-semibold border-b-[3px] transition-colors flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'test-series'
-                  ? 'border-primary text-ink'
+                  ? 'border-primary text-primary-700'
                   : 'border-transparent text-gray-500 hover:text-gray-900'
               }`}
             >
-              <FileCheck size={16} className={activeTab === 'test-series' ? 'text-accent-700' : ''} />
+              <FileCheck size={16} className={activeTab === 'test-series' ? 'text-primary' : ''} />
               <span>Test Series / Exams</span>
               <span className="px-1.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800">
                 NTA Style
@@ -852,25 +796,25 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
 
             <button
               onClick={() => setActiveTab('faculties')}
-              className={`py-4 px-2 sm:px-3 text-xs sm:text-sm font-black border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
+              className={`min-h-[3.25rem] px-3 text-sm sm:text-base font-semibold border-b-[3px] transition-colors flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'faculties'
-                  ? 'border-primary text-ink'
+                  ? 'border-primary text-primary-700'
                   : 'border-transparent text-gray-500 hover:text-gray-900'
               }`}
             >
-              <GraduationCap size={16} className={activeTab === 'faculties' ? 'text-accent-700' : ''} />
+              <GraduationCap size={16} className={activeTab === 'faculties' ? 'text-primary' : ''} />
               <span>Faculties ({course.faculties?.length || 0})</span>
             </button>
 
             <button
               onClick={() => setActiveTab('faqs')}
-              className={`py-4 px-2 sm:px-3 text-xs sm:text-sm font-black border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
+              className={`min-h-[3.25rem] px-3 text-sm sm:text-base font-semibold border-b-[3px] transition-colors flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'faqs'
-                  ? 'border-primary text-ink'
+                  ? 'border-primary text-primary-700'
                   : 'border-transparent text-gray-500 hover:text-gray-900'
               }`}
             >
-              <HelpCircle size={16} className={activeTab === 'faqs' ? 'text-accent-700' : ''} />
+              <HelpCircle size={16} className={activeTab === 'faqs' ? 'text-primary' : ''} />
               <span>FAQs & Support</span>
             </button>
           </nav>
@@ -895,7 +839,6 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                 {course.description && (
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-sm">
                   <h2 className="text-xl font-black text-ink mb-4 flex items-center gap-2.5">
-                    <span className="w-2.5 h-6 bg-accent rounded-full inline-block"></span>
                     About this Batch
                   </h2>
                   <p className="text-gray-700 text-sm sm:text-base leading-relaxed font-medium whitespace-pre-wrap">
@@ -907,7 +850,6 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                 {/* Batch Highlights Grid - 6 Key Features */}
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-sm">
                   <h2 className="text-xl font-black text-ink mb-6 flex items-center gap-2.5">
-                    <span className="w-2.5 h-6 bg-accent rounded-full inline-block"></span>
                     What This Batch Includes
                   </h2>
                   <div className="grid sm:grid-cols-2 gap-4">
@@ -929,7 +871,6 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                 {dynamicFeatures.length > 0 && (
                   <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-sm">
                     <h2 className="text-xl font-black text-ink mb-6 flex items-center gap-2.5">
-                      <span className="w-2.5 h-6 bg-accent rounded-full inline-block"></span>
                       Curriculum Deliverables
                     </h2>
                     <div className="grid sm:grid-cols-2 gap-3.5">
@@ -947,7 +888,6 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                 {dynamicBestFor.length > 0 && (
                   <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-sm">
                     <h2 className="text-xl font-black text-ink mb-5 flex items-center gap-2.5">
-                      <span className="w-2.5 h-6 bg-accent rounded-full inline-block"></span>
                       Who is this Batch For?
                     </h2>
                     <div className="flex flex-wrap gap-2.5">
@@ -965,7 +905,6 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                   <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-sm">
                     <div className="flex items-center justify-between mb-6">
                       <h2 className="text-xl font-black text-ink flex items-center gap-2.5">
-                        <span className="w-2.5 h-6 bg-accent rounded-full inline-block"></span>
                         Faculty Mentors Preview
                       </h2>
                       <button 
@@ -1009,7 +948,6 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                 {/* Subject Selector Strip */}
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-sm">
                   <h2 className="text-xl font-black text-ink mb-2 flex items-center gap-2.5">
-                    <span className="w-2.5 h-6 bg-accent rounded-full inline-block"></span>
                     Batch Subjects & Syllabus Structure
                   </h2>
                   <p className="text-xs sm:text-sm text-gray-500 mb-6 font-medium">
@@ -1085,7 +1023,6 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                     <div>
                       <h2 className="text-xl font-black text-ink flex items-center gap-2.5">
-                        <span className="w-2.5 h-6 bg-accent rounded-full inline-block"></span>
                         Mock Tests & All India Test Series (AITS)
                       </h2>
                       <p className="text-xs sm:text-sm text-gray-500 font-medium mt-1">
@@ -1114,16 +1051,16 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                         >
                           <div className="space-y-1.5">
                             <div className="flex items-center gap-2">
-                              <span className="px-2.5 py-0.5 rounded-md text-xs font-black uppercase bg-primary text-white">
+                              <span className="px-2.5 py-0.5 rounded-md text-xs font-black bg-primary text-white">
                                 {exam.pattern || course.targetExam || 'CBT TEST'}
                               </span>
                               <span className="text-xs font-bold text-gray-500">
                                 Test #{idx + 1}
                               </span>
                               {exam.accessMode === 'FREE' ? (
-                                <span className="px-2 py-0.5 rounded-md text-xs font-black uppercase bg-emerald-50 text-emerald-700 border border-emerald-200">Free</span>
+                                <span className="px-2 py-0.5 rounded-md text-xs font-black bg-emerald-50 text-emerald-700 border border-emerald-200">Free</span>
                               ) : !isEnrolled ? (
-                                <span className="px-2 py-0.5 rounded-md text-xs font-black uppercase bg-amber-50 text-amber-800 border border-amber-200 inline-flex items-center gap-1"><Lock size={10} /> Locked</span>
+                                <span className="px-2 py-0.5 rounded-md text-xs font-black bg-amber-50 text-amber-800 border border-amber-200 inline-flex items-center gap-1"><Lock size={10} /> Locked</span>
                               ) : null}
                             </div>
                             <h4 className="font-black text-gray-900 text-base">{exam.title || exam.name || `Full Syllabus Mock Exam ${idx + 1}`}</h4>
@@ -1206,7 +1143,6 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-sm">
                   <div className="mb-6">
                     <h2 className="text-xl font-black text-ink flex items-center gap-2.5">
-                      <span className="w-2.5 h-6 bg-accent rounded-full inline-block"></span>
                       Meet Your Faculty Roster
                     </h2>
                   </div>
@@ -1272,7 +1208,6 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-sm">
                   <div className="mb-6">
                     <h2 className="text-xl font-black text-ink flex items-center gap-2.5">
-                      <span className="w-2.5 h-6 bg-accent rounded-full inline-block"></span>
                       Frequently Asked Questions
                     </h2>
                     <p className="text-xs sm:text-sm text-gray-500 font-medium mt-1">
@@ -1348,7 +1283,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                 <button
                   onClick={() => router.push(`/student/batches`)}
                   className="flex-1 lg:flex-none lg:min-w-[240px] lg:px-8 rounded-xl py-3 text-sm font-bold text-white flex items-center justify-center gap-2"
-                  style={{ background: 'linear-gradient(135deg, #10B981, #059669)' }}
+                  style={{ background: '#0A7A55' }}
                 >
                   <Play size={16} fill="currentColor" /> Go to My Classroom
                 </button>
@@ -1356,7 +1291,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                 <button
                   onClick={() => router.push(`/${user?.role || 'student'}/profile`)}
                   className="flex-1 lg:flex-none lg:min-w-[240px] lg:px-8 rounded-xl py-3 text-sm font-bold text-white flex items-center justify-center gap-2"
-                  style={{ background: 'linear-gradient(135deg, #EF4444, #B91C1C)' }}
+                  style={{ background: '#B91C1C' }}
                 >
                   Complete Profile to Enroll <ArrowRight size={16} />
                 </button>
@@ -1382,7 +1317,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <span className="px-3 py-1 rounded-full text-xs font-black uppercase bg-primary text-white flex items-center gap-1.5 shadow-sm">
+                <span className="px-3 py-1 rounded-full text-xs font-black bg-primary text-white flex items-center gap-1.5 shadow-sm">
                   <Compass size={14} /> Recommended Batches
                 </span>
                 <span className="text-xs font-bold text-gray-500">
@@ -1483,7 +1418,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                           </span>
                         )}
                         {otherCourse.targetExam && (
-                          <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 uppercase ">
+                          <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 ">
                             {otherCourse.targetExam}
                           </span>
                         )}
@@ -1512,7 +1447,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                       
                       {/* Features */}
                       <div className="space-y-2">
-                        <p className="text-xs font-black uppercase text-gray-400">Batch Highlights</p>
+                        <p className="text-xs font-black text-gray-400">Batch Highlights</p>
                         <ul className="space-y-1.5">
                           {(otherCourse.features || [
                             "Interactive Live Classes & HD Recordings",
@@ -1553,7 +1488,7 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                             router.push(`/course/${cId}`);
                             window.scrollTo({ top: 0, behavior: 'smooth' });
                           }}
-                          className="px-4 py-2.5 rounded-xl bg-primary hover:bg-primary-700 text-white font-black text-xs transition-all shadow-sm flex items-center gap-1.5 group-hover:scale-105"
+                          className="px-4 py-2.5 rounded-xl bg-primary hover:bg-primary-700 text-white font-black text-xs transition-all shadow-sm flex items-center gap-1.5"
                         >
                           <span>Explore Batch</span>
                           <ArrowRight size={14} />
