@@ -411,6 +411,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeViewDetails => 'View details';
 
   @override
+  String get homeViewAll => 'View all';
+
+  @override
+  String get homeLiveNow => 'Ongoing Live Classes';
+
+  @override
+  String get homeCourseEnrolled => 'Enrolled';
+
+  @override
+  String get homeCourseStudy => 'Continue studying';
+
+  @override
+  String get homeCourseView => 'View course';
+
+  @override
+  String get homeCourseFree => 'Free';
+
+  @override
+  String homeCourseOff(String percent) {
+    return '$percent% OFF';
+  }
+
+  @override
+  String homeCoursePrice(String amount) {
+    return '₹$amount';
+  }
+
+  @override
   String get homeOverallAccuracy => 'Overall accuracy';
 
   @override

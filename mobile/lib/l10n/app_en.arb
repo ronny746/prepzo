@@ -220,6 +220,28 @@
   "homeActiveTest": "Active test",
   "homePerformance": "My performance",
   "homeViewDetails": "View details",
+  "homeViewAll": "View all",
+  "homeLiveNow": "Ongoing Live Classes",
+  "homeCourseEnrolled": "Enrolled",
+  "homeCourseStudy": "Continue studying",
+  "homeCourseView": "View course",
+  "homeCourseFree": "Free",
+  "homeCourseOff": "{percent}% OFF",
+  "@homeCourseOff": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCoursePrice": "₹{amount}",
+  "@homeCoursePrice": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "homeOverallAccuracy": "Overall accuracy",
   "homeCorrectOf": "{correct} of {attempted} answers correct",
   "@homeCorrectOf": {

@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:lms/l10n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -10,6 +9,8 @@ import 'package:lms/core/widgets/app_scaffold.dart';
 import 'package:lms/features/dashboard/data/models/dashboard_models.dart';
 import 'package:lms/features/dashboard/presentation/cubit/student_dashboard_cubit.dart';
 import 'package:lms/features/dashboard/presentation/main_layout_screen.dart';
+import 'package:lms/features/dashboard/presentation/widgets/home_courses.dart';
+import 'package:lms/features/dashboard/presentation/widgets/home_slider.dart';
 import 'package:lms/features/authentication/presentation/bloc/auth_bloc.dart';
 import 'package:lms/routes/app_router.dart';
 import 'package:lms/features/exams/data/models/exams_models.dart';
@@ -17,9 +18,7 @@ import 'package:lms/features/exams/presentation/cubit/exams_cubit.dart';
 import 'package:lms/features/exams/presentation/screens/exam_player_screen.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-import 'package:lms/features/courses/data/models/course_model.dart';
 import 'package:lms/features/courses/presentation/cubit/courses_cubit.dart';
-import 'package:lms/features/courses/presentation/cubit/courses_state.dart';
 import 'package:lms/features/live_classes/presentation/cubit/live_classes_cubit.dart';
 import 'package:lms/features/live_classes/data/models/live_classes_models.dart';
 import 'package:lms/features/live_classes/data/repositories/live_classes_repository.dart';
@@ -121,85 +120,100 @@ class _StudentDashboardScreenState extends State<StudentDashboardScreen> {
             },
             child: SingleChildScrollView(
               physics: const AlwaysScrollableScrollPhysics(),
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildHeader(context, data),
-                    SizedBox(height: 12.h),
-                    _PromotionBanner(banners: state.banners),
-                    SizedBox(height: 18.h),
-                    if (data.mentorSessions.isNotEmpty) ...[
-                      _MentorSessionCard(sessions: data.mentorSessions),
-                      SizedBox(height: 18.h),
-                    ],
-                    // What a student opens most comes first, so it is on
-                    // screen without scrolling; results and courses follow.
-                    _buildSectionHeader(context, l.homeTools),
-                    const _QuickAccessGrid(),
-                    SizedBox(height: 18.h),
-
-                    if (activeExam != null) ...[
-                      _buildSectionHeader(context, l.homeActiveTest),
-                      _ActiveExamCard(exam: activeExam),
-                      SizedBox(height: 18.h),
-                    ],
-
-                    // Live Classes Section
-                    BlocBuilder<LiveClassesCubit, LiveClassesState>(
-                      builder: (context, liveState) {
-                        if (liveState is LiveClassesLoaded &&
-                            liveState.classes.isNotEmpty) {
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              _buildSectionHeader(
-                                context,
-                                'Ongoing Live Classes',
-                                actionLabel: 'View All',
-                                onActionTap: () => Navigator.pushNamed(
-                                  context,
-                                  AppRoutes.liveClasses,
-                                ),
-                              ),
-                              _DashboardLiveClassesList(
-                                classes: liveState.classes,
-                              ),
-                              SizedBox(height: 18.h),
-                            ],
-                          );
-                        }
-                        return const SizedBox.shrink();
-                      },
-                    ),
-
-                    _buildSectionHeader(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: _buildHeader(context, data),
+                  ),
+                  SizedBox(height: 12.h),
+                  _PromotionBanner(banners: state.banners),
+                  SizedBox(height: 18.h),
+                  HomeCoursesSlider(
+                    sidePadding: 16.w,
+                    header: _buildSectionHeader(
                       context,
-                      l.homePerformance,
-                      actionLabel: l.homeViewDetails,
-                      onActionTap: () => Navigator.pushNamed(
-                        context,
-                        AppRoutes.studentResults,
-                      ),
+                      l.homeToolCourses,
+                      actionLabel: l.homeViewAll,
+                      onActionTap: () =>
+                          Navigator.pushNamed(context, AppRoutes.courses),
                     ),
-                    _PerformanceDashboardCard(
-                      performanceData: data.performanceData,
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (data.mentorSessions.isNotEmpty) ...[
+                          _MentorSessionCard(sessions: data.mentorSessions),
+                          SizedBox(height: 18.h),
+                        ],
+                        // What a student opens most comes first, so it is
+                        // on screen without scrolling; results follow.
+                        _buildSectionHeader(context, l.homeTools),
+                        const _QuickAccessGrid(),
+                        SizedBox(height: 18.h),
+
+                        if (activeExam != null) ...[
+                          _buildSectionHeader(context, l.homeActiveTest),
+                          _ActiveExamCard(exam: activeExam),
+                          SizedBox(height: 18.h),
+                        ],
+
+                        // Live Classes Section
+                        BlocBuilder<LiveClassesCubit, LiveClassesState>(
+                          builder: (context, liveState) {
+                            if (liveState is LiveClassesLoaded &&
+                                liveState.classes.isNotEmpty) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  _buildSectionHeader(
+                                    context,
+                                    l.homeLiveNow,
+                                    actionLabel: l.homeViewAll,
+                                    onActionTap: () => Navigator.pushNamed(
+                                      context,
+                                      AppRoutes.liveClasses,
+                                    ),
+                                  ),
+                                  _DashboardLiveClassesList(
+                                    classes: liveState.classes,
+                                  ),
+                                  SizedBox(height: 18.h),
+                                ],
+                              );
+                            }
+                            return const SizedBox.shrink();
+                          },
+                        ),
+
+                        _buildSectionHeader(
+                          context,
+                          l.homePerformance,
+                          actionLabel: l.homeViewDetails,
+                          onActionTap: () => Navigator.pushNamed(
+                            context,
+                            AppRoutes.studentResults,
+                          ),
+                        ),
+                        _PerformanceDashboardCard(
+                          performanceData: data.performanceData,
+                        ),
+                        SizedBox(height: 18.h),
+
+                        // _buildSectionHeader(
+                        //   context,
+                        //   'Continue Learning',
+                        //   actionLabel: 'Resume All',
+                        //   onActionTap: () => Navigator.pushNamed(context, AppRoutes.resources),
+                        // ),
+                        SizedBox(height: 24.h),
+                      ],
                     ),
-                    SizedBox(height: 18.h),
-
-                    // Available Courses Section from Web Portal
-                    const _AvailableCoursesList(),
-
-                    // _buildSectionHeader(
-                    //   context,
-                    //   'Continue Learning',
-                    //   actionLabel: 'Resume All',
-                    //   onActionTap: () => Navigator.pushNamed(context, AppRoutes.resources),
-                    // ),
-                    SizedBox(height: 24.h),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -904,160 +918,65 @@ class _DashboardLiveClassesList extends StatelessWidget {
   }
 }
 
-class _PromotionBanner extends StatefulWidget {
+/// Offer pictures, edge to edge across the screen.
+class _PromotionBanner extends StatelessWidget {
   const _PromotionBanner({required this.banners});
 
   final List<BannerModel> banners;
 
   @override
-  State<_PromotionBanner> createState() => _PromotionBannerState();
-}
-
-class _PromotionBannerState extends State<_PromotionBanner> {
-  late PageController _pageController;
-  int _currentPage = 0;
-  Timer? _timer;
-
-  // With several banners the next one peeks in from the right.
-  static const double _peekFraction = 0.88;
-  double get _fraction => widget.banners.length > 1 ? _peekFraction : 1;
-
-  @override
-  void didUpdateWidget(covariant _PromotionBanner oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (_pageController.viewportFraction != _fraction) {
-      _pageController.dispose();
-      _pageController = PageController(viewportFraction: _fraction);
-      _currentPage = 0;
-    }
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    _pageController = PageController(viewportFraction: _fraction);
-    _startAutoScroll();
-  }
-
-  void _startAutoScroll() {
-    _timer?.cancel();
-    _timer = Timer.periodic(const Duration(seconds: 5), (timer) {
-      if (widget.banners.length <= 1) return;
-      if (_pageController.hasClients) {
-        int nextPage = _currentPage + 1;
-        if (nextPage >= widget.banners.length) {
-          nextPage = 0;
-        }
-        _pageController.animateToPage(
-          nextPage,
-          duration: const Duration(milliseconds: 600),
-          curve: Curves.easeInOut,
-        );
-      }
-    });
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    _pageController.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    if (widget.banners.isEmpty) {
-      return _frame(isDark, _fallbackImage());
-    }
-
-    return Column(
-      children: [
-        LayoutBuilder(
-          builder: (context, box) => SizedBox(
-            // Banners are drawn 16:9; the frame has the same shape, so the
-            // artwork fills it with no bars at the sides.
-            height: box.maxWidth * _fraction * 9 / 16,
-            child: PageView.builder(
-              controller: _pageController,
-              padEnds: false,
-              clipBehavior: Clip.none,
-              itemCount: widget.banners.length,
-              onPageChanged: (index) => setState(() => _currentPage = index),
-              itemBuilder: (context, index) {
-                final banner = widget.banners[index];
-                return Padding(
-                  padding: EdgeInsets.only(
-                    right: widget.banners.length > 1 ? 10.w : 0,
+    return LayoutBuilder(
+      builder: (context, box) {
+        // Banners are drawn 16:9; the frame has the same shape, so the
+        // artwork fills it with no bars at the sides.
+        final height = box.maxWidth * 9 / 16;
+        if (banners.isEmpty) {
+          return SizedBox(
+            height: height,
+            width: box.maxWidth,
+            child: _fallbackImage(),
+          );
+        }
+        return HomeSlider(
+          itemCount: banners.length,
+          height: height,
+          autoPlay: true,
+          itemBuilder: (context, index) {
+            final banner = banners[index];
+            return Semantics(
+              button: true,
+              image: true,
+              label: banner.title,
+              child: GestureDetector(
+                onTap: () => _openLink(banner.linkUrl),
+                child: ColoredBox(
+                  color: AppTheme.soft(context),
+                  child: Image.network(
+                    banner.imageUrl,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, _, _) => _fallbackImage(),
                   ),
-                  child: Semantics(
-                    button: true,
-                    image: true,
-                    label: banner.title,
-                    child: GestureDetector(
-                      onTap: () async {
-                        final uri = Uri.tryParse(banner.linkUrl ?? '');
-                        if (uri != null &&
-                            uri.hasScheme &&
-                            await url_launcher.canLaunchUrl(uri)) {
-                          await url_launcher.launchUrl(uri);
-                        }
-                      },
-                      child: _frame(
-                        isDark,
-                        Image.network(
-                          banner.imageUrl,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, _, _) => _fallbackImage(),
-                        ),
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
-        ),
-        if (widget.banners.length > 1) ...[
-          SizedBox(height: 8.h),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: List.generate(
-              widget.banners.length,
-              (index) => Container(
-                width: 6.w,
-                height: 6.w,
-                margin: EdgeInsets.symmetric(horizontal: 2.w),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: _currentPage == index
-                      ? AppTheme.primary
-                      : Colors.grey.withValues(alpha: 0.3),
                 ),
               ),
-            ),
-          ),
-        ],
-      ],
+            );
+          },
+        );
+      },
     );
+  }
+
+  Future<void> _openLink(String? link) async {
+    final uri = Uri.tryParse(link ?? '');
+    if (uri != null && uri.hasScheme && await url_launcher.canLaunchUrl(uri)) {
+      await url_launcher.launchUrl(uri);
+    }
   }
 
   // The bundled picture is square, so it keeps its own navy at the sides.
   Widget _fallbackImage() => ColoredBox(
     color: const Color(0xFF060D1E),
     child: Image.asset('assets/images/lms_banner.webp', fit: BoxFit.contain),
-  );
-
-  Widget _frame(bool isDark, Widget image) => AspectRatio(
-    aspectRatio: 16 / 9,
-    child: ClipRRect(
-      borderRadius: BorderRadius.circular(16.r),
-      child: ColoredBox(
-        color: isDark ? AppTheme.darkSurface : const Color(0xFFE2E8F0),
-        child: image,
-      ),
-    ),
   );
 }
 
@@ -2010,408 +1929,6 @@ class _DashboardSkeleton extends StatelessWidget {
         color: const Color(0xFFE5E7EB),
         borderRadius: BorderRadius.circular(14),
       ),
-    );
-  }
-}
-
-class _AvailableCoursesList extends StatelessWidget {
-  const _AvailableCoursesList();
-
-  @override
-  Widget build(BuildContext context) {
-    final token = context.read<AuthBloc>().state.session?.accessToken ?? '';
-    final coursesState = context.watch<CoursesCubit>().state;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    if (coursesState.status == CoursesStatus.initial) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        context.read<CoursesCubit>().loadCoursesAndBatches(token);
-      });
-    }
-
-    final enrolledCourseIds = <String>{};
-    final enrolledCourseNames = <String>{};
-
-    for (final b in coursesState.myBatches) {
-      if (b.courseId != null && b.courseId!.isNotEmpty) {
-        enrolledCourseIds.add(b.courseId!);
-      }
-      if (b.id.isNotEmpty) {
-        enrolledCourseIds.add(b.id);
-      }
-      if (b.courseName != null && b.courseName!.trim().isNotEmpty) {
-        enrolledCourseNames.add(b.courseName!.trim().toLowerCase());
-      }
-      if (b.name.trim().isNotEmpty) {
-        enrolledCourseNames.add(b.name.trim().toLowerCase());
-      }
-    }
-
-    final seenIds = <String>{};
-    final seenNames = <String>{};
-    final unenrolledCourses = <CourseModel>[];
-
-    for (final course in coursesState.courses) {
-      final cId = course.id;
-      final cName = course.name.trim().toLowerCase();
-
-      final isEnrolled =
-          (cId.isNotEmpty && enrolledCourseIds.contains(cId)) ||
-          (cName.isNotEmpty && enrolledCourseNames.contains(cName));
-      if (isEnrolled) {
-        continue;
-      }
-
-      if ((cId.isNotEmpty && seenIds.contains(cId)) ||
-          (cName.isNotEmpty && seenNames.contains(cName))) {
-        continue;
-      }
-
-      if (cId.isNotEmpty) seenIds.add(cId);
-      if (cName.isNotEmpty) seenNames.add(cName);
-      unenrolledCourses.add(course);
-    }
-
-    if (unenrolledCourses.isEmpty) {
-      if (coursesState.status == CoursesStatus.loading) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: EdgeInsets.only(bottom: 12.h, left: 4.w, right: 4.w),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Available Courses',
-                    style: TextStyle(
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w800,
-                      color: isDark ? Colors.white : const Color(0xFF111827),
-                      letterSpacing: -0.4,
-                    ),
-                  ),
-                  GestureDetector(
-                    onTap: () =>
-                        Navigator.pushNamed(context, AppRoutes.courses),
-                    child: Row(
-                      children: [
-                        Text(
-                          'View All',
-                          style: TextStyle(
-                            fontSize: 11.sp,
-                            fontWeight: FontWeight.bold,
-                            color: AppTheme.primary,
-                          ),
-                        ),
-                        SizedBox(width: 2.w),
-                        Icon(
-                          Icons.chevron_right_rounded,
-                          size: 16.sp,
-                          color: AppTheme.primary,
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(
-              height: 140.h,
-              child: const Center(child: CircularProgressIndicator()),
-            ),
-            SizedBox(height: 24.h),
-          ],
-        );
-      }
-      return const SizedBox.shrink();
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: EdgeInsets.only(bottom: 10.h, left: 4.w, right: 4.w),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Available Courses',
-                style: TextStyle(
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w800,
-                  color: isDark ? Colors.white : const Color(0xFF111827),
-                  letterSpacing: -0.4,
-                ),
-              ),
-              GestureDetector(
-                onTap: () => Navigator.pushNamed(context, AppRoutes.courses),
-                child: Row(
-                  children: [
-                    Text(
-                      'View All',
-                      style: TextStyle(
-                        fontSize: 10.sp,
-                        fontWeight: FontWeight.bold,
-                        color: AppTheme.primary,
-                      ),
-                    ),
-                    SizedBox(width: 2.w),
-                    Icon(
-                      Icons.chevron_right_rounded,
-                      size: 14.sp,
-                      color: AppTheme.primary,
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-        SizedBox(
-          height: 160.h,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            clipBehavior: Clip.none,
-            physics: const BouncingScrollPhysics(),
-            itemCount: unenrolledCourses.length,
-            separatorBuilder: (context, index) => SizedBox(width: 10.w),
-            itemBuilder: (context, index) {
-              final course = unenrolledCourses[index];
-
-              final palette = [
-                const Color(0xFF0033A0),
-                const Color(0xFFE8470A),
-                const Color(0xFF7B3FA0),
-                const Color(0xFF059669),
-                const Color(0xFFD97706),
-              ];
-
-              final courseColor = AppTheme.readableAccent(
-                context,
-                AppTheme.courseColor(
-                  course.color,
-                  fallback: palette[index % palette.length],
-                ),
-              );
-
-              // The whole card opens the course, not just the Enroll button.
-              return GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () => Navigator.pushNamed(
-                  context,
-                  AppRoutes.courseDetail,
-                  arguments: course.id,
-                ),
-                child: Container(
-                  width: 220.w,
-                  decoration: BoxDecoration(
-                    color: isDark ? AppTheme.darkSurface : Colors.white,
-                    borderRadius: BorderRadius.circular(16.r),
-                    border: Border.all(
-                      color: isDark
-                          ? Colors.white.withValues(alpha: 0.08)
-                          : const Color(0xFFE5E7EB),
-                      width: 0.8,
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(
-                          alpha: isDark ? 0.2 : 0.03,
-                        ),
-                        blurRadius: 12,
-                        offset: Offset(0, 3.h),
-                      ),
-                    ],
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(16.r),
-                    child: Column(
-                      children: [
-                        Container(
-                          height: 4.h,
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: [
-                                courseColor,
-                                courseColor.withValues(alpha: 0.7),
-                              ],
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          child: Padding(
-                            padding: EdgeInsets.all(12.w),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Container(
-                                          padding: EdgeInsets.all(6.w),
-                                          decoration: BoxDecoration(
-                                            color: courseColor.withValues(
-                                              alpha: 0.1,
-                                            ),
-                                            borderRadius: BorderRadius.circular(
-                                              8.r,
-                                            ),
-                                          ),
-                                          child: PhosphorIcon(
-                                            PhosphorIcons.graduationCap,
-                                            color: courseColor,
-                                            size: 14.sp,
-                                          ),
-                                        ),
-                                        if (course.tag != null &&
-                                            course.tag!.isNotEmpty) ...[
-                                          SizedBox(width: 6.w),
-                                          Container(
-                                            padding: EdgeInsets.symmetric(
-                                              horizontal: 6.w,
-                                              vertical: 2.h,
-                                            ),
-                                            decoration: BoxDecoration(
-                                              color: AppTheme.primary
-                                                  .withValues(alpha: 0.08),
-                                              borderRadius:
-                                                  BorderRadius.circular(6.r),
-                                            ),
-                                            child: Text(
-                                              course.tag!,
-                                              style: TextStyle(
-                                                color: AppTheme.primary,
-                                                fontSize: 8.sp,
-                                                fontWeight: FontWeight.w800,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      course.name,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        fontSize: 13.sp,
-                                        fontWeight: FontWeight.w800,
-                                        color: isDark
-                                            ? Colors.white
-                                            : const Color(0xFF111827),
-                                        letterSpacing: -0.3,
-                                      ),
-                                    ),
-                                    SizedBox(height: 2.h),
-                                    Text(
-                                      course.subtitle ??
-                                          course.description ??
-                                          'Comprehensive preparation package.',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        color: isDark
-                                            ? Colors.white60
-                                            : const Color(0xFF6B7280),
-                                        fontSize: 9.sp,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        if (course.actualFee != null) ...[
-                                          Text(
-                                            '₹${course.actualFee}',
-                                            style: TextStyle(
-                                              fontSize: 9.sp,
-                                              decoration:
-                                                  TextDecoration.lineThrough,
-                                              color: isDark
-                                                  ? Colors.white38
-                                                  : const Color(0xFF9CA3AF),
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                          ),
-                                          SizedBox(width: 4.w),
-                                        ],
-                                        Text(
-                                          '₹${course.fee}',
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontWeight: FontWeight.w900,
-                                            color: AppTheme.primary,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    ElevatedButton(
-                                      onPressed: () {
-                                        Navigator.pushNamed(
-                                          context,
-                                          AppRoutes.courseDetail,
-                                          arguments: course.id,
-                                        );
-                                      },
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: AppTheme.primary,
-                                        foregroundColor: Colors.white,
-                                        // Default 48dp tap target doesn't
-                                        // shrink with the fixed-height card.
-                                        minimumSize: Size.zero,
-                                        tapTargetSize:
-                                            MaterialTapTargetSize.shrinkWrap,
-                                        padding: EdgeInsets.symmetric(
-                                          horizontal: 10.w,
-                                          vertical: 6.h,
-                                        ),
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            8.r,
-                                          ),
-                                        ),
-                                        elevation: 0,
-                                      ),
-                                      child: Text(
-                                        'Enroll',
-                                        style: TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 10.sp,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              );
-            },
-          ),
-        ),
-        SizedBox(height: 18.h),
-      ],
     );
   }
 }

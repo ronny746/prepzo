@@ -48,6 +48,9 @@ class ResourcesScreenState extends State<ResourcesScreen> {
     });
   }
 
+  /// Back to the list of folders, used when another course is chosen.
+  void goToTop() => setState(() => _currentPath = '/');
+
   /// Leaves the open folder; false when already at the top.
   bool goUp() {
     if (_currentPath == '/') return false;

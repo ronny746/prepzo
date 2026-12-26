@@ -790,6 +790,54 @@ abstract class AppLocalizations {
   /// **'View details'**
   String get homeViewDetails;
 
+  /// No description provided for @homeViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get homeViewAll;
+
+  /// No description provided for @homeLiveNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Ongoing Live Classes'**
+  String get homeLiveNow;
+
+  /// No description provided for @homeCourseEnrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled'**
+  String get homeCourseEnrolled;
+
+  /// No description provided for @homeCourseStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue studying'**
+  String get homeCourseStudy;
+
+  /// No description provided for @homeCourseView.
+  ///
+  /// In en, this message translates to:
+  /// **'View course'**
+  String get homeCourseView;
+
+  /// No description provided for @homeCourseFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get homeCourseFree;
+
+  /// No description provided for @homeCourseOff.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% OFF'**
+  String homeCourseOff(String percent);
+
+  /// No description provided for @homeCoursePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'₹{amount}'**
+  String homeCoursePrice(String amount);
+
   /// No description provided for @homeOverallAccuracy.
   ///
   /// In en, this message translates to:

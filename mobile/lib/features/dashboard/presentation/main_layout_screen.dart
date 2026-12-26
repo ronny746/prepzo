@@ -13,6 +13,7 @@ import 'package:lms/features/student/presentation/screens/student_results_screen
 import 'package:lms/routes/app_router.dart';
 
 // Import missing screens (we will create placeholders if they don't exist yet)
+import 'package:lms/features/resources/presentation/cubit/resources_cubit.dart';
 import 'package:lms/features/resources/presentation/screens/resources_screen.dart';
 import 'package:lms/features/profile/presentation/screens/profile_screen.dart';
 import 'package:lms/features/student/presentation/screens/student_schedule_screen.dart';
@@ -139,6 +140,16 @@ class MainLayoutScreenState extends State<MainLayoutScreen>
   }
 
   void setSelectedIndex(int index) => _onItemTapped(index);
+
+  /// Opens a bought course in the Study tab. False when the student's plan has
+  /// no Study tab.
+  bool openStudyCourse(String batchId) {
+    if (!_isTabVisible(_studyTabIndex)) return false;
+    context.read<ResourcesCubit>().setSelectedSection(batchId);
+    _studyKey.currentState?.goToTop();
+    _onItemTapped(_studyTabIndex);
+    return true;
+  }
 
   final _studyKey = GlobalKey<ResourcesScreenState>();
 
