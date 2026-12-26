@@ -60,8 +60,8 @@ export default function ExploreCoursesPage() {
 
       <section className="bg-primary-100">
         <div className="mx-auto max-w-7xl px-5 pb-9 pt-9 sm:px-8 sm:pb-12 sm:pt-12">
-          <h1 className="text-balance text-[2.25rem] font-semibold leading-[1.15] tracking-tight sm:text-5xl">{t("catalog.title")}</h1>
-          <p className="mt-3 max-w-[56ch] text-lg leading-8 text-gray-700">{t("catalog.body")}</p>
+          <h1 className="text-balance text-[1.625rem] font-semibold leading-tight tracking-tight sm:text-4xl">{t("catalog.title")}</h1>
+          <p className="mt-2 max-w-[56ch] leading-7 text-gray-700">{t("catalog.body")}</p>
           <div className="mt-7 flex flex-col gap-4 lg:flex-row lg:items-center">
             <div className="flex min-h-[3.25rem] items-center gap-3 rounded-lg border border-gray-200 bg-white px-4 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/30 lg:w-[26rem]">
               <Search aria-hidden="true" size={20} className="shrink-0 text-gray-500" />
@@ -83,7 +83,7 @@ export default function ExploreCoursesPage() {
       </section>
 
       <section aria-labelledby="catalog-count" className="mx-auto w-full max-w-7xl flex-1 px-5 py-10 sm:px-8 sm:py-14">
-        <h2 id="catalog-count" aria-live="polite" className="text-2xl font-semibold leading-tight">
+        <h2 id="catalog-count" aria-live="polite" className="text-xl font-semibold leading-tight">
           {failed ? t("catalog.failedTitle") : courses === null ? t("catalog.loading") : t(shown.length === 1 ? "catalog.countOne" : "catalog.count", { count: shown.length })}
         </h2>
         <div className="mt-6 grid gap-6">

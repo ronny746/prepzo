@@ -52,14 +52,14 @@ export const LOOKS: Record<Exam | "other", { Icon: LucideIcon; color: string }> 
  * Icon and colour of a course by its exam, the same as on the app's Home. A
  * colour the admin picked is kept; only the default brand green changes.
  */
-function lookOf(course: Course): { Icon: LucideIcon; color: string } {
+export function lookOf(course: Course): { Icon: LucideIcon; color: string } {
   const look = LOOKS[examsOf(course)[0] ?? "other"];
   const picked = courseColor(course.color);
   return picked.toUpperCase() === DEFAULT_COLOR.toUpperCase() ? look : { ...look, color: picked };
 }
 
 /** The course colour made dark enough to read, also when an admin picked a light one. */
-function groundFor(color: string): string {
+export function groundFor(color: string): string {
   const hex = /^#([0-9a-f]{6})$/i.exec(color)?.[1];
   // Relative luminance as WCAG defines it; other colour formats count as light.
   const [r, g, b] = [0, 2, 4].map((at) => {
@@ -72,17 +72,22 @@ function groundFor(color: string): string {
 
 const rupees = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
 
+/** Price as shown to a visitor: what it costs now, the earlier price and the discount in percent. */
+export function priceOf(course: Course): { now: string | null; was: string | null; off: number } {
+  // A course saved without a fee must not look free.
+  if (typeof course.fee !== "number") return { now: null, was: null, off: 0 };
+  const was = course.actualFee || 0;
+  const off = was > course.fee ? Math.round(((was - course.fee) / was) * 100) : 0;
+  return { now: course.fee ? rupees(course.fee) : t("home.courses.free"), was: off > 0 ? rupees(was) : null, off };
+}
+
 /**
  * Card of a course on sale; the whole card opens the course page.
  * @param wide Full-width row with every feature, for the courses page.
  */
 export function CourseCard({ course, wide = false }: { course: Course; wide?: boolean }) {
   const { Icon, color } = lookOf(course);
-  // A course saved without a fee must not look free.
-  const priced = typeof course.fee === "number";
-  const fee = course.fee ?? 0;
-  const was = course.actualFee || 0;
-  const off = priced && was > fee ? Math.round(((was - fee) / was) * 100) : 0;
+  const { now, was, off } = priceOf(course);
   // The course page also accepts an id, for a course saved without a slug.
   const href = `/explore-courses/${encodeURIComponent(course.slug || course._id)}`;
 
@@ -96,7 +101,7 @@ export function CourseCard({ course, wide = false }: { course: Course; wide?: bo
 
   return (
     <article className={`group relative flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-shadow duration-200 hover:shadow-lg ${wide ? "lg:grid lg:grid-cols-[21rem_1fr]" : "w-[86%] shrink-0 snap-center sm:w-[calc(50%-.625rem)] lg:w-auto"}`}>
-      <div className="relative flex min-h-40 flex-col justify-end overflow-hidden p-6" style={{ background: tint, color: dark }}>
+      <div className="relative flex min-h-36 flex-col justify-end overflow-hidden p-5" style={{ background: tint, color: dark }}>
         <Icon aria-hidden="true" className="absolute -right-4 -top-4 h-32 w-32 opacity-[.14]" strokeWidth={1.5} />
         {(off > 0 || (wide && course.badge)) && (
           <div className="relative mb-auto flex flex-wrap gap-2 pb-5 text-sm font-semibold">
@@ -105,21 +110,22 @@ export function CourseCard({ course, wide = false }: { course: Course; wide?: bo
           </div>
         )}
         {/* The exam is what a student looks for, so it is the biggest word. */}
-        {course.tag && <p className="relative text-3xl font-semibold leading-tight tracking-tight sm:text-[2.125rem]">{course.tag}</p>}
+        {course.tag && <p className="relative text-2xl font-semibold leading-tight tracking-tight sm:text-[1.625rem]">{course.tag}</p>}
         <h3 className="relative mt-0.5 font-medium leading-snug">{course.name.trim()}</h3>
       </div>
-      <div className={`flex flex-1 flex-col p-6 ${wide ? "lg:p-7" : ""}`}>
-        {course.subtitle && <p className="mb-4 leading-7 text-gray-600">{course.subtitle}</p>}
+      <div className={`flex flex-1 flex-col p-5 text-[0.9375rem] ${wide ? "lg:p-7" : ""}`}>
+        {course.subtitle && <p className="mb-3 leading-6 text-gray-600">{course.subtitle}</p>}
         <ul className={`text-gray-700 ${wide ? "grid gap-x-8 gap-y-2.5 sm:grid-cols-2" : "space-y-2.5"}`}>
-          {(wide ? features : features.slice(0, 3)).map((feature) => (
+          {(wide ? features : features.slice(0, 4)).map((feature) => (
             <li key={feature} className="flex gap-2.5"><Check aria-hidden="true" size={18} className="mt-1 shrink-0 text-primary" />{feature}</li>
           ))}
         </ul>
-        {wide && facts.length > 0 && <p className="mt-5 text-gray-600">{facts.join(" · ")}</p>}
-        <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-6">
+        {/* On the small card one lone word, such as the language, says too little. */}
+        {facts.length > (wide ? 0 : 1) && <p className="mt-5 text-gray-600">{facts.join(" · ")}</p>}
+        <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-5">
           <p className="tabular-nums">
-            {off > 0 && <s className="block text-sm text-gray-500"><span className="sr-only">{t("home.courses.was")} </span>{rupees(was)}</s>}
-            {priced && <span className="text-3xl font-semibold leading-none tracking-tight text-ink">{fee ? rupees(fee) : t("home.courses.free")}</span>}
+            {was && <s className="block text-sm text-gray-500"><span className="sr-only">{t("home.courses.was")} </span>{was}</s>}
+            {now && <span className="text-2xl font-semibold leading-none tracking-tight text-ink">{now}</span>}
           </p>
           {/* The link covers the card, so the whole card can be tapped. */}
           <Link href={href} aria-label={t("home.courses.viewNamed", { name: course.name.trim() })} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 font-semibold text-white transition-colors after:absolute after:inset-0 after:rounded-2xl group-hover:bg-primary-700 focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:-outline-offset-[3px] focus-visible:after:outline-primary">

@@ -33,26 +33,25 @@
       "menu": "Toggle navigation"
     },
     "hero": {
-      "title": "Your exam. Your notes. Your tests.",
-      "body": "Chapter notes, timed tests and a report after every test for JEE, NEET and Nursing Officer exams.",
+      "title": "Prepare for JEE, NEET and Nursing Officer exams",
+      "body": "Chapter-wise notes, timed tests and a report that shows your mistakes, on your phone or computer.",
       "courses": "See courses",
       "start": "Start learning",
       "photoAlt": "Student preparing with Prepzo",
-      "exams": "Choose your exam",
-      "all": "All courses"
+      "exams": "Choose your exam"
     },
-    "banners": {
-      "label": "Offers and announcements",
-      "alt": "Prepzo banner {number}",
-      "previous": "Previous banner",
-      "next": "Next banner",
-      "pause": "Stop the banners from moving",
-      "play": "Let the banners move",
-      "goTo": "Go to banner {number}"
+    "slider": {
+      "label": "Prepzo and its courses",
+      "previous": "Previous slide",
+      "next": "Next slide",
+      "pause": "Stop the slides from moving",
+      "play": "Let the slides move",
+      "goTo": "Go to slide {number}",
+      "studentAlt": "Smiling student with a notebook in a library"
     },
     "courses": {
-      "title": "Courses open now",
-      "body": "Open a course to see what is inside before you pay.",
+      "title": "Our courses",
+      "body": "See the tests, notes and price of a course before you pay.",
       "empty": "We could not show the courses here. Open the full list to see them.",
       "all": "All courses",
       "off": "{percent}% off",
@@ -62,7 +61,7 @@
       "viewNamed": "View course: {name}"
     },
     "everyone": {
-      "title": "Everyone around the student can help.",
+      "title": "For students, parents and teachers",
       "students": {
         "title": "Students know what comes next",
         "body": "Learn a chapter, practise it, and use each report to choose what to revise.",
@@ -79,9 +78,33 @@
         "photoAlt": "Teacher leading a class at the board"
       }
     },
+    "gets": {
+      "notes": "Chapter-wise notes",
+      "tests": "Timed tests",
+      "live": "Live classes",
+      "report": "Report after every test"
+    },
+    "more": {
+      "report": {
+        "title": "See your mistakes",
+        "body": "The report shows score, accuracy and weak topics, so you know what to revise."
+      },
+      "live": {
+        "title": "Join live classes",
+        "body": "Join from your timetable, and watch recorded classes later."
+      },
+      "practice": {
+        "title": "Practise every day",
+        "body": "Short question sets on the topics where you make mistakes."
+      },
+      "doubts": {
+        "title": "Ask your doubt",
+        "body": "Write your question and read the teacher's answer in the same place."
+      }
+    },
     "start": {
-      "title": "Pick your exam and begin.",
-      "body": "Every course page shows what is inside and what it costs."
+      "title": "Start preparing for your exam",
+      "body": "Choose your course and see everything in it before you enrol."
     },
     "footer": {
       "address": "Unacademy tower, Ipil road number 2, Kota, Rajasthan",
@@ -99,7 +122,7 @@
       "city": "Kota, Rajasthan"
     },
     "inside": {
-      "title": "Read the chapter. Then take its test.",
+      "title": "What you get",
       "notes": {
         "title": "Notes in study order",
         "body": "Open a subject and find its notes chapter by chapter, with the tests one tab away.",
