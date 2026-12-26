@@ -8,6 +8,7 @@ import 'package:lms/features/exams/data/models/exams_models.dart';
 import 'package:lms/features/exams/data/models/practice_source.dart';
 import 'package:lms/features/exams/data/repositories/exams_repository.dart';
 import 'package:lms/features/exams/presentation/screens/dpp_practice_player_screen.dart';
+import 'package:lms/features/revision/presentation/revision_subject_name.dart';
 import 'package:lms/l10n/app_localizations.dart';
 
 /// Creates a practice session and opens it; completes when the student is back.
@@ -89,6 +90,7 @@ class _StartPracticeSheetState extends State<_StartPracticeSheet> {
 
   late Future<List<PracticeSource>> _sources = _load();
   PracticeSource? _selected;
+  String? _subject;
   int _count = _counts.first;
   bool _mistakesOnly = false;
 
@@ -143,16 +145,50 @@ class _StartPracticeSheetState extends State<_StartPracticeSheet> {
                 ),
               );
             }
-            final selected = _selected ?? sources.first;
-            return _form(l, sources, selected, soft);
+            // The server sends the student's own subjects first, in study
+            // order, and older tests of other subjects after them.
+            final subjects = {for (final s in sources) s.subject}.toList();
+            final subject = _subject ?? subjects.first;
+            final shown = [
+              for (final s in sources)
+                if (s.subject == subject) s,
+            ];
+            return _form(
+              l,
+              subjects,
+              subject,
+              shown,
+              _selected ?? shown.first,
+              soft,
+            );
           },
         ),
       ),
     );
   }
 
+  Widget _choiceChip(String text, bool selected, VoidCallback onTap) =>
+      ChoiceChip(
+        label: Text(text),
+        selected: selected,
+        showCheckmark: false,
+        selectedColor: AppTheme.primary,
+        backgroundColor: AppTheme.card(context),
+        side: BorderSide(
+          color: selected ? AppTheme.primary : AppTheme.line(context),
+        ),
+        labelStyle: TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w700,
+          color: selected ? Colors.white : AppTheme.ink(context),
+        ),
+        onSelected: (_) => onTap(),
+      );
+
   Widget _form(
     AppLocalizations l,
+    List<String> subjects,
+    String subject,
     List<PracticeSource> sources,
     PracticeSource selected,
     TextStyle soft,
@@ -169,16 +205,55 @@ class _StartPracticeSheetState extends State<_StartPracticeSheet> {
         ),
       ),
     );
+    // On a short screen the subjects scroll with the chapters, or nothing
+    // would be left for the list.
+    final compact = MediaQuery.sizeOf(context).height < 700;
+    final head = [
+      if (subjects.length > 1) ...[
+        label(l.practiceChooseSubject),
+        SingleChildScrollView(
+          // Keeps its place when the list below is rebuilt.
+          key: const PageStorageKey('practice-subjects'),
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Row(
+            children: [
+              for (final s in subjects)
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: _choiceChip(
+                    revisionSubjectName(l, s),
+                    s == subject,
+                    () {
+                      if (s == subject) return;
+                      setState(() {
+                        _subject = s;
+                        // The chosen chapter must be one that is on screen.
+                        _selected = null;
+                        _mistakesOnly = false;
+                      });
+                    },
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
+      label(l.practiceChooseChapter),
+    ];
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        label(l.practiceChooseChapter),
+        if (!compact) ...head,
         Flexible(
           child: ListView(
+            // A new subject starts at the top of its list.
+            key: ValueKey(subject),
             shrinkWrap: true,
             padding: const EdgeInsets.symmetric(horizontal: 12),
             children: [
+              if (compact) ...head,
               for (final s in sources)
                 () {
                   final (:name, :series) = splitTitle(s.title);
@@ -232,23 +307,10 @@ class _StartPracticeSheetState extends State<_StartPracticeSheet> {
             spacing: 8,
             children: [
               for (final n in _counts)
-                ChoiceChip(
-                  label: Text('$n'),
-                  selected: _count == n,
-                  showCheckmark: false,
-                  selectedColor: AppTheme.primary,
-                  backgroundColor: AppTheme.card(context),
-                  side: BorderSide(
-                    color: _count == n
-                        ? AppTheme.primary
-                        : AppTheme.line(context),
-                  ),
-                  labelStyle: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: _count == n ? Colors.white : AppTheme.ink(context),
-                  ),
-                  onSelected: (_) => setState(() => _count = n),
+                _choiceChip(
+                  '$n',
+                  _count == n,
+                  () => setState(() => _count = n),
                 ),
             ],
           ),

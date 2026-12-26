@@ -575,6 +575,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'There is nothing to practise yet. Submit a test and its questions will appear here.';
 
   @override
+  String get practiceChooseSubject => 'Subject';
+
+  @override
   String get practiceChooseChapter => 'Chapter or test';
 
   @override

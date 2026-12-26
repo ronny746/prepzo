@@ -372,6 +372,7 @@
   "practiceStartFailed": "Could not start the practice. Please try again.",
   "practiceLoadFailed": "Could not load the chapters. Check your internet and try again.",
   "practiceNothingYet": "There is nothing to practise yet. Submit a test and its questions will appear here.",
+  "practiceChooseSubject": "Subject",
   "practiceChooseChapter": "Chapter or test",
   "practiceHowMany": "Number of questions",
   "practiceReview": "Review",

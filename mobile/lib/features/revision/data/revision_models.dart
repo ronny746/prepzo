@@ -65,10 +65,11 @@ class RevisionData {
   ];
   static const otherSubject = 'OTHER';
 
-  String _subjectOf(String id) {
-    final s = subjects[id];
-    return subjectOrder.contains(s) ? s! : otherSubject;
-  }
+  /// The tab a saved subject belongs to; anything unknown is [otherSubject].
+  static String subjectTab(String? subject) =>
+      subjectOrder.contains(subject) ? subject! : otherSubject;
+
+  String _subjectOf(String id) => subjectTab(subjects[id]);
 
   /// Subjects that have at least one test or material.
   List<String> get subjectTabs {

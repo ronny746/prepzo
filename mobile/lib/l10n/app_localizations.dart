@@ -1066,6 +1066,12 @@ abstract class AppLocalizations {
   /// **'There is nothing to practise yet. Submit a test and its questions will appear here.'**
   String get practiceNothingYet;
 
+  /// No description provided for @practiceChooseSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get practiceChooseSubject;
+
   /// No description provided for @practiceChooseChapter.
   ///
   /// In en, this message translates to:
