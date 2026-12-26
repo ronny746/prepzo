@@ -403,7 +403,7 @@ abstract class AppLocalizations {
   /// No description provided for @revisionNoClass.
   ///
   /// In en, this message translates to:
-  /// **'Choose your class to see its revision tests and notes.'**
+  /// **'Choose your class or goal to see its revision tests and notes.'**
   String get revisionNoClass;
 
   /// No description provided for @revisionLoadFailed.
@@ -513,6 +513,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Biology'**
   String get revisionSubjectBiology;
+
+  /// No description provided for @revisionSubjectNursingFundamentals.
+  ///
+  /// In en, this message translates to:
+  /// **'Fundamentals of Nursing'**
+  String get revisionSubjectNursingFundamentals;
+
+  /// No description provided for @revisionSubjectMedicalSurgical.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical Surgical Nursing'**
+  String get revisionSubjectMedicalSurgical;
+
+  /// No description provided for @revisionSubjectChildHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Child Health Nursing'**
+  String get revisionSubjectChildHealth;
+
+  /// No description provided for @revisionSubjectCommunityHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Community Health Nursing'**
+  String get revisionSubjectCommunityHealth;
+
+  /// No description provided for @revisionSubjectObstetrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Obstetrics & Gynaecology'**
+  String get revisionSubjectObstetrics;
+
+  /// No description provided for @revisionSubjectPharmacology.
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmacology'**
+  String get revisionSubjectPharmacology;
+
+  /// No description provided for @revisionSubjectMentalHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Mental Health Nursing'**
+  String get revisionSubjectMentalHealth;
+
+  /// No description provided for @revisionSubjectAnatomy.
+  ///
+  /// In en, this message translates to:
+  /// **'Anatomy & Physiology'**
+  String get revisionSubjectAnatomy;
+
+  /// No description provided for @revisionSubjectNursingResearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Research & Statistics'**
+  String get revisionSubjectNursingResearch;
+
+  /// No description provided for @revisionSubjectNursingManagement.
+  ///
+  /// In en, this message translates to:
+  /// **'Nursing Management'**
+  String get revisionSubjectNursingManagement;
+
+  /// No description provided for @revisionSubjectEmergencyNursing.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency & Critical Care'**
+  String get revisionSubjectEmergencyNursing;
+
+  /// No description provided for @revisionSubjectNutrition.
+  ///
+  /// In en, this message translates to:
+  /// **'Nutrition & Biochemistry'**
+  String get revisionSubjectNutrition;
+
+  /// No description provided for @revisionSubjectMicrobiology.
+  ///
+  /// In en, this message translates to:
+  /// **'Microbiology & Pathology'**
+  String get revisionSubjectMicrobiology;
+
+  /// No description provided for @revisionSubjectGeneralKnowledge.
+  ///
+  /// In en, this message translates to:
+  /// **'GK & Aptitude'**
+  String get revisionSubjectGeneralKnowledge;
+
+  /// No description provided for @revisionNursing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nursing'**
+  String get revisionNursing;
+
+  /// No description provided for @revisionNursingGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Nursing Officer (NORCET)'**
+  String get revisionNursingGoal;
+
+  /// No description provided for @revisionUnitChapters.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapters'**
+  String get revisionUnitChapters;
+
+  /// No description provided for @revisionChapterCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 chapter} other{{count} chapters}}'**
+  String revisionChapterCount(int count);
+
+  /// No description provided for @revisionLockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes are locked'**
+  String get revisionLockedTitle;
+
+  /// No description provided for @revisionLockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes are for students with a course plan that includes study materials. Choose a course to unlock them.'**
+  String get revisionLockedBody;
+
+  /// No description provided for @revisionLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get revisionLocked;
+
+  /// No description provided for @revisionSeeCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'See courses'**
+  String get revisionSeeCourses;
 
   /// No description provided for @revisionSubjectOther.
   ///

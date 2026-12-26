@@ -1,9 +1,13 @@
 import 'package:lms/features/exams/data/models/exams_models.dart';
 import 'package:lms/features/resources/data/models/resource.dart';
 
+/// Where an item sits inside its subject, as saved by the admin. Older items
+/// have none of this and are placed by their title instead.
+typedef RevisionPlace = ({String section, String chapter, int? order});
+
 /// The student's Revision section from `GET /revision`: revision tests and
-/// materials for the class saved on the profile. [classKey] is null when the
-/// profile has no recognisable class.
+/// materials for the class (or the nursing goal) saved on the profile.
+/// [classKey] is null when the profile has neither.
 class RevisionData {
   const RevisionData({
     required this.classKey,
@@ -11,6 +15,8 @@ class RevisionData {
     required this.materials,
     this.studentClass = '',
     this.subjects = const {},
+    this.places = const {},
+    this.lockedIds = const {},
   });
 
   final String? classKey;
@@ -24,6 +30,16 @@ class RevisionData {
   /// Subject key by test/material id. Items without one are in no subject.
   final Map<String, String> subjects;
 
+  /// Saved position by test/material id.
+  final Map<String, RevisionPlace> places;
+
+  /// Materials the student's plan does not include; listed but not openable.
+  final Set<String> lockedIds;
+
+  /// Content key and saved goal of nursing students.
+  static const nursing = 'NURSING';
+  bool get isNursing => classKey == nursing;
+
   /// Tab order on the Revision screen; [otherSubject] holds untagged items.
   static const subjectOrder = [
     'MATHS',
@@ -31,6 +47,20 @@ class RevisionData {
     'PHYSICS',
     'CHEMISTRY',
     'BIOLOGY',
+    'NURSING_FUNDAMENTALS',
+    'MEDICAL_SURGICAL',
+    'CHILD_HEALTH',
+    'COMMUNITY_HEALTH',
+    'OBSTETRICS_GYNAECOLOGY',
+    'PHARMACOLOGY',
+    'MENTAL_HEALTH',
+    'ANATOMY_PHYSIOLOGY',
+    'NURSING_RESEARCH',
+    'NURSING_MANAGEMENT',
+    'EMERGENCY_NURSING',
+    'NUTRITION',
+    'MICROBIOLOGY',
+    'GENERAL_KNOWLEDGE',
     otherSubject,
   ];
   static const otherSubject = 'OTHER';
@@ -61,15 +91,25 @@ class RevisionData {
         ? json['materials'] as List
         : const [];
     final key = json['classKey']?.toString();
+    final items = [...exams, ...materials].whereType<Map<String, dynamic>>();
     return RevisionData(
       studentClass: json['studentClass']?.toString() ?? '',
       subjects: {
-        for (final item in [
-          ...exams,
-          ...materials,
-        ].whereType<Map<String, dynamic>>())
+        for (final item in items)
           if (item['revisionSubject'] != null)
             item['_id'].toString(): item['revisionSubject'].toString(),
+      },
+      places: {
+        for (final item in items)
+          item['_id'].toString(): (
+            section: item['revisionSection']?.toString() ?? '',
+            chapter: item['revisionChapter']?.toString() ?? '',
+            order: (item['revisionOrder'] as num?)?.toInt(),
+          ),
+      },
+      lockedIds: {
+        for (final item in items)
+          if (item['locked'] == true) item['_id'].toString(),
       },
       classKey: (key == null || key.isEmpty) ? null : key,
       exams: exams

@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -190,7 +191,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get revisionNoClass =>
-      'Choose your class to see its revision tests and notes.';
+      'Choose your class or goal to see its revision tests and notes.';
 
   @override
   String get revisionLoadFailed =>
@@ -250,6 +251,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get revisionSubjectBiology => 'Biology';
+
+  @override
+  String get revisionSubjectNursingFundamentals => 'Fundamentals of Nursing';
+
+  @override
+  String get revisionSubjectMedicalSurgical => 'Medical Surgical Nursing';
+
+  @override
+  String get revisionSubjectChildHealth => 'Child Health Nursing';
+
+  @override
+  String get revisionSubjectCommunityHealth => 'Community Health Nursing';
+
+  @override
+  String get revisionSubjectObstetrics => 'Obstetrics & Gynaecology';
+
+  @override
+  String get revisionSubjectPharmacology => 'Pharmacology';
+
+  @override
+  String get revisionSubjectMentalHealth => 'Mental Health Nursing';
+
+  @override
+  String get revisionSubjectAnatomy => 'Anatomy & Physiology';
+
+  @override
+  String get revisionSubjectNursingResearch => 'Research & Statistics';
+
+  @override
+  String get revisionSubjectNursingManagement => 'Nursing Management';
+
+  @override
+  String get revisionSubjectEmergencyNursing => 'Emergency & Critical Care';
+
+  @override
+  String get revisionSubjectNutrition => 'Nutrition & Biochemistry';
+
+  @override
+  String get revisionSubjectMicrobiology => 'Microbiology & Pathology';
+
+  @override
+  String get revisionSubjectGeneralKnowledge => 'GK & Aptitude';
+
+  @override
+  String get revisionNursing => 'Nursing';
+
+  @override
+  String get revisionNursingGoal => 'Nursing Officer (NORCET)';
+
+  @override
+  String get revisionUnitChapters => 'Chapters';
+
+  @override
+  String revisionChapterCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count chapters',
+      one: '1 chapter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get revisionLockedTitle => 'Notes are locked';
+
+  @override
+  String get revisionLockedBody =>
+      'Notes are for students with a course plan that includes study materials. Choose a course to unlock them.';
+
+  @override
+  String get revisionLocked => 'Locked';
+
+  @override
+  String get revisionSeeCourses => 'See courses';
 
   @override
   String get revisionSubjectOther => 'Other';

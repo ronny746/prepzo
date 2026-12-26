@@ -80,7 +80,11 @@ void main() {
         {'_id': 'm2', 'title': 'Notes'},
       ],
     });
-    final chapters = groupByChapter(data.exams, data.materials);
+    final chapters = groupByChapter(
+      data.exams,
+      data.materials,
+      places: data.places,
+    ).single.chapters;
     expect(chapters.map((c) => c.number), [1, 10, null, null]);
     expect(chapters.map((c) => c.name), [
       'Real Numbers',
@@ -90,6 +94,42 @@ void main() {
     ]);
     expect(chapters.first.tests.single.id, 'e1');
     expect(chapters.first.materials.single.id, 'm1');
+  });
+
+  test('nursing content follows the saved unit and position', () {
+    Map<String, dynamic> item(String id, String unit, String chapter, int? n) =>
+        {
+          '_id': id,
+          'title': 'MSN Chapter $n: $id',
+          'revisionSubject': 'MEDICAL_SURGICAL',
+          'revisionSection': unit,
+          'revisionChapter': chapter,
+          'revisionOrder': n,
+        };
+    final data = RevisionData.fromJson({
+      'classKey': 'NURSING',
+      'exams': [
+        item('t10', 'Nerves', 'Stroke', 10),
+        item('t2', 'Heart', 'Angina', 2),
+        {'_id': 'new', 'title': 'New: Angina'},
+      ],
+      'materials': [
+        {...item('n2', 'Heart', 'Angina', 2), 'locked': true},
+        item('n1', 'Heart', 'Hypertension', 1),
+        item('n2b', 'Heart', 'Angina', 2),
+      ],
+    });
+    expect(data.isNursing, isTrue);
+    expect(data.lockedIds, {'n2'});
+    final units = groupByChapter(
+      data.exams,
+      data.materials,
+      places: data.places,
+    );
+    expect(units.map((u) => u.name), ['Heart', 'Nerves']);
+    expect(units.first.chapters.map((c) => c.name), ['Hypertension', 'Angina']);
+    expect(units.first.chapters.last.materials.length, 2);
+    expect(units.first.chapters.last.tests.map((t) => t.id), ['t2', 'new']);
   });
 
   test('older free-text classes map to a class option', () {

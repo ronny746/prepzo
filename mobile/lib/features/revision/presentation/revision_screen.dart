@@ -12,10 +12,11 @@ import 'package:lms/features/revision/data/revision_models.dart';
 import 'package:lms/features/revision/data/revision_repository.dart';
 import 'package:lms/features/resources/data/models/resource.dart';
 import 'package:lms/l10n/app_localizations.dart';
+import 'package:lms/routes/app_router.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-/// Revision section for the student's class: one tab per subject, and in it one
-/// card per chapter with its notes and tests together. Normal tests and study
+/// Revision section for the student's class or the nursing goal: one tab per
+/// subject, in it the units, and one card per chapter with its notes and tests. Normal tests and study
 /// material stay in their own screens.
 class RevisionScreen extends StatefulWidget {
   const RevisionScreen({super.key, this.repository});
@@ -32,6 +33,9 @@ class _RevisionScreenState extends State<RevisionScreen> {
   RevisionData? _data;
   bool _failed = false;
   bool _savingClass = false;
+
+  // Units opened or closed by hand, by "subject|unit"; the first starts open.
+  final Map<String, bool> _toggled = {};
 
   @override
   void initState() {
@@ -58,7 +62,15 @@ class _RevisionScreenState extends State<RevisionScreen> {
     final token = context.read<AuthBloc>().state.session?.accessToken ?? '';
     setState(() => _savingClass = true);
     try {
-      await _repository.saveClass(token, value);
+      if (value == RevisionData.nursing) {
+        await _repository.saveNursingGoal(token);
+      } else {
+        await _repository.saveClass(
+          token,
+          value,
+          leaveNursing: _data?.isNursing ?? false,
+        );
+      }
       await _load();
     } catch (_) {
       if (!mounted) return;
@@ -99,6 +111,7 @@ class _RevisionScreenState extends State<RevisionScreen> {
     'CLASS_11' => l.revisionClass11,
     'CLASS_12' => l.revisionClass12,
     'DROPPER' => l.revisionDropper,
+    RevisionData.nursing => l.revisionNursing,
     _ => key,
   };
 
@@ -108,6 +121,20 @@ class _RevisionScreenState extends State<RevisionScreen> {
     'PHYSICS' => l.revisionSubjectPhysics,
     'CHEMISTRY' => l.revisionSubjectChemistry,
     'BIOLOGY' => l.revisionSubjectBiology,
+    'NURSING_FUNDAMENTALS' => l.revisionSubjectNursingFundamentals,
+    'MEDICAL_SURGICAL' => l.revisionSubjectMedicalSurgical,
+    'CHILD_HEALTH' => l.revisionSubjectChildHealth,
+    'COMMUNITY_HEALTH' => l.revisionSubjectCommunityHealth,
+    'OBSTETRICS_GYNAECOLOGY' => l.revisionSubjectObstetrics,
+    'PHARMACOLOGY' => l.revisionSubjectPharmacology,
+    'MENTAL_HEALTH' => l.revisionSubjectMentalHealth,
+    'ANATOMY_PHYSIOLOGY' => l.revisionSubjectAnatomy,
+    'NURSING_RESEARCH' => l.revisionSubjectNursingResearch,
+    'NURSING_MANAGEMENT' => l.revisionSubjectNursingManagement,
+    'EMERGENCY_NURSING' => l.revisionSubjectEmergencyNursing,
+    'NUTRITION' => l.revisionSubjectNutrition,
+    'MICROBIOLOGY' => l.revisionSubjectMicrobiology,
+    'GENERAL_KNOWLEDGE' => l.revisionSubjectGeneralKnowledge,
     _ => l.revisionSubjectOther,
   };
 
@@ -219,7 +246,10 @@ class _RevisionScreenState extends State<RevisionScreen> {
     String heading,
     ValueChanged<String> onPick,
   ) {
-    final current = toStudentClass(_data?.studentClass ?? '');
+    // A nursing student may also have a class saved; the goal decides.
+    final current = (_data?.isNursing ?? false)
+        ? RevisionData.nursing
+        : toStudentClass(_data?.studentClass ?? '');
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -238,9 +268,13 @@ class _RevisionScreenState extends State<RevisionScreen> {
           spacing: 10,
           runSpacing: 10,
           children: [
-            for (final value in studentClassValues)
+            for (final value in [...studentClassValues, RevisionData.nursing])
               ChoiceChip(
-                label: Text(studentClassLabel(l, value)),
+                label: Text(
+                  value == RevisionData.nursing
+                      ? l.revisionNursingGoal
+                      : studentClassLabel(l, value),
+                ),
                 selected: current == value,
                 showCheckmark: false,
                 selectedColor: AppTheme.primary,
@@ -272,19 +306,46 @@ class _RevisionScreenState extends State<RevisionScreen> {
   }
 
   Widget _subjectPage(AppLocalizations l, RevisionData data, String subject) {
-    final chapters = groupByChapter(
+    final sections = groupByChapter(
       data.examsIn(subject),
       data.materialsIn(subject),
+      places: data.places,
     );
+    // A subject without units is one plain list, so it needs no headings.
+    final plain = sections.length == 1 && sections.first.name.isEmpty;
+    final rows = <Widget>[];
+    for (final (i, section) in sections.indexed) {
+      final id = '$subject|${section.name}';
+      final open = plain || (_toggled[id] ?? i == 0);
+      if (!plain) {
+        rows.add(
+          _UnitHeader(
+            name: section.name.isEmpty ? l.revisionUnitChapters : section.name,
+            count: l.revisionChapterCount(section.chapters.length),
+            open: open,
+            onTap: () => setState(() => _toggled[id] = !open),
+          ),
+        );
+      }
+      if (open) {
+        rows.addAll([
+          for (final c in section.chapters)
+            _ChapterCard(
+              chapter: c,
+              lockedIds: data.lockedIds,
+              onChanged: _load,
+            ),
+        ]);
+      }
+    }
     return RefreshIndicator(
       onRefresh: _load,
       child: ListView.separated(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
-        itemCount: chapters.length,
+        itemCount: rows.length,
         separatorBuilder: (_, _) => const SizedBox(height: 14),
-        itemBuilder: (_, i) =>
-            _ChapterCard(chapter: chapters[i], onChanged: _load),
+        itemBuilder: (_, i) => rows[i],
       ),
     );
   }
@@ -328,10 +389,81 @@ class _Message extends StatelessWidget {
   );
 }
 
+/// Heading of one unit; a tap shows or hides its chapters.
+class _UnitHeader extends StatelessWidget {
+  const _UnitHeader({
+    required this.name,
+    required this.count,
+    required this.open,
+    required this.onTap,
+  });
+
+  final String name;
+  final String count;
+  final bool open;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    expanded: open,
+    child: InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 52),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      name,
+                      style: TextStyle(
+                        fontSize: 18,
+                        height: 1.25,
+                        fontWeight: FontWeight.w800,
+                        color: AppTheme.brandInk(context),
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      count,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: AppTheme.inkSoft(context),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              PhosphorIcon(
+                open ? PhosphorIcons.caretUpBold : PhosphorIcons.caretDownBold,
+                size: 18,
+                color: AppTheme.inkSoft(context),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
 class _ChapterCard extends StatelessWidget {
-  const _ChapterCard({required this.chapter, required this.onChanged});
+  const _ChapterCard({
+    required this.chapter,
+    required this.lockedIds,
+    required this.onChanged,
+  });
 
   final RevisionChapter chapter;
+  final Set<String> lockedIds;
 
   /// Called after a test closes, to show its new status and score.
   final VoidCallback onChanged;
@@ -420,10 +552,39 @@ class _ChapterCard extends StatelessWidget {
     color: AppTheme.inkSoft(context),
   );
 
+  // A locked note needs a plan, so say that and lead to the courses.
+  Future<void> _showLocked(BuildContext context, AppLocalizations l) async {
+    final go = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(l.revisionLockedTitle),
+        content: Text(l.revisionLockedBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog),
+            child: Text(MaterialLocalizations.of(dialog).closeButtonLabel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: Text(l.revisionSeeCourses),
+          ),
+        ],
+      ),
+    );
+    if (go == true && context.mounted) {
+      await Navigator.pushNamed(context, AppRoutes.courses);
+      // A course may have been bought there.
+      onChanged();
+    }
+  }
+
   Widget _materialRow(BuildContext context, AppLocalizations l, Resource m) {
     final isVideo = m.type == 'VIDEO';
+    final locked = lockedIds.contains(m.id);
     return InkWell(
-      onTap: m.fileUrl.isEmpty
+      onTap: locked
+          ? () => _showLocked(context, l)
+          : m.fileUrl.isEmpty
           ? null
           : () => Navigator.push(
               context,
@@ -461,9 +622,10 @@ class _ChapterCard extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             PhosphorIcon(
-              PhosphorIcons.caretRightBold,
-              size: 16,
+              locked ? PhosphorIcons.lockBold : PhosphorIcons.caretRightBold,
+              size: locked ? 18 : 16,
               color: AppTheme.inkSoft(context),
+              semanticLabel: locked ? l.revisionLocked : null,
             ),
           ],
         ),
