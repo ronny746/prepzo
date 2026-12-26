@@ -79,284 +79,323 @@ class ResourcesScreenState extends State<ResourcesScreen> {
     return Scaffold(
       backgroundColor: AppTheme.page(context),
       body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: _loadData,
-          child: SingleChildScrollView(
-            // Each folder opens at its top.
-            key: ValueKey(_currentPath),
-            physics: const AlwaysScrollableScrollPhysics(),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: BlocBuilder<ResourcesCubit, ResourcesState>(
-                builder: (context, state) {
-                  if (state.status == ResourcesStatus.loading) {
-                    return const Center(
-                      child: Padding(
-                        padding: EdgeInsets.only(top: 80.0),
-                        child: CircularProgressIndicator(),
-                      ),
-                    );
-                  }
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Outside the scroll view, so it stays in place.
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+              child: _buildHeader(context),
+            ),
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: _loadData,
+                child: SingleChildScrollView(
+                  // Each folder opens at its top.
+                  key: ValueKey(_currentPath),
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: BlocBuilder<ResourcesCubit, ResourcesState>(
+                      builder: (context, state) {
+                        if (state.status == ResourcesStatus.loading) {
+                          return const Center(
+                            child: Padding(
+                              padding: EdgeInsets.only(top: 80.0),
+                              child: CircularProgressIndicator(),
+                            ),
+                          );
+                        }
 
-                  // A plan without Study Materials is not a failure: show a
-                  // neutral empty state instead of a red error.
-                  final noStudyAccess =
-                      state.error?.contains('access to Study Materials') ??
-                      false;
-                  if (noStudyAccess) {
-                    return Center(
-                      child: Padding(
-                        padding: const EdgeInsets.only(top: 80.0),
-                        child: Column(
+                        // A plan without Study Materials is not a failure: show a
+                        // neutral empty state instead of a red error.
+                        final noStudyAccess =
+                            state.error?.contains(
+                              'access to Study Materials',
+                            ) ??
+                            false;
+                        if (noStudyAccess) {
+                          return Center(
+                            child: Padding(
+                              padding: const EdgeInsets.only(top: 80.0),
+                              child: Column(
+                                children: [
+                                  const Icon(
+                                    Icons.menu_book_outlined,
+                                    size: 40,
+                                    color: Colors.grey,
+                                  ),
+                                  const SizedBox(height: 12),
+                                  const Text(
+                                    AppStrings.studyNotInCourseTitle,
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  const Text(
+                                    AppStrings.studyNotInCourseBody,
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(color: Colors.grey),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        }
+
+                        if (state.error != null) {
+                          // Never show raw error text (QA 7.2): a plan without
+                          // study material gets an explanation, anything else a
+                          // retry.
+                          final locked =
+                              state.locked ||
+                              state.error!.toLowerCase().contains(
+                                'current plan',
+                              );
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              _buildStateMessage(
+                                icon: locked
+                                    ? PhosphorIcons.lockSimple
+                                    : PhosphorIcons.cloudSlash,
+                                title: locked
+                                    ? 'Study material is not in your plan'
+                                    : 'Could not load study materials',
+                                message: locked
+                                    ? 'Your current course does not include notes '
+                                          'or videos. Your tests and practice are '
+                                          'in the Practice tab.'
+                                    : 'Check your internet connection and try '
+                                          'again.',
+                                actionLabel: locked
+                                    ? 'Explore courses'
+                                    : 'Retry',
+                                onAction: locked
+                                    ? () => Navigator.pushNamed(
+                                        context,
+                                        AppRoutes.courses,
+                                      )
+                                    : _loadData,
+                              ),
+                            ],
+                          );
+                        }
+
+                        // Filter resources according to selected batch section
+                        final filteredResources = state.resources.where((res) {
+                          final isGlobal =
+                              (res.batchId == null || res.batchId!.isEmpty) &&
+                              res.batchIds.isEmpty;
+                          if (state.selectedSection == 'global')
+                            return isGlobal;
+                          return isGlobal ||
+                              res.batchId == state.selectedSection ||
+                              res.batchIds.contains(state.selectedSection);
+                        }).toList();
+
+                        final tests = state.tests
+                            .where(
+                              (t) => t.batchIds.contains(state.selectedSection),
+                            )
+                            .toList();
+
+                        // Folder explorer computation
+                        final Set<String> folders = {};
+                        final List<_Item> items = [];
+
+                        for (final res in filteredResources) {
+                          final resPath = res.folderPath.isNotEmpty
+                              ? res.folderPath
+                              : '/';
+                          final normalizedResPath = resPath.startsWith('/')
+                              ? resPath
+                              : '/$resPath';
+                          var finalResPath = normalizedResPath.endsWith('/')
+                              ? normalizedResPath
+                              : '$normalizedResPath/';
+                          final normalizedCurrentPath =
+                              _currentPath.endsWith('/')
+                              ? _currentPath
+                              : '$_currentPath/';
+
+                          // A FOLDER record is a folder named by its title, located at
+                          // its folderPath; it is never listed as a file. Treating it
+                          // as a deeper path makes empty folders appear and open.
+                          final isFolderRecord =
+                              res.type.toUpperCase() == 'FOLDER';
+                          if (isFolderRecord) {
+                            // Why: an empty or slash-containing title would build a
+                            // broken path, so skip it / flatten slashes.
+                            final folderName = res.title.trim().replaceAll(
+                              '/',
+                              '-',
+                            );
+                            if (folderName.isEmpty) continue;
+                            finalResPath = '$finalResPath$folderName/';
+                            if (finalResPath == normalizedCurrentPath) continue;
+                          }
+
+                          if (finalResPath == normalizedCurrentPath) {
+                            items.add((
+                              file: res,
+                              test: null,
+                              order: res.order,
+                            ));
+                          } else if (finalResPath.startsWith(
+                            normalizedCurrentPath,
+                          )) {
+                            final relativePath = finalResPath.substring(
+                              normalizedCurrentPath.length,
+                            );
+                            final nextFolder = relativePath.split('/').first;
+                            if (nextFolder.isNotEmpty) {
+                              folders.add(nextFolder);
+                            }
+                          }
+                        }
+
+                        for (final test in tests) {
+                          if (test.folderPath == _currentPath) {
+                            items.add((
+                              file: null,
+                              test: test,
+                              order: test.order,
+                            ));
+                          } else if (test.folderPath.startsWith(_currentPath)) {
+                            folders.add(
+                              test.folderPath
+                                  .substring(_currentPath.length)
+                                  .split('/')
+                                  .first,
+                            );
+                          }
+                        }
+
+                        // The server sends the nursing folders in study order.
+                        final inStudyOrder = state.myBatches.any(
+                          (batch) =>
+                              batch.id == state.selectedSection &&
+                              batch.courseTargetExam == RevisionData.nursing,
+                        );
+                        final sortedFolders = folders.toList();
+                        if (!inStudyOrder) sortedFolders.sort();
+                        final rows = _byChapter(items);
+
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Icon(
-                              Icons.menu_book_outlined,
-                              size: 40,
-                              color: Colors.grey,
-                            ),
-                            const SizedBox(height: 12),
-                            const Text(
-                              AppStrings.studyNotInCourseTitle,
-                              textAlign: TextAlign.center,
-                              style: TextStyle(fontWeight: FontWeight.w700),
-                            ),
-                            const SizedBox(height: 6),
-                            const Text(
-                              AppStrings.studyNotInCourseBody,
-                              textAlign: TextAlign.center,
-                              style: TextStyle(color: Colors.grey),
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  }
+                            const SizedBox(height: 8),
 
-                  if (state.error != null) {
-                    // Never show raw error text (QA 7.2): a plan without
-                    // study material gets an explanation, anything else a
-                    // retry.
-                    final locked =
-                        state.locked ||
-                        state.error!.toLowerCase().contains('current plan');
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const SizedBox(height: 16),
-                        _buildHeader(context),
-                        _buildStateMessage(
-                          icon: locked
-                              ? PhosphorIcons.lockSimple
-                              : PhosphorIcons.cloudSlash,
-                          title: locked
-                              ? 'Study material is not in your plan'
-                              : 'Could not load study materials',
-                          message: locked
-                              ? 'Your current course does not include notes '
-                                    'or videos. Your tests and practice are '
-                                    'in the Practice tab.'
-                              : 'Check your internet connection and try '
-                                    'again.',
-                          actionLabel: locked ? 'Explore courses' : 'Retry',
-                          onAction: locked
-                              ? () => Navigator.pushNamed(
-                                  context,
-                                  AppRoutes.courses,
-                                )
-                              : _loadData,
-                        ),
-                      ],
-                    );
-                  }
+                            // Batch section selector chip bar ("My Classes")
+                            _buildBatchSelector(state),
 
-                  // Filter resources according to selected batch section
-                  final filteredResources = state.resources.where((res) {
-                    final isGlobal =
-                        (res.batchId == null || res.batchId!.isEmpty) &&
-                        res.batchIds.isEmpty;
-                    if (state.selectedSection == 'global') return isGlobal;
-                    return isGlobal ||
-                        res.batchId == state.selectedSection ||
-                        res.batchIds.contains(state.selectedSection);
-                  }).toList();
+                            const SizedBox(height: 16),
+                            _buildBreadcrumbs(pathParts),
+                            const SizedBox(height: 20),
 
-                  final tests = state.tests
-                      .where((t) => t.batchIds.contains(state.selectedSection))
-                      .toList();
-
-                  // Folder explorer computation
-                  final Set<String> folders = {};
-                  final List<_Item> items = [];
-
-                  for (final res in filteredResources) {
-                    final resPath = res.folderPath.isNotEmpty
-                        ? res.folderPath
-                        : '/';
-                    final normalizedResPath = resPath.startsWith('/')
-                        ? resPath
-                        : '/$resPath';
-                    var finalResPath = normalizedResPath.endsWith('/')
-                        ? normalizedResPath
-                        : '$normalizedResPath/';
-                    final normalizedCurrentPath = _currentPath.endsWith('/')
-                        ? _currentPath
-                        : '$_currentPath/';
-
-                    // A FOLDER record is a folder named by its title, located at
-                    // its folderPath; it is never listed as a file. Treating it
-                    // as a deeper path makes empty folders appear and open.
-                    final isFolderRecord = res.type.toUpperCase() == 'FOLDER';
-                    if (isFolderRecord) {
-                      // Why: an empty or slash-containing title would build a
-                      // broken path, so skip it / flatten slashes.
-                      final folderName = res.title.trim().replaceAll('/', '-');
-                      if (folderName.isEmpty) continue;
-                      finalResPath = '$finalResPath$folderName/';
-                      if (finalResPath == normalizedCurrentPath) continue;
-                    }
-
-                    if (finalResPath == normalizedCurrentPath) {
-                      items.add((file: res, test: null, order: res.order));
-                    } else if (finalResPath.startsWith(normalizedCurrentPath)) {
-                      final relativePath = finalResPath.substring(
-                        normalizedCurrentPath.length,
-                      );
-                      final nextFolder = relativePath.split('/').first;
-                      if (nextFolder.isNotEmpty) {
-                        folders.add(nextFolder);
-                      }
-                    }
-                  }
-
-                  for (final test in tests) {
-                    if (test.folderPath == _currentPath) {
-                      items.add((file: null, test: test, order: test.order));
-                    } else if (test.folderPath.startsWith(_currentPath)) {
-                      folders.add(
-                        test.folderPath
-                            .substring(_currentPath.length)
-                            .split('/')
-                            .first,
-                      );
-                    }
-                  }
-
-                  // The server sends the nursing folders in study order.
-                  final inStudyOrder = state.myBatches.any(
-                    (batch) =>
-                        batch.id == state.selectedSection &&
-                        batch.courseTargetExam == RevisionData.nursing,
-                  );
-                  final sortedFolders = folders.toList();
-                  if (!inStudyOrder) sortedFolders.sort();
-                  final rows = _byChapter(items);
-
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(height: 16),
-                      _buildHeader(context),
-                      const SizedBox(height: 16),
-
-                      // Batch section selector chip bar ("My Classes")
-                      _buildBatchSelector(state),
-
-                      const SizedBox(height: 16),
-                      _buildBreadcrumbs(pathParts),
-                      const SizedBox(height: 20),
-
-                      if (sortedFolders.isEmpty && rows.isEmpty)
-                        Center(
-                          child: Padding(
-                            padding: const EdgeInsets.only(top: 60, bottom: 40),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.all(16),
-                                  decoration: BoxDecoration(
-                                    color: Colors.grey.withValues(alpha: 0.1),
-                                    shape: BoxShape.circle,
+                            if (sortedFolders.isEmpty && rows.isEmpty)
+                              Center(
+                                child: Padding(
+                                  padding: const EdgeInsets.only(
+                                    top: 60,
+                                    bottom: 40,
                                   ),
-                                  child: const PhosphorIcon(
-                                    PhosphorIcons.folderOpen,
-                                    size: 48,
-                                    color: Colors.grey,
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Container(
+                                        padding: const EdgeInsets.all(16),
+                                        decoration: BoxDecoration(
+                                          color: Colors.grey.withValues(
+                                            alpha: 0.1,
+                                          ),
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: const PhosphorIcon(
+                                          PhosphorIcons.folderOpen,
+                                          size: 48,
+                                          color: Colors.grey,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 16),
+                                      Text(
+                                        l.studyEmptyTitle,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 16,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        l.studyEmptyBody,
+                                        style: const TextStyle(
+                                          color: Colors.grey,
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
-                                const SizedBox(height: 16),
-                                Text(
-                                  l.studyEmptyTitle,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
+                              ),
+
+                            if (sortedFolders.isNotEmpty) ...[
+                              Padding(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 4,
+                                  vertical: 8,
+                                ),
+                                child: Text(
+                                  l.studyFolders,
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w900,
                                     fontSize: 16,
+                                    color: AppTheme.ink(context),
+                                    letterSpacing: -0.4,
                                   ),
                                 ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  l.studyEmptyBody,
-                                  style: const TextStyle(
-                                    color: Colors.grey,
-                                    fontSize: 12,
+                              ),
+                              const SizedBox(height: 8),
+                              _buildFoldersGrid(
+                                sortedFolders,
+                                filteredResources,
+                                tests,
+                              ),
+                              const SizedBox(height: 24),
+                            ],
+
+                            if (rows.isNotEmpty) ...[
+                              Padding(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 4,
+                                  vertical: 8,
+                                ),
+                                child: Text(
+                                  l.studyFiles,
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w900,
+                                    fontSize: 16,
+                                    color: AppTheme.ink(context),
+                                    letterSpacing: -0.4,
                                   ),
                                 ),
-                              ],
-                            ),
-                          ),
-                        ),
+                              ),
+                              const SizedBox(height: 8),
+                              _buildFilesList(rows),
+                            ],
 
-                      if (sortedFolders.isNotEmpty) ...[
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 4,
-                            vertical: 8,
-                          ),
-                          child: Text(
-                            l.studyFolders,
-                            style: TextStyle(
-                              fontWeight: FontWeight.w900,
-                              fontSize: 16,
-                              color: AppTheme.ink(context),
-                              letterSpacing: -0.4,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        _buildFoldersGrid(
-                          sortedFolders,
-                          filteredResources,
-                          tests,
-                        ),
-                        const SizedBox(height: 24),
-                      ],
-
-                      if (rows.isNotEmpty) ...[
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 4,
-                            vertical: 8,
-                          ),
-                          child: Text(
-                            l.studyFiles,
-                            style: TextStyle(
-                              fontWeight: FontWeight.w900,
-                              fontSize: 16,
-                              color: AppTheme.ink(context),
-                              letterSpacing: -0.4,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        _buildFilesList(rows),
-                      ],
-
-                      const SizedBox(height: 100),
-                    ],
-                  );
-                },
+                            const SizedBox(height: 100),
+                          ],
+                        );
+                      },
+                    ),
+                  ),
+                ),
               ),
             ),
-          ),
+          ],
         ),
       ),
     );
