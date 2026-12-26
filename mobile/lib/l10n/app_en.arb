@@ -106,7 +106,19 @@
   "studyShared": "All Resources",
   "studySharedHint": "For every student",
   "studyFolders": "Folders",
-  "studyFiles": "Notes & tests",
+  "studyNotesTab": "Notes",
+  "studyTestsTab": "Tests",
+  "studyTabCount": "{label} ({count})",
+  "@studyTabCount": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "studyItemCount": "{count, plural, =1{1 item} other{{count} items}}",
   "@studyItemCount": {
     "placeholders": {

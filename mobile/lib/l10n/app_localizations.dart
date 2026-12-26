@@ -382,11 +382,23 @@ abstract class AppLocalizations {
   /// **'Folders'**
   String get studyFolders;
 
-  /// No description provided for @studyFiles.
+  /// No description provided for @studyNotesTab.
   ///
   /// In en, this message translates to:
-  /// **'Notes & tests'**
-  String get studyFiles;
+  /// **'Notes'**
+  String get studyNotesTab;
+
+  /// No description provided for @studyTestsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Tests'**
+  String get studyTestsTab;
+
+  /// No description provided for @studyTabCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} ({count})'**
+  String studyTabCount(String label, int count);
 
   /// No description provided for @studyItemCount.
   ///

@@ -28,6 +28,9 @@ class ResourcesScreen extends StatefulWidget {
 class ResourcesScreenState extends State<ResourcesScreen> {
   String _currentPath = '/';
 
+  /// Tab chosen inside a folder; kept while moving between folders.
+  bool _testsTab = false;
+
   @override
   void initState() {
     super.initState();
@@ -283,6 +286,17 @@ class ResourcesScreenState extends State<ResourcesScreen> {
                         final sortedFolders = folders.toList();
                         if (!inStudyOrder) sortedFolders.sort();
                         final rows = _byChapter(items);
+                        final notes = rows
+                            .where((i) => i.test == null)
+                            .toList();
+                        // Tabs only where there is something to choose between.
+                        final hasBoth =
+                            notes.isNotEmpty && notes.length < rows.length;
+                        final shown = !hasBoth
+                            ? rows
+                            : _testsTab
+                            ? rows.where((i) => i.test != null).toList()
+                            : notes;
 
                         return Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -367,23 +381,31 @@ class ResourcesScreenState extends State<ResourcesScreen> {
                             ],
 
                             if (rows.isNotEmpty) ...[
-                              Padding(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 4,
-                                  vertical: 8,
-                                ),
-                                child: Text(
-                                  l.studyFiles,
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.w900,
-                                    fontSize: 16,
-                                    color: AppTheme.ink(context),
-                                    letterSpacing: -0.4,
+                              if (hasBoth)
+                                _buildKindTabs(
+                                  notes: notes.length,
+                                  tests: rows.length - notes.length,
+                                )
+                              else
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 4,
+                                    vertical: 8,
+                                  ),
+                                  child: Text(
+                                    notes.isEmpty
+                                        ? l.studyTestsTab
+                                        : l.studyNotesTab,
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w900,
+                                      fontSize: 16,
+                                      color: AppTheme.ink(context),
+                                      letterSpacing: -0.4,
+                                    ),
                                   ),
                                 ),
-                              ),
                               const SizedBox(height: 8),
-                              _buildFilesList(rows),
+                              _buildFilesList(shown),
                             ],
 
                             const SizedBox(height: 100),
@@ -397,6 +419,59 @@ class ResourcesScreenState extends State<ResourcesScreen> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  /// "Notes" and "Tests" switch of an open folder.
+  Widget _buildKindTabs({required int notes, required int tests}) {
+    final l = AppLocalizations.of(context)!;
+    Widget tab(String label, bool isTests) {
+      final chosen = _testsTab == isTests;
+      return Expanded(
+        child: Semantics(
+          button: true,
+          selected: chosen,
+          child: Material(
+            color: chosen ? AppTheme.primary : Colors.transparent,
+            borderRadius: BorderRadius.circular(12),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: () => setState(() => _testsTab = isTests),
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 44),
+                alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: chosen ? Colors.white : AppTheme.inkSoft(context),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: AppTheme.card(context),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppTheme.line(context)),
+      ),
+      child: Row(
+        children: [
+          tab(l.studyTabCount(l.studyNotesTab, notes), false),
+          const SizedBox(width: 4),
+          tab(l.studyTabCount(l.studyTestsTab, tests), true),
+        ],
       ),
     );
   }

@@ -127,17 +127,22 @@ void main() {
     expect(find.text('Chapter Tests'), findsNothing);
 
     await tap(tester, 'Fundamentals');
-    // CPR notes and CPR test, then Oxygen.
-    expect(find.text('CPR'), findsNWidgets(2));
+    // Notes by chapter on one tab, tests on the other.
+    expect(find.text('CPR'), findsOneWidget);
     expect(
-      tester.getTopLeft(find.text('CPR').last).dy,
+      tester.getTopLeft(find.text('CPR')).dy,
       lessThan(tester.getTopLeft(find.text('Oxygen')).dy),
     );
+    await tap(tester, l.studyTabCount(l.studyTestsTab, 1));
+    expect(find.text('CPR'), findsOneWidget);
+    expect(find.text('Oxygen'), findsNothing);
     expect(screen.goUp(), isTrue);
     await tester.pumpAndSettle();
     await tap(tester, 'Adult');
     await tap(tester, 'Cardio');
+    // Only notes here: no tabs, and the Tests choice does not hide them.
     expect(find.text('Heart'), findsOneWidget);
+    expect(find.text(l.studyNotesTab), findsOneWidget);
     screen.goUp();
     await tester.pumpAndSettle();
     expect(find.text('Heart'), findsNothing);

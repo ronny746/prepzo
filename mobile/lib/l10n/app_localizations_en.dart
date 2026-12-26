@@ -178,7 +178,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studyFolders => 'Folders';
 
   @override
-  String get studyFiles => 'Notes & tests';
+  String get studyNotesTab => 'Notes';
+
+  @override
+  String get studyTestsTab => 'Tests';
+
+  @override
+  String studyTabCount(String label, int count) {
+    return '$label ($count)';
+  }
 
   @override
   String studyItemCount(int count) {
