@@ -28,6 +28,10 @@ const NURSING_SUBJECT_OPTIONS = [
   { key: 'ANATOMY_PHYSIOLOGY', label: 'admin.revision.subjects.anatomyPhysiology' },
   { key: 'NURSING_RESEARCH', label: 'admin.revision.subjects.nursingResearch' },
   { key: 'NURSING_MANAGEMENT', label: 'admin.revision.subjects.nursingManagement' },
+  { key: 'EMERGENCY_NURSING', label: 'admin.revision.subjects.emergencyNursing' },
+  { key: 'NUTRITION', label: 'admin.revision.subjects.nutrition' },
+  { key: 'MICROBIOLOGY', label: 'admin.revision.subjects.microbiology' },
+  { key: 'GENERAL_KNOWLEDGE', label: 'admin.revision.subjects.generalKnowledge' },
 ];
 
 export const REVISION_SUBJECT_OPTIONS = [...SCHOOL_SUBJECT_OPTIONS, ...NURSING_SUBJECT_OPTIONS];

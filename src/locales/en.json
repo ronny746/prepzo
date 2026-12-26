@@ -161,7 +161,11 @@
         "mentalHealth": "Mental Health Nursing",
         "anatomyPhysiology": "Anatomy & Physiology",
         "nursingResearch": "Research & Statistics",
-        "nursingManagement": "Nursing Management"
+        "nursingManagement": "Nursing Management",
+        "emergencyNursing": "Emergency & Critical Care",
+        "nutrition": "Nutrition & Biochemistry",
+        "microbiology": "Microbiology & Pathology",
+        "generalKnowledge": "GK & Aptitude"
       }
     }
   },

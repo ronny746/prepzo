@@ -13,8 +13,9 @@ exports.getFilters = async (req, res) => {
     
     // Aggregate to get unique subjects, chapters, topics, and difficulties with their counts
     const filterCounts = await QuestionBank.aggregate([
-      { $match: { institute: new mongoose.Types.ObjectId(instituteId) } },
+      { $match: { institute: new mongoose.Types.ObjectId(instituteId), ...QuestionBank.HAS_PUBLISHED } },
       { $unwind: "$questions" },
+      { $match: { "questions.isUnpublished": { $ne: true } } },
       { $group: {
           _id: {
             subject: "$questions.subjectName",
@@ -273,7 +274,7 @@ exports.generateSession = async (req, res) => {
 
     // Base pipeline
     const basePipeline = [
-      { $match: matchInstitute },
+      { $match: { ...matchInstitute, ...QuestionBank.HAS_PUBLISHED } },
       { $unwind: "$questions" },
       { $match: { "questions.isUnpublished": { $ne: true } } }
     ];
@@ -334,7 +335,7 @@ exports.generateSession = async (req, res) => {
     if (sampledQuestions.length < limit) {
       const needed = limit - sampledQuestions.length;
       const t4Pipeline = [
-        { $match: matchInstitute },
+        { $match: { ...matchInstitute, ...QuestionBank.HAS_PUBLISHED } },
         { $unwind: "$questions" },
         { $match: { "questions.isUnpublished": { $ne: true } } },
         { $sample: { size: needed * 2 } }
@@ -515,9 +516,9 @@ exports.createManualSession = async (req, res) => {
       const QuestionBank = require('../exams/question-bank.model');
       const objectIds = questionIds.map(id => new mongoose.Types.ObjectId(id));
       const matched = await QuestionBank.aggregate([
-        { $match: { institute: new mongoose.Types.ObjectId(instituteId) } },
+        { $match: { institute: new mongoose.Types.ObjectId(instituteId), "questions._id": { $in: objectIds } } },
         { $unwind: "$questions" },
-        { $match: { "questions._id": { $in: objectIds } } }
+        { $match: { "questions._id": { $in: objectIds }, "questions.isUnpublished": { $ne: true } } }
       ]);
 
       matched.forEach((m, idx) => {

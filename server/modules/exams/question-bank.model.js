@@ -69,5 +69,12 @@ const questionBankSchema = new mongoose.Schema({
   sourcePaperId: { type: String, trim: true, index: true }
 }, { timestamps: true });
 
+/**
+ * Bank filter for anything a student can receive: banks with at least one
+ * published question. Put it before $unwind so imported draft banks are
+ * skipped whole; the per-question check is still needed for mixed banks.
+ */
+questionBankSchema.statics.HAS_PUBLISHED = { questions: { $elemMatch: { isUnpublished: { $ne: true } } } };
+
 // Avoid OverwriteModelError
 module.exports = mongoose.models.QuestionBank || mongoose.model('QuestionBank', questionBankSchema);

@@ -147,6 +147,8 @@ exports.getHierarchy = async (req, res) => {
     
     const pipeline = [
       { $match: matchStage },
+      // Only the folder ids are counted; leave the question text behind.
+      { $project: { "questions.subject": 1, "questions.chapter": 1, "questions.topic": 1, "questions.difficulty": 1 } },
       { $unwind: "$questions" },
       { $group: {
           _id: {
@@ -295,10 +297,16 @@ exports.getQuestionsByHierarchy = async (req, res) => {
       filterStage['questions.questionText'] = { $regex: search, $options: 'i' };
     }
 
+    // Draft (unpublished) questions are returned only to an admin reviewing one
+    // folder on the question bank page. Exam and DPP builders use this endpoint
+    // too and must never offer a question that is not reviewed yet.
+    const isDraftReview = req.query.includeDrafts === 'true' && String(req.user.role).toLowerCase() === 'admin' && Boolean(subject || chapter || topic);
+    const folder = Object.fromEntries(Object.entries(filterStage).filter(([key]) => ['questions.subject', 'questions.chapter', 'questions.topic'].includes(key)));
     const pipeline = [
-      { $match: matchStage },
+      // Narrow to the folder's banks before $unwind, so other banks are not expanded.
+      { $match: { ...matchStage, ...folder, ...(isDraftReview ? {} : QuestionBank.HAS_PUBLISHED) } },
       { $unwind: "$questions" },
-      { $match: { "questions.isUnpublished": { $ne: true } } }
+      ...(isDraftReview ? [] : [{ $match: { "questions.isUnpublished": { $ne: true } } }])
     ];
 
     if (Object.keys(filterStage).length > 0) {
@@ -343,7 +351,7 @@ exports.getQuestionsByHierarchy = async (req, res) => {
     // If 0 questions found and topics were filtered, fallback to any available questions in the bank
     if ((!questions || questions.length === 0) && allTopics.length > 0) {
       const fallbackPipeline = [
-        { $match: matchStage },
+        { $match: { ...matchStage, ...QuestionBank.HAS_PUBLISHED } },
         { $unwind: "$questions" },
         { $match: { "questions.isUnpublished": { $ne: true } } },
         { $sample: { size: parseInt(limit) || 20 } },

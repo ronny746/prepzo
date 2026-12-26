@@ -704,6 +704,7 @@ export default function QuestionBanks() {
     try {
       setLoadingQuestions(true);
       const res = await adminAPI.getQuestionsByHierarchy({
+        includeDrafts: 'true', // this page is where imported questions are reviewed
         classId: path[0].id !== 'general' ? path[0].id : undefined,
         subject: path[1].id,
         chapter: path[2].id,
