@@ -26,11 +26,12 @@ exports.createRemedialSessions = async ({ instituteId, studentId, examId, topicS
   const priorSessions = await PracticeSession.find({ student: studentId, linkedExamId: examId, sessionType: 'DPP' }).select('filters.topic').lean();
   const alreadyAssignedTopics = new Set(priorSessions.map(session => session.filters?.topic).filter(Boolean));
   const sessions = [];
+  const goalMatch = await QuestionBank.forStudents([studentId]);
 
   for (const topic of redTopics) {
     if (alreadyAssignedTopics.has(topic.topicName)) continue;
     const questions = await QuestionBank.aggregate([
-      { $match: { institute: new mongoose.Types.ObjectId(instituteId), ...QuestionBank.HAS_PUBLISHED } },
+      { $match: { institute: new mongoose.Types.ObjectId(instituteId), ...goalMatch, ...QuestionBank.HAS_PUBLISHED } },
       { $unwind: '$questions' },
       { $match: {
         'questions.subjectName': topic.subjectName,

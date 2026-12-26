@@ -302,56 +302,63 @@ exports.getQuestionsByHierarchy = async (req, res) => {
     // too and must never offer a question that is not reviewed yet.
     const isDraftReview = req.query.includeDrafts === 'true' && String(req.user.role).toLowerCase() === 'admin' && Boolean(subject || chapter || topic);
     const folder = Object.fromEntries(Object.entries(filterStage).filter(([key]) => ['questions.subject', 'questions.chapter', 'questions.topic'].includes(key)));
-    const pipeline = [
-      // Narrow to the folder's banks before $unwind, so other banks are not expanded.
-      { $match: { ...matchStage, ...folder, ...(isDraftReview ? {} : QuestionBank.HAS_PUBLISHED) } },
-      { $unwind: "$questions" },
-      ...(isDraftReview ? [] : [{ $match: { "questions.isUnpublished": { $ne: true } } }])
-    ];
-
-    if (Object.keys(filterStage).length > 0) {
-      pipeline.push({ $match: filterStage });
-    }
-
-    if (difficulty) {
-      const diffPipeline = [
-        ...pipeline,
-        { $match: { "questions.difficulty": difficulty } }
+    // A chosen folder already says which goal is meant. A search by name does
+    // not, so it looks outside nursing first, and in nursing only when nothing
+    // matched there.
+    const byFolder = Boolean(subject || chapter || topic);
+    const find = async (goalMatch) => {
+      const pipeline = [
+        // Narrow to the folder's banks before $unwind, so other banks are not expanded.
+        { $match: { ...matchStage, ...goalMatch, ...folder, ...(isDraftReview ? {} : QuestionBank.HAS_PUBLISHED) } },
+        { $unwind: "$questions" },
+        ...(isDraftReview ? [] : [{ $match: { "questions.isUnpublished": { $ne: true } } }])
       ];
+
+      if (Object.keys(filterStage).length > 0) {
+        pipeline.push({ $match: filterStage });
+      }
+
+      if (difficulty) {
+        const diffPipeline = [
+          ...pipeline,
+          { $match: { "questions.difficulty": difficulty } }
+        ];
+        if (random === 'true') {
+          diffPipeline.push({ $sample: { size: parseInt(limit) || 10 } });
+        } else if (limit) {
+          diffPipeline.push({ $limit: parseInt(limit) });
+        }
+        diffPipeline.push({ $addFields: { "questions.bankId": "$_id" } });
+        diffPipeline.push({ $replaceRoot: { newRoot: "$questions" } });
+
+        let diffQuestions = await QuestionBank.aggregate(diffPipeline);
+        if (diffQuestions && diffQuestions.length > 0) return diffQuestions;
+      }
+
       if (random === 'true') {
-        diffPipeline.push({ $sample: { size: parseInt(limit) || 10 } });
+        pipeline.push({ $sample: { size: parseInt(limit) || 10 } });
       } else if (limit) {
-        diffPipeline.push({ $limit: parseInt(limit) });
+        pipeline.push({ $limit: parseInt(limit) });
       }
-      diffPipeline.push({ $addFields: { "questions.bankId": "$_id" } });
-      diffPipeline.push({ $replaceRoot: { newRoot: "$questions" } });
 
-      let diffQuestions = await QuestionBank.aggregate(diffPipeline);
-      if (diffQuestions && diffQuestions.length > 0) {
-        return res.status(200).json({ success: true, data: diffQuestions });
-      }
-    }
+      pipeline.push({ 
+        $addFields: {
+          "questions.bankId": "$_id"
+        }
+      });
 
-    if (random === 'true') {
-      pipeline.push({ $sample: { size: parseInt(limit) || 10 } });
-    } else if (limit) {
-      pipeline.push({ $limit: parseInt(limit) });
-    }
+      pipeline.push({ $replaceRoot: { newRoot: "$questions" } });
 
-    pipeline.push({ 
-      $addFields: {
-        "questions.bankId": "$_id"
-      }
-    });
+      return QuestionBank.aggregate(pipeline);
+    };
 
-    pipeline.push({ $replaceRoot: { newRoot: "$questions" } });
-
-    let questions = await QuestionBank.aggregate(pipeline);
+    let questions = await find(byFolder ? {} : QuestionBank.forGoal(false));
+    if (!byFolder && questions.length === 0) questions = await find(QuestionBank.forGoal(true));
 
     // If 0 questions found and topics were filtered, fallback to any available questions in the bank
     if ((!questions || questions.length === 0) && allTopics.length > 0) {
       const fallbackPipeline = [
-        { $match: { ...matchStage, ...QuestionBank.HAS_PUBLISHED } },
+        { $match: { ...matchStage, ...QuestionBank.forGoal(false), ...QuestionBank.HAS_PUBLISHED } },
         { $unwind: "$questions" },
         { $match: { "questions.isUnpublished": { $ne: true } } },
         { $sample: { size: parseInt(limit) || 20 } },

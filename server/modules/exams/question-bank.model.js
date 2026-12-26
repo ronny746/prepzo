@@ -76,5 +76,32 @@ const questionBankSchema = new mongoose.Schema({
  */
 questionBankSchema.statics.HAS_PUBLISHED = { questions: { $elemMatch: { isUnpublished: { $ne: true } } } };
 
+/** Class folder of the nursing banks (`className` on the bank). */
+const NURSING_BANK_CLASS = 'Nursing';
+
+/**
+ * Bank filter that keeps nursing apart from the school and entrance exams.
+ * Anything that picks questions by itself needs it: names overlap ("Biology"
+ * matches "Microbiology"), and nursing is by far the largest part of the bank.
+ * @param {boolean} isNursing
+ * @returns {object}
+ */
+questionBankSchema.statics.forGoal = (isNursing) => ({ className: isNursing ? NURSING_BANK_CLASS : { $ne: NURSING_BANK_CLASS } });
+
+/**
+ * forGoal() for the students who will get the questions: nursing banks only
+ * when every one of them has the nursing goal.
+ * @param {string[]} studentIds
+ * @returns {Promise<object>}
+ */
+questionBankSchema.statics.forStudents = async function forStudents(studentIds) {
+  const User = require('../users/users.model');
+  const { NURSING } = require('../revision/revision.classes');
+  const ids = [...new Set(studentIds.map(String))];
+  // Counting the nursing students, so an unknown id never opens nursing.
+  const nursing = await User.countDocuments({ _id: { $in: ids }, 'metadata.targetExam': NURSING });
+  return this.forGoal(ids.length > 0 && nursing === ids.length);
+};
+
 // Avoid OverwriteModelError
 module.exports = mongoose.models.QuestionBank || mongoose.model('QuestionBank', questionBankSchema);

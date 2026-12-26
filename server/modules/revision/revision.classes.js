@@ -79,6 +79,7 @@ const revisionExamFilter = (instituteId, classKey) => (
 const isPaidMaterialKey = (revisionClass) => revisionClass === NURSING;
 
 module.exports = {
+  NURSING,
   REVISION_CLASSES, REVISION_SUBJECTS, toRevisionClass, toRevisionSubject, classKeyFor, contentKeyFor, revisionExamFilter,
   isPaidMaterialKey,
 };

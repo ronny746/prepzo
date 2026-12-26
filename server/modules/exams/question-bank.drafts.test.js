@@ -5,6 +5,8 @@ const { getQuestionsByHierarchy } = require('./question-bank.controller');
 const { getFilters } = require('../practice/practice.controller');
 const { QuestionCategory } = require('./category.model');
 
+const User = require('../users/users.model');
+
 const INSTITUTE = '64b0000000000000000000aa';
 const SUBJECT = '64b0000000000000000000bb';
 const UNPUBLISHED_CHECK = { $match: { 'questions.isUnpublished': { $ne: true } } };
@@ -14,6 +16,7 @@ const res = () => ({ status() { return this; }, json(body) { this.body = body; r
 const pipelinesOf = async (t, handler, req) => {
   const sent = [];
   t.mock.method(QuestionBank, 'aggregate', async (pipeline) => { sent.push(pipeline); return [{ _id: {}, count: 1 }]; });
+  t.mock.method(User, 'countDocuments', async () => 0);
   t.mock.method(QuestionCategory, 'find', () => ({ select: () => ({ lean: async () => [] }) }));
   await handler(req, res());
   t.mock.restoreAll();

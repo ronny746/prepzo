@@ -10,10 +10,13 @@ const { gradeAnswer, isAttempted, addMarks } = require('../exams/answer-grading'
 exports.getFilters = async (req, res) => {
   try {
     const instituteId = req.user.instituteId;
+    // Students choose from their own goal's subjects; staff see all of them.
+    const isStudent = String(req.user.role).toLowerCase() === 'student';
+    const goalMatch = isStudent ? await QuestionBank.forStudents([req.user.userId]) : {};
     
     // Aggregate to get unique subjects, chapters, topics, and difficulties with their counts
     const filterCounts = await QuestionBank.aggregate([
-      { $match: { institute: new mongoose.Types.ObjectId(instituteId), ...QuestionBank.HAS_PUBLISHED } },
+      { $match: { institute: new mongoose.Types.ObjectId(instituteId), ...goalMatch, ...QuestionBank.HAS_PUBLISHED } },
       { $unwind: "$questions" },
       { $match: { "questions.isUnpublished": { $ne: true } } },
       { $group: {
@@ -254,7 +257,12 @@ exports.generateSession = async (req, res) => {
 
     const uniqueExcludedTexts = [...new Set(excludedTexts)];
     const limit = Math.max(1, parseInt(numberOfQuestions) || 10);
-    const matchInstitute = instituteId ? { institute: new mongoose.Types.ObjectId(instituteId) } : {};
+    // Every pick below, the "any question" fallback too, stays inside the
+    // recipients' goal.
+    const matchInstitute = {
+      ...(instituteId ? { institute: new mongoose.Types.ObjectId(instituteId) } : {}),
+      ...(await QuestionBank.forStudents(recipientIds)),
+    };
     const escapeRegex = (str) => String(str).replace(/[/\-\\^$*+?.()|[\]{}]/g, '\\$&');
 
     let sampledQuestions = [];
