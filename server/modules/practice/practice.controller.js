@@ -84,13 +84,14 @@ exports.getFilters = async (req, res) => {
   }
 };
 
-/** Tests a student may practise from, newest first: the revision chapters of
- *  their class and every test they submitted whose results are open. */
+/** Tests a student may practise from: the revision chapters of their class in
+ *  study order, then every other test they submitted whose results are open,
+ *  newest first. */
 const findPracticeSources = async (user) => {
   const Exam = require('../exams/exam.model');
   const ExamSubmission = require('../exams/exam-submission.model');
   const { resultsLockedUntil } = require('../exams/exam.controller');
-  const { contentKeyFor, revisionExamFilter } = require('../revision/revision.classes');
+  const { contentKeyFor, revisionExamFilter, inStudyOrder } = require('../revision/revision.classes');
   const { getStudentAccess } = require('../../middlewares/contentAccess.middleware');
 
   const profile = await UserModel.findById(user.userId).select('metadata');
@@ -99,7 +100,7 @@ const findPracticeSources = async (user) => {
     student: user.userId,
     status: { $in: ['SUBMITTED', 'AUTO_SUBMITTED'] },
   });
-  const fields = 'title settings status revisionSubject totalQuestions accessMode';
+  const fields = 'title settings status revisionSubject revisionOrder totalQuestions accessMode';
   const [ownRevision, submitted, access] = await Promise.all([
     classKey ? Exam.find(revisionExamFilter(user.instituteId, classKey)).select(fields).sort({ createdAt: -1 }) : [],
     Exam.find({ _id: { $in: submissions.map((s) => s.exam) }, institute: user.instituteId }).select(fields).sort({ createdAt: -1 }),
@@ -107,7 +108,7 @@ const findPracticeSources = async (user) => {
   ]);
   // Practice shows answers, so a paid test needs the same plan here as it does
   // to be taken (checkExamAccess). A test already submitted stays open.
-  const revision = ownRevision.filter((exam) => exam.accessMode === 'FREE' || access.testSeries);
+  const revision = inStudyOrder(ownRevision.filter((exam) => exam.accessMode === 'FREE' || access.testSeries));
   const byId = new Map([...revision, ...submitted].map((exam) => [String(exam._id), exam]));
   const revisionIds = new Set(revision.map((exam) => exam.id));
   return [...byId.values()]

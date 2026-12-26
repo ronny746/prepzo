@@ -78,8 +78,32 @@ const revisionExamFilter = (instituteId, classKey) => (
  */
 const isPaidMaterialKey = (revisionClass) => revisionClass === NURSING;
 
+// Only the part before the colon names the chapter, as on the Revision screen.
+const chapterNumber = (exam) => (
+  exam.revisionOrder ?? Number(/^[^:]*?\bch(?:apter)?\.?\s*(\d+)[^:]*:/i.exec(exam.title || '')?.[1] ?? Infinity)
+);
+
+const subjectPlace = (exam) => {
+  const place = REVISION_SUBJECTS.indexOf(exam.revisionSubject);
+  return place === -1 ? REVISION_SUBJECTS.length : place;
+};
+
+/**
+ * Put revision tests in the order of the Revision screen: by subject, then
+ * chapter 1, 2, 3…; tests without a chapter number come last in their subject
+ * and keep the order they were given in.
+ * @param {Array<{title: string, revisionSubject?: string, revisionOrder?: number}>} exams
+ * @returns {Array} a new array
+ */
+const inStudyOrder = (exams) => [...exams].sort((a, b) => {
+  const bySubject = subjectPlace(a) - subjectPlace(b);
+  if (bySubject) return bySubject;
+  const [x, y] = [chapterNumber(a), chapterNumber(b)];
+  return x === y ? 0 : x - y;
+});
+
 module.exports = {
   NURSING,
   REVISION_CLASSES, REVISION_SUBJECTS, toRevisionClass, toRevisionSubject, classKeyFor, contentKeyFor, revisionExamFilter,
-  isPaidMaterialKey,
+  isPaidMaterialKey, inStudyOrder,
 };

@@ -70,3 +70,29 @@ test('only nursing materials need a plan', () => {
   assert.deepEqual(REVISION_CLASSES.filter(isPaidMaterialKey), ['NURSING']);
   assert.equal(isPaidMaterialKey(null), false);
 });
+
+test('inStudyOrder follows the Revision screen: subject, chapter number, then the rest', () => {
+  const { inStudyOrder } = require('./revision.classes');
+  const exam = (title, revisionSubject, revisionOrder = null) => ({ title, revisionSubject, revisionOrder });
+  const given = [
+    exam('Untagged test', null),
+    exam('Mental Health Nursing Chapter 10: J', 'MENTAL_HEALTH'),
+    exam('Mental Health Nursing: Chapter 1 Mixed B', 'MENTAL_HEALTH'),
+    exam('Mental Health Chapter 1 MCQs', 'MENTAL_HEALTH'),
+    exam('Mental Health Nursing: Mixed A', 'MENTAL_HEALTH'),
+    exam('Mental Health Nursing Chapter 2: B', 'MENTAL_HEALTH'),
+    exam('Fundamentals Chapter 9: First by saved place', 'NURSING_FUNDAMENTALS', 1),
+    exam('Fundamentals Chapter 2: Second', 'NURSING_FUNDAMENTALS'),
+  ];
+  assert.deepEqual(inStudyOrder(given).map((e) => e.title), [
+    'Fundamentals Chapter 9: First by saved place',
+    'Fundamentals Chapter 2: Second',
+    'Mental Health Nursing Chapter 2: B',
+    'Mental Health Nursing Chapter 10: J',
+    'Mental Health Nursing: Chapter 1 Mixed B',
+    'Mental Health Chapter 1 MCQs',
+    'Mental Health Nursing: Mixed A',
+    'Untagged test',
+  ]);
+  assert.equal(given[0].title, 'Untagged test');
+});
