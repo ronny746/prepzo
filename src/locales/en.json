@@ -1,4 +1,93 @@
 {
+  "home": {
+    "nav": {
+      "home": "Prepzo home",
+      "courses": "Courses",
+      "how": "How it works",
+      "everyone": "For everyone",
+      "signIn": "Sign in",
+      "menu": "Toggle navigation"
+    },
+    "hero": {
+      "title": "Your next chapter begins with a better way to prepare.",
+      "body": "Prepzo gives students a clear learning path, while teachers, parents and administrators stay connected to what matters.",
+      "courses": "See courses",
+      "start": "Start learning",
+      "photoAlt": "Student preparing with Prepzo"
+    },
+    "banners": {
+      "label": "Offers and announcements",
+      "alt": "Prepzo banner {number}",
+      "previous": "Previous banner",
+      "next": "Next banner",
+      "pause": "Stop the banners from moving",
+      "play": "Let the banners move",
+      "goTo": "Go to banner {number}"
+    },
+    "courses": {
+      "title": "Courses open now",
+      "body": "Open a course to see what is inside before you pay.",
+      "empty": "We could not show the courses here. Open the full list to see them.",
+      "all": "All courses",
+      "off": "{percent}% off",
+      "was": "Earlier price",
+      "free": "Free",
+      "view": "View course",
+      "viewNamed": "View course: {name}"
+    },
+    "how": {
+      "title": "A study routine that feels simple and stays useful.",
+      "photoAlt": "Teacher guiding students in a Prepzo learning session",
+      "learn": {
+        "title": "Learn",
+        "body": "Live lessons, recordings and clear notes, all in one study space."
+      },
+      "practice": {
+        "title": "Practice",
+        "body": "Daily questions and timed tests build confidence before exam day."
+      },
+      "improve": {
+        "title": "Improve",
+        "body": "See what needs attention and make every next session count."
+      }
+    },
+    "everyone": {
+      "title": "One learning journey. The right experience for everyone around it.",
+      "points": {
+        "material": "Live classes, recordings and study materials in one place",
+        "reports": "Practice, tests and progress reporting",
+        "portals": "Dedicated portals for every role"
+      },
+      "students": {
+        "title": "Students: a plan you can keep up with",
+        "body": "Know what to learn next, practise with intent and review your progress without losing momentum.",
+        "photoAlt": "Smiling student holding a notebook"
+      },
+      "parents": {
+        "title": "Parents: progress that is easy to understand",
+        "body": "Stay informed on activity, results and the support your child is receiving, without micromanaging.",
+        "photoAlt": "Parent and student reviewing progress"
+      },
+      "educators": {
+        "title": "Educators: tools that stay out of the way",
+        "body": "Run live sessions, share resources and identify where students need more guidance.",
+        "photoAlt": "Teacher leading a class at the board"
+      }
+    },
+    "start": {
+      "title": "Let's make preparation feel possible.",
+      "body": "Build a routine, learn with the right support, and keep every person in the learning journey connected."
+    },
+    "footer": {
+      "address": "Unacademy tower, Ipil road number 2, Kota, Rajasthan",
+      "contact": "Contact us",
+      "privacy": "Privacy policy",
+      "terms": "Terms & conditions",
+      "refund": "Refund policy",
+      "copyright": "© 2026 Prepzo · Smart prep, learn anytime anywhere",
+      "city": "Kota, Rajasthan"
+    }
+  },
   "common": {
     "actions": {
       "save": "Save",
