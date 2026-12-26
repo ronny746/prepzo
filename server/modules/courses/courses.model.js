@@ -98,11 +98,11 @@ const courseSchema = new mongoose.Schema({
 courseSchema.index({ instituteId: 1, name: 1 }, { unique: true });
 courseSchema.index({ instituteId: 1, slug: 1 }, { unique: true, sparse: true });
 
-courseSchema.pre('validate', function ensureCourseSlug(next) {
+// Mongoose 9 passes no next() to hooks; calling it made every course save fail.
+courseSchema.pre('validate', function ensureCourseSlug() {
   if (this.name && (!this.slug || this.isModified('name'))) {
     this.slug = slugifyCourseName(this.name);
   }
-  next();
 });
 
 module.exports = mongoose.models.Course || mongoose.model('Course', courseSchema);
