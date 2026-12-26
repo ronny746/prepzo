@@ -32,6 +32,8 @@ test('parents only get resources of their children\'s batches', async (t) => {
   t.mock.method(UserModel, 'findById', () => ({ select: () => ({ lean: async () => ({ childrenIds: ['kid1'] }) }) }));
   let batchQuery;
   t.mock.method(BatchModel, 'find', async (q) => { batchQuery = q; return [{ _id: 'b1', courseId: 'c1' }]; });
+  const CourseModel = require('../courses/courses.model');
+  t.mock.method(CourseModel, 'find', () => ({ select: () => ({ lean: async () => [] }) }));
   let resourceQuery;
   const chain = { populate: () => chain, sort: async () => [] };
   t.mock.method(Resource, 'find', (q) => { resourceQuery = q; return chain; });

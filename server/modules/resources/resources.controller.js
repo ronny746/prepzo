@@ -19,6 +19,16 @@ exports.getResources = async (req, res, next) => {
   }
 };
 
+/** GET /resources/tests — tests of the student's bought courses, by folder. */
+exports.getStudyTests = async (req, res, next) => {
+  try {
+    const data = await require('./study-folders').getStudyTests(req.user);
+    return successResponse(res, 'Tests retrieved successfully', data);
+  } catch (error) {
+    next(error);
+  }
+};
+
 exports.deleteResource = async (req, res, next) => {
   try {
     await ResourcesService.deleteResource(req.user, req.params.id);

@@ -61,8 +61,9 @@ export function FileExplorer({
     });
 
     return {
-      folders: currentFolders.sort((a, b) => (a.title || '').localeCompare(b.title || '')),
-      currentFiles: currentFiles.sort((a, b) => (a.title || '').localeCompare(b.title || ''))
+      // Numeric, so "Chapter 2" comes before "Chapter 10".
+      folders: currentFolders.sort((a, b) => (a.title || '').localeCompare(b.title || '', undefined, { numeric: true })),
+      currentFiles: currentFiles.sort((a, b) => (a.title || '').localeCompare(b.title || '', undefined, { numeric: true }))
     };
   }, [files, currentPath]);
 

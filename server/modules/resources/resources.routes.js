@@ -37,6 +37,13 @@ router.get(
   ResourcesController.streamPdf
 );
 
+// No plan check here: the list itself leaves out what the plan does not include.
+router.get(
+  '/tests',
+  rbacMiddleware.requireRole([ROLES.STUDENT]),
+  ResourcesController.getStudyTests
+);
+
 router.get(
   '/',
   checkAccess('studyMaterials'),

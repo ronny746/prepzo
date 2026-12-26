@@ -104,6 +104,7 @@ exports.getResources = async (reqUser, filters = {}) => {
 
   // Parents see exactly what their children see (not the admin view).
   const isLearner = reqUser.role === 'student' || reqUser.role === 'parent';
+  let nursingNotes = [];
   if (isLearner) {
     query.isActive = { $ne: false };
     let learnerIds = [reqUser.userId];
@@ -114,7 +115,10 @@ exports.getResources = async (reqUser, filters = {}) => {
     }
     const studentBatches = await BatchModel.find({ students: { $in: learnerIds } });
     const studentBatchIds = studentBatches.map(c => c._id);
-    const studentCourseIds = studentBatches.map(c => c.courseId).filter(Boolean);
+    // Nursing notes belong to the course through Revision, not to a batch.
+    if (!filters.type && !filters.subjectId) {
+      nursingNotes = await require('./study-folders').nursingNotesFor(reqUser.instituteId, studentBatches);
+    }
 
     if (studentBatchIds.length > 0) {
       query.$or = [
@@ -279,7 +283,8 @@ exports.getResources = async (reqUser, filters = {}) => {
   }
 
   // Mask sensitive direct storage/S3 URLs with the secure internal stream proxy URL
-  return resources.map(r => {
+  const listed = new Set(resources.map(r => String(r._id)));
+  return [...resources, ...nursingNotes.filter(n => !listed.has(String(n._id)))].map(r => {
     const doc = r.toObject ? r.toObject() : { ...r };
     if (doc.type !== 'FOLDER' && doc._id && doc.fileUrl) {
       // Videos keep their real URL: the stream proxy buffers the whole file and
