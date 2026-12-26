@@ -4,7 +4,8 @@ const Exam = require('../exams/exam.model');
 const ExamSubmission = require('../exams/exam-submission.model');
 const User = require('../users/users.model');
 const Batch = require('../batches/batches.model');
-const { _findPracticeSources } = require('./practice.controller');
+const ExamQuestion = require('../exams/exam-question.model');
+const { _findPracticeSources, getSelfPracticeSources } = require('./practice.controller');
 
 const FREE = '64b000000000000000000001';
 const PAID = '64b000000000000000000002';
@@ -39,4 +40,20 @@ test('self practice shows paid revision tests with a test plan, or once submitte
   assert.deepEqual(await sourcesFor(t, { metadata, testSeries: true }), { titles: ['free', 'paid'], revisionClass: 'CLASS_12' });
   t.mock.restoreAll();
   assert.deepEqual((await sourcesFor(t, { metadata, submitted: [PAID] })).titles, ['free', 'paid']);
+});
+
+test('the practice list counts each test\'s own questions and leaves out empty tests', async (t) => {
+  await sourcesFor(t, { metadata: { targetExam: 'NURSING' }, testSeries: true });
+  const question = (exam) => ({ exam, type: 'MCQ', options: [{ text: 'a', isCorrect: true }, { text: 'b', isCorrect: false }] });
+  let rows = [question(FREE), question(PAID), question(FREE)];
+  t.mock.method(ExamQuestion, 'find', () => ({ select: () => ({ lean: async () => rows }) }));
+  const list = async () => {
+    let body;
+    const res = { status: () => res, json: (b) => { body = b; } };
+    await getSelfPracticeSources({ user: { userId: 'u1', instituteId: 'i1' } }, res);
+    return body.data.map((s) => [s.title, s.totalQuestions, s.isRevision, s.mistakes]).sort();
+  };
+  assert.deepEqual(await list(), [['free', 2, true, 0], ['paid', 1, true, 0]]);
+  rows = [question(PAID)];
+  assert.deepEqual(await list(), [['paid', 1, true, 0]]);
 });

@@ -109,11 +109,12 @@ const findPracticeSources = async (user) => {
   // to be taken (checkExamAccess). A test already submitted stays open.
   const revision = ownRevision.filter((exam) => exam.accessMode === 'FREE' || access.testSeries);
   const byId = new Map([...revision, ...submitted].map((exam) => [String(exam._id), exam]));
+  const revisionIds = new Set(revision.map((exam) => exam.id));
   return [...byId.values()]
     .filter((exam) => !resultsLockedUntil(exam))
     .map((exam) => ({
       exam,
-      isRevision: revision.some((r) => r.id === exam.id),
+      isRevision: revisionIds.has(exam.id),
       submission: submissions.find((s) => String(s.exam) === exam.id) || null,
     }));
 };
@@ -127,8 +128,16 @@ exports.getSelfPracticeSources = async (req, res) => {
     const sources = await findPracticeSources(req.user);
     const questions = await ExamQuestion.find({ exam: { $in: sources.map((s) => s.exam._id) } })
       .select('exam type options._id options.text options.isCorrect correctAnswerText').lean();
+    // Grouped once: a goal can have hundreds of tests, and scanning every
+    // question for each test held up the whole server for seconds.
+    const questionsByExam = new Map();
+    for (const q of questions) {
+      const key = String(q.exam);
+      if (!questionsByExam.has(key)) questionsByExam.set(key, []);
+      questionsByExam.get(key).push(q);
+    }
     const data = sources.map(({ exam, isRevision, submission }) => {
-      const own = questions.filter((q) => String(q.exam) === exam.id);
+      const own = questionsByExam.get(exam.id) || [];
       return {
         examId: exam.id,
         title: exam.title,
