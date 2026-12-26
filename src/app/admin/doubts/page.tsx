@@ -215,7 +215,7 @@ export default function AdminDoubtsPage() {
                               <CheckCircle size={12} /> Resolved
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 text-amber-500 font-bold text-xs">
+                            <span className="inline-flex items-center gap-1 text-amber-700 font-bold text-xs">
                               <Clock size={12} /> Pending
                             </span>
                           )}

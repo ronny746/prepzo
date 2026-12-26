@@ -204,7 +204,7 @@ export default function StudentLiveClassesPage() {
                         <Clock size={12} className="text-primary" /> {item.startTime} - {item.endTime}
                       </span>
                       {isOngoing && (
-                        <span className="text-xs font-semibold px-2 py-0.5 rounded-lg bg-emerald-500 text-white flex items-center gap-1">
+                        <span className="text-xs font-semibold px-2 py-0.5 rounded-lg bg-primary text-white flex items-center gap-1">
                           <Radio size={10} /> LIVE NOW
                         </span>
                       )}

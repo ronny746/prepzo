@@ -431,7 +431,7 @@ export default function AdminAttendancePage() {
           >
             <CalendarX size={15} /> Teacher Leave Applications
             {pendingLeavesCount > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full bg-amber-500 text-white text-xs font-black">
+              <span className="px-1.5 py-0.2 rounded-full bg-accent text-ink text-xs font-black">
                 {pendingLeavesCount}
               </span>
             )}

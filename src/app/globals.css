@@ -111,9 +111,9 @@
   .btn-primary   { @apply btn bg-primary text-white hover:bg-primary-700 focus:ring-primary-300 active:scale-[0.98]; }
   .btn-secondary { @apply btn bg-secondary text-white hover:bg-secondary-800 focus:ring-secondary-300 active:scale-[0.98]; }
   .btn-accent    { @apply btn bg-accent text-ink hover:bg-accent-300 focus:ring-accent-300 active:scale-[0.98]; }
-  .btn-success   { @apply btn bg-success text-white hover:bg-success-600 focus:ring-success-300 active:scale-[0.98]; }
+  .btn-success   { @apply btn bg-primary text-white hover:bg-primary-700 focus:ring-primary-300 active:scale-[0.98]; }
   .btn-danger    { @apply btn bg-danger text-white hover:bg-danger-600 focus:ring-danger-300 active:scale-[0.98]; }
-  .btn-warning   { @apply btn bg-warning text-white hover:bg-warning-600 focus:ring-warning-300 active:scale-[0.98]; }
+  .btn-warning   { @apply btn bg-accent text-ink hover:bg-accent-400 focus:ring-warning-300 active:scale-[0.98]; }
   .btn-ghost     { @apply btn bg-transparent text-surface-600 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-700 focus:ring-surface-200; }
   .btn-outline   { @apply btn border border-surface-200 dark:border-surface-600 text-surface-700 dark:text-surface-200 hover:bg-surface-50 dark:hover:bg-surface-700 focus:ring-surface-200; }
   .btn-gradient  { @apply btn-primary; }
