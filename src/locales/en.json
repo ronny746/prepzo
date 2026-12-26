@@ -487,5 +487,27 @@
   },
   "analysis": {
     "notAttempted": "Not attempted"
+  },
+  "enquiry": {
+    "sent": "We have your details. Our team will call you soon.",
+    "failed": "Your details were not sent. Please check them and try again, or call us on {phone}."
+  },
+  "websiteLeads": {
+    "title": "Website enquiries",
+    "body": "People who filled in the free trial or one-on-one form.",
+    "person": "Name",
+    "wants": "Looking for",
+    "contact": "Contact",
+    "form": "Form",
+    "date": "Received",
+    "parent": "Parent: {name}",
+    "sources": {
+      "free-trial": "Free trial",
+      "one-on-one": "One-on-one"
+    },
+    "empty": "No enquiries yet",
+    "emptyBody": "They appear here as soon as someone sends a form.",
+    "loading": "Loading enquiries…",
+    "failed": "Could not load the website enquiries. Please try again."
   }
 }

@@ -21,5 +21,6 @@ export const publicAPI = {
       'Content-Type': 'multipart/form-data'
     }
   }),
+  sendEnquiry: (data) => publicAxios.post('/public/leads', data),
   getPublicSettings: () => publicAxios.get('/public-settings')
 };

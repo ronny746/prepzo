@@ -30,13 +30,19 @@ import {
   User,
   School,
 } from 'lucide-react';
+import toast from 'react-hot-toast';
+import { publicAPI } from '@/api/publicAPI';
 import PrepzoLogo from '@/components/PrepzoLogo';
+import { t } from '@/lib/i18n';
 
 export default function OneOnOnePage() {
   const [selectedGrade, setSelectedGrade] = useState('Grade 10');
   const [selectedCurriculum, setSelectedCurriculum] = useState('CBSE / Foundation');
   const [selectedLocation, setSelectedLocation] = useState('India');
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  // Hidden field: people never see it, bots fill it in.
+  const [trap, setTrap] = useState('');
   const [formData, setFormData] = useState({
     parentName: '',
     studentName: '',
@@ -135,9 +141,29 @@ export default function OneOnOnePage() {
     },
   ];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setFormSubmitted(true);
+    setSending(true);
+    try {
+      await publicAPI.sendEnquiry({
+        source: 'one-on-one',
+        studentName: formData.studentName,
+        parentName: formData.parentName,
+        phone: formData.phone,
+        email: formData.email,
+        studentClass: selectedGrade,
+        inquiryFor: selectedCurriculum,
+        city: selectedLocation,
+        refCode2: trap,
+      });
+      toast.dismiss('enquiry');
+      setFormSubmitted(true);
+    } catch {
+      // Stay on the form so nothing typed is lost.
+      toast.error(t('enquiry.failed', { phone: t('home.footer.phone1') }), { id: 'enquiry', duration: 8000 });
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -566,6 +592,7 @@ export default function OneOnOnePage() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6 max-w-2xl mx-auto relative z-10">
+                <input type="text" name="refCode2" tabIndex={-1} autoComplete="off" aria-hidden="true" value={trap} onChange={(e) => setTrap(e.target.value)} className="hidden" />
                 {/* Location Selector */}
                 <div>
                   <label className="block text-xs font-bold text-white/85 mb-2">
@@ -704,7 +731,8 @@ export default function OneOnOnePage() {
 
                 <button
                   type="submit"
-                  className="w-full py-4 rounded-xl bg-white text-primary-700 hover:bg-primary-50 font-bold text-base shadow-sm transition-all flex items-center justify-center gap-2"
+                  disabled={sending}
+                  className="w-full py-4 rounded-xl disabled:opacity-70 disabled:cursor-not-allowed bg-white text-primary-700 hover:bg-primary-50 font-bold text-base shadow-sm transition-all flex items-center justify-center gap-2"
                 >
                   <Send className="w-4 h-4" />
                   Request Free 1:1 Diagnostic Session

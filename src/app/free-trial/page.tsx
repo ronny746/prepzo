@@ -8,6 +8,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, CheckCircle2, User, Phone, Mail, GraduationCap } from "lucide-react";
 import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
+import { publicAPI } from "@/api/publicAPI";
+import { t } from "@/lib/i18n";
 
 export default function FreeTrialPage() {
   const router = useRouter();
@@ -18,16 +21,30 @@ export default function FreeTrialPage() {
     targetYear: "2024",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // Hidden field: people never see it, bots fill it in.
+  const [trap, setTrap] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulate API call
-    setTimeout(() => {
-      setIsSubmitting(false);
-      // For now just redirect to login after capture
+    try {
+      await publicAPI.sendEnquiry({
+        source: "free-trial",
+        studentName: formData.name,
+        phone: formData.phone,
+        email: formData.email,
+        inquiryFor: `NEET ${formData.targetYear}`,
+        refCode2: trap,
+      });
+      // Same id: a good second try takes the place of the earlier error.
+      toast.success(t("enquiry.sent"), { id: "enquiry", duration: 8000 });
       router.push("/login?trial=requested");
-    }, 1500);
+    } catch {
+      // Stay on the page so nothing typed is lost.
+      toast.error(t("enquiry.failed", { phone: t("home.footer.phone1") }), { id: "enquiry", duration: 8000 });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -71,6 +88,7 @@ export default function FreeTrialPage() {
               <p className="text-gray-500 text-sm mb-8">Enter your details below to activate your 7-day free trial instantly. No credit card required.</p>
 
               <form onSubmit={handleSubmit} className="space-y-5">
+                <input type="text" name="refCode2" tabIndex={-1} autoComplete="off" aria-hidden="true" value={trap} onChange={(e) => setTrap(e.target.value)} className="hidden" />
                 {/* Name */}
                 <div>
                   <label className="block text-xs font-bold text-gray-700 mb-2">Full Name</label>

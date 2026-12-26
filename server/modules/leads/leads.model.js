@@ -8,6 +8,7 @@ const leadSchema = new mongoose.Schema({
   },
   studentName: { type: String, required: true },
   mobileNumber: { type: String, required: true },
+  email: { type: String },
   studentClass: { type: String },
   parentName: { type: String },
   parentMobile: { type: String },

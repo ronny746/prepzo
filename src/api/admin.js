@@ -73,6 +73,7 @@ export const adminAPI = {
   updateForm: (id, data) => axiosInstance.put(`/forms/${id}`, data),
   getFormSubmissions: (formId) => axiosInstance.get(`/form-submissions/form/${formId}`),
   updateSubmissionStatus: (id, data) => axiosInstance.put(`/form-submissions/${id}/status`, data),
+  getLeads: () => axiosInstance.get('/leads'),
   getLoggedInWithoutCourseLeads: () => axiosInstance.get('/leads/logged-in-without-course'),
 
   // Question Banks
