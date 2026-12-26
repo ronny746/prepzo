@@ -42,16 +42,44 @@ const nursingFolder = (item) => {
 };
 
 /**
- * Folder of a normal course test, read from its title.
+ * Folder of a normal course test, read from its title. Chapter tests are split
+ * by subject when the subject is known.
  * @param {string} title
+ * @param {string} [subject] for example "Physics"
  * @returns {string}
  */
-const testFolder = (title) => {
+const testFolder = (title, subject) => {
   const t = String(title || '').toLowerCase();
-  if (/chapter/.test(t)) return '/Chapter Tests/';
+  if (/chapter/.test(t)) return subject ? `/Chapter Tests/${folderName(subject)}/` : '/Chapter Tests/';
   if (/part test|\bpt\d/.test(t)) return '/Part Tests/';
   if (/mock|full/.test(t)) return '/Full Mock Tests/';
   return '/Tests/';
+};
+
+/**
+ * Subject of each test whose questions all belong to one subject. A test does
+ * not store its own subject, so it is read from the questions; tests with
+ * mixed or missing subjects are left out.
+ * @param {Array<*>} examIds
+ * @returns {Promise<Map<string, string>>} exam id -> subject name
+ */
+const subjectsOf = async (examIds) => {
+  if (examIds.length === 0) return new Map();
+  const ExamQuestion = require('../exams/exam-question.model');
+  const { QuestionCategory } = require('../exams/category.model');
+  const groups = await ExamQuestion.aggregate([
+    { $match: { exam: { $in: examIds } } },
+    { $group: { _id: { exam: '$exam', subject: '$subject', name: '$subjectName' } } },
+  ]);
+  const categories = await QuestionCategory.find({ _id: { $in: groups.map((g) => g._id.subject).filter(Boolean) } }).select('name').lean();
+  const nameOf = new Map(categories.map((c) => [String(c._id), c.name]));
+  const names = new Map();
+  for (const { _id } of groups) {
+    const key = String(_id.exam);
+    if (!names.has(key)) names.set(key, new Set());
+    names.get(key).add(nameOf.get(String(_id.subject)) || _id.name || '');
+  }
+  return new Map([...names].filter(([, set]) => set.size === 1 && !set.has('')).map(([id, set]) => [id, [...set][0]]));
 };
 
 /** Folder records for every folder in the given paths, parents first. */
@@ -114,6 +142,7 @@ const getStudyTests = async (reqUser) => {
     ExamSubmission.find({ student: reqUser.userId }).select('exam status score').lean(),
   ]);
 
+  const subjectOf = await subjectsOf(assigned.filter((e) => /chapter/i.test(e.title)).map((e) => e._id));
   const submissionOf = new Map(submissions.map((s) => [String(s.exam), s]));
   const row = (exam, own, folderPath) => {
     const { assignedBatches, ...rest } = exam;
@@ -129,7 +158,7 @@ const getStudyTests = async (reqUser) => {
   return [
     ...assigned.map((exam) => {
       const ids = new Set((exam.assignedBatches || []).map(String));
-      return row(exam, batches.filter((b) => ids.has(String(b._id))), testFolder(exam.title));
+      return row(exam, batches.filter((b) => ids.has(String(b._id))), testFolder(exam.title, subjectOf.get(String(exam._id))));
     }),
     ...inStudyOrder(nursing).map((exam) => row(exam, nursingBatches, nursingFolder(exam))),
   ].filter((exam) => exam.batchIds.length > 0);

@@ -5,6 +5,8 @@ const BatchModel = require('../batches/batches.model');
 const CourseModel = require('../courses/courses.model');
 const Exam = require('../exams/exam.model');
 const ExamSubmission = require('../exams/exam-submission.model');
+const ExamQuestion = require('../exams/exam-question.model');
+const { QuestionCategory } = require('../exams/category.model');
 const { REVISION_SUBJECTS } = require('../revision/revision.classes');
 const { SUBJECT_FOLDERS, nursingFolder, testFolder, nursingNotesFor, getStudyTests } = require('./study-folders');
 
@@ -24,7 +26,8 @@ test('folders follow subject and unit, and a slash in a unit does not split it',
   assert.equal(nursingFolder({ revisionSubject: 'PHARMACOLOGY' }), '/Pharmacology/');
   assert.equal(nursingFolder({ revisionSubject: 'MEDICAL_SURGICAL', revisionSection: 'Urinary / Renal System' }), '/Medical Surgical Nursing/Urinary & Renal System/');
   assert.equal(testFolder('Josh Chapter Test · Amines'), '/Chapter Tests/');
-  assert.equal(testFolder('JEE Part Test 2'), '/Part Tests/');
+  assert.equal(testFolder('Josh Chapter Test · Amines', 'Chemistry'), '/Chapter Tests/Chemistry/');
+  assert.equal(testFolder('JEE Part Test 2', 'Physics'), '/Part Tests/');
   assert.equal(testFolder('NEET 2027 Warriors'), '/Tests/');
 });
 
@@ -60,10 +63,18 @@ test('study tests are listed per bought batch; without a test plan only free one
     ? [{ _id: 'p', title: 'Paid', accessMode: 'PAID', revisionSubject: 'NUTRITION' }, { _id: 'f', title: 'Free', accessMode: 'FREE', revisionSubject: 'NUTRITION' }]
     : [{ _id: 'j', title: 'Josh Chapter Test · Amines', accessMode: 'PAID', assignedBatches: ['jee', 'someone-else'] }]));
   t.mock.method(ExamSubmission, 'find', () => query([{ exam: 'j', status: 'SUBMITTED', score: 9 }]));
+  // Two ids of the same subject are one subject; a mixed test stays in the main folder.
+  let ids = ['s1', 's2'];
+  t.mock.method(ExamQuestion, 'aggregate', async () => ids.map((subject) => ({ _id: { exam: 'j', subject } })));
+  t.mock.method(QuestionCategory, 'find', () => query([{ _id: 's1', name: 'Chemistry' }, { _id: 's2', name: 'Chemistry' }, { _id: 's3', name: 'Physics' }]));
   const list = async () => (await getStudyTests({ userId: 'u1', instituteId: 'i1' })).map((e) => [e._id, e.folderPath, e.batchIds, e.submissionStatus, e.score]);
-  const jee = ['j', '/Chapter Tests/', ['jee'], 'SUBMITTED', 9];
+  const jee = ['j', '/Chapter Tests/Chemistry/', ['jee'], 'SUBMITTED', 9];
   const free = ['f', '/Nutrition & Biochemistry/', ['nur'], 'NOT_STARTED', null];
   assert.deepEqual(await list(), [jee, ['p', '/Nutrition & Biochemistry/', ['nur'], 'NOT_STARTED', null], free]);
   testSeries = false;
   assert.deepEqual(await list(), [jee, free]);
+  ids = ['s1', 's3'];
+  assert.equal((await list())[0][1], '/Chapter Tests/');
+  ids = ['unknown'];
+  assert.equal((await list())[0][1], '/Chapter Tests/');
 });
