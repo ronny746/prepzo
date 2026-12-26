@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from 'react';
-import { Phone, MessageCircle, Mail, Globe, LifeBuoy, ArrowUpRight, Loader2 } from 'lucide-react';
+import { Phone, MessageCircle, Mail, Globe, ArrowUpRight, Loader2 } from 'lucide-react';
 import { publicAPI } from '@/api/publicAPI';
 import { t } from '@/lib/i18n';
 
@@ -46,16 +46,16 @@ export default function StudentHelpPage() {
       title: t('student.help.call'),
       detail: contact.phone,
       href: `tel:${dial}`,
-      color: '#0284C7',
-      bg: '#E0F2FE',
+      color: '#12407A',
+      bg: '#E4EDF8',
     },
     waDigits && {
       icon: MessageCircle,
       title: t('student.help.whatsapp'),
       detail: contact.whatsapp,
       href: `https://wa.me/${waDigits}?text=${encodeURIComponent(t('student.help.whatsappGreeting'))}`,
-      color: '#16A34A',
-      bg: '#DCFCE7',
+      color: '#0A7A55',
+      bg: '#E2F4EA',
       external: true,
     },
     contact.email && {
@@ -63,40 +63,36 @@ export default function StudentHelpPage() {
       title: t('student.help.email'),
       detail: contact.email,
       href: `mailto:${contact.email}?subject=${encodeURIComponent(t('student.help.emailSubject'))}`,
-      color: '#EA580C',
-      bg: '#FFEDD5',
+      color: '#8A5A00',
+      bg: '#FFF1CC',
     },
     contact.website && {
       icon: Globe,
       title: t('student.help.website'),
       detail: contact.website,
       href: websiteUrl,
-      color: '#005C42',
-      bg: '#DCE9E1',
+      color: '#075E41',
+      bg: '#EAF1ED',
       external: true,
     },
   ].filter(Boolean) as { icon: typeof Phone; title: string; detail: string; href: string; color: string; bg: string; external?: boolean }[];
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      <div className="rounded-2xl bg-primary text-white p-6 sm:p-8">
-        <div className="flex items-center gap-3 mb-2">
-          <LifeBuoy size={26} />
-          <h1 className="text-xl sm:text-2xl font-bold">{t('student.help.title')}</h1>
+      <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <h1 className="text-2xl md:text-[1.75rem] font-semibold leading-tight text-ink">{t('student.help.title')}</h1>
+          <p className="mt-1 text-sm text-gray-600 max-w-xl">{t('student.help.intro')}</p>
         </div>
-        <p className="text-sm text-emerald-100 max-w-xl">{t('student.help.intro')}</p>
         {contact.phone && (
-          <a
-            href={`tel:${dial}`}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white text-primary px-5 py-3 font-bold text-base sm:text-lg hover:bg-emerald-50 transition-colors"
-          >
+          <a href={`tel:${dial}`} className="btn btn-primary min-h-11 shrink-0 self-start text-base sm:self-auto">
             <Phone size={18} /> {contact.phone}
           </a>
         )}
-      </div>
+      </header>
 
       {loading ? (
-        <div className="flex justify-center py-8 text-white/85">
+        <div className="flex justify-center py-8 text-primary">
           <Loader2 className="animate-spin" size={24} aria-label={t('student.help.loading')} />
         </div>
       ) : channels.length === 0 ? (

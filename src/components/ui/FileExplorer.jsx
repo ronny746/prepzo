@@ -110,7 +110,7 @@ export function FileExplorer({
       <div className="flex items-center gap-2 p-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-surface-900 rounded-t-xl overflow-x-auto">
         <button 
           onClick={() => handleNavigate(-1)}
-          className="text-gray-600 dark:text-gray-300 hover:text-primary-600 font-medium"
+          className="min-h-10 px-1 text-gray-600 dark:text-gray-300 hover:text-primary-600 font-medium"
         >
           Root
         </button>
@@ -120,7 +120,7 @@ export function FileExplorer({
             <button 
               onClick={() => handleNavigate(idx)}
               className={cn(
-                "hover:text-primary-600 font-medium whitespace-nowrap",
+                "min-h-10 px-1 hover:text-primary-600 font-medium whitespace-nowrap",
                 idx === breadcrumbs.length - 1 ? "text-primary-600" : "text-gray-600 dark:text-gray-300"
               )}
             >
@@ -147,14 +147,14 @@ export function FileExplorer({
               return (
                 <div 
                   key={folder._id}
-                  className="group relative flex flex-col bg-white dark:bg-surface-800 rounded-2xl border border-gray-100 hover:border-yellow-200 hover:shadow-lg hover:-translate-y-1 transition-all overflow-hidden cursor-pointer"
+                  className="group relative flex flex-col bg-white dark:bg-surface-800 rounded-2xl border border-gray-200 hover:border-primary-300 transition-colors overflow-hidden cursor-pointer"
                   onClick={() => onNavigate(currentPath + folder.title + '/')}
                 >
                   {/* Status Overlay Badges */}
                   <div className="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1.5 pointer-events-none">
                     {isTeacherView && selectedBatchId && selectedBatchId !== 'all' && (
                       <span className={cn(
-                        "px-2.5 py-1 rounded-lg text-xs font-black uppercase flex items-center gap-1 shadow-sm",
+                        "px-2.5 py-1 rounded-lg text-xs font-semibold uppercase flex items-center gap-1 shadow-sm",
                         isUnlocked
                           ? "bg-emerald-500/90 text-white"
                           : "bg-amber-500/90 text-white"
@@ -171,10 +171,10 @@ export function FileExplorer({
                         <button 
                           onClick={(e) => { e.stopPropagation(); onToggleUnlock(folder, !isUnlocked); }}
                           className={cn(
-                            "flex items-center gap-1 px-3 py-1.5 rounded-lg shadow-md text-xs font-black transition-all",
+                            "flex items-center gap-1 px-3 py-1.5 rounded-lg shadow-md text-xs font-semibold transition-all",
                             isUnlocked 
                               ? "bg-amber-100 text-amber-900 hover:bg-amber-200 border border-amber-300" 
-                              : "bg-emerald-600 text-white hover:bg-emerald-700 shadow-emerald-600/30"
+                              : "bg-emerald-600 text-white hover:bg-emerald-700 "
                           )}
                           title={isUnlocked ? "Lock this folder for this batch" : "Unlock this folder for this batch"}
                         >
@@ -237,9 +237,9 @@ export function FileExplorer({
                     </div>
                   )}
 
-                  <div className="h-32 bg-blue-50 dark:from-surface-700 dark:to-surface-800 flex items-center justify-center relative overflow-hidden group-hover:from-blue-100/80 group-hover:to-indigo-100/80 transition-colors">
-                    <div className="p-3.5 bg-white/70 dark:bg-black/20 rounded-2xl shadow-sm group-hover:scale-110 transition-transform duration-300 group-hover:shadow-md">
-                      <Folder className="w-10 h-10 text-indigo-500 fill-indigo-100/50" strokeWidth={1.5} />
+                  <div className="h-32 bg-secondary-100 dark:bg-surface-700 flex items-center justify-center relative overflow-hidden">
+                    <div className="p-3.5 bg-white dark:bg-black/20 rounded-2xl">
+                      <Folder className="w-10 h-10 text-secondary-700 fill-secondary-100" strokeWidth={1.5} />
                     </div>
                   </div>
                   
@@ -284,7 +284,7 @@ export function FileExplorer({
                     onClick={() => setTestsTab(isTests)}
                     className={cn(
                       "flex-1 min-h-[44px] px-3 rounded-xl text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700",
-                      testsTab === isTests ? "bg-primary-700 text-white" : "text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-surface-700"
+                      testsTab === isTests ? "bg-primary-100 text-primary-700" : "text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-surface-700"
                     )}
                   >
                     {t(isTests ? 'student.study.testsTab' : 'student.study.notesTab', { count: isTests ? testCount : currentFiles.length - testCount })}
@@ -303,14 +303,14 @@ export function FileExplorer({
               return (
                 <div 
                   key={file._id}
-                  className="group relative flex flex-col bg-white dark:bg-surface-800 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-all overflow-hidden cursor-pointer"
+                  className="group relative flex flex-col bg-white dark:bg-surface-800 rounded-xl border border-gray-200 shadow-sm transition-all overflow-hidden cursor-pointer"
                   onClick={() => onView(file)}
                 >
                   {/* Status Overlay Badges */}
                   <div className="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1.5 pointer-events-none">
                     {isTeacherView && selectedBatchId && selectedBatchId !== 'all' && (
                       <span className={cn(
-                        "px-2.5 py-1 rounded-lg text-xs font-black uppercase flex items-center gap-1 shadow-sm",
+                        "px-2.5 py-1 rounded-lg text-xs font-semibold uppercase flex items-center gap-1 shadow-sm",
                         isUnlocked
                           ? "bg-emerald-500/90 text-white"
                           : "bg-amber-500/90 text-white"
@@ -328,10 +328,10 @@ export function FileExplorer({
                         <button 
                           onClick={(e) => { e.stopPropagation(); onToggleUnlock(file, !isUnlocked); }}
                           className={cn(
-                            "flex items-center gap-1 px-3 py-1.5 rounded-lg shadow-md text-xs font-black transition-all",
+                            "flex items-center gap-1 px-3 py-1.5 rounded-lg shadow-md text-xs font-semibold transition-all",
                             isUnlocked 
                               ? "bg-amber-100 text-amber-900 hover:bg-amber-200 border border-amber-300" 
-                              : "bg-emerald-600 text-white hover:bg-emerald-700 shadow-emerald-600/30"
+                              : "bg-emerald-600 text-white hover:bg-emerald-700 "
                           )}
                           title={isUnlocked ? "Lock this file for this batch" : "Unlock this file for this batch"}
                         >
@@ -403,26 +403,26 @@ export function FileExplorer({
                        <div className="h-2 w-full bg-black rounded mt-2"></div>
                        <div className="h-2 w-4/5 bg-black rounded"></div>
                      </div>
-                     <div className="transform group-hover:scale-110 transition-transform duration-300 z-10 opacity-80 group-hover:opacity-100">
+                     <div className="transform transition-transform duration-300 z-10 opacity-80 group-hover:opacity-100">
                        {getFileIcon(file.type)}
                      </div>
                   </div>
                   
                   {/* Bottom Half: Colored Footer */}
                   <div className={cn(
-                    "p-3 flex flex-col gap-1 relative z-20", 
-                    file.isActive === false ? "bg-gray-600" : (isTeacherView && isUnlocked ? "bg-emerald-800" : "bg-primary-700")
+                    "p-3 flex flex-col gap-1 relative z-20 border-t border-gray-200", 
+                    file.isActive === false ? "bg-gray-100" : (isTeacherView && isUnlocked ? "bg-primary-100" : "bg-white")
                   )}>
                      <div className="flex items-center gap-3">
-                        <div className="bg-white p-1.5 rounded shrink-0 shadow-sm flex items-center justify-center">
+                        <div className="bg-gray-50 p-1.5 rounded shrink-0 flex items-center justify-center">
                            {file.type === 'VIDEO' ? <Video className="w-5 h-5 text-red-500 fill-red-100" /> : file.type === 'TEST' ? <ClipboardList className="w-5 h-5 text-primary-700" /> : <FileText className="w-5 h-5 text-red-500 fill-red-100" />}
                         </div>
-                        <span className="text-[15px] font-medium text-white line-clamp-2 w-full" title={file.title}>
+                        <span className="text-[15px] font-medium text-ink line-clamp-2 w-full" title={file.title}>
                           {chapter ? chapter.name : file.title} {file.isActive === false && "(Unpublished)"}
                         </span>
                      </div>
                      <div className="flex items-center justify-between mt-1.5 pl-11">
-                       <span className="text-xs text-primary-100/80 line-clamp-1 font-medium">
+                       <span className="text-xs text-gray-600 line-clamp-1 font-medium">
                          {chapter?.series || file.kindLabel || file.type} • {
                            file.note ? (chapter?.series ? `${file.kindLabel} • ${file.note}` : file.note) : chapter ? file.type : assignedCourses.length > 0 
                              ? `${assignedCourses.length} Course${assignedCourses.length > 1 ? 's' : ''}` 

@@ -1454,7 +1454,7 @@ export default function ClassRoom({ user, token, roomCode: propRoomCode, roomTyp
                       </div>
                       <div>
                         <p className="text-xs font-bold leading-tight">{user.username} <span style={{ color: 'var(--cr-muted)' }}>(You)</span></p>
-                        <p className="text-[11px] font-semibold text-violet-500">{getRoleLabel(user.role)}</p>
+                        <p className="text-[11px] font-semibold text-violet-500 dark:text-violet-300">{getRoleLabel(user.role)}</p>
                       </div>
                     </div>
                     <div className="flex gap-1.5">
@@ -1472,7 +1472,7 @@ export default function ClassRoom({ user, token, roomCode: propRoomCode, roomTyp
                         </div>
                         <div>
                           <p className="text-xs font-bold leading-tight">{p.username}</p>
-                          <p className={`text-[11px] font-semibold ${p.role === 'teacher' ? 'text-violet-500' : ''}`} style={{ color: p.role === 'teacher' ? undefined : 'var(--cr-muted)' }}>
+                          <p className={`text-[11px] font-semibold ${p.role === 'teacher' ? 'text-violet-500 dark:text-violet-300' : ''}`} style={{ color: p.role === 'teacher' ? undefined : 'var(--cr-muted)' }}>
                             {getRoleLabel(p.role)}
                           </p>
                         </div>

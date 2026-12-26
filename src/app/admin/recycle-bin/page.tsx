@@ -117,7 +117,7 @@ export default function RecycleBinPage() {
                   onClick={() => setActiveTab(collection.collectionName)}
                   className={`px-4 py-3 text-left rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                     activeTab === collection.collectionName 
-                    ? 'bg-primary-50 text-primary-700 border-l-4 border-primary-600' 
+                    ? 'bg-primary-50 text-primary-700' 
                     : 'text-gray-600 hover:bg-gray-50'
                   }`}
                 >

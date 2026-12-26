@@ -113,7 +113,7 @@ export default function LiveMonitor() {
                 
                 {data.status === 'IN_PROGRESS' && (
                   <div className="absolute top-3 left-3 px-2 py-1 bg-primary-500 text-white text-xs font-bold rounded flex items-center shadow-lg">
-                    <span className="w-2 h-2 bg-white rounded-full animate-pulse mr-2"></span> LIVE
+                    <span className="w-2 h-2 bg-white rounded-full mr-2"></span> LIVE
                   </div>
                 )}
 

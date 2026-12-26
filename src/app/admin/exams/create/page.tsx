@@ -759,14 +759,14 @@ export default function ExamBuilder() {
                 <span className="font-medium">Disable Copy/Paste & Right-click</span>
               </label>
 
-              <label className="flex items-center space-x-3 p-3 border rounded-lg bg-blue-50 cursor-pointer hover:bg-blue-100">
+              <label className="flex items-center space-x-3 p-3 border rounded-lg bg-secondary-50 cursor-pointer hover:bg-secondary-100">
                 <input
                   type="checkbox"
                   checked={examData.security.enableProctoring}
                   onChange={(e) => setExamData({ ...examData, security: { ...examData.security, enableProctoring: e.target.checked } })}
-                  className="w-5 h-5 text-blue-600 rounded"
+                  className="w-5 h-5 text-primary rounded"
                 />
-                <span className="font-medium text-blue-900">Enable Live Webcam Proctoring (5-sec Snapshot)</span>
+                <span className="font-medium text-secondary-900">Enable Live Webcam Proctoring (5-sec Snapshot)</span>
               </label>
 
               <div className="p-2">
@@ -1115,7 +1115,7 @@ export default function ExamBuilder() {
                                     <span className={`px-2.5 py-0.5 rounded-full border font-medium ${
                                       (q.difficulty || 'Medium') === 'Easy' ? 'bg-success-50 text-success-700 border-success-100' :
                                       (q.difficulty || 'Medium') === 'Medium' ? 'bg-amber-50 text-amber-700 border-amber-100' :
-                                      'bg-rose-50 text-rose-700 border-rose-100'
+                                      'bg-danger-50 text-danger-700 border-danger-100'
                                     }`}>
                                       Difficulty: {q.difficulty || 'Medium'}
                                     </span>
@@ -1141,9 +1141,9 @@ export default function ExamBuilder() {
                                 </div>
                               ) : (
                                 <div className="pl-11 py-1">
-                                  <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-50 border border-blue-200 text-blue-900 rounded-lg text-sm font-semibold">
+                                  <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-secondary-50 border border-secondary-200 text-secondary-900 rounded-lg text-sm font-semibold">
                                     <span>Correct Answer / Value:</span>
-                                    <span className="font-mono bg-white px-2 py-0.5 rounded border border-blue-300 text-blue-700 font-bold">
+                                    <span className="font-mono bg-white px-2 py-0.5 rounded border border-secondary-300 text-secondary-700 font-bold">
                                       {q.correctAnswerText || 'Not specified'}
                                     </span>
                                   </div>

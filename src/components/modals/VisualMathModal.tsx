@@ -92,16 +92,16 @@ export const VisualMathModal: React.FC<VisualMathModalProps> = ({ isOpen, onClos
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} size="xl">
-      <ModalHeader title="Visual Math Editor 🧮" onClose={onClose} />
+      <ModalHeader title="Visual Math Editor" onClose={onClose} />
       <ModalBody className="p-4 pb-[350px]">
         <div className="space-y-4">
-          <div className="flex justify-between items-center bg-blue-50/50 p-3 rounded-lg border border-blue-100">
-            <p className="text-sm text-blue-700 font-medium">
+          <div className="flex flex-wrap gap-2 justify-between items-center bg-secondary-50/50 p-3 rounded-lg border border-secondary-100">
+            <p className="text-sm text-secondary-700 font-medium">
               Use the virtual keyboard below to build your math equation.
             </p>
             <div className="flex gap-2">
               <Button variant="outline" onClick={onClose} size="sm" disabled={isInserting}>Cancel</Button>
-              <Button onClick={handleInsert} disabled={!isReady || isInserting} size="sm" className="bg-amber-600 hover:bg-amber-700">
+              <Button onClick={handleInsert} disabled={!isReady || isInserting} size="sm">
                 {isInserting ? 'Inserting...' : 'Insert Equation'}
               </Button>
             </div>

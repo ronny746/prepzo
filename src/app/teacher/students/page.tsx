@@ -72,7 +72,7 @@ export default function TeacherStudentsPage() {
           <Avatar name={`${r.firstName} ${r.lastName}`} size="sm" />
           <div>
             <p className="font-semibold text-surface-800 dark:text-white text-sm">{r.firstName} {r.lastName}</p>
-            <p className="text-xs text-surface-400">{r.email || 'No email'}</p>
+            <p className="text-xs text-surface-500">{r.email || 'No email'}</p>
           </div>
         </div>
       ),
@@ -98,7 +98,7 @@ export default function TeacherStudentsPage() {
                 </span>
               ))
             ) : (
-              <span className="text-xs text-surface-400">{r.metadata?.class || 'Unassigned'}</span>
+              <span className="text-xs text-surface-500">{r.metadata?.class || 'Unassigned'}</span>
             )}
           </div>
         );
@@ -119,7 +119,7 @@ export default function TeacherStudentsPage() {
       sortable: false,
       cell: (r: any) => (
         <div className="flex items-center gap-2">
-          <Button
+          <Button className="min-h-10"
             variant="outline"
             size="sm"
             icon={LineChart}
@@ -147,14 +147,14 @@ export default function TeacherStudentsPage() {
       />
 
       {/* Top View Toggle Bar */}
-      <div className="bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-700 rounded-2xl p-3 sm:p-4 shadow-xs flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-700 rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <button
             onClick={() => setViewMode('analysis')}
             className={cn(
-              "px-4 py-2 text-xs font-bold rounded-xl transition-all flex items-center gap-2",
+              "min-h-10 px-4 py-2 text-xs font-bold rounded-xl transition-all flex items-center gap-2",
               viewMode === 'analysis'
-                ? "bg-primary text-white shadow-xs"
+                ? "bg-primary text-white "
                 : "bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-200"
             )}
           >
@@ -163,9 +163,9 @@ export default function TeacherStudentsPage() {
           <button
             onClick={() => setViewMode('directory')}
             className={cn(
-              "px-4 py-2 text-xs font-bold rounded-xl transition-all flex items-center gap-2",
+              "min-h-10 px-4 py-2 text-xs font-bold rounded-xl transition-all flex items-center gap-2",
               viewMode === 'directory'
-                ? "bg-primary text-white shadow-xs"
+                ? "bg-primary text-white "
                 : "bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-200"
             )}
           >
@@ -179,9 +179,9 @@ export default function TeacherStudentsPage() {
             <button
               onClick={() => setSelectedBatchId('all')}
               className={cn(
-                "px-3 py-1.5 text-xs font-semibold rounded-full transition-colors whitespace-nowrap",
+                "min-h-10 inline-flex items-center justify-center px-3 py-1.5 text-xs font-semibold rounded-full transition-colors whitespace-nowrap",
                 selectedBatchId === 'all'
-                  ? "bg-primary text-white shadow-xs"
+                  ? "bg-primary text-white "
                   : "bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-200"
               )}
             >
@@ -192,9 +192,9 @@ export default function TeacherStudentsPage() {
                 key={cls._id || cls.id}
                 onClick={() => setSelectedBatchId(cls._id || cls.id)}
                 className={cn(
-                  "px-3 py-1.5 text-xs font-semibold rounded-full transition-colors whitespace-nowrap",
+                  "min-h-10 inline-flex items-center justify-center px-3 py-1.5 text-xs font-semibold rounded-full transition-colors whitespace-nowrap",
                   selectedBatchId === (cls._id || cls.id)
-                    ? "bg-primary text-white shadow-xs"
+                    ? "bg-primary text-white "
                     : "bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-200"
                 )}
               >

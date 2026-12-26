@@ -177,7 +177,7 @@ export default function StudentStudyMaterialsPage() {
         <PageHeader title="Study Materials" subtitle="Loading your resources..." breadcrumbs={['Home', 'Academics', 'Study Materials']} />
         <div className="flex flex-col items-center justify-center py-24 gap-3">
           <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary"></div>
-          <p className="text-xs font-bold text-gray-500 uppercase ">Loading Classroom Materials...</p>
+          <p className="text-xs font-bold text-gray-500">Loading Classroom Materials...</p>
         </div>
       </div>
     );
@@ -196,48 +196,40 @@ export default function StudentStudyMaterialsPage() {
         breadcrumbs={['Home', 'Academics', 'Study Materials']}
       />
 
-      {/* Hero Active Batch Card with Vibrant Navy & Gold Styling */}
+      {/* Active batch: a white card, so the file list below stays the focus. */}
       {selectedBatch && (
-        <div className="rounded-3xl bg-primary text-white p-6 shadow-xl border border-gray-800 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-accent-100 rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
-          
-          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
-            <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="px-3 py-1 rounded-lg text-xs font-black uppercase bg-accent text-ink shadow-sm">
-                  Active Batch
+        <div className="rounded-2xl bg-white border border-gray-200 p-5 sm:p-6 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div className="min-w-0 space-y-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="px-3 py-1 rounded-lg text-xs font-semibold bg-primary-100 text-primary-700">
+                Active Batch
+              </span>
+              {courseName && (
+                <span className="px-3 py-1 rounded-lg text-xs font-medium bg-gray-100 text-gray-700">
+                  {courseName}
                 </span>
-                {courseName && (
-                  <span className="px-3 py-1 rounded-lg text-xs font-bold bg-white/10 text-gray-200 border border-white/15">
-                    {courseName}
-                  </span>
-                )}
-                {selectedBatch.type && (
-                  <span className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 text-gray-300 capitalize">
-                    {selectedBatch.type} Mode
-                  </span>
-                )}
-              </div>
-
-              <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                {selectedBatch.name} {selectedBatch.section ? `• Section ${selectedBatch.section}` : ''}
-              </h2>
-
-              <p className="text-xs sm:text-sm text-white/85 font-medium max-w-2xl">
-                Materials are unlocked topic-by-topic as your faculty teaches each chapter in this batch.
-              </p>
+              )}
+              {selectedBatch.type && (
+                <span className="px-2.5 py-1 rounded-lg text-xs font-medium bg-gray-100 text-gray-700 capitalize">
+                  {selectedBatch.type} Mode
+                </span>
+              )}
             </div>
 
-            <div className="flex items-center gap-3 shrink-0">
-              <div className="px-4 py-3 rounded-2xl bg-white/10 border border-white/15 text-white flex items-center gap-3 shadow-sm">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">
-                  <CheckCircle2 size={20} />
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-white/85 uppercase ">{t('student.study.available')}</p>
-                  <p className="text-lg font-black text-white leading-tight">{t('student.study.availableCount', { count: unlockedFilesCount })}</p>
-                </div>
-              </div>
+            <h2 className="text-xl font-semibold text-ink">
+              {selectedBatch.name} {selectedBatch.section ? `• Section ${selectedBatch.section}` : ''}
+            </h2>
+
+            <p className="text-sm text-gray-600 max-w-2xl">
+              Materials are unlocked topic-by-topic as your faculty teaches each chapter in this batch.
+            </p>
+          </div>
+
+          <div className="shrink-0 px-4 py-3 rounded-xl bg-primary-100 flex items-center gap-3">
+            <CheckCircle2 size={22} className="text-primary-700" />
+            <div>
+              <p className="text-xs text-gray-600">{t('student.study.available')}</p>
+              <p className="text-lg font-semibold text-ink leading-tight">{t('student.study.availableCount', { count: unlockedFilesCount })}</p>
             </div>
           </div>
         </div>
@@ -247,12 +239,12 @@ export default function StudentStudyMaterialsPage() {
       <div className="flex flex-col lg:flex-row gap-6 h-[calc(100vh-270px)] min-h-[580px]">
         
         {/* Batches Sidebar */}
-        <div className={`flex-shrink-0 flex flex-col gap-2 bg-white rounded-3xl border border-gray-200/80 p-4 shadow-sm overflow-y-auto transition-all duration-300 relative ${isSidebarOpen ? 'w-full lg:w-72 opacity-100' : 'w-0 opacity-0 p-0 border-0 overflow-hidden hidden lg:flex'}`}>
+        <div className={`flex-shrink-0 flex flex-col gap-2 bg-white rounded-2xl border border-gray-200/80 p-4 shadow-sm overflow-y-auto transition-all duration-300 relative ${isSidebarOpen ? 'w-full lg:w-72 opacity-100' : 'w-0 opacity-0 p-0 border-0 overflow-hidden hidden lg:flex'}`}>
           <div className="flex items-center justify-between mb-2 px-3">
-            <h3 className="text-xs font-black text-gray-400 uppercase whitespace-nowrap">Your Batches</h3>
+            <h3 className="text-sm font-semibold text-ink whitespace-nowrap">Your Batches</h3>
             <button 
               onClick={() => setIsSidebarOpen(false)}
-              className="text-gray-400 hover:text-gray-600 transition-colors"
+              className="flex h-10 w-10 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 transition-colors"
             >
               <Menu size={16} />
             </button>
@@ -260,7 +252,7 @@ export default function StudentStudyMaterialsPage() {
 
           <div className="space-y-1.5 overflow-y-auto pr-1">
             {userBatches.length === 0 ? (
-              <div className="p-4 text-center text-xs text-gray-400">No enrolled batches found.</div>
+              <div className="p-4 text-center text-xs text-gray-500">No enrolled batches found.</div>
             ) : (
               userBatches.map(batch => {
                 const bId = batch._id || batch.id;
@@ -272,14 +264,14 @@ export default function StudentStudyMaterialsPage() {
                     onClick={() => { setSelectedSection(bId); setCurrentPath('/'); }}
                     className={`w-full flex items-center justify-between px-3.5 py-3 rounded-2xl transition-all text-sm ${
                       isSelected
-                        ? "bg-primary text-white font-bold shadow-md shadow-navy/20"
+                        ? "bg-primary-100 text-primary-700 font-semibold"
                         : "text-gray-700 hover:bg-gray-100 font-medium"
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <Folder 
                         size={18} 
-                        className={`shrink-0 ${isSelected ? "text-white fill-accent/30" : "text-white/85 fill-gray-100"}`} 
+                        className={`shrink-0 ${isSelected ? "text-primary-700 fill-white" : "text-gray-500 fill-gray-100"}`} 
                       />
                       <span className="truncate text-left">{batch.name} {batch.section || ''}</span>
                     </div>
@@ -302,14 +294,14 @@ export default function StudentStudyMaterialsPage() {
         )}
 
         {/* Drive Content */}
-        <div className="flex-1 bg-white rounded-3xl border border-gray-200/80 shadow-sm overflow-hidden flex flex-col min-w-0">
+        <div className="flex-1 bg-white rounded-2xl border border-gray-200/80 shadow-sm overflow-hidden flex flex-col min-w-0">
           {items.length === 0 ? (
             <div className="flex-1 flex flex-col items-center justify-center p-8 text-center bg-gray-50/50">
-              <div className="w-16 h-16 rounded-3xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 mb-4 shadow-sm">
+              <div className="w-16 h-16 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 mb-4 shadow-sm">
                 <Lock size={28} />
               </div>
-              <h3 className="text-lg font-black text-gray-900">{t('student.study.emptyTitle')}</h3>
-              <p className="text-xs text-gray-500 mt-1.5 max-w-md leading-relaxed font-medium">
+              <h3 className="text-lg font-semibold text-gray-900">{t('student.study.emptyTitle')}</h3>
+              <p className="text-sm text-gray-600 mt-1.5 max-w-md leading-relaxed">
                 {t('student.study.emptyBody', { batch: selectedBatch?.name || t('student.study.thisBatch') })}
               </p>
             </div>

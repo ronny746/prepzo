@@ -271,7 +271,7 @@ export default function ExamAnalysis() {
   const averageTime = timing.averageSeconds || (timing.recorded ? Math.round(timing.totalSeconds / timing.recorded) : 0);
 
   return (
-    <div className="space-y-6 animate-fade-in p-6">
+    <div className="space-y-6 animate-fade-in">
       <div className="flex items-center gap-4 mb-4">
         <Button variant="outline" icon={ArrowLeft} onClick={() => router.push('/student/exams')}>Back to Exams</Button>
       </div>
@@ -282,21 +282,21 @@ export default function ExamAnalysis() {
       />
 
       <div className="space-y-6">
-        <Card className="p-6 md:p-8 bg-primary text-white flex flex-col md:flex-row items-center justify-between shadow-lg">
+        <Card className="p-5 md:p-8 flex flex-col md:flex-row items-center justify-between">
           <div className="flex items-center gap-6">
-            <div className="p-4 bg-white/10 rounded-full shadow-inner">
-              <Award className="w-12 h-12 opacity-100 text-white" />
+            <div className="p-4 bg-primary-100 rounded-2xl">
+              <Award className="w-10 h-10 text-primary-700" />
             </div>
             <div className="text-left">
-              <h2 className="text-2xl font-bold text-white mb-1">Total Score</h2>
-              <p className="opacity-90 text-sm bg-white/20 px-3 py-1 rounded-full inline-block">
+              <h2 className="text-xl font-semibold text-ink mb-1">Total Score</h2>
+              <p className="text-sm text-gray-700 bg-gray-100 px-3 py-1 rounded-full inline-block">
                 Status: <span className="font-semibold">{submission.status.replace('_', ' ')}</span>
               </p>
             </div>
           </div>
-          <div className="mt-6 md:mt-0 flex items-baseline gap-2 bg-black/20 px-8 py-4 rounded-2xl shadow-inner">
-            <span className="text-6xl font-bold">{score}</span>
-            <span className="text-2xl font-medium opacity-75">/ {totalMarks}</span>
+          <div className="mt-5 md:mt-0 flex items-baseline gap-2 bg-primary-100 px-8 py-4 rounded-2xl">
+            <span className="text-5xl font-semibold text-primary-700">{score}</span>
+            <span className="text-2xl font-medium text-gray-600">/ {totalMarks}</span>
           </div>
         </Card>
 
@@ -311,27 +311,27 @@ export default function ExamAnalysis() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
               <div className="text-xs font-semibold text-slate-500">Recorded questions</div>
-              <div className="text-2xl font-black text-slate-800">{timing.recorded || 0}</div>
+              <div className="text-2xl font-semibold text-slate-800">{timing.recorded || 0}</div>
             </div>
             <div className="rounded-xl bg-rose-50 border border-rose-200 p-3">
               <div className="text-xs font-semibold text-rose-700">Under 10 sec</div>
-              <div className="text-2xl font-black text-rose-800">{timing.tooFast || 0}</div>
+              <div className="text-2xl font-semibold text-rose-800">{timing.tooFast || 0}</div>
               <div className="text-xs text-rose-700">Possible guess / not read</div>
             </div>
             <div className="rounded-xl bg-amber-50 border border-amber-200 p-3">
               <div className="text-xs font-semibold text-amber-700">Over 5 min</div>
-              <div className="text-2xl font-black text-amber-800">{timing.timeHeavy || 0}</div>
+              <div className="text-2xl font-semibold text-amber-800">{timing.timeHeavy || 0}</div>
               <div className="text-xs text-amber-700">Time-heavy questions</div>
             </div>
             <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3">
               <div className="text-xs font-semibold text-emerald-700">Average time</div>
-              <div className="text-2xl font-black text-emerald-800">{formatSeconds(averageTime)}</div>
+              <div className="text-2xl font-semibold text-emerald-800">{formatSeconds(averageTime)}</div>
               <div className="text-xs text-emerald-700">Recorded questions</div>
             </div>
           </div>
         </Card>
 
-        <Card className="p-6">
+        <Card className="p-4 sm:p-6">
           <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-6 border-b pb-4 gap-4">
             <div>
               <h3 className="text-xl font-bold text-gray-800">Comprehensive Performance Breakdown</h3>
@@ -346,11 +346,10 @@ export default function ExamAnalysis() {
                 return (
                 <div key={subject} className={`bg-white rounded-xl border transition-all duration-300 shadow-sm ${isExpanded ? 'border-primary-200 ring-1 ring-primary-100' : 'border-gray-200 hover:border-primary-300'}`}>
                   <div 
-                    className={`flex justify-between items-center p-5 cursor-pointer transition-colors ${isExpanded ? 'bg-primary-50/50 rounded-t-xl' : 'rounded-xl'}`}
+                    className={`flex flex-wrap justify-between items-center gap-3 p-4 sm:p-5 cursor-pointer transition-colors ${isExpanded ? 'bg-primary-50/50 rounded-t-xl' : 'rounded-xl'}`}
                     onClick={() => setExpandedSubject(isExpanded ? null : subject)}
                   >
-                    <h4 className="text-xl font-bold text-gray-800 flex items-center gap-3">
-                      <div className={`w-1.5 h-6 rounded-full transition-colors ${isExpanded ? 'bg-primary-600' : 'bg-gray-300'}`}></div>
+                    <h4 className="text-lg font-semibold text-gray-800 flex items-center gap-3">
                       {subject}
                     </h4>
                     <div className="flex items-center gap-4">
@@ -363,7 +362,7 @@ export default function ExamAnalysis() {
                     </div>
                   </div>
                   {isExpanded && (
-                    <div className="p-5 border-t border-gray-100 bg-white rounded-b-xl space-y-4">
+                    <div className="p-3 sm:p-5 border-t border-gray-100 bg-white rounded-b-xl space-y-4">
                     {Object.keys(nestedStats[subject]).map(topic => {
                       const topicAcc = data.topicStats[topic]?.accuracy || 0;
                       const notAttempted = !data.topicStats[topic]?.attempted;
@@ -375,7 +374,7 @@ export default function ExamAnalysis() {
                             <h5 className="font-bold text-gray-800 text-lg flex items-center gap-2">
                               {topic}
                               {notAttempted && <span className="text-xs font-semibold bg-gray-100 text-gray-600 px-2 py-0.5 rounded border border-gray-200">{t('analysis.notAttempted')}</span>}
-                              {isWeak && <span className="text-xs uppercase font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded border border-rose-200">Weak</span>}
+                              {isWeak && <span className="text-xs font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded border border-rose-200">Weak</span>}
                             </h5>
                             <span className="text-sm font-bold text-gray-600">Accuracy: <span className={notAttempted ? 'text-gray-500' : isWeak ? 'text-rose-600' : 'text-success-600'}>{notAttempted ? '–' : `${topicAcc}%`}</span></span>
                           </div>
@@ -411,7 +410,7 @@ export default function ExamAnalysis() {
                               const colorClass = diff === 'Easy' ? 'bg-success-500 text-success-600' : diff === 'Medium' ? 'bg-amber-500 text-amber-600' : 'bg-rose-500 text-rose-600';
                               
                               return (
-                                <div key={diff} className="bg-white p-4 rounded-lg shadow-sm border border-gray-100 hover:shadow-md transition-shadow flex flex-col justify-between">
+                                <div key={diff} className="bg-white p-4 rounded-lg shadow-sm border border-gray-100 transition-shadow flex flex-col justify-between">
                                   <div className="flex justify-between items-center mb-4 pb-2 border-b border-gray-100">
                                     <span className={`font-bold ${colorClass.split(' ')[1]}`}>{diff} Level</span>
                                     <span className="text-xs font-semibold text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">{totalQs} Questions</span>
@@ -457,7 +456,7 @@ export default function ExamAnalysis() {
             <button
               key={sub}
               onClick={() => setActiveSubject(sub)}
-              className={`px-6 py-4 font-semibold whitespace-nowrap transition-colors ${activeSubject === sub ? 'border-b-2 border-primary-600 text-primary-600 bg-white shadow-sm' : 'text-gray-500 hover:text-gray-700 hover:bg-gray-100/50'}`}
+              className={`px-4 sm:px-6 py-4 font-semibold whitespace-nowrap transition-colors ${activeSubject === sub ? 'border-b-2 border-primary-600 text-primary-600 bg-white shadow-sm' : 'text-gray-500 hover:text-gray-700 hover:bg-gray-100/50'}`}
             >
               {sub} ({subjectStats[sub].score} M)
             </button>
@@ -465,14 +464,14 @@ export default function ExamAnalysis() {
         </div>
 
         {/* View Mode Switcher Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b bg-white px-6 py-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b bg-white px-4 sm:px-6 py-4">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-xs font-bold uppercase text-gray-500">Solution View:</span>
-            <div className="inline-flex rounded-xl bg-gray-100 p-1 border border-gray-200 shadow-inner">
+            <span className="text-xs font-bold text-gray-500">Solution View:</span>
+            <div className="inline-flex rounded-xl bg-gray-100 p-1 border border-gray-200">
               <button
                 type="button"
                 onClick={() => setViewMode('solutions')}
-                className={`flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-all ${
+                className={`flex items-center gap-2 min-h-10 rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
                   viewMode === 'solutions'
                     ? 'bg-white text-primary-700 shadow-sm'
                     : 'text-gray-600 hover:text-gray-900 hover:bg-gray-200/50'
@@ -484,7 +483,7 @@ export default function ExamAnalysis() {
               <button
                 type="button"
                 onClick={() => setViewMode('practice')}
-                className={`flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-all ${
+                className={`flex items-center gap-2 min-h-10 rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
                   viewMode === 'practice'
                     ? 'bg-primary-600 text-white shadow-sm'
                     : 'text-gray-600 hover:text-gray-900 hover:bg-gray-200/50'
@@ -497,11 +496,11 @@ export default function ExamAnalysis() {
           </div>
 
           {viewMode === 'practice' ? (
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={handleRevealAllInActiveSubject}
-                className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-primary-200 bg-primary-50 text-primary-700 hover:bg-primary-100 transition-colors flex items-center gap-1.5 shadow-sm"
+                className="min-h-10 text-xs font-semibold px-3 py-1.5 rounded-lg border border-primary-200 bg-primary-50 text-primary-700 hover:bg-primary-100 transition-colors flex items-center gap-1.5 shadow-sm"
               >
                 <Eye className="w-3.5 h-3.5" />
                 Reveal All Solutions
@@ -509,7 +508,7 @@ export default function ExamAnalysis() {
               <button
                 type="button"
                 onClick={handleResetAllInActiveSubject}
-                className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:bg-gray-50 transition-colors flex items-center gap-1.5 shadow-sm"
+                className="min-h-10 text-xs font-semibold px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:bg-gray-50 transition-colors flex items-center gap-1.5 shadow-sm"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 Reset Subject
@@ -533,7 +532,7 @@ export default function ExamAnalysis() {
         )}
 
         {/* Questions List */}
-        <div className="p-6 space-y-8 bg-gray-50/60">
+        <div className="p-3 sm:p-6 space-y-5 bg-gray-50/60">
           {activeSubjectQuestions.map((q, index) => {
             const hasOptions = Array.isArray(q.options) && q.options.length > 0;
             const isIntegerOrNumerical = ['INTEGER', 'NUMERICAL'].includes(q.type) || (!hasOptions && q.correctAnswerText);
@@ -546,7 +545,7 @@ export default function ExamAnalysis() {
             const practice = practiceState[q._id] || { selectedOptionId: null, selectedOptionIds: [], numericAnswer: '', isRevealed: false };
 
             return (
-              <div key={q._id} className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200/80 transition-all hover:shadow-md">
+              <div key={q._id} className="bg-white p-4 sm:p-6 rounded-2xl shadow-card border border-gray-200">
                 {/* Question Top Header */}
                 <div className="flex flex-col sm:flex-row justify-between sm:items-start gap-3 mb-4 pb-3 border-b border-gray-100">
                   <div className="flex gap-3 items-start flex-1">
@@ -555,7 +554,7 @@ export default function ExamAnalysis() {
                         Q {index + 1}
                       </span>
                       {q.type && (
-                        <span className="text-xs font-semibold text-center text-indigo-700 bg-indigo-50 border border-indigo-200 px-1.5 py-0.5 rounded uppercase">
+                        <span className="text-xs font-semibold text-center text-indigo-700 bg-indigo-50 border border-indigo-200 px-1.5 py-0.5 rounded">
                           {q.type.replace(/_/g, ' ')}
                         </span>
                       )}
@@ -956,7 +955,7 @@ export default function ExamAnalysis() {
                                   {optionLabel}
                                 </div>
                                 <div className="text-gray-800 text-sm leading-relaxed flex-1 group-hover:text-gray-900" dangerouslySetInnerHTML={{ __html: opt.text }} />
-                                <span className="text-xs font-semibold text-gray-400 group-hover:text-primary-600 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <span className="text-xs font-semibold text-gray-500 group-hover:text-primary-600 opacity-0 group-hover:opacity-100 transition-opacity">
                                   Click to select
                                 </span>
                               </div>

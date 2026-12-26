@@ -1051,7 +1051,7 @@ export default function AdminLiveClassesAndTimetablePage() {
                         ? 'bg-emerald-100 text-emerald-800'
                         : totalClassesAllocated > totalSlotsAvailable
                         ? 'bg-red-100 text-red-800'
-                        : 'bg-blue-100 text-blue-800'
+                        : 'bg-secondary-100 text-secondary-800'
                     }`}>
                       {totalClassesAllocated} / {totalSlotsAvailable} periods assigned
                     </span>
@@ -1070,7 +1070,7 @@ export default function AdminLiveClassesAndTimetablePage() {
                     >
                       {/* Subject Selection */}
                       <div className="flex-1 min-w-[140px]">
-                        <label className="block text-xs font-bold text-surface-500 uppercase mb-0.5">Subject</label>
+                        <label className="block text-xs font-bold text-surface-500 mb-0.5">Subject</label>
                         <select
                           value={alloc.subjectId}
                           onChange={(e) => {
@@ -1087,7 +1087,7 @@ export default function AdminLiveClassesAndTimetablePage() {
 
                       {/* Teacher Selection */}
                       <div className="flex-1 min-w-[160px]">
-                        <label className="block text-xs font-bold text-surface-500 uppercase mb-0.5">Assigned Teacher</label>
+                        <label className="block text-xs font-bold text-surface-500 mb-0.5">Assigned Teacher</label>
                         <select
                           value={alloc.teacherId}
                           onChange={(e) => {
@@ -1104,7 +1104,7 @@ export default function AdminLiveClassesAndTimetablePage() {
 
                       {/* Classes / Week */}
                       <div className="w-28 shrink-0">
-                        <label className="block text-xs font-bold text-surface-500 uppercase mb-0.5">Classes/Wk</label>
+                        <label className="block text-xs font-bold text-surface-500 mb-0.5">Classes/Wk</label>
                         <input
                           type="number"
                           min={1}
@@ -1254,11 +1254,11 @@ export default function AdminLiveClassesAndTimetablePage() {
                               {isThisDraftSlotHovered && draggedDraftSlot && !isCurrentDraftBeingDragged && (
                                 <div className="absolute inset-1.5 z-20 flex items-center justify-center pointer-events-none rounded-xl">
                                   {slotItem ? (
-                                    <div className="bg-amber-600 text-white font-bold text-xs px-2 py-0.5 rounded shadow flex items-center gap-1 animate-pulse">
+                                    <div className="bg-amber-600 text-white font-bold text-xs px-2 py-0.5 rounded shadow flex items-center gap-1">
                                       <Shuffle size={11} /> Swap with {subObj?.name || 'Class'}
                                     </div>
                                   ) : (
-                                    <div className="bg-primary text-white font-bold text-xs px-2 py-0.5 rounded shadow flex items-center gap-1 animate-pulse">
+                                    <div className="bg-primary text-white font-bold text-xs px-2 py-0.5 rounded shadow flex items-center gap-1">
                                       <ArrowUpRight size={11} /> Move here
                                     </div>
                                   )}
@@ -1269,10 +1269,10 @@ export default function AdminLiveClassesAndTimetablePage() {
                                   draggable={true}
                                   onDragStart={(e) => handleDraftSlotDragStart(e, dayIdx, col, slotItem)}
                                   onDragEnd={handleDraftSlotDragEnd}
-                                  className={`bg-[#ecfdf5] dark:bg-emerald-950/40 border text-emerald-900 dark:text-emerald-100 p-2.5 rounded-xl text-sm h-full flex flex-col justify-between shadow-xs relative transition-all cursor-grab active:cursor-grabbing select-none ${
+                                  className={`bg-success-50 dark:bg-emerald-950/40 border text-emerald-900 dark:text-emerald-100 p-2.5 rounded-xl text-sm h-full flex flex-col justify-between shadow-xs relative transition-all cursor-grab active:cursor-grabbing select-none ${
                                     isCurrentDraftBeingDragged
                                       ? 'opacity-30 border-dashed border-2 border-emerald-500 scale-[0.98]'
-                                      : 'border-emerald-200 dark:border-emerald-800 hover:shadow-md hover:border-emerald-400'
+                                      : 'border-emerald-200 dark:border-emerald-800 hover:border-emerald-400'
                                   }`}
                                 >
                                   <div className="flex items-start justify-between gap-1">
@@ -1408,7 +1408,7 @@ export default function AdminLiveClassesAndTimetablePage() {
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                       onClick={() => setSelectedBatchId(c._id)}
-                      className="cursor-pointer bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-700 hover:border-primary hover:shadow-lg rounded-2xl p-5 flex flex-col justify-between transition-all"
+                      className="cursor-pointer bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-700 hover:border-primary rounded-2xl p-5 flex flex-col justify-between transition-all"
                     >
                       <div>
                         <div className="flex items-center justify-between mb-3">
@@ -1416,7 +1416,7 @@ export default function AdminLiveClassesAndTimetablePage() {
                             <BookOpen size={20} />
                           </div>
                           {active && (
-                            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-500/10 text-green-600 border border-green-500/20 animate-pulse flex items-center gap-1">
+                            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-500/10 text-green-600 border border-green-500/20 flex items-center gap-1">
                               <span className="w-1.5 h-1.5 rounded-full bg-green-500" /> LIVE NOW
                             </span>
                           )}
@@ -1601,11 +1601,11 @@ export default function AdminLiveClassesAndTimetablePage() {
                               {isThisCellHovered && draggedSchedule && !isCurrentScheduleBeingDragged && (
                                 <div className="absolute inset-1.5 z-20 flex items-center justify-center pointer-events-none rounded-xl">
                                   {cellSchedule ? (
-                                    <div className="bg-amber-600 text-white font-bold text-xs px-2.5 py-1 rounded-lg shadow-lg flex items-center gap-1.5 animate-pulse">
+                                    <div className="bg-amber-600 text-white font-bold text-xs px-2.5 py-1 rounded-lg shadow-lg flex items-center gap-1.5">
                                       <Shuffle size={12} /> Swap with {cellSchedule.subjectId?.name || 'Class'}
                                     </div>
                                   ) : (
-                                    <div className="bg-primary text-white font-bold text-xs px-2.5 py-1 rounded-lg shadow-lg flex items-center gap-1.5 animate-pulse">
+                                    <div className="bg-primary text-white font-bold text-xs px-2.5 py-1 rounded-lg shadow-lg flex items-center gap-1.5">
                                       <ArrowUpRight size={12} /> Move here
                                     </div>
                                   )}
@@ -1620,7 +1620,7 @@ export default function AdminLiveClassesAndTimetablePage() {
                                   className={`bg-emerald-50 dark:bg-emerald-950/40 border text-emerald-950 dark:text-emerald-100 p-2.5 rounded-xl text-sm h-full flex flex-col justify-between group/card relative shadow-xs transition-all cursor-grab active:cursor-grabbing select-none ${
                                     isCurrentScheduleBeingDragged
                                       ? 'opacity-30 border-dashed border-2 border-emerald-500 scale-[0.98]'
-                                      : 'border-emerald-200 dark:border-emerald-800 hover:shadow-md hover:border-emerald-400 dark:hover:border-emerald-600'
+                                      : 'border-emerald-200 dark:border-emerald-800 hover:border-emerald-400 dark:hover:border-emerald-600'
                                   }`}
                                 >
                                   <div className="flex items-start justify-between gap-1">
@@ -1735,7 +1735,7 @@ export default function AdminLiveClassesAndTimetablePage() {
                     <div>
                       <div className="flex items-center gap-2">
                         <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${
-                          active ? 'bg-emerald-600 text-white animate-pulse' : 'bg-surface-100 text-surface-700'
+                          active ? 'bg-emerald-600 text-white' : 'bg-surface-100 text-surface-700'
                         }`}>
                           {active ? 'LIVE NOW' : 'SCHEDULED'}
                         </span>

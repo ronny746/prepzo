@@ -900,19 +900,19 @@ export default function TeacherFlagsPage() {
       />
 
       {/* Top View Selector Tabs */}
-      <div className="flex border-b border-gray-200 bg-white rounded-2xl p-1.5 shadow-sm gap-1 max-w-lg">
+      <div className="flex border-b border-gray-200 bg-white rounded-2xl p-1.5 gap-1 max-w-lg">
         <button
           onClick={() => setActiveViewTab('FLAGS')}
           className={`flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all ${
             activeViewTab === 'FLAGS'
-              ? 'bg-primary text-white shadow-md'
+              ? 'bg-primary text-white '
               : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
           }`}
         >
           <Layers size={17} />
           <span>Topic Evaluations & Creator</span>
           {stats.red > 0 && (
-            <span className={`px-2 py-0.5 rounded-full text-xs font-black ${activeViewTab === 'FLAGS' ? 'bg-rose-500 text-white' : 'bg-rose-100 text-rose-700'}`}>
+            <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${activeViewTab === 'FLAGS' ? 'bg-rose-500 text-white' : 'bg-rose-100 text-rose-700'}`}>
               {stats.red} Red
             </span>
           )}
@@ -922,7 +922,7 @@ export default function TeacherFlagsPage() {
           onClick={() => setActiveViewTab('ASSIGNED_DPPS')}
           className={`flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all ${
             activeViewTab === 'ASSIGNED_DPPS'
-              ? 'bg-primary text-white shadow-md'
+              ? 'bg-primary text-white '
               : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
           }`}
         >
@@ -936,49 +936,49 @@ export default function TeacherFlagsPage() {
         <div className="space-y-6">
           {/* Summary KPI Cards */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4">
+            <div className="bg-white p-5 rounded-2xl border border-gray-100 flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
                 <Layers size={24} />
               </div>
               <div>
-                <p className="text-2xl font-black text-gray-900">{stats.total}</p>
+                <p className="text-2xl font-semibold text-gray-900">{stats.total}</p>
                 <p className="text-xs font-semibold text-gray-500">Evaluations Analyzed</p>
               </div>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm flex items-center gap-4">
+            <div className="bg-white p-5 rounded-2xl border border-rose-100 flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
                 <AlertTriangle size={24} />
               </div>
               <div>
-                <p className="text-2xl font-black text-rose-600">{stats.red}</p>
+                <p className="text-2xl font-semibold text-rose-600">{stats.red}</p>
                 <p className="text-xs font-semibold text-gray-500">Critical Weak Topics (Red)</p>
               </div>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-amber-100 shadow-sm flex items-center gap-4">
+            <div className="bg-white p-5 rounded-2xl border border-amber-100 flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
                 <Clock3 size={24} />
               </div>
               <div>
-                <p className="text-2xl font-black text-amber-600">{stats.yellow}</p>
+                <p className="text-2xl font-semibold text-amber-600">{stats.yellow}</p>
                 <p className="text-xs font-semibold text-gray-500">Moderate Practice (Yellow)</p>
               </div>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm flex items-center gap-4">
+            <div className="bg-white p-5 rounded-2xl border border-emerald-100 flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
                 <CheckCircle2 size={24} />
               </div>
               <div>
-                <p className="text-2xl font-black text-emerald-600">{stats.green}</p>
+                <p className="text-2xl font-semibold text-emerald-600">{stats.green}</p>
                 <p className="text-xs font-semibold text-gray-500">On Track Topics (Green)</p>
               </div>
             </div>
           </div>
 
           {/* Top Control Bar: Batch Selector & View Sub-mode */}
-          <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm space-y-4">
+          <div className="bg-white p-5 rounded-2xl border border-gray-100 space-y-4">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               
               {/* Batch Selector */}
@@ -987,7 +987,7 @@ export default function TeacherFlagsPage() {
                   <GraduationCap size={14} className="text-primary" /> Select Batch:
                 </label>
                 <select 
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm font-semibold text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+                  className="min-h-10 w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm font-semibold text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
                   value={batchId} 
                   onChange={e => setBatchId(e.target.value)}
                 >
@@ -1004,15 +1004,15 @@ export default function TeacherFlagsPage() {
                 <button
                   type="button"
                   onClick={() => setFlagsSubMode('COHORTS')}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${
+                  className={`min-h-10 px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${
                     flagsSubMode === 'COHORTS'
-                      ? 'bg-primary text-white shadow-xs'
+                      ? 'bg-primary text-white '
                       : 'text-gray-600 hover:text-gray-900'
                   }`}
                 >
                   <Users size={15} />
                   <span>Weak Topic Cohorts (Group by Topic)</span>
-                  <span className={`px-1.5 py-0.5 rounded-full text-xs font-black ${
+                  <span className={`px-1.5 py-0.5 rounded-full text-xs font-semibold ${
                     flagsSubMode === 'COHORTS' ? 'bg-white/20 text-white' : 'bg-rose-100 text-rose-700'
                   }`}>
                     {weakTopicCohorts.length}
@@ -1021,15 +1021,15 @@ export default function TeacherFlagsPage() {
                 <button
                   type="button"
                   onClick={() => setFlagsSubMode('TABLE')}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${
+                  className={`min-h-10 px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${
                     flagsSubMode === 'TABLE'
-                      ? 'bg-primary text-white shadow-xs'
+                      ? 'bg-primary text-white '
                       : 'text-gray-600 hover:text-gray-900'
                   }`}
                 >
                   <Layers size={15} />
                   <span>All Student Evaluations (Table)</span>
-                  <span className={`px-1.5 py-0.5 rounded-full text-xs font-black ${
+                  <span className={`px-1.5 py-0.5 rounded-full text-xs font-semibold ${
                     flagsSubMode === 'TABLE' ? 'bg-white/20 text-white' : 'bg-gray-200 text-gray-700'
                   }`}>
                     {filteredFlags.length}
@@ -1052,12 +1052,12 @@ export default function TeacherFlagsPage() {
           {flagsSubMode === 'COHORTS' && (
             <div className="space-y-5">
               {/* Cohorts Filter Toolbar */}
-              <div className="bg-white p-4 sm:p-5 rounded-2xl border border-gray-100 shadow-sm space-y-3">
+              <div className="bg-white p-4 sm:p-5 rounded-2xl border border-gray-100 space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 text-xs">
                   
                   {/* Search */}
                   <div className="relative">
-                    <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                    <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
                     <input 
                       type="text"
                       placeholder="Search weak topic or student..."
@@ -1068,7 +1068,7 @@ export default function TeacherFlagsPage() {
                     {cohortSearch && (
                       <button 
                         onClick={() => setCohortSearch('')}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-600"
                       >
                         <X size={13} />
                       </button>
@@ -1083,7 +1083,7 @@ export default function TeacherFlagsPage() {
                         setCohortSubjectFilter(e.target.value);
                         setCohortTopicFilter('ALL');
                       }}
-                      className="w-full px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs font-bold text-gray-700 focus:outline-none"
+                      className="min-h-10 w-full px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs font-bold text-gray-700 focus:outline-none"
                     >
                       <option value="ALL">All Subjects ({availableSubjects.length})</option>
                       {availableSubjects.map(sub => (
@@ -1097,7 +1097,7 @@ export default function TeacherFlagsPage() {
                     <select
                       value={cohortTopicFilter}
                       onChange={e => setCohortTopicFilter(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs font-bold text-gray-700 focus:outline-none"
+                      className="min-h-10 w-full px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs font-bold text-gray-700 focus:outline-none"
                     >
                       <option value="ALL">All Topics ({availableCohortTopics.length})</option>
                       {availableCohortTopics.map(top => (
@@ -1111,7 +1111,7 @@ export default function TeacherFlagsPage() {
                     <select
                       value={cohortSeverityFilter}
                       onChange={e => setCohortSeverityFilter(e.target.value as any)}
-                      className="w-full px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs font-bold text-gray-700 focus:outline-none"
+                      className="min-h-10 w-full px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs font-bold text-gray-700 focus:outline-none"
                     >
                       <option value="ALL">All Severity ({weakTopicCohorts.length})</option>
                       <option value="RED_ONLY">Critical Only (Has Red Flag)</option>
@@ -1124,7 +1124,7 @@ export default function TeacherFlagsPage() {
                     <select
                       value={cohortSortBy}
                       onChange={e => setCohortSortBy(e.target.value as any)}
-                      className="w-full px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs font-bold text-gray-700 focus:outline-none"
+                      className="min-h-10 w-full px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs font-bold text-gray-700 focus:outline-none"
                     >
                       <option value="most_students">Sort: Most Struggling Students</option>
                       <option value="lowest_accuracy">Sort: Lowest Accuracy First</option>
@@ -1166,7 +1166,7 @@ export default function TeacherFlagsPage() {
                     return (
                       <div 
                         key={cohort.key}
-                        className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden"
+                        className="bg-white rounded-2xl border border-gray-100 transition-all flex flex-col justify-between overflow-hidden"
                       >
                         {/* Card Header */}
                         <div className="p-5 border-b border-gray-100 space-y-3">
@@ -1175,24 +1175,24 @@ export default function TeacherFlagsPage() {
                               <span className="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-emerald-50 text-primary border border-emerald-200">
                                 {cohort.subjectName}
                               </span>
-                              <h4 className="text-base font-black text-gray-900 mt-1 leading-snug">
+                              <h4 className="text-base font-semibold text-gray-900 mt-1 leading-snug">
                                 {cohort.topicName}
                               </h4>
                             </div>
 
                             {/* Accuracy & Severity Badges */}
                             <div className="flex flex-col items-end gap-1 shrink-0">
-                              <span className="text-xs font-black text-gray-800 bg-gray-100 px-2 py-0.5 rounded-md">
+                              <span className="text-xs font-semibold text-gray-800 bg-gray-100 px-2 py-0.5 rounded-md">
                                 {cohort.avgPercentage}% Avg Score
                               </span>
                               <div className="flex items-center gap-1">
                                 {cohort.redCount > 0 && (
-                                  <span className="text-xs font-black px-1.5 py-0.5 rounded bg-rose-100 text-rose-700">
+                                  <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-rose-100 text-rose-700">
                                     🔴 {cohort.redCount} Red
                                   </span>
                                 )}
                                 {cohort.yellowCount > 0 && (
-                                  <span className="text-xs font-black px-1.5 py-0.5 rounded bg-amber-100 text-amber-700">
+                                  <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-700">
                                     🟡 {cohort.yellowCount} Yellow
                                   </span>
                                 )}
@@ -1209,7 +1209,7 @@ export default function TeacherFlagsPage() {
                               <button
                                 type="button"
                                 onClick={() => selectAllInCohort(cohort.key, allCohortStudentIds)}
-                                className={`text-xs font-bold hover:underline ${isAllSelected ? 'text-gray-400 cursor-default' : 'text-primary'}`}
+                                className={`text-xs font-bold hover:underline ${isAllSelected ? 'text-gray-500 cursor-default' : 'text-primary'}`}
                                 disabled={isAllSelected}
                               >
                                 Select All ({cohort.students.length})
@@ -1218,7 +1218,7 @@ export default function TeacherFlagsPage() {
                               <button
                                 type="button"
                                 onClick={() => deselectAllInCohort(cohort.key)}
-                                className={`text-xs font-bold hover:underline ${isNoneSelected ? 'text-gray-400 cursor-default' : 'text-rose-600'}`}
+                                className={`text-xs font-bold hover:underline ${isNoneSelected ? 'text-gray-500 cursor-default' : 'text-rose-600'}`}
                                 disabled={isNoneSelected}
                               >
                                 Clear
@@ -1239,7 +1239,7 @@ export default function TeacherFlagsPage() {
                                 onClick={() => toggleStudentInCohort(cohort.key, allCohortStudentIds, st.studentId)}
                                 className={`p-2.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
                                   isSelected 
-                                    ? 'bg-white border-primary/40 shadow-xs ring-1 ring-primary/20' 
+                                    ? 'bg-white border-primary/40 ring-1 ring-primary/20' 
                                     : 'bg-white/60 border-gray-200 opacity-60 hover:opacity-100'
                                 }`}
                               >
@@ -1250,19 +1250,19 @@ export default function TeacherFlagsPage() {
                                     onChange={() => {}} // handled by parent onClick
                                     className="rounded text-primary focus:ring-primary"
                                   />
-                                  <div className="w-6 h-6 rounded-full bg-emerald-50 text-primary font-black text-xs flex items-center justify-center border border-emerald-200 shrink-0">
+                                  <div className="w-6 h-6 rounded-full bg-emerald-50 text-primary font-semibold text-xs flex items-center justify-center border border-emerald-200 shrink-0">
                                     {st.studentName.charAt(0)}
                                   </div>
                                   <div className="min-w-0">
                                     <p className="text-xs font-bold text-gray-900 truncate">{st.studentName}</p>
-                                    <p className="text-xs text-gray-400">
+                                    <p className="text-xs text-gray-500">
                                       {st.rollNo ? `Roll: ${st.rollNo}` : 'Student'}
                                     </p>
                                   </div>
                                 </div>
 
                                 <div className="flex items-center gap-2 shrink-0">
-                                  <span className={`text-xs font-black px-2 py-0.5 rounded-md ${
+                                  <span className={`text-xs font-semibold px-2 py-0.5 rounded-md ${
                                     isRed ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-amber-50 text-amber-700 border border-amber-200'
                                   }`}>
                                     {st.percentage}%
@@ -1296,7 +1296,7 @@ export default function TeacherFlagsPage() {
                             type="button"
                             onClick={() => handleOpenCohortDPP(cohort)}
                             disabled={selectedStudentIdsInCohort.length === 0}
-                            className="px-4 py-2.5 rounded-xl text-xs font-bold bg-primary hover:bg-primary-700 text-white shadow-md flex items-center gap-1.5 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                            className="min-h-10 px-4 py-2.5 rounded-xl text-xs font-bold bg-primary hover:bg-primary-700 text-white flex items-center gap-1.5 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
                           >
                             <Sparkles size={14} />
                             <span>Assign Remedial DPP to {selectedStudentIdsInCohort.length} Students</span>
@@ -1315,7 +1315,7 @@ export default function TeacherFlagsPage() {
           {flagsSubMode === 'TABLE' && (
             <div className="space-y-4">
               {/* Table Filters Toolbar */}
-              <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm space-y-4">
+              <div className="bg-white p-5 rounded-2xl border border-gray-100 space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {/* Dedicated Student Filter Dropdown */}
                   <div className="space-y-1">
@@ -1325,7 +1325,7 @@ export default function TeacherFlagsPage() {
                     <select
                       value={selectedStudentId}
                       onChange={e => setSelectedStudentId(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm font-semibold text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                      className="min-h-10 w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm font-semibold text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
                     >
                       <option value="ALL">All Students in Batch ({uniqueStudents.length})</option>
                       {uniqueStudents.map(student => (
@@ -1339,10 +1339,10 @@ export default function TeacherFlagsPage() {
                   {/* Search Box */}
                   <div className="space-y-1">
                     <label className="text-xs font-bold text-gray-600 flex items-center gap-1.5">
-                      <Search size={14} className="text-gray-400" /> Keyword Search:
+                      <Search size={14} className="text-gray-500" /> Keyword Search:
                     </label>
                     <div className="relative">
-                      <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+                      <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500" />
                       <input 
                         type="text"
                         placeholder="Search topic, subject, student..."
@@ -1353,7 +1353,7 @@ export default function TeacherFlagsPage() {
                       {searchQuery && (
                         <button 
                           onClick={() => setSearchQuery('')}
-                          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-600"
                         >
                           <X size={14} />
                         </button>
@@ -1369,25 +1369,25 @@ export default function TeacherFlagsPage() {
                     <div className="flex items-center bg-gray-100 p-1 rounded-xl">
                       <button
                         onClick={() => setSelectedFlag('ALL')}
-                        className={`px-3 py-1.5 rounded-lg font-bold transition-all ${selectedFlag === 'ALL' ? 'bg-white text-gray-800 shadow-xs' : 'text-gray-500 hover:text-gray-800'}`}
+                        className={`min-h-10 inline-flex items-center justify-center px-3 py-1.5 rounded-lg font-bold transition-all ${selectedFlag === 'ALL' ? 'bg-white text-gray-800 ' : 'text-gray-500 hover:text-gray-800'}`}
                       >
                         All ({flags.length})
                       </button>
                       <button
                         onClick={() => setSelectedFlag('RED')}
-                        className={`px-3 py-1.5 rounded-lg font-bold transition-all ${selectedFlag === 'RED' ? 'bg-rose-500 text-white shadow-xs' : 'text-rose-600 hover:text-rose-800'}`}
+                        className={`min-h-10 inline-flex items-center justify-center px-3 py-1.5 rounded-lg font-bold transition-all ${selectedFlag === 'RED' ? 'bg-rose-500 text-white ' : 'text-rose-600 hover:text-rose-800'}`}
                       >
                         🔴 Red ({stats.red})
                       </button>
                       <button
                         onClick={() => setSelectedFlag('YELLOW')}
-                        className={`px-3 py-1.5 rounded-lg font-bold transition-all ${selectedFlag === 'YELLOW' ? 'bg-amber-500 text-white shadow-xs' : 'text-amber-600 hover:text-amber-800'}`}
+                        className={`min-h-10 inline-flex items-center justify-center px-3 py-1.5 rounded-lg font-bold transition-all ${selectedFlag === 'YELLOW' ? 'bg-amber-500 text-white ' : 'text-amber-600 hover:text-amber-800'}`}
                       >
                         🟡 Yellow ({stats.yellow})
                       </button>
                       <button
                         onClick={() => setSelectedFlag('GREEN')}
-                        className={`px-3 py-1.5 rounded-lg font-bold transition-all ${selectedFlag === 'GREEN' ? 'bg-emerald-600 text-white shadow-xs' : 'text-emerald-700 hover:text-emerald-900'}`}
+                        className={`min-h-10 inline-flex items-center justify-center px-3 py-1.5 rounded-lg font-bold transition-all ${selectedFlag === 'GREEN' ? 'bg-emerald-600 text-white ' : 'text-emerald-700 hover:text-emerald-900'}`}
                       >
                         🟢 Green ({stats.green})
                       </button>
@@ -1401,7 +1401,7 @@ export default function TeacherFlagsPage() {
                           setSelectedSubject(e.target.value);
                           setSelectedTopic('ALL');
                         }}
-                        className="px-3 py-1.5 rounded-xl bg-gray-50 border border-gray-200 text-xs font-bold text-gray-700 focus:outline-none"
+                        className="min-h-10 px-3 py-1.5 rounded-xl bg-gray-50 border border-gray-200 text-xs font-bold text-gray-700 focus:outline-none"
                       >
                         <option value="ALL">All Subjects ({availableSubjects.length})</option>
                         {availableSubjects.map(sub => (
@@ -1415,7 +1415,7 @@ export default function TeacherFlagsPage() {
                       <select
                         value={selectedTopic}
                         onChange={e => setSelectedTopic(e.target.value)}
-                        className="px-3 py-1.5 rounded-xl bg-gray-50 border border-gray-200 text-xs font-bold text-gray-700 focus:outline-none max-w-[200px]"
+                        className="min-h-10 px-3 py-1.5 rounded-xl bg-gray-50 border border-gray-200 text-xs font-bold text-gray-700 focus:outline-none max-w-[200px]"
                       >
                         <option value="ALL">All Topics ({availableTopics.length})</option>
                         {availableTopics.map(top => (
@@ -1430,7 +1430,7 @@ export default function TeacherFlagsPage() {
                     {(selectedStudentId !== 'ALL' || selectedFlagIds.length > 0) && (
                       <button
                         onClick={() => handleOpenMultiTopicDPP()}
-                        className="px-4 py-2 rounded-xl text-xs font-bold bg-primary hover:bg-primary-700 text-white shadow-md flex items-center gap-1.5 transition-all"
+                        className="min-h-10 px-4 py-2 rounded-xl text-xs font-bold bg-primary hover:bg-primary-700 text-white flex items-center gap-1.5 transition-all"
                       >
                         <Sparkles size={14} />
                         <span>Create Multi-Topic DPP {selectedFlagIds.length > 0 ? `(${selectedFlagIds.length} Selected)` : ''}</span>
@@ -1438,11 +1438,11 @@ export default function TeacherFlagsPage() {
                     )}
 
                     <div className="flex items-center gap-1.5">
-                      <span className="text-gray-400 font-medium">Sort:</span>
+                      <span className="text-gray-500 font-medium">Sort:</span>
                       <select
                         value={sortBy}
                         onChange={e => setSortBy(e.target.value as any)}
-                        className="px-3 py-1.5 rounded-xl bg-gray-50 border border-gray-200 text-xs font-bold text-gray-700 focus:outline-none"
+                        className="min-h-10 px-3 py-1.5 rounded-xl bg-gray-50 border border-gray-200 text-xs font-bold text-gray-700 focus:outline-none"
                       >
                         <option value="score_asc">Score (Lowest First)</option>
                         <option value="score_desc">Score (Highest First)</option>
@@ -1462,7 +1462,7 @@ export default function TeacherFlagsPage() {
                 </div>
               ) : filteredFlags.length === 0 ? (
                 <div className="bg-white rounded-2xl p-12 border border-gray-100 text-center space-y-3">
-                  <div className="w-12 h-12 rounded-2xl bg-gray-50 text-gray-400 flex items-center justify-center mx-auto">
+                  <div className="w-12 h-12 rounded-2xl bg-gray-50 text-gray-500 flex items-center justify-center mx-auto">
                     <CheckCircle2 size={28} />
                   </div>
                   <h3 className="font-bold text-gray-800 text-base">No Matching Topic Evaluations Found</h3>
@@ -1473,11 +1473,11 @@ export default function TeacherFlagsPage() {
                   </p>
                 </div>
               ) : (
-                <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden">
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                       <thead>
-                        <tr className="border-b border-gray-100 bg-gray-50/75 text-xs font-bold text-gray-500 uppercase ">
+                        <tr className="border-b border-gray-100 bg-gray-50/75 text-xs font-bold text-gray-500">
                           <th className="py-3.5 px-4 w-10">
                             <input 
                               type="checkbox"
@@ -1528,7 +1528,7 @@ export default function TeacherFlagsPage() {
                               {/* Student Info */}
                               <td className="py-3.5 px-4">
                                 <div className="flex items-center gap-3">
-                                  <div className="w-8 h-8 rounded-full bg-emerald-50 text-primary font-black text-xs flex items-center justify-center border border-emerald-200">
+                                  <div className="w-8 h-8 rounded-full bg-emerald-50 text-primary font-semibold text-xs flex items-center justify-center border border-emerald-200">
                                     {studentName.charAt(0)}
                                   </div>
                                   <div>
@@ -1538,7 +1538,7 @@ export default function TeacherFlagsPage() {
                                     >
                                       {studentName}
                                     </button>
-                                    <p className="text-xs text-gray-400 mt-0.5">
+                                    <p className="text-xs text-gray-500 mt-0.5">
                                       {flag.studentId?.metadata?.rollNo ? `Roll: ${flag.studentId.metadata.rollNo}` : 'Student'}
                                     </p>
                                   </div>
@@ -1601,7 +1601,7 @@ export default function TeacherFlagsPage() {
                                 {flag.remedialSessionId ? (
                                   <button
                                     onClick={() => handleOpenDppResultReview(typeof flag.remedialSessionId === 'string' ? flag.remedialSessionId : (flag.remedialSessionId as any)._id)}
-                                    className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 rounded-lg border border-emerald-200 transition-colors"
+                                    className="min-h-10 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 rounded-lg border border-emerald-200 transition-colors"
                                   >
                                     <Check size={13} />
                                     <span>Remedy Assigned</span>
@@ -1612,7 +1612,7 @@ export default function TeacherFlagsPage() {
                                     <AlertTriangle size={13} /> Needs DPP
                                   </span>
                                 ) : (
-                                  <span className="text-xs font-semibold text-gray-400">
+                                  <span className="text-xs font-semibold text-gray-500">
                                     No action needed
                                   </span>
                                 )}
@@ -1622,7 +1622,7 @@ export default function TeacherFlagsPage() {
                               <td className="py-3.5 px-5 text-right">
                                 <button
                                   onClick={() => handleOpenSingleDPP(flag)}
-                                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all shadow-xs ${
+                                  className={`min-h-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                                     isRed 
                                       ? 'bg-rose-600 text-white hover:bg-rose-700' 
                                       : isYellow 
@@ -1654,7 +1654,7 @@ export default function TeacherFlagsPage() {
                     className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-gray-900/95 text-white px-6 py-3.5 rounded-2xl shadow-2xl border border-gray-800 flex items-center gap-4 flex-wrap max-w-2xl"
                   >
                     <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
                       <span className="text-xs font-bold">
                         {selectedFlagIds.length} evaluations selected across <strong className="text-emerald-400">{uniqueSelectedTableStudentIds.length} student{uniqueSelectedTableStudentIds.length === 1 ? '' : 's'}</strong>
                       </span>
@@ -1663,7 +1663,7 @@ export default function TeacherFlagsPage() {
                     <div className="flex items-center gap-2 ml-auto">
                       <button
                         onClick={handleOpenTableSelectedDPP}
-                        className="px-4 py-2 rounded-xl text-xs font-bold bg-primary hover:bg-primary-700 text-white shadow-md flex items-center gap-1.5 transition-all"
+                        className="min-h-10 px-4 py-2 rounded-xl text-xs font-bold bg-primary hover:bg-primary-700 text-white flex items-center gap-1.5 transition-all"
                       >
                         <Sparkles size={14} />
                         <span>Assign 1 Remedial DPP to All ({uniqueSelectedTableStudentIds.length})</span>
@@ -1671,7 +1671,7 @@ export default function TeacherFlagsPage() {
 
                       <button
                         onClick={() => setSelectedFlagIds([])}
-                        className="px-3 py-2 rounded-xl text-xs font-semibold text-gray-400 hover:text-white transition-colors"
+                        className="min-h-10 inline-flex items-center justify-center px-3 py-2 rounded-xl text-xs font-semibold text-gray-500 hover:text-white transition-colors"
                       >
                         Clear
                       </button>
@@ -1689,52 +1689,52 @@ export default function TeacherFlagsPage() {
         <div className="space-y-6">
           {/* DPP KPI Cards */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4">
+            <div className="bg-white p-5 rounded-2xl border border-gray-100 flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
                 <FileText size={24} />
               </div>
               <div>
-                <p className="text-2xl font-black text-gray-900">{dppStats.total}</p>
+                <p className="text-2xl font-semibold text-gray-900">{dppStats.total}</p>
                 <p className="text-xs font-semibold text-gray-500">Total Created DPPs</p>
               </div>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-amber-100 shadow-sm flex items-center gap-4">
+            <div className="bg-white p-5 rounded-2xl border border-amber-100 flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
                 <Clock size={24} />
               </div>
               <div>
-                <p className="text-2xl font-black text-amber-600">{dppStats.pending + dppStats.inProgress}</p>
+                <p className="text-2xl font-semibold text-amber-600">{dppStats.pending + dppStats.inProgress}</p>
                 <p className="text-xs font-semibold text-gray-500">Pending / In Progress</p>
               </div>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm flex items-center gap-4">
+            <div className="bg-white p-5 rounded-2xl border border-emerald-100 flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
                 <CheckCircle2 size={24} />
               </div>
               <div>
-                <p className="text-2xl font-black text-emerald-600">{dppStats.completed}</p>
+                <p className="text-2xl font-semibold text-emerald-600">{dppStats.completed}</p>
                 <p className="text-xs font-semibold text-gray-500">Completed by Students</p>
               </div>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-purple-100 shadow-sm flex items-center gap-4">
+            <div className="bg-white p-5 rounded-2xl border border-purple-100 flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
                 <Award size={24} />
               </div>
               <div>
-                <p className="text-2xl font-black text-purple-600">{dppStats.avgAccuracy}%</p>
+                <p className="text-2xl font-semibold text-purple-600">{dppStats.avgAccuracy}%</p>
                 <p className="text-xs font-semibold text-gray-500">Avg Student Score</p>
               </div>
             </div>
           </div>
 
           {/* DPP Filter Toolbar */}
-          <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+          <div className="bg-white p-4 rounded-2xl border border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
             <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
               <div className="relative w-full sm:w-64">
-                <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+                <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500" />
                 <input
                   type="text"
                   placeholder="Search student, title, topic..."
@@ -1748,7 +1748,7 @@ export default function TeacherFlagsPage() {
                 <select
                   value={dppFilterStudentId}
                   onChange={e => setDppFilterStudentId(e.target.value)}
-                  className="px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs font-bold text-gray-700 focus:outline-none"
+                  className="min-h-10 px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs font-bold text-gray-700 focus:outline-none"
                 >
                   <option value="ALL">All Students ({uniqueDppStudents.length})</option>
                   {uniqueDppStudents.map(s => (
@@ -1761,7 +1761,7 @@ export default function TeacherFlagsPage() {
                 <select
                   value={dppFilterTopic}
                   onChange={e => setDppFilterTopic(e.target.value)}
-                  className="px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs font-bold text-gray-700 focus:outline-none max-w-[200px]"
+                  className="min-h-10 px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs font-bold text-gray-700 focus:outline-none max-w-[200px]"
                 >
                   <option value="ALL">All Topics ({uniqueDppTopics.length})</option>
                   {uniqueDppTopics.map(top => (
@@ -1775,19 +1775,19 @@ export default function TeacherFlagsPage() {
               <div className="flex items-center bg-gray-100 p-1 rounded-xl">
                 <button
                   onClick={() => setDppFilterStatus('ALL')}
-                  className={`px-3 py-1.5 rounded-lg font-bold transition-all ${dppFilterStatus === 'ALL' ? 'bg-white text-gray-900 shadow-xs' : 'text-gray-500'}`}
+                  className={`min-h-10 inline-flex items-center justify-center px-3 py-1.5 rounded-lg font-bold transition-all ${dppFilterStatus === 'ALL' ? 'bg-white text-gray-900 ' : 'text-gray-500'}`}
                 >
                   All
                 </button>
                 <button
                   onClick={() => setDppFilterStatus('PENDING')}
-                  className={`px-3 py-1.5 rounded-lg font-bold transition-all ${dppFilterStatus === 'PENDING' ? 'bg-amber-500 text-white shadow-xs' : 'text-gray-500'}`}
+                  className={`min-h-10 inline-flex items-center justify-center px-3 py-1.5 rounded-lg font-bold transition-all ${dppFilterStatus === 'PENDING' ? 'bg-amber-500 text-white ' : 'text-gray-500'}`}
                 >
                   Pending
                 </button>
                 <button
                   onClick={() => setDppFilterStatus('COMPLETED')}
-                  className={`px-3 py-1.5 rounded-lg font-bold transition-all ${dppFilterStatus === 'COMPLETED' ? 'bg-emerald-600 text-white shadow-xs' : 'text-gray-500'}`}
+                  className={`min-h-10 inline-flex items-center justify-center px-3 py-1.5 rounded-lg font-bold transition-all ${dppFilterStatus === 'COMPLETED' ? 'bg-emerald-600 text-white ' : 'text-gray-500'}`}
                 >
                   Completed ({dppStats.completed})
                 </button>
@@ -1795,7 +1795,7 @@ export default function TeacherFlagsPage() {
 
               <button
                 onClick={fetchAssignedDpps}
-                className="p-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors"
+                className="min-h-10 min-w-10 inline-flex items-center justify-center p-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors"
                 title="Refresh List"
               >
                 <Clock3 size={15} />
@@ -1805,13 +1805,13 @@ export default function TeacherFlagsPage() {
 
           {/* Assigned DPPs Table */}
           {loadingAssignedDpps ? (
-            <div className="bg-white rounded-3xl p-12 border border-gray-100 flex flex-col items-center justify-center space-y-3">
+            <div className="bg-white rounded-2xl p-12 border border-gray-100 flex flex-col items-center justify-center space-y-3">
               <Loader2 className="animate-spin text-primary" size={32} />
               <p className="text-sm font-semibold text-gray-500">Loading created DPP assignments...</p>
             </div>
           ) : filteredAssignedDpps.length === 0 ? (
-            <div className="bg-white rounded-3xl p-12 border border-gray-100 text-center space-y-3 shadow-sm">
-              <div className="w-14 h-14 rounded-2xl bg-gray-50 text-gray-400 flex items-center justify-center mx-auto">
+            <div className="bg-white rounded-2xl p-12 border border-gray-100 text-center space-y-3">
+              <div className="w-14 h-14 rounded-2xl bg-gray-50 text-gray-500 flex items-center justify-center mx-auto">
                 <FileText size={28} />
               </div>
               <h3 className="text-base font-bold text-gray-800">No Assigned DPPs Found</h3>
@@ -1820,13 +1820,13 @@ export default function TeacherFlagsPage() {
               </p>
             </div>
           ) : (
-            <div className="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
+            <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden">
               {/* Performance Indicator Legend */}
               <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-b border-gray-100 bg-gray-50/60">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-gray-600">
-                  <span className="text-xs uppercase text-gray-400 font-bold mr-1">Result Status & Color Code:</span>
+                  <span className="text-xs text-gray-500 font-bold mr-1">Result Status & Color Code:</span>
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-100/80 text-rose-800 border border-rose-200 text-xs font-bold">
-                    <span className="w-2 h-2 rounded-full bg-rose-600 animate-pulse"></span> &lt; 40% Urgent Attention
+                    <span className="w-2 h-2 rounded-full bg-rose-600"></span> &lt; 40% Urgent Attention
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-100/80 text-amber-800 border border-amber-200 text-xs font-bold">
                     <span className="w-2 h-2 rounded-full bg-amber-500"></span> 40–69% Needs Practice
@@ -1843,7 +1843,7 @@ export default function TeacherFlagsPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-sm">
                   <thead>
-                    <tr className="border-b border-gray-100 bg-gray-50/80 text-xs font-bold text-gray-500 uppercase ">
+                    <tr className="border-b border-gray-100 bg-gray-50/80 text-xs font-bold text-gray-500">
                       <th className="py-3.5 px-5">Target Student</th>
                       <th className="py-3.5 px-4">DPP Title & Subject</th>
                       <th className="py-3.5 px-4">Weak Topics Included</th>
@@ -1884,7 +1884,7 @@ export default function TeacherFlagsPage() {
                           {/* Student */}
                           <td className="py-3.5 px-5">
                             <div className="flex items-center gap-2.5">
-                              <div className={`w-7 h-7 rounded-full font-black text-xs flex items-center justify-center border ${
+                              <div className={`w-7 h-7 rounded-full font-semibold text-xs flex items-center justify-center border ${
                                 isLowPerformance
                                   ? 'bg-rose-100 text-rose-700 border-rose-300'
                                   : isMidPerformance
@@ -1897,12 +1897,12 @@ export default function TeacherFlagsPage() {
                                 <div className="flex items-center gap-1.5">
                                   <p className="font-bold text-gray-900 text-xs">{studentName}</p>
                                   {isLowPerformance && (
-                                    <span className="text-xs font-black uppercase px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 border border-rose-200">
+                                    <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 border border-rose-200">
                                       Needs Attention
                                     </span>
                                   )}
                                 </div>
-                                <p className="text-xs text-gray-400">
+                                <p className="text-xs text-gray-500">
                                   {dpp.student?.metadata?.rollNo ? `Roll: ${dpp.student.metadata.rollNo}` : ''}
                                 </p>
                               </div>
@@ -1939,7 +1939,7 @@ export default function TeacherFlagsPage() {
                           <td className="py-3.5 px-4 text-center">
                             {isCompleted ? (
                               <div>
-                                <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-black text-xs border ${
+                                <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-semibold text-xs border ${
                                   isLowPerformance
                                     ? 'bg-rose-50 text-rose-700 border-rose-200'
                                     : isMidPerformance
@@ -1955,7 +1955,7 @@ export default function TeacherFlagsPage() {
                                 </p>
                               </div>
                             ) : (
-                              <span className="text-xs text-gray-400 font-medium">—</span>
+                              <span className="text-xs text-gray-500 font-medium">—</span>
                             )}
                           </td>
 
@@ -1995,15 +1995,15 @@ export default function TeacherFlagsPage() {
                           <td className="py-3.5 px-5 text-right">
                             <button
                               onClick={() => handleOpenDppResultReview(dpp._id)}
-                              className={`px-3.5 py-1.5 rounded-xl font-bold text-xs flex items-center gap-1.5 ml-auto transition-all ${
+                              className={`min-h-10 px-3.5 py-1.5 rounded-xl font-bold text-xs flex items-center gap-1.5 ml-auto transition-all ${
                                 isCompleted
                                   ? isLowPerformance
-                                    ? 'bg-rose-600 hover:bg-rose-700 active:bg-rose-800 text-white shadow-sm shadow-rose-200 ring-2 ring-rose-400/40'
+                                    ? 'bg-rose-600 hover:bg-rose-700 active:bg-rose-800 text-white ring-2 ring-rose-400/40'
                                     : isMidPerformance
-                                    ? 'bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white shadow-sm shadow-amber-200'
-                                    : 'bg-primary hover:bg-primary-700 active:bg-[#0f4d20] text-white shadow-sm shadow-emerald-200'
+                                    ? 'bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white '
+                                    : 'bg-primary hover:bg-primary-700 active:bg-primary-800 text-white '
                                   : isStarted
-                                  ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-xs'
+                                  ? 'bg-blue-600 hover:bg-blue-700 text-white '
                                   : 'bg-gray-100 hover:bg-gray-200 text-gray-700 border border-gray-200'
                               }`}
                             >
@@ -2056,20 +2056,20 @@ export default function TeacherFlagsPage() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-3xl shadow-2xl border border-gray-100 w-full max-w-3xl overflow-hidden flex flex-col max-h-[90vh]"
+              className="bg-white rounded-2xl shadow-2xl border border-gray-100 w-full max-w-3xl overflow-hidden flex flex-col max-h-[90vh]"
             >
               {/* Modal Header */}
               <div className="p-5 sm:p-6 bg-primary text-white flex items-start justify-between">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="px-2 py-0.5 rounded text-xs font-black uppercase bg-rose-500 text-white">
+                    <span className="px-2 py-0.5 rounded text-xs font-semibold bg-rose-500 text-white">
                       Remedial DPP Generator
                     </span>
                     <span className="text-xs text-white/85">
                       {selectedTopicsForDPP.length} Topic{selectedTopicsForDPP.length === 1 ? '' : 's'} Selected
                     </span>
                   </div>
-                  <h3 className="text-lg sm:text-xl font-black text-white">
+                  <h3 className="text-lg sm:text-xl font-semibold text-white">
                     Assign Remedial DPP to {targetStudentIds.length === 1 ? (targetStudentsList[0]?.name || targetStudent?.firstName || 'Student') : `${targetStudentIds.length} Selected Students`}
                   </h3>
                   <p className="text-xs text-white/85 mt-0.5">
@@ -2078,7 +2078,7 @@ export default function TeacherFlagsPage() {
                 </div>
                 <button 
                   onClick={handleCloseModal}
-                  className="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/85 hover:text-white transition-colors"
+                  className="min-h-10 min-w-10 inline-flex items-center justify-center p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/85 hover:text-white transition-colors"
                 >
                   <X size={18} />
                 </button>
@@ -2124,17 +2124,17 @@ export default function TeacherFlagsPage() {
 
                   <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto pr-1">
                     {targetStudentsList.map(st => (
-                      <span key={st._id} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white border border-emerald-200 text-xs font-semibold text-gray-800 shadow-2xs">
-                        <span className="w-5 h-5 rounded-full bg-emerald-100 text-primary text-xs font-black flex items-center justify-center shrink-0">
+                      <span key={st._id} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white border border-emerald-200 text-xs font-semibold text-gray-800">
+                        <span className="w-5 h-5 rounded-full bg-emerald-100 text-primary text-xs font-semibold flex items-center justify-center shrink-0">
                           {st.name.charAt(0)}
                         </span>
                         <span className="truncate max-w-[140px]">{st.name}</span>
-                        {st.rollNo && <span className="text-xs text-gray-400">({st.rollNo})</span>}
+                        {st.rollNo && <span className="text-xs text-gray-500">({st.rollNo})</span>}
                         {targetStudentIds.length > 1 && (
                           <button
                             type="button"
                             onClick={() => setTargetStudentIds(prev => prev.filter(id => id !== st._id))}
-                            className="text-gray-400 hover:text-rose-600 transition-colors ml-0.5"
+                            className="text-gray-500 hover:text-rose-600 transition-colors ml-0.5"
                             title="Remove student from this DPP"
                           >
                             <X size={12} />
@@ -2165,15 +2165,15 @@ export default function TeacherFlagsPage() {
                           key={st.topicName}
                           type="button"
                           onClick={() => handleToggleTopicInModal(st.topicName)}
-                          className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
+                          className={`min-h-10 px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
                             isSelected
-                              ? 'bg-primary text-white shadow-xs'
+                              ? 'bg-primary text-white '
                               : 'bg-white border border-gray-200 text-gray-700 hover:border-gray-300'
                           }`}
                         >
-                          {isSelected ? <CheckSquare size={13} /> : <Square size={13} className="text-gray-400" />}
+                          {isSelected ? <CheckSquare size={13} /> : <Square size={13} className="text-gray-500" />}
                           <span>{st.topicName}</span>
-                          <span className={`text-xs px-1.5 py-0.2 rounded-full font-black ${
+                          <span className={`text-xs px-1.5 py-0.2 rounded-full font-semibold ${
                             isSelected 
                               ? 'bg-white/20 text-white' 
                               : st.hasRed ? 'bg-rose-100 text-rose-700' : st.hasYellow ? 'bg-amber-100 text-amber-700' : 'bg-gray-100 text-gray-600'
@@ -2200,7 +2200,7 @@ export default function TeacherFlagsPage() {
                         <select
                           value={autoDifficulty}
                           onChange={e => setAutoDifficulty(e.target.value)}
-                          className="w-full p-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm font-semibold text-gray-800 focus:ring-2 focus:ring-primary"
+                          className="min-h-10 w-full p-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm font-semibold text-gray-800 focus:ring-2 focus:ring-primary"
                         >
                           <option value="Easy">Easy (Recommended for Concept Rebuilding)</option>
                           <option value="Medium">Medium (Standard Exam Practice)</option>
@@ -2214,7 +2214,7 @@ export default function TeacherFlagsPage() {
                         <select
                           value={autoNumQuestions}
                           onChange={e => setAutoNumQuestions(Number(e.target.value))}
-                          className="w-full p-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm font-semibold text-gray-800 focus:ring-2 focus:ring-primary"
+                          className="min-h-10 w-full p-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm font-semibold text-gray-800 focus:ring-2 focus:ring-primary"
                         >
                           <option value={5}>5 Questions (~15 mins)</option>
                           <option value={10}>10 Questions (~30 mins)</option>
@@ -2253,13 +2253,13 @@ export default function TeacherFlagsPage() {
                     <div className="flex items-center gap-2 p-1 bg-gray-100 rounded-xl max-w-md">
                       <button
                         onClick={() => setManualSubTab('BANK')}
-                        className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all ${manualSubTab === 'BANK' ? 'bg-white text-gray-900 shadow-xs' : 'text-gray-500 hover:text-gray-900'}`}
+                        className={`min-h-10 inline-flex items-center justify-center flex-1 py-1.5 text-xs font-bold rounded-lg transition-all ${manualSubTab === 'BANK' ? 'bg-white text-gray-900 ' : 'text-gray-500 hover:text-gray-900'}`}
                       >
                         Pick from Question Bank ({selectedQuestionIds.length} Selected)
                       </button>
                       <button
                         onClick={() => setManualSubTab('CUSTOM')}
-                        className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all ${manualSubTab === 'CUSTOM' ? 'bg-white text-gray-900 shadow-xs' : 'text-gray-500 hover:text-gray-900'}`}
+                        className={`min-h-10 inline-flex items-center justify-center flex-1 py-1.5 text-xs font-bold rounded-lg transition-all ${manualSubTab === 'CUSTOM' ? 'bg-white text-gray-900 ' : 'text-gray-500 hover:text-gray-900'}`}
                       >
                         Write Custom Question ({customQuestions.length} Added)
                       </button>
@@ -2312,7 +2312,7 @@ export default function TeacherFlagsPage() {
                                       <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">
                                         {q.difficulty || 'Medium'}
                                       </span>
-                                      <span className="text-xs text-gray-400">
+                                      <span className="text-xs text-gray-500">
                                         Marks: +{q.marks || 4} / -{q.negativeMarks || 1}
                                       </span>
                                     </div>
@@ -2346,7 +2346,7 @@ export default function TeacherFlagsPage() {
                             <button
                               type="button"
                               onClick={handleAddCustomQuestionDraft}
-                              className="px-3 py-1.5 rounded-xl bg-primary text-white text-xs font-bold shadow-sm"
+                              className="min-h-10 inline-flex items-center justify-center px-3 py-1.5 rounded-xl bg-primary text-white text-xs font-bold"
                             >
                               + Write First Question
                             </button>
@@ -2431,7 +2431,7 @@ export default function TeacherFlagsPage() {
                 <button
                   type="button"
                   onClick={handleCloseModal}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-gray-600 hover:bg-gray-200 transition-colors"
+                  className="min-h-10 inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-bold text-gray-600 hover:bg-gray-200 transition-colors"
                 >
                   Cancel
                 </button>
@@ -2441,7 +2441,7 @@ export default function TeacherFlagsPage() {
                     type="button"
                     onClick={handleGenerateAutoDPP}
                     disabled={generatingAuto || selectedTopicsForDPP.length === 0 || targetStudentIds.length === 0}
-                    className="px-5 py-2.5 rounded-xl text-xs font-bold bg-primary hover:bg-primary-700 text-white shadow-md flex items-center gap-2 transition-all disabled:opacity-50"
+                    className="min-h-10 px-5 py-2.5 rounded-xl text-xs font-bold bg-primary hover:bg-primary-700 text-white flex items-center gap-2 transition-all disabled:opacity-50"
                   >
                     {generatingAuto ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
                     <span>Assign Auto DPP to {targetStudentIds.length} Student{targetStudentIds.length === 1 ? '' : 's'} in 1 Click ({autoNumQuestions} Qs)</span>
@@ -2451,7 +2451,7 @@ export default function TeacherFlagsPage() {
                     type="button"
                     onClick={handleSaveManualDPP}
                     disabled={savingManual || selectedTopicsForDPP.length === 0 || targetStudentIds.length === 0}
-                    className="px-5 py-2.5 rounded-xl text-xs font-bold bg-primary hover:bg-primary-700 text-white shadow-md flex items-center gap-2 transition-all disabled:opacity-50"
+                    className="min-h-10 px-5 py-2.5 rounded-xl text-xs font-bold bg-primary hover:bg-primary-700 text-white flex items-center gap-2 transition-all disabled:opacity-50"
                   >
                     {savingManual ? <Loader2 size={16} className="animate-spin" /> : <Check size={16} />}
                     <span>Assign Custom DPP to {targetStudentIds.length} Student{targetStudentIds.length === 1 ? '' : 's'} in 1 Click ({selectedQuestionIds.length + customQuestions.filter(q => q.questionText.trim()).length} Qs)</span>
@@ -2471,13 +2471,13 @@ export default function TeacherFlagsPage() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-3xl shadow-2xl border border-gray-100 w-full max-w-4xl overflow-hidden flex flex-col max-h-[90vh]"
+              className="bg-white rounded-2xl shadow-2xl border border-gray-100 w-full max-w-4xl overflow-hidden flex flex-col max-h-[90vh]"
             >
               {/* Modal Header */}
               <div className="p-5 sm:p-6 bg-primary text-white flex items-start justify-between">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="px-2 py-0.5 rounded text-xs font-black uppercase bg-blue-500 text-white">
+                    <span className="px-2 py-0.5 rounded text-xs font-semibold bg-blue-500 text-white">
                       DPP Result & Question Review
                     </span>
                     {reviewSession?.status === 'COMPLETED' ? (
@@ -2490,7 +2490,7 @@ export default function TeacherFlagsPage() {
                       </span>
                     )}
                   </div>
-                  <h3 className="text-lg sm:text-xl font-black text-white">
+                  <h3 className="text-lg sm:text-xl font-semibold text-white">
                     {reviewSession?.title || 'DPP Evaluation'}
                   </h3>
                   <p className="text-xs text-white/85 mt-0.5">
@@ -2499,7 +2499,7 @@ export default function TeacherFlagsPage() {
                 </div>
                 <button 
                   onClick={() => setIsReviewModalOpen(false)}
-                  className="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/85 hover:text-white transition-colors"
+                  className="min-h-10 min-w-10 inline-flex items-center justify-center p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/85 hover:text-white transition-colors"
                 >
                   <X size={18} />
                 </button>
@@ -2519,34 +2519,34 @@ export default function TeacherFlagsPage() {
                 ) : (
                   <>
                     {/* Score KPI Overview Bar */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white p-4 rounded-2xl border border-gray-200 shadow-xs">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white p-4 rounded-2xl border border-gray-200">
                       <div className="text-center p-2 rounded-xl bg-gray-50 border border-gray-100">
-                        <p className="text-xs text-gray-500 font-bold uppercase">Total Score</p>
-                        <p className="text-xl font-black text-gray-900 mt-0.5">
+                        <p className="text-xs text-gray-500 font-bold">Total Score</p>
+                        <p className="text-xl font-semibold text-gray-900 mt-0.5">
                           <span className={reviewSession.score < 0 ? 'text-rose-600' : 'text-primary'}>{reviewSession.score || 0}</span>
-                          <span className="text-xs text-gray-400 font-medium"> / {reviewSession.totalMarks}</span>
+                          <span className="text-xs text-gray-500 font-medium"> / {reviewSession.totalMarks}</span>
                         </p>
                       </div>
 
                       <div className="text-center p-2 rounded-xl bg-gray-50 border border-gray-100">
-                        <p className="text-xs text-gray-500 font-bold uppercase">Accuracy</p>
-                        <p className="text-xl font-black text-purple-600 mt-0.5">
+                        <p className="text-xs text-gray-500 font-bold">Accuracy</p>
+                        <p className="text-xl font-semibold text-purple-600 mt-0.5">
                           {reviewSession.totalMarks > 0 ? ((Math.max(0, reviewSession.score) / reviewSession.totalMarks) * 100).toFixed(0) : '0'}%
                         </p>
                       </div>
 
                       <div className="text-center p-2 rounded-xl bg-gray-50 border border-gray-100">
-                        <p className="text-xs text-gray-500 font-bold uppercase">Time Spent</p>
-                        <p className="text-xl font-black text-blue-600 mt-0.5">
+                        <p className="text-xs text-gray-500 font-bold">Time Spent</p>
+                        <p className="text-xl font-semibold text-blue-600 mt-0.5">
                           {Math.floor((reviewSession.totalTimeSpentSeconds || 0) / 60)}m {(reviewSession.totalTimeSpentSeconds || 0) % 60}s
                         </p>
                       </div>
 
                       <div className="text-center p-2 rounded-xl bg-gray-50 border border-gray-100">
-                        <p className="text-xs text-gray-500 font-bold uppercase">Answered</p>
-                        <p className="text-xl font-black text-gray-900 mt-0.5">
+                        <p className="text-xs text-gray-500 font-bold">Answered</p>
+                        <p className="text-xl font-semibold text-gray-900 mt-0.5">
                           {reviewSession.answers?.filter((a: any) => a.selectedOptionId).length || 0}
-                          <span className="text-xs text-gray-400 font-medium"> / {reviewSession.questions?.length || 0}</span>
+                          <span className="text-xs text-gray-500 font-medium"> / {reviewSession.questions?.length || 0}</span>
                         </p>
                       </div>
                     </div>
@@ -2564,10 +2564,10 @@ export default function TeacherFlagsPage() {
                         const isCorrect = ans && ans.isCorrect;
 
                         return (
-                          <div key={q.questionId || idx} className="bg-white p-5 rounded-2xl border border-gray-200 shadow-xs space-y-3">
+                          <div key={q.questionId || idx} className="bg-white p-5 rounded-2xl border border-gray-200 space-y-3">
                             <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gray-100">
                               <div className="flex items-center gap-2">
-                                <span className="text-xs font-black px-2 py-0.5 rounded bg-gray-100 text-gray-700">
+                                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-gray-100 text-gray-700">
                                   Q{idx + 1}
                                 </span>
                                 <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">
@@ -2594,7 +2594,7 @@ export default function TeacherFlagsPage() {
                                 )}
 
                                 {ans?.timeSpentSeconds ? (
-                                  <span className="text-xs text-gray-400 font-medium">
+                                  <span className="text-xs text-gray-500 font-medium">
                                     ⏱ {ans.timeSpentSeconds}s
                                   </span>
                                 ) : null}
@@ -2633,12 +2633,12 @@ export default function TeacherFlagsPage() {
                                     </div>
                                     <div className="flex items-center gap-1.5">
                                       {isThisSelected && (
-                                        <span className="text-xs font-black uppercase px-1.5 py-0.2 rounded bg-blue-100 text-blue-800">
+                                        <span className="text-xs font-semibold px-1.5 py-0.2 rounded bg-blue-100 text-blue-800">
                                           Student Choice
                                         </span>
                                       )}
                                       {isThisCorrect && (
-                                        <span className="text-xs font-black uppercase px-1.5 py-0.2 rounded bg-emerald-600 text-white">
+                                        <span className="text-xs font-semibold px-1.5 py-0.2 rounded bg-emerald-600 text-white">
                                           Correct Answer
                                         </span>
                                       )}
@@ -2668,7 +2668,7 @@ export default function TeacherFlagsPage() {
                 <button
                   type="button"
                   onClick={() => setIsReviewModalOpen(false)}
-                  className="px-5 py-2 rounded-xl text-xs font-bold bg-gray-900 text-white hover:bg-gray-800 transition-colors"
+                  className="min-h-10 inline-flex items-center justify-center px-5 py-2 rounded-xl text-xs font-bold bg-gray-900 text-white hover:bg-gray-800 transition-colors"
                 >
                   Close Review
                 </button>

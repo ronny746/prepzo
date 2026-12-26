@@ -194,7 +194,7 @@ export default function StudentLiveClassesPage() {
                   key={item._id}
                   className={`p-4 rounded-2xl border flex flex-col justify-between transition-all ${
                     isOngoing
-                      ? 'bg-emerald-50 dark:from-emerald-950/40 dark:to-surface-900 border-emerald-400 ring-2 ring-emerald-400/20 shadow-sm'
+                      ? 'bg-primary-100 dark:bg-emerald-950/40 border-primary'
                       : 'bg-white dark:bg-surface-900 border-surface-200 dark:border-surface-800'
                   }`}
                 >
@@ -204,7 +204,7 @@ export default function StudentLiveClassesPage() {
                         <Clock size={12} className="text-primary" /> {item.startTime} - {item.endTime}
                       </span>
                       {isOngoing && (
-                        <span className="text-xs font-extrabold px-2 py-0.5 rounded-lg bg-emerald-500 text-white flex items-center gap-1 animate-pulse">
+                        <span className="text-xs font-semibold px-2 py-0.5 rounded-lg bg-emerald-500 text-white flex items-center gap-1">
                           <Radio size={10} /> LIVE NOW
                         </span>
                       )}
@@ -223,7 +223,7 @@ export default function StudentLiveClassesPage() {
                         <PlayCircle size={14} className="mr-1.5" /> Join Live Now
                       </Button>
                     ) : (
-                      <div className="text-xs text-surface-400 text-center font-medium py-1">
+                      <div className="text-xs text-surface-500 text-center font-medium py-1">
                         Scheduled
                       </div>
                     )}
@@ -252,7 +252,7 @@ export default function StudentLiveClassesPage() {
                 });
 
                 return (
-                  <Card key={batch._id} className="p-6 hover:shadow-lg transition-shadow cursor-pointer flex flex-col justify-between" onClick={() => setSelectedBatchId(batch._id)}>
+                  <Card key={batch._id} className="p-6 transition-shadow cursor-pointer flex flex-col justify-between" onClick={() => setSelectedBatchId(batch._id)}>
                     <div>
                       <h3 className="text-lg font-bold text-surface-800 dark:text-white mb-2">{batch.name}</h3>
                       {batch.section && <p className="text-sm text-surface-500 mb-4">Section: {batch.section}</p>}
@@ -282,7 +282,7 @@ export default function StudentLiveClassesPage() {
       ) : (
         <Card className="p-5 overflow-x-auto">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b border-surface-100 dark:border-surface-800">
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               <Button variant="ghost" size="sm" onClick={() => setSelectedBatchId("")} className="hover:bg-surface-100 dark:hover:bg-surface-800">
                 <ArrowLeft size={18} className="mr-2" /> Back
               </Button>
@@ -302,7 +302,7 @@ export default function StudentLiveClassesPage() {
                   <Button 
                     variant="success" 
                     onClick={() => handleJoinClass(activeBatchClass)}
-                    className="shadow-lg shadow-success-500/20"
+                    className="shadow-sm shadow-success-500/20"
                   >
                     <PlayCircle size={18} className="mr-2" /> Join Live Class Now
                   </Button>
@@ -424,14 +424,14 @@ export default function StudentLiveClassesPage() {
               return (
                 <div
                   key={rec._id}
-                  className="p-4 rounded-2xl bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-800 hover:shadow-md transition-all flex flex-col justify-between"
+                  className="p-4 rounded-2xl bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-800 transition-all flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20">
+                      <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20">
                         ROOM: {rec.roomCode}
                       </span>
-                      <span className="text-xs text-surface-400 font-medium">
+                      <span className="text-xs text-surface-500 font-medium">
                         {formattedDate}
                       </span>
                     </div>
@@ -453,7 +453,7 @@ export default function StudentLiveClassesPage() {
                     <a
                       href={rec.downloadUrl}
                       download
-                      className="p-2 rounded-xl bg-surface-100 hover:bg-surface-200 dark:bg-surface-800 dark:hover:bg-surface-700 text-surface-700 dark:text-surface-200 transition"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-100 hover:bg-surface-200 dark:bg-surface-800 dark:hover:bg-surface-700 text-surface-700 dark:text-surface-200 transition"
                       title="Download MP4"
                     >
                       <Download size={16} />
@@ -469,7 +469,7 @@ export default function StudentLiveClassesPage() {
       {/* VIDEO PLAYER MODAL */}
       {selectedRecording && (
         <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 animate-fade-in">
-          <div className="bg-surface-900 rounded-3xl w-full max-w-3xl overflow-hidden shadow-2xl border border-surface-700 flex flex-col">
+          <div className="bg-surface-900 rounded-2xl w-full max-w-3xl overflow-hidden shadow-sm border border-surface-700 flex flex-col">
             <div className="p-4 border-b border-surface-800 flex items-center justify-between bg-surface-950">
               <div className="flex items-center gap-2">
                 <Film className="text-violet-400" size={18} />
@@ -479,7 +479,7 @@ export default function StudentLiveClassesPage() {
               </div>
               <button
                 onClick={() => setSelectedRecording(null)}
-                className="p-1.5 rounded-full hover:bg-surface-800 text-surface-400 hover:text-white transition"
+                className="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-surface-800 text-surface-300 hover:text-white transition-colors"
               >
                 <X size={18} />
               </button>
@@ -489,15 +489,15 @@ export default function StudentLiveClassesPage() {
               {selectedRecording.downloadUrl?.startsWith('http') && !selectedRecording.downloadUrl?.includes('/api/recordings/') ? (
                 <div className="p-8 text-center space-y-4">
                   <div className="p-4 rounded-2xl bg-violet-950/40 border border-violet-800/50 max-w-md mx-auto">
-                    <Film size={36} className="text-violet-400 mx-auto mb-2 animate-bounce" />
+                    <Film size={36} className="text-violet-400 mx-auto mb-2" />
                     <h4 className="text-white font-bold text-base">Zoom Cloud Recording</h4>
-                    <p className="text-xs text-surface-400 mt-1">This class lecture is hosted on Zoom Cloud. Click below to watch the full recording.</p>
+                    <p className="text-xs text-surface-500 mt-1">This class lecture is hosted on Zoom Cloud. Click below to watch the full recording.</p>
                   </div>
                   <a
                     href={selectedRecording.downloadUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold text-sm transition shadow-lg shadow-violet-900/50"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold text-sm transition shadow-sm"
                   >
                     <PlayCircle size={18} /> Open & Watch on Zoom Cloud
                   </a>
@@ -515,13 +515,13 @@ export default function StudentLiveClassesPage() {
             </div>
 
             <div className="p-4 bg-surface-950 flex items-center justify-between border-t border-surface-800">
-              <span className="text-xs text-surface-400">
+              <span className="text-xs text-surface-500">
                 Recorded on {new Date(selectedRecording.createdAt).toLocaleString()}
               </span>
               <a
                 href={selectedRecording.downloadUrl}
                 download
-                className="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-lg shadow-violet-900/30"
+                className="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm"
               >
                 <Download size={14} /> Download MP4
               </a>
@@ -534,17 +534,17 @@ export default function StudentLiveClassesPage() {
       {showCellModal && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
           <div className="bg-white dark:bg-surface-800 rounded-2xl w-full max-w-sm p-6 text-center relative">
-             <button onClick={() => setShowCellModal(false)} className="absolute top-4 right-4 text-surface-400 hover:text-surface-600">×</button>
+             <button onClick={() => setShowCellModal(false)} className="absolute top-2 right-2 h-10 w-10 text-2xl text-surface-500 hover:text-surface-700">×</button>
              <h2 className="text-xl font-bold mb-2">{cellData.subjectName}</h2>
              <p className="text-surface-500 mb-6">by {cellData.teacherName}</p>
              
              <div className="bg-surface-50 dark:bg-surface-900 p-4 rounded-lg mb-6 flex justify-around">
                <div>
-                 <div className="text-xs text-surface-400">Day</div>
+                 <div className="text-xs text-surface-500">Day</div>
                  <div className="font-semibold">{DAYS[cellData.dayOfWeek]}</div>
                </div>
                <div>
-                 <div className="text-xs text-surface-400">Time</div>
+                 <div className="text-xs text-surface-500">Time</div>
                  <div className="font-semibold">{cellData.startTime} - {cellData.endTime}</div>
                </div>
              </div>

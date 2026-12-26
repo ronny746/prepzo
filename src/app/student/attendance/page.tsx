@@ -70,15 +70,15 @@ export default function StudentAttendancePage() {
       <PageHeader title="My attendance" subtitle="Your class attendance is recorded when you join a live class." />
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Attendance summary">
-        <article className="card p-5"><p className="text-sm text-surface-500">Attendance rate</p><p className="mt-1 text-3xl font-display font-semibold text-brand-700">{rate}%</p><p className="mt-1 text-xs text-surface-400">Present in {stats.present} of {stats.total} records</p></article>
-        <article className="card p-5"><div className="flex items-center gap-2 text-emerald-700"><CheckCircle2 size={18} /><p className="text-sm font-medium">Present</p></div><p className="mt-2 text-3xl font-display font-semibold">{stats.present}</p><p className="mt-1 text-xs text-surface-400">Joined within the grace period</p></article>
-        <article className="card p-5"><div className="flex items-center gap-2 text-amber-700"><Clock3 size={18} /><p className="text-sm font-medium">Late</p></div><p className="mt-2 text-3xl font-display font-semibold">{stats.late}</p><p className="mt-1 text-xs text-surface-400">Recorded as late by the teacher</p></article>
-        <article className="card p-5"><div className="flex items-center gap-2 text-rose-700"><CircleX size={18} /><p className="text-sm font-medium">Absent</p></div><p className="mt-2 text-3xl font-display font-semibold">{stats.absent}</p><p className="mt-1 text-xs text-surface-400">Late live joins after 10 minutes are absent</p></article>
+        <article className="card p-5"><p className="text-sm text-surface-500">Attendance rate</p><p className="mt-1 text-3xl font-display font-semibold text-primary-700">{rate}%</p><p className="mt-1 text-xs text-surface-500">Present in {stats.present} of {stats.total} records</p></article>
+        <article className="card p-5"><div className="flex items-center gap-2 text-emerald-700"><CheckCircle2 size={18} /><p className="text-sm font-medium">Present</p></div><p className="mt-2 text-3xl font-display font-semibold">{stats.present}</p><p className="mt-1 text-xs text-surface-500">Joined within the grace period</p></article>
+        <article className="card p-5"><div className="flex items-center gap-2 text-amber-700"><Clock3 size={18} /><p className="text-sm font-medium">Late</p></div><p className="mt-2 text-3xl font-display font-semibold">{stats.late}</p><p className="mt-1 text-xs text-surface-500">Recorded as late by the teacher</p></article>
+        <article className="card p-5"><div className="flex items-center gap-2 text-rose-700"><CircleX size={18} /><p className="text-sm font-medium">Absent</p></div><p className="mt-2 text-3xl font-display font-semibold">{stats.absent}</p><p className="mt-1 text-xs text-surface-500">Late live joins after 10 minutes are absent</p></article>
       </section>
 
       <section className="card overflow-hidden">
         <div className="flex items-start gap-3 border-b border-surface-100 p-6">
-          <CalendarDays className="mt-0.5 text-brand-600" size={22} />
+          <CalendarDays className="mt-0.5 text-primary" size={22} />
           <div><h2 className="font-display text-lg font-semibold text-surface-900">Class attendance register</h2><p className="mt-1 text-sm text-surface-500">Each row is a class you attended or were marked for. Join and leave times appear when the class provider reports them.</p></div>
         </div>
         {loading ? <div className="p-10 text-center text-surface-500">Loading your attendance…</div> : rows.length ? (

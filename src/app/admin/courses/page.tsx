@@ -65,8 +65,8 @@ function DeleteConfirm({ course, onClose, onDeleted, token }: { course: any; onC
         <h3 className="font-bold text-gray-900 mb-1">Delete Course?</h3>
         <p className="text-xs text-gray-500 mb-6">Are you sure you want to remove <span className="font-semibold text-gray-800">"{course.name}"</span>?</p>
         <div className="flex gap-3">
-          <button onClick={onClose} className="flex-1 py-2.5 rounded-xl border-2 border-gray-100 text-gray-600 text-xs font-bold hover:bg-gray-50 transition-all">Cancel</button>
-          <button onClick={handleDelete} disabled={loading} className="flex-1 py-2.5 rounded-xl bg-red-500 text-white text-xs font-bold hover:bg-red-600 transition-all flex items-center justify-center gap-2">
+          <button onClick={onClose} className="flex-1 py-3 rounded-lg border border-gray-200 text-gray-600 text-xs font-bold hover:bg-gray-50 transition-all">Cancel</button>
+          <button onClick={handleDelete} disabled={loading} className="flex-1 py-3 rounded-lg bg-red-600 text-white text-xs font-bold hover:bg-red-600 transition-all flex items-center justify-center gap-2">
             {loading ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : 'Delete'}
           </button>
         </div>
@@ -139,9 +139,9 @@ export default function AdminCoursesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-black text-ink">Course Management</h1>
-            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-accent-100 text-accent-700 border border-accent/30">
+          <div className="flex items-center flex-wrap gap-2">
+            <h1 className="text-2xl md:text-[1.75rem] font-semibold text-ink">Course Management</h1>
+            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-primary-100 text-primary-700">
               {courses.length} Courses
             </span>
           </div>
@@ -150,12 +150,11 @@ export default function AdminCoursesPage() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={fetchCourses} title="Refresh" className="p-2.5 rounded-xl hover:bg-gray-100 text-gray-500 transition-all">
+          <button onClick={fetchCourses} title="Refresh" className="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-gray-100 text-gray-500">
             <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
           </button>
           <button onClick={() => router.push('/admin/courses/builder')}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-white text-xs sm:text-sm transition-all shadow-md hover:opacity-90 active:scale-95"
-            style={{ background: '#0A7A55' }}>
+            className="btn-primary min-h-10">
             <Plus size={16} /> Create Course
           </button>
         </div>
@@ -169,9 +168,9 @@ export default function AdminCoursesPage() {
             <button
               key={tab.id}
               onClick={() => setSelectedExamTab(tab.id)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all border ${
+              className={`px-3.5 h-10 rounded-lg text-sm font-medium whitespace-nowrap transition-colors border flex-shrink-0 ${
                 isSelected
-                  ? 'bg-primary text-white border-accent shadow-sm'
+                  ? 'bg-primary text-white border-primary'
                   : 'bg-white hover:bg-gray-100 text-gray-700 border-gray-200'
               }`}
             >
@@ -186,7 +185,7 @@ export default function AdminCoursesPage() {
         <div className="relative flex-1 max-w-md">
           <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
           <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search by name, exam tag, or target..."
-            className="w-full pl-9 pr-4 py-2.5 rounded-xl border-2 border-gray-200 bg-white text-gray-800 placeholder-gray-400 focus:outline-none focus:border-primary transition-all text-xs sm:text-sm font-medium" />
+            className="w-full pl-9 pr-4 py-2.5 rounded-lg border border-gray-200 bg-white text-gray-800 placeholder-gray-400 focus:outline-none focus:border-primary transition-all text-xs sm:text-sm font-medium" />
         </div>
       </div>
 
@@ -194,7 +193,7 @@ export default function AdminCoursesPage() {
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {[1,2,3].map(i => (
-            <div key={i} className="bg-white rounded-3xl p-6 border border-gray-100 animate-pulse space-y-4">
+            <div key={i} className="bg-white rounded-2xl p-6 border border-gray-100 animate-pulse space-y-4">
               <div className="h-4 bg-gray-100 rounded w-2/3" />
               <div className="h-3 bg-gray-100 rounded w-1/3" />
               <div className="h-16 bg-gray-100 rounded-xl" />
@@ -203,14 +202,13 @@ export default function AdminCoursesPage() {
           ))}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="text-center py-20 bg-white rounded-3xl border border-gray-200 p-8">
+        <div className="text-center py-20 bg-white rounded-2xl border border-gray-200 p-8">
           <div className="w-16 h-16 rounded-2xl bg-primary-50 flex items-center justify-center mx-auto mb-4 text-ink">
             <BookOpen size={28} />
           </div>
           <p className="font-bold text-ink text-base">No courses found</p>
-          <p className="text-xs text-gray-400 mt-1">No courses match the selected category or search query</p>
-          <button onClick={() => router.push('/admin/courses/builder')} className="mt-4 px-5 py-2.5 rounded-xl text-white text-xs font-bold"
-            style={{ background: '#0A7A55' }}>+ Create New Course</button>
+          <p className="text-xs text-gray-500 mt-1">No courses match the selected category or search query</p>
+          <button onClick={() => router.push('/admin/courses/builder')} className="btn-primary min-h-10 mt-4">+ Create New Course</button>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -219,11 +217,8 @@ export default function AdminCoursesPage() {
             return (
               <motion.div key={c._id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}
                 onClick={() => router.push(`/admin/courses/${c._id}`)}
-                className="bg-white rounded-3xl border-2 border-gray-200 overflow-hidden hover:border-primary hover:shadow-xl transition-all cursor-pointer group flex flex-col h-full relative"
+                className="bg-white rounded-2xl border border-gray-200 overflow-hidden hover:border-primary transition-colors cursor-pointer group flex flex-col h-full relative"
               >
-                {/* Top Banner Stripe */}
-                <div className="h-1.5" style={{ background: cardColor }} />
-                
                 {/* Actions Dropdown */}
                 <div className="absolute top-4 right-4 z-10">
                   <ActionMenu actions={[
@@ -237,16 +232,16 @@ export default function AdminCoursesPage() {
                   ]} />
                 </div>
 
-                <div className="p-6 flex-1 flex flex-col">
+                <div className="p-5 flex-1 flex flex-col">
                   {/* Targeting & Badges */}
                   <div className="flex flex-wrap items-center gap-1.5 mb-3 pr-8">
                     {c.targetExam && (
-                      <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-primary text-white flex items-center gap-1">
-                        <Compass size={10} className="text-white" /> {c.targetExam}
+                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-primary-100 text-primary-700 flex items-center gap-1">
+                        <Compass size={10} /> {c.targetExam}
                       </span>
                     )}
                     {c.targetClass && c.targetClass !== 'ALL' && (
-                      <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 flex items-center gap-1">
+                      <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-secondary-50 text-secondary-700 border border-secondary-200 flex items-center gap-1">
                         <Layers size={10} /> {c.targetClass}
                       </span>
                     )}
@@ -267,21 +262,25 @@ export default function AdminCoursesPage() {
                     )}
                   </div>
 
-                  <h3 className="font-bold text-ink text-base sm:text-lg mb-1 leading-snug group-hover:text-primary transition-colors">{c.name}</h3>
+                  <h3 className="font-bold text-ink text-base sm:text-lg mb-1 leading-snug group-hover:text-primary transition-colors">
+                    {/* The course's own colour, chosen in the builder. */}
+                    <span aria-hidden className="inline-block w-2.5 h-2.5 rounded-full mr-2" style={{ background: cardColor }} />
+                    {c.name}
+                  </h3>
                   {c.subtitle && <p className="text-xs text-gray-500 font-medium mb-3 line-clamp-1">{c.subtitle}</p>}
-                  {c.description && <p className="text-xs text-gray-400 leading-relaxed mb-4 line-clamp-2">{c.description}</p>}
+                  {c.description && <p className="text-xs text-gray-500 leading-relaxed mb-4 line-clamp-2">{c.description}</p>}
                   
                   {/* Duration & Fee info */}
                   <div className="mt-auto grid grid-cols-2 gap-2 pt-3 border-t border-gray-100 text-center">
                     <div className="rounded-xl py-2 px-1 bg-gray-50">
                       <Clock size={13} className="mx-auto mb-0.5 text-gray-500" />
                       <p className="text-xs font-bold text-gray-800">{calculateDuration(c.startDate, c.endDate, c.duration)}</p>
-                      <p className="text-xs text-gray-400">Duration</p>
+                      <p className="text-xs text-gray-500">Duration</p>
                     </div>
                     <div className="rounded-xl py-2 px-1 bg-primary-50">
                       <IndianRupee size={13} className="mx-auto mb-0.5 text-accent-700" />
                       <p className="text-xs font-black text-ink">{c.fee ? `₹${c.fee.toLocaleString()}` : 'Free'}</p>
-                      <p className="text-xs text-gray-400">Course Fee</p>
+                      <p className="text-xs text-gray-500">Course Fee</p>
                     </div>
                   </div>
                 </div>

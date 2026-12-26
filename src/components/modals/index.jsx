@@ -38,7 +38,7 @@ export function Modal({ isOpen, onClose, children, size = 'md' }) {
       onClick={(e) => e.target === e.currentTarget && onClose?.()}
     >
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
       {/* Panel */}
       <div className={cn(
         'relative w-full max-h-[90vh] flex flex-col bg-white dark:bg-surface-800 rounded-2xl shadow-2xl overflow-hidden animate-slide-up',
@@ -55,13 +55,13 @@ export function ModalHeader({ title, subtitle = '', onClose }) {
   return (
     <div className="flex items-start justify-between px-5 py-4 border-b border-surface-100 dark:border-surface-700 flex-shrink-0">
       <div className="min-w-0">
-        <h2 className="text-base font-semibold text-surface-800 dark:text-white leading-tight">{title}</h2>
+        <h2 className="text-lg font-semibold text-surface-900 dark:text-white leading-tight">{title}</h2>
         {subtitle && <p className="text-sm text-surface-500 dark:text-surface-400 mt-0.5">{subtitle}</p>}
       </div>
       {onClose && (
         <button
           onClick={onClose}
-          className="ml-4 flex-shrink-0 p-1.5 rounded-lg hover:bg-surface-100 dark:hover:bg-surface-700 text-surface-400 hover:text-surface-600 dark:hover:text-surface-200 transition-colors"
+          className="ml-4 flex-shrink-0 w-10 h-10 -my-1.5 flex items-center justify-center rounded-lg hover:bg-surface-100 dark:hover:bg-surface-700 text-surface-400 hover:text-surface-600 dark:hover:text-surface-200 transition-colors"
           aria-label="Close"
         >
           <X size={16} />
@@ -83,7 +83,7 @@ export function ModalBody({ children, className = '' }) {
 // ─── ModalFooter ─────────────────────────────────────────────────────────────
 export function ModalFooter({ children, className = '' }) {
   return (
-    <div className={cn('flex items-center justify-end gap-2 px-5 py-3 border-t border-surface-100 dark:border-surface-700 bg-surface-50/50 dark:bg-surface-800/50 flex-shrink-0', className)}>
+    <div className={cn('flex flex-wrap items-center justify-end gap-2 px-5 py-3 border-t border-surface-100 dark:border-surface-700 bg-surface-50/50 dark:bg-surface-800/50 flex-shrink-0', className)}>
       {children}
     </div>
   );
@@ -158,14 +158,14 @@ export function Drawer({ isOpen, onClose, title, children, size = 'md' }) {
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
-      <div className="absolute inset-0 bg-black/30 backdrop-blur-[2px]" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
       <div className={cn(
         'relative bg-white dark:bg-surface-800 h-full w-full border-l border-surface-100 dark:border-surface-700 shadow-2xl flex flex-col animate-slide-in-right',
         sizes[size]
       )}>
         <div className="flex items-center justify-between px-5 py-4 border-b border-surface-100 dark:border-surface-700 flex-shrink-0">
           <h2 className="text-base font-semibold text-surface-800 dark:text-white">{title}</h2>
-          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-surface-100 dark:hover:bg-surface-700 text-surface-400 hover:text-surface-600 transition-colors">
+          <button onClick={onClose} className="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface-100 dark:hover:bg-surface-700 text-surface-400 hover:text-surface-600 transition-colors">
             <X size={16} />
           </button>
         </div>

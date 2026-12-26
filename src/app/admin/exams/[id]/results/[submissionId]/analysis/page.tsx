@@ -100,9 +100,9 @@ export default function AdminExamAnalysis() {
           <div className="space-y-4">
             {['Easy', 'Medium', 'Hard'].map((diff) => {
               const stats = data.difficultyStats?.[diff] || { totalQuestions: 0, correct: 0, wrong: 0, attempted: 0, accuracy: 0 };
-              const colorClass = diff === 'Easy' ? 'bg-success-500' : diff === 'Medium' ? 'bg-amber-500' : 'bg-rose-500';
-              const textClass = diff === 'Easy' ? 'text-success-600' : diff === 'Medium' ? 'text-amber-600' : 'text-rose-600';
-              const bgLight = diff === 'Easy' ? 'bg-success-50' : diff === 'Medium' ? 'bg-amber-50' : 'bg-rose-50';
+              const colorClass = diff === 'Easy' ? 'bg-success-500' : diff === 'Medium' ? 'bg-amber-500' : 'bg-danger-500';
+              const textClass = diff === 'Easy' ? 'text-success-600' : diff === 'Medium' ? 'text-amber-600' : 'text-danger-600';
+              const bgLight = diff === 'Easy' ? 'bg-success-50' : diff === 'Medium' ? 'bg-amber-50' : 'bg-danger-50';
 
               return (
                 <div key={diff} className={`p-4 border rounded-xl ${bgLight} border-opacity-40`}>
@@ -139,7 +139,7 @@ export default function AdminExamAnalysis() {
                   status === 'Strong' ? 'bg-success-100 text-success-800 border-success-200' :
                   status === 'Medium' ? 'bg-amber-100 text-amber-800 border-amber-200' :
                   status === 'NotAttempted' ? 'bg-gray-100 text-gray-700 border-gray-200' :
-                  'bg-rose-100 text-rose-800 border-rose-200';
+                  'bg-danger-100 text-danger-800 border-danger-200';
 
                 return (
                   <div key={topic} className="flex items-center justify-between p-3 border rounded-xl bg-white shadow-sm">
@@ -194,7 +194,7 @@ export default function AdminExamAnalysis() {
                     <div className="flex flex-col gap-1 shrink-0">
                       <span className="bg-gray-100 text-gray-700 font-bold px-3 py-1 rounded text-sm">Q {index + 1}</span>
                       {q.type && (
-                        <span className="text-xs font-semibold text-center text-indigo-700 bg-indigo-50 border border-indigo-200 px-1 py-0.5 rounded uppercase">
+                        <span className="text-xs font-semibold text-center text-indigo-700 bg-indigo-50 border border-indigo-200 px-1 py-0.5 rounded ">
                           {q.type.replace(/_/g, ' ')}
                         </span>
                       )}

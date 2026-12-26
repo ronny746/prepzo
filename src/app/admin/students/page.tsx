@@ -617,7 +617,7 @@ export default function StudentsPage() {
                 <Button 
                   variant="primary" 
                   icon={Plus} 
-                  className="bg-primary hover:bg-[#14632a] text-white font-bold shadow-sm"
+                  className="bg-primary hover:bg-primary-700 text-white font-bold shadow-sm"
                   onClick={() => {
                     setForm(f => ({
                       ...f,
@@ -642,8 +642,8 @@ export default function StudentsPage() {
             <Layers size={13} /> Total Batches
           </p>
         </Card>
-        <Card className="p-4 text-center cursor-pointer hover:border-blue-400 transition-colors" onClick={() => { setViewMode('all'); setSelectedBatchId('ALL'); }}>
-          <p className="text-2xl font-black text-blue-600">{students.length}</p>
+        <Card className="p-4 text-center cursor-pointer hover:border-secondary-400 transition-colors" onClick={() => { setViewMode('all'); setSelectedBatchId('ALL'); }}>
+          <p className="text-2xl font-black text-primary">{students.length}</p>
           <p className="text-xs font-bold text-surface-500 mt-1 flex items-center justify-center gap-1">
             <Users size={13} /> Total Students
           </p>
@@ -779,7 +779,7 @@ export default function StudentsPage() {
                 return (
                   <Card 
                     key={batch._id} 
-                    className="p-5 hover:shadow-lg hover:border-primary/40 transition-all duration-200 cursor-pointer flex flex-col justify-between group rounded-2xl border-surface-200 dark:border-surface-800"
+                    className="p-5 hover:border-primary/40 transition-all duration-200 cursor-pointer flex flex-col justify-between group rounded-2xl border-surface-200 dark:border-surface-800"
                     onClick={() => {
                       setSelectedBatchId(String(batch._id));
                       setViewMode('all');
@@ -788,10 +788,10 @@ export default function StudentsPage() {
                     <div>
                       {/* Top Badges */}
                       <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className="text-xs font-extrabold uppercase px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900/50 truncate max-w-[170px]">
+                        <span className="text-xs font-extrabold px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900/50 truncate max-w-[170px]">
                           {courseName}
                         </span>
-                        <span className="text-xs font-bold uppercase px-2 py-0.5 rounded-lg bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300">
+                        <span className="text-xs font-bold px-2 py-0.5 rounded-lg bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300">
                           {batch.type || 'offline'}
                         </span>
                       </div>
@@ -813,13 +813,13 @@ export default function StudentsPage() {
                       {/* Stats */}
                       <div className="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-surface-100 dark:border-surface-800/80">
                         <div className="p-2.5 rounded-xl bg-surface-50 dark:bg-surface-800/50 text-left">
-                          <p className="text-xs uppercase font-bold text-surface-400">Total Enrolled</p>
+                          <p className="text-xs font-bold text-surface-400">Total Enrolled</p>
                           <p className="text-sm font-black text-surface-800 dark:text-white mt-0.5 flex items-center gap-1.5">
                             <Users size={14} className="text-primary" /> {studentList.length} Students
                           </p>
                         </div>
                         <div className="p-2.5 rounded-xl bg-surface-50 dark:bg-surface-800/50 text-left">
-                          <p className="text-xs uppercase font-bold text-surface-400">Active</p>
+                          <p className="text-xs font-bold text-surface-400">Active</p>
                           <p className="text-sm font-black text-emerald-600 mt-0.5 flex items-center gap-1.5">
                             <CheckCircle2 size={14} /> {activeCount} Active
                           </p>
@@ -839,7 +839,7 @@ export default function StudentsPage() {
               {/* Unassigned Students Card in Grid */}
               {unassignedStudents.length > 0 && (
                 <Card 
-                  className="p-5 hover:shadow-lg hover:border-amber-400 transition-all duration-200 cursor-pointer flex flex-col justify-between group rounded-2xl border-amber-200 dark:border-amber-900/50 bg-amber-50/30 dark:bg-amber-950/10"
+                  className="p-5 hover:border-amber-400 transition-all duration-200 cursor-pointer flex flex-col justify-between group rounded-2xl border-amber-200 dark:border-amber-900/50 bg-amber-50/30 dark:bg-amber-950/10"
                   onClick={() => {
                     setSelectedBatchId('UNASSIGNED');
                     setViewMode('all');
@@ -847,7 +847,7 @@ export default function StudentsPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="text-xs font-extrabold uppercase px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200">
+                      <span className="text-xs font-extrabold px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200">
                         Needs Attention
                       </span>
                     </div>
@@ -859,7 +859,7 @@ export default function StudentsPage() {
                     </p>
 
                     <div className="p-2.5 rounded-xl bg-amber-100/50 dark:bg-amber-900/30 text-left mt-4">
-                      <p className="text-xs uppercase font-bold text-amber-700 dark:text-amber-300">Pending Assignment</p>
+                      <p className="text-xs font-bold text-amber-700 dark:text-amber-300">Pending Assignment</p>
                       <p className="text-base font-black text-amber-800 dark:text-amber-200 mt-0.5">
                         {unassignedStudents.length} Students
                       </p>
@@ -988,14 +988,14 @@ export default function StudentsPage() {
                       </div>
                       <div className="flex items-center justify-between text-xs text-gray-600">
                         <span>Weak Topics:</span>
-                        <span className={cn("font-bold text-xs", subj.weakTopicsCount > 0 ? "text-[#881337]" : "text-emerald-600")}>
+                        <span className={cn("font-bold text-xs", subj.weakTopicsCount > 0 ? "text-danger-800" : "text-emerald-600")}>
                           {subj.weakTopicsCount}
                         </span>
                       </div>
                       {subj.topWeakTopics && subj.topWeakTopics.length > 0 && (
                         <div className="flex flex-wrap gap-1 mt-2">
                           {subj.topWeakTopics.slice(0, 2).map((wt: any) => (
-                            <span key={wt.topic} className="text-xs font-bold px-1.5 py-0.5 rounded bg-[#881337] text-white">
+                            <span key={wt.topic} className="text-xs font-bold px-1.5 py-0.5 rounded bg-danger-700 text-white">
                               {wt.topic} ({wt.affectedStudentsCount})
                             </span>
                           ))}

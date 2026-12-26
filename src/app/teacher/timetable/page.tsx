@@ -110,7 +110,7 @@ export default function TeacherTimetablePage() {
                 <CalendarDays className="text-primary" size={20} /> Weekly Class Plan
               </h2>
               {selectedBatchObj && (
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#ecfdf5] text-primary border border-primary/20">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary-100 text-primary border border-primary/20">
                   {selectedBatchObj.name}{selectedBatchObj.section ? ` · Sec ${selectedBatchObj.section}` : ''}
                 </span>
               )}
@@ -129,7 +129,7 @@ export default function TeacherTimetablePage() {
                 <select
                   value={selectedBatchFilter}
                   onChange={(e) => setSelectedBatchFilter(e.target.value)}
-                  className="bg-transparent text-xs font-bold text-surface-900 dark:text-white focus:outline-none cursor-pointer"
+                  className="min-h-10 bg-transparent text-xs font-bold text-surface-900 dark:text-white focus:outline-none cursor-pointer"
                 >
                   <option value="ALL">All Assigned Batches ({batches.length})</option>
                   {batches.map((batch: any) => (
@@ -141,11 +141,11 @@ export default function TeacherTimetablePage() {
               </div>
             )}
 
-            <div className="flex gap-1.5">
-              <Button type="button" variant="outline" size="sm" onClick={() => shiftWeek(-1)}>Previous week</Button>
-              <Button type="button" variant="outline" size="sm" onClick={() => setStart(weekStart())}>This week</Button>
-              <Button type="button" variant="outline" size="sm" onClick={() => shiftWeek(1)}>Next week</Button>
-              <Button type="button" variant="outline" size="sm" loading={loading} onClick={load}>
+            <div className="flex flex-wrap gap-1.5">
+              <Button className="min-h-10" type="button" variant="outline" size="sm" onClick={() => shiftWeek(-1)}>Previous week</Button>
+              <Button className="min-h-10" type="button" variant="outline" size="sm" onClick={() => setStart(weekStart())}>This week</Button>
+              <Button className="min-h-10" type="button" variant="outline" size="sm" onClick={() => shiftWeek(1)}>Next week</Button>
+              <Button className="min-h-10" type="button" variant="outline" size="sm" loading={loading} onClick={load}>
                 <RefreshCw size={14} className="mr-1.5" />Refresh
               </Button>
             </div>
@@ -158,9 +158,9 @@ export default function TeacherTimetablePage() {
             <button
               type="button"
               onClick={() => setSelectedBatchFilter('ALL')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+              className={`min-h-10 inline-flex items-center justify-center px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
                 selectedBatchFilter === 'ALL'
-                  ? 'bg-primary text-white shadow-sm'
+                  ? 'bg-primary text-white '
                   : 'bg-surface-100 dark:bg-surface-800 text-surface-700 dark:text-surface-300 hover:bg-surface-200'
               }`}
             >
@@ -171,9 +171,9 @@ export default function TeacherTimetablePage() {
                 key={batch._id}
                 type="button"
                 onClick={() => setSelectedBatchFilter(batch._id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
+                className={`min-h-10 inline-flex items-center justify-center px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
                   selectedBatchFilter === batch._id
-                    ? 'bg-primary text-white shadow-sm'
+                    ? 'bg-primary text-white '
                     : 'bg-surface-100 dark:bg-surface-800 text-surface-700 dark:text-surface-300 hover:bg-surface-200'
                 }`}
               >
@@ -192,7 +192,7 @@ export default function TeacherTimetablePage() {
                 key={key} 
                 className={`rounded-2xl border p-4 transition-all ${
                   isToday 
-                    ? 'border-primary/40 bg-[#f7fdf9] dark:bg-surface-900 shadow-sm' 
+                    ? 'border-primary/40 bg-primary-50 dark:bg-surface-900 ' 
                     : 'border-surface-200 bg-white dark:border-surface-700 dark:bg-surface-900'
                 }`}
               >
@@ -210,7 +210,7 @@ export default function TeacherTimetablePage() {
                       {date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
                     </p>
                   </div>
-                  <span className="text-xs font-semibold text-surface-400">
+                  <span className="text-xs font-semibold text-surface-500">
                     {classes.length} {classes.length === 1 ? 'class' : 'classes'}
                   </span>
                 </div>

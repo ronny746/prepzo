@@ -70,52 +70,52 @@ export function TopicFlagsPanel({
             key={flag._id} 
             className={`rounded-xl border p-3 transition-all ${
               isRed 
-                ? 'bg-[#881337] border-[#70102d] text-white shadow-xs' 
+                ? 'bg-rose-50 border-rose-200 text-rose-900' 
                 : isYellow 
-                ? 'bg-[#b45309] border-[#92400e] text-white shadow-xs' 
-                : 'bg-[#15803d] border-[#166534] text-white shadow-xs'
+                ? 'bg-amber-50 border-amber-200 text-amber-900' 
+                : 'bg-green-50 border-green-200 text-green-900'
             }`}
           >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <p className={`text-xs font-bold uppercase truncate ${
-                  isRed ? 'text-rose-200' : isYellow ? 'text-amber-200' : 'text-emerald-200'
+                <p className={`text-xs font-bold truncate ${
+                  isRed ? 'text-rose-700' : isYellow ? 'text-amber-800' : 'text-emerald-700'
                 }`}>
                   {flag.subjectName}
                 </p>
-                <h4 className="text-xs font-bold truncate mt-0.5 text-white">
+                <h4 className="text-xs font-bold truncate mt-0.5 text-ink">
                   {flag.topicName}
                 </h4>
               </div>
               <span 
-                className="h-2.5 w-2.5 rounded-full shrink-0 bg-white/80 shadow-xs" 
+                className={`h-2.5 w-2.5 rounded-full shrink-0 ${isRed ? 'bg-rose-500' : isYellow ? 'bg-amber-500' : 'bg-green-500'}`} 
                 aria-label={flag.flag} 
               />
             </div>
 
             <div className="mt-2.5 flex items-end justify-between">
               <div>
-                <p className="text-lg font-black leading-none text-white">
+                <p className="text-lg font-semibold leading-none">
                   {flag.percentage}%
                 </p>
                 <p className={`text-xs font-medium mt-0.5 ${
-                  isRed ? 'text-rose-100' : isYellow ? 'text-amber-100' : 'text-emerald-100'
+                  isRed ? 'text-rose-800' : isYellow ? 'text-amber-800' : 'text-emerald-800'
                 }`}>
                   {isRed ? 'Needs Attention' : isYellow ? 'Needs Practice' : 'On Track'}
                 </p>
               </div>
 
               {isRed ? (
-                <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-white/20 text-white border border-white/20 inline-flex items-center gap-1">
+                <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-white border border-current inline-flex items-center gap-1">
                   Weak Topic
                 </span>
               ) : isYellow ? (
-                <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-white/20 text-white border border-white/20 inline-flex items-center gap-1">
-                  <Clock3 size={11} className="text-white" /> Practice
+                <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-white border border-current inline-flex items-center gap-1">
+                  <Clock3 size={11} /> Practice
                 </span>
               ) : (
-                <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-white/20 text-white border border-white/20 inline-flex items-center gap-1">
-                  <CheckCircle2 size={11} className="text-white" /> Mastered
+                <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-white border border-current inline-flex items-center gap-1">
+                  <CheckCircle2 size={11} /> Mastered
                 </span>
               )}
             </div>

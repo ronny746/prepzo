@@ -58,8 +58,8 @@ export default function TeacherDashboard() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <p className="text-sm text-gray-400 font-medium">{greeting} 🎓</p>
-          <h1 className="text-2xl font-black text-gray-800 mt-0.5">
+          <p className="text-sm text-gray-500">{greeting}</p>
+          <h1 className="text-2xl md:text-[1.75rem] font-semibold text-ink mt-0.5">
             {user?.firstName ? `${user.firstName} ${user.lastName || ''}` : 'Teacher Dashboard'}
           </h1>
           <p className="text-sm text-gray-500 mt-1">
@@ -69,7 +69,7 @@ export default function TeacherDashboard() {
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => router.push('/teacher/live-classes')}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-white text-xs font-bold shadow-sm hover:bg-[#15632b] transition-all"
+            className="flex min-h-10 items-center gap-2 px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-ink text-sm font-semibold hover:bg-gray-50 transition-colors"
           >
             <Video size={15} /> Live Classes & Timetable
           </button>
@@ -82,22 +82,22 @@ export default function TeacherDashboard() {
         const schedule = liveClass.classScheduleId || {};
         const joinUrl = liveClass.startUrl || liveClass.meetingLink;
         return (
-          <section className="animate-pulse rounded-2xl border-2 border-emerald-300 bg-primary p-1 shadow-lg shadow-emerald-800/20 motion-reduce:animate-none">
-            <div className="flex flex-col gap-3 rounded-[0.9rem] bg-[#063d35]/95 p-4 text-white sm:flex-row sm:items-center sm:justify-between">
+          <section className="rounded-2xl bg-primary p-5 text-white">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex gap-3">
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-300 text-[#063d35]">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white">
                   <Radio size={19} />
                 </span>
                 <div>
-                  <p className="text-xs font-black text-emerald-200">YOUR CLASS IS LIVE</p>
-                  <h2 className="mt-0.5 font-black">{schedule.subjectId?.name || 'Live class'} · {schedule.batchId?.name || 'Batch'}</h2>
-                  <p className="mt-0.5 text-xs text-emerald-50/80">Students can join now. Reopen Zoom or end the session from Live Classes.</p>
+                  <p className="text-xs font-semibold text-white">YOUR CLASS IS LIVE</p>
+                  <h2 className="mt-0.5 text-lg font-semibold text-white">{schedule.subjectId?.name || 'Live class'} · {schedule.batchId?.name || 'Batch'}</h2>
+                  <p className="mt-0.5 text-xs text-white/90">Students can join now. Reopen Zoom or end the session from Live Classes.</p>
                 </div>
               </div>
               <button 
                 type="button" 
                 onClick={() => joinUrl && window.open(joinUrl, '_blank', 'noopener,noreferrer')} 
-                className="rounded-xl bg-amber-300 px-4 py-2.5 text-xs font-black text-ink shadow-sm transition-transform hover:scale-[1.02]"
+                className="min-h-10 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-primary-700 transition-colors hover:bg-primary-50"
               >
                 Rejoin live class
               </button>
@@ -109,10 +109,10 @@ export default function TeacherDashboard() {
       {/* Stats Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { label: 'My Students', value: dashboardData?.totalStudents || 0, change: 'Total assigned students', icon: Users, color: '#1a7a35', bg: '#ecfdf5', to: '/teacher/students' },
-          { label: 'Classes Given', value: dashboardData?.totalClasses || 0, change: 'Total scheduled classes', icon: Video, color: '#0033a0', bg: '#eef2ff', to: '/teacher/live-classes' },
-          { label: 'Materials Uploaded', value: dashboardData?.materialsUploaded || 0, change: 'Total resources', icon: FileText, color: '#7b3fa0', bg: '#f5f3ff', to: '/teacher/study-materials' },
-          { label: 'Exams Conducted', value: dashboardData?.totalExams || 0, change: 'Total assigned exams', icon: BookOpen, color: '#e8470a', bg: '#fff7ed', to: '/teacher/exams' },
+          { label: 'My Students', value: dashboardData?.totalStudents || 0, change: 'Total assigned students', icon: Users, tint: 'bg-primary-100 text-primary-700', to: '/teacher/students' },
+          { label: 'Classes Given', value: dashboardData?.totalClasses || 0, change: 'Total scheduled classes', icon: Video, tint: 'bg-secondary-100 text-secondary-700', to: '/teacher/live-classes' },
+          { label: 'Materials Uploaded', value: dashboardData?.materialsUploaded || 0, change: 'Total resources', icon: FileText, tint: 'bg-accent-100 text-accent-700', to: '/teacher/study-materials' },
+          { label: 'Exams Conducted', value: dashboardData?.totalExams || 0, change: 'Total assigned exams', icon: BookOpen, tint: 'bg-gray-100 text-gray-800', to: '/teacher/exams' },
         ].map((stat, i) => (
           <motion.button
             key={i}
@@ -122,32 +122,31 @@ export default function TeacherDashboard() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.08 }}
-            className="bg-white rounded-2xl p-5 border border-gray-100 hover:shadow-lg transition-all group text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-            style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.04)' }}
+            className="bg-white rounded-2xl p-5 border border-gray-200 hover:border-primary-300 transition-all group text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             <div className="flex items-start justify-between mb-4">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: stat.bg }}>
-                <stat.icon size={18} style={{ color: stat.color }} />
+              <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${stat.tint}`}>
+                <stat.icon size={18} />
               </div>
               <ArrowUpRight size={14} className="text-gray-300 group-hover:text-gray-500 transition-colors" />
             </div>
-            <p className="text-2xl font-black text-gray-800">{stat.value}</p>
+            <p className="text-3xl font-semibold text-ink">{stat.value}</p>
             <p className="text-xs font-semibold text-gray-500 mt-0.5">{stat.label}</p>
-            <p className="text-xs mt-2 font-medium" style={{ color: stat.color }}>{stat.change}</p>
+            <p className="text-xs mt-2 text-gray-500">{stat.change}</p>
           </motion.button>
         ))}
       </div>
 
       {/* My Courses & Batches */}
-      <section className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+      <section className="bg-white rounded-2xl p-5 border border-gray-100">
         <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
           <div>
-            <h2 className="font-bold text-gray-800 text-sm">My Courses & Batches</h2>
+            <h2 className="font-semibold text-ink text-lg">My Courses & Batches</h2>
             <p className="text-xs text-gray-500 mt-0.5">Courses and learners assigned to you by the admin.</p>
           </div>
           <button 
             onClick={() => router.push('/teacher/live-classes')} 
-            className="text-xs font-bold text-primary hover:underline"
+            className="min-h-10 text-sm font-semibold text-primary hover:underline"
           >
             Open Live Classes & Timetable →
           </button>
@@ -158,7 +157,7 @@ export default function TeacherDashboard() {
               <button 
                 key={batch._id} 
                 onClick={() => router.push(`/teacher/live-classes?batchId=${batch._id}`)} 
-                className="text-left rounded-xl border border-gray-100 bg-[#f8fafc] p-4 hover:border-primary/40 hover:bg-[#ecfdf5] transition-colors group"
+                className="text-left rounded-xl border border-gray-100 bg-gray-50 p-4 hover:border-primary/40 hover:bg-primary-100 transition-colors group"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
@@ -171,7 +170,7 @@ export default function TeacherDashboard() {
                   <span className="text-xs font-semibold text-primary">
                     {batch.studentCount} assigned {batch.studentCount === 1 ? 'student' : 'students'}
                   </span>
-                  <span className="text-xs font-bold text-gray-400 group-hover:text-primary">
+                  <span className="text-xs font-bold text-gray-500 group-hover:text-primary">
                     View Classes →
                   </span>
                 </div>
@@ -188,15 +187,15 @@ export default function TeacherDashboard() {
       {/* Today's Schedule + Assigned students */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Today's Schedule */}
-        <div className="lg:col-span-2 bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div className="lg:col-span-2 bg-white rounded-2xl p-5 border border-gray-100">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h2 className="font-bold text-gray-800 text-sm">Today's Schedule</h2>
-              <p className="text-xs text-gray-400 mt-0.5">{new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+              <h2 className="font-semibold text-ink text-lg">Today's Schedule</h2>
+              <p className="text-xs text-gray-500 mt-0.5">{new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
             </div>
             <button
               onClick={() => router.push('/teacher/live-classes')}
-              className="text-xs font-bold text-primary hover:underline flex items-center gap-1"
+              className="min-h-10 text-sm font-semibold text-primary hover:underline flex items-center gap-1"
             >
               <Clock size={13} /> View Live Classes →
             </button>
@@ -231,15 +230,15 @@ export default function TeacherDashboard() {
         </div>
 
         {/* Assigned students */}
-        <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div className="bg-white rounded-2xl p-5 border border-gray-100">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h2 className="font-bold text-gray-800 text-sm">Assigned Students</h2>
-              <p className="text-xs text-gray-400 mt-0.5">Learners under your purview</p>
+              <h2 className="font-semibold text-ink text-lg">Assigned Students</h2>
+              <p className="text-xs text-gray-500 mt-0.5">Learners under your purview</p>
             </div>
             <button
               onClick={() => router.push('/teacher/students')}
-              className="text-xs font-bold text-primary hover:underline"
+              className="min-h-10 text-sm font-semibold text-primary hover:underline"
             >
               View all →
             </button>
@@ -247,7 +246,7 @@ export default function TeacherDashboard() {
           <div className="space-y-3">
             {(dashboardData?.assignedStudents || []).map((student: any, i: number) => (
               <div key={i} className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-[#ecfdf5] flex items-center justify-center text-xs font-bold text-primary">
+                <div className="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center text-xs font-bold text-primary">
                   {(student.firstName || '?').charAt(0)}
                 </div>
                 <div className="flex-1 min-w-0">
@@ -265,8 +264,7 @@ export default function TeacherDashboard() {
           </div>
           <button
             onClick={() => router.push('/teacher/students')}
-            className="w-full mt-4 py-2 rounded-xl text-xs font-bold transition-all hover:opacity-80"
-            style={{ background: '#ecfdf5', color: '#1a7a35' }}
+            className="w-full min-h-10 mt-4 py-2 rounded-xl bg-primary-100 text-primary-700 text-sm font-semibold transition-colors hover:bg-primary-200"
           >
             View All Students →
           </button>
@@ -274,25 +272,22 @@ export default function TeacherDashboard() {
       </div>
 
       {/* Quick Actions */}
-      <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
-        <h2 className="font-bold text-gray-800 text-sm mb-4">Quick Actions</h2>
+      <div className="bg-white rounded-2xl p-5 border border-gray-100">
+        <h2 className="font-semibold text-ink text-lg mb-4">Quick Actions</h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
-            { label: 'Live Classes', icon: Video, color: '#1a7a35', bg: '#ecfdf5', to: '/teacher/live-classes' },
-            { label: 'Student Doubts', icon: MessageSquare, color: '#0033a0', bg: '#eef2ff', to: '/teacher/doubts' },
-            { label: 'Upload Material', icon: BookOpen, color: '#7b3fa0', bg: '#f5f3ff', to: '/teacher/study-materials' },
-            { label: 'Create Exam', icon: CheckCircle, color: '#e8470a', bg: '#fff7ed', to: '/teacher/exams' },
+            { label: 'Live Classes', icon: Video, tint: 'bg-primary-100 text-primary-700', to: '/teacher/live-classes' },
+            { label: 'Student Doubts', icon: MessageSquare, tint: 'bg-secondary-100 text-secondary-700', to: '/teacher/doubts' },
+            { label: 'Upload Material', icon: BookOpen, tint: 'bg-accent-100 text-accent-700', to: '/teacher/study-materials' },
+            { label: 'Create Exam', icon: CheckCircle, tint: 'bg-gray-100 text-gray-800', to: '/teacher/exams' },
           ].map((action, i) => (
             <button
               key={i}
               onClick={() => router.push(action.to)}
-              className="flex items-center gap-2.5 p-3.5 rounded-xl hover:scale-105 transition-all active:scale-95"
-              style={{ background: action.bg }}
+              className={`flex min-h-10 items-center gap-2.5 p-4 rounded-xl text-left ${action.tint}`}
             >
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: action.color + '20' }}>
-                <action.icon size={15} style={{ color: action.color }} />
-              </div>
-              <span className="text-xs font-bold text-gray-700">{action.label}</span>
+              <action.icon size={18} className="flex-shrink-0" />
+              <span className="text-sm font-semibold">{action.label}</span>
             </button>
           ))}
         </div>

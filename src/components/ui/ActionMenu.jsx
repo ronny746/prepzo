@@ -52,7 +52,7 @@ export function ActionMenu({ actions, vertical = true, className = '' }) {
   return (
     <div className={cn("relative", className)} ref={ref}>
       <button 
-        className="btn-ghost btn-icon p-1.5 rounded-full hover:bg-surface-100 dark:hover:bg-surface-800 transition-colors" 
+        className="btn-ghost btn-icon w-10 h-10 rounded-lg hover:bg-surface-100 dark:hover:bg-surface-800 transition-colors" 
         onClick={handleClick}
         title="Actions"
       >
@@ -63,14 +63,14 @@ export function ActionMenu({ actions, vertical = true, className = '' }) {
         <div 
           ref={menuRef}
           style={{ top: coords.top, left: coords.left }}
-          className="absolute z-[100] w-44 bg-white dark:bg-surface-800 rounded-xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.3)] border border-surface-100 dark:border-surface-700 py-1 animate-fade-in"
+          className="absolute z-[100] w-44 bg-white dark:bg-surface-800 rounded-xl shadow-lg border border-surface-200 dark:border-surface-700 py-1 animate-fade-in"
         >
           {filteredActions.map((action, i) => (
             <button
               key={i}
               onClick={(e) => { e.stopPropagation(); action.onClick(e); setOpen(false); }}
               className={cn(
-                'w-full flex items-center gap-2.5 px-3 py-2 text-sm transition-colors text-left font-medium', 
+                'w-full flex items-center gap-2.5 px-3 py-2.5 text-sm transition-colors text-left font-medium', 
                 action.danger 
                   ? 'text-danger-600 dark:text-danger-400 hover:bg-danger-50 dark:hover:bg-danger-900/20' 
                   : 'text-surface-700 dark:text-surface-300 hover:bg-surface-50 dark:hover:bg-surface-700'

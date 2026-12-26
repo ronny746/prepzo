@@ -108,7 +108,7 @@ export default function ParentExamsPage() {
         const s = row.submissionStatus || row.status || '';
         const isCompleted = ['COMPLETED', 'GRADED', 'SUBMITTED', 'AUTO_SUBMITTED', 'evaluated', 'completed'].includes(s.toUpperCase());
         return (
-          <Button 
+          <Button className="min-h-10" 
             variant="outline" 
             size="sm" 
             icon={LineChart} 

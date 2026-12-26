@@ -61,10 +61,10 @@ export default function MyChildrenPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
           {childrenList.map((child: any) => (
-            <Card key={child._id} className="overflow-hidden hover:shadow-xl transition-all duration-300 border border-gray-100">
+            <Card key={child._id} className="overflow-hidden transition-all duration-300 border border-gray-100">
               <div className="p-6 bg-primary-50 border-b border-gray-100">
                 <div className="flex items-center gap-4">
-                  <Avatar src={child.profilePictureUrl} fallback={child.firstName?.charAt(0)} size="lg" className="border-4 border-white shadow-sm" />
+                  <Avatar src={child.profilePictureUrl} fallback={child.firstName?.charAt(0)} size="lg" className="border-4 border-white" />
                   <div>
                     <h3 className="text-lg font-bold text-gray-900">{child.firstName} {child.lastName}</h3>
                     <div className="flex items-center gap-1.5 text-sm font-medium text-gray-500 mt-0.5">
@@ -77,13 +77,13 @@ export default function MyChildrenPage() {
               <div className="p-6 bg-white space-y-4">
                 {child.metadata?.class && (
                   <div className="flex justify-between items-center text-sm">
-                    <span className="text-gray-500 flex items-center gap-2"><BookOpen size={16} className="text-gray-400" /> Class/Batch</span>
+                    <span className="text-gray-500 flex items-center gap-2"><BookOpen size={16} className="text-gray-500" /> Class/Batch</span>
                     <span className="font-bold text-gray-800">{child.metadata.class} {child.metadata.section ? `- ${child.metadata.section}` : ''}</span>
                   </div>
                 )}
                 {child.metadata?.rollNo && (
                   <div className="flex justify-between items-center text-sm">
-                    <span className="text-gray-500 flex items-center gap-2"><FileCheck size={16} className="text-gray-400" /> Roll No</span>
+                    <span className="text-gray-500 flex items-center gap-2"><FileCheck size={16} className="text-gray-500" /> Roll No</span>
                     <span className="font-bold text-gray-800">{child.metadata.rollNo}</span>
                   </div>
                 )}

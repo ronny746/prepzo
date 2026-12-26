@@ -104,7 +104,7 @@ export default function ClassRoomPage() {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ type: "spring", stiffness: 200, delay: 0.2 }}
-              className="w-20 h-20 rounded-[2rem] bg-primary flex items-center justify-center mx-auto mb-6 shadow-glow-primary"
+              className="w-20 h-20 rounded-[2rem] bg-primary flex items-center justify-center mx-auto mb-6"
             >
               <Video className="w-10 h-10 text-white" />
             </motion.div>
@@ -167,7 +167,7 @@ export default function ClassRoomPage() {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 type="submit"
-                className="btn-primary w-full h-12 flex items-center justify-center text-sm font-semibold mt-8 shadow-glow-primary"
+                className="btn-primary w-full h-12 flex items-center justify-center text-sm font-semibold mt-8"
               >
                 Enter Classroom <ArrowRight className="w-4 h-4 ml-2" />
               </motion.button>

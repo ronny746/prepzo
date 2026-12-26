@@ -205,7 +205,7 @@ export default function ExamBuilder() {
     const addedCount = questions.filter(q => (q.topic?._id || q.topic) === topic._id).length;
     
     return (
-      <div key={topic._id} className="flex flex-col md:flex-row md:items-center justify-between p-3 bg-white border rounded-lg shadow-sm hover:border-primary-300 transition-colors">
+      <div key={topic._id} className="flex flex-col md:flex-row md:items-center justify-between p-3 bg-white border rounded-lg hover:border-primary-300 transition-colors">
         <div className="flex-1 mb-2 md:mb-0">
           <h4 className="font-bold text-gray-800 text-sm">{topic.name}</h4>
           <div className="flex flex-wrap gap-2 mt-1">
@@ -221,7 +221,7 @@ export default function ExamBuilder() {
             <button 
               onClick={() => handleDecrementTopic(topic)}
               disabled={addedCount === 0 || loadingTopic === topic._id}
-              className="w-7 h-7 flex justify-center items-center rounded-full bg-white border shadow-sm text-gray-600 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-7 h-7 flex justify-center items-center rounded-full bg-white border text-gray-600 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               -
             </button>
@@ -233,7 +233,7 @@ export default function ExamBuilder() {
             <button 
               onClick={() => handleIncrementTopic(topic, subjectId, chapterId)}
               disabled={addedCount >= topic.count || loadingTopic === topic._id}
-              className="w-7 h-7 flex justify-center items-center rounded-full bg-primary-600 text-white shadow-sm hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-7 h-7 flex justify-center items-center rounded-full bg-primary-600 text-white hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               +
             </button>
@@ -258,7 +258,7 @@ export default function ExamBuilder() {
         {chapters.map(ch => {
           const isExpanded = expandedChapter === ch._id;
           return (
-            <div key={ch._id} className="border rounded-lg overflow-hidden shadow-sm bg-white">
+            <div key={ch._id} className="border rounded-lg overflow-hidden bg-white">
               <div 
                 className={`p-3 flex items-center justify-between cursor-pointer select-none transition-colors ${isExpanded ? 'bg-primary-50 border-b border-primary-100' : 'hover:bg-gray-50'}`}
                 onClick={() => setExpandedChapter(isExpanded ? null : ch._id)}
@@ -272,7 +272,7 @@ export default function ExamBuilder() {
                     <p className="text-xs text-gray-500">{ch.count} Questions Total</p>
                   </div>
                 </div>
-                <div className="text-gray-400">
+                <div className="text-gray-500">
                   <ChevronRight className={`w-4 h-4 transition-transform ${isExpanded ? 'rotate-90 text-primary-600' : ''}`} />
                 </div>
               </div>
@@ -317,7 +317,7 @@ export default function ExamBuilder() {
             <ArrowLeft className="w-5 h-5" />
           </Button>
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">{id ? 'Edit Exam' : 'Create Exam'}</h1>
+            <h1 className="text-2xl md:text-[1.75rem] font-semibold text-ink">{id ? 'Edit Exam' : 'Create Exam'}</h1>
             <p className="text-sm text-gray-500">Configure exam settings and questions</p>
           </div>
         </div>
@@ -326,7 +326,7 @@ export default function ExamBuilder() {
           <div className="flex items-center p-1 bg-gray-100 rounded-lg">
             <button
               onClick={() => setActiveTab('settings')}
-              className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
+              className={`min-h-10 inline-flex items-center justify-center px-4 py-2 rounded-md text-sm font-medium transition-all ${
                 activeTab === 'settings' ? 'bg-white shadow text-primary-600' : 'text-gray-500 hover:text-gray-700'
               }`}
             >
@@ -335,7 +335,7 @@ export default function ExamBuilder() {
             </button>
             <button
               onClick={() => setActiveTab('questions')}
-              className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
+              className={`min-h-10 inline-flex items-center justify-center px-4 py-2 rounded-md text-sm font-medium transition-all ${
                 activeTab === 'questions' ? 'bg-white shadow text-primary-600' : 'text-gray-500 hover:text-gray-700'
               }`}
             >
@@ -493,7 +493,7 @@ export default function ExamBuilder() {
                 <div className="mb-4">
                   <label className="block text-sm font-medium text-gray-700 mb-2">Select Subject</label>
                   <select 
-                    className="w-full border-gray-300 rounded-md shadow-sm focus:border-primary-500 focus:ring-primary-500 p-2 border text-sm"
+                    className="min-h-10 w-full border-gray-300 rounded-md focus:border-primary-500 focus:ring-primary-500 p-2 border text-sm"
                   value={selectedSubject}
                   onChange={(e) => {
                     setSelectedSubject(e.target.value);
@@ -549,7 +549,7 @@ export default function ExamBuilder() {
                             <div key={idx} className="p-4 border rounded-lg bg-gray-50 space-y-3 relative group">
                               <button 
                                 onClick={() => removeQuestion(idx)}
-                                className="absolute top-2 right-2 text-red-500 opacity-0 group-hover:opacity-100 transition-opacity bg-red-50 p-1 rounded"
+                                className="min-h-10 min-w-10 inline-flex items-center justify-center absolute top-2 right-2 text-red-500 opacity-0 group-hover:opacity-100 transition-opacity bg-red-50 p-1 rounded"
                                 title="Remove question"
                               >
                                 Remove
@@ -612,7 +612,7 @@ export default function ExamBuilder() {
           </div>
           <div className="lg:col-span-1">
             {questions.length > 0 && (
-              <Card className="p-4 sticky top-6 shadow-sm border-primary-100">
+              <Card className="p-4 sticky top-6 border-primary-100">
                 <h3 className="font-bold text-gray-800 border-b pb-2 mb-3">Added Summary ({questions.length})</h3>
                 <div className="space-y-4 max-h-[70vh] overflow-y-auto pr-1 custom-scrollbar">
                   {Object.entries(
@@ -631,7 +631,7 @@ export default function ExamBuilder() {
                         {Object.entries(topics).map(([topic, count]) => (
                           <li key={topic} className="flex justify-between items-center text-xs text-gray-600 bg-gray-50 p-1.5 rounded border border-gray-100">
                             <span className="truncate pr-2">{topic}</span>
-                            <span className="font-bold text-gray-800 bg-white px-1.5 py-0.5 rounded shadow-sm">{count}</span>
+                            <span className="font-bold text-gray-800 bg-white px-1.5 py-0.5 rounded">{count}</span>
                           </li>
                         ))}
                       </ul>

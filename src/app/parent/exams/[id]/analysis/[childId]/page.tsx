@@ -79,7 +79,7 @@ export default function ChildExamAnalysis() {
             <div>
               <p className="text-sm text-surface-500 font-medium">Total Score</p>
               <h3 className="text-3xl font-bold text-surface-900 dark:text-white">
-                {score} <span className="text-lg text-surface-400 font-normal">/ {totalMarks}</span>
+                {score} <span className="text-lg text-surface-500 font-normal">/ {totalMarks}</span>
               </h3>
             </div>
           </div>
@@ -115,9 +115,9 @@ export default function ChildExamAnalysis() {
                 key={subject}
                 onClick={() => setActiveSubject(subject)}
                 className={cn(
-                  "px-4 py-2 rounded-full text-sm font-medium transition-colors whitespace-nowrap",
+                  "min-h-10 inline-flex items-center justify-center px-4 py-2 rounded-full text-sm font-medium transition-colors whitespace-nowrap",
                   activeSubject === subject 
-                    ? "bg-primary text-white shadow-sm"
+                    ? "bg-primary text-white "
                     : "bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-200"
                 )}
               >
@@ -201,7 +201,7 @@ export default function ChildExamAnalysis() {
                   'bg-danger/10 text-danger border-danger/20';
 
                 return (
-                  <div key={topic} className="flex items-center justify-between p-3 border border-surface-100 dark:border-surface-800 rounded-xl bg-surface-50 dark:bg-surface-800/50 shadow-sm animate-fade-in">
+                  <div key={topic} className="flex items-center justify-between p-3 border border-surface-100 dark:border-surface-800 rounded-xl bg-surface-50 dark:bg-surface-800/50 animate-fade-in">
                     <div>
                       <div className="font-semibold text-surface-900 dark:text-white text-sm">{topic}</div>
                       <div className="text-xs text-surface-500 mt-0.5">
@@ -233,7 +233,7 @@ export default function ChildExamAnalysis() {
             const isCorrect = q.isCorrect;
 
             return (
-              <div key={q._id} className="bg-white dark:bg-surface-900 p-6 rounded-xl shadow-sm border border-surface-200 dark:border-surface-800">
+              <div key={q._id} className="bg-white dark:bg-surface-900 p-6 rounded-xl border border-surface-200 dark:border-surface-800">
                 <div className="flex justify-between items-start mb-4">
                   <div className="flex gap-3 items-start">
                     <span className="bg-surface-100 dark:bg-surface-800 text-surface-700 dark:text-surface-300 font-bold px-3 py-1 rounded">Q {index + 1}</span>

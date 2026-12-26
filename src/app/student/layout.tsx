@@ -105,10 +105,10 @@ export default function StudentLayout({ children }) {
 
   if (isDuplicateTab) {
     return (
-      <div className="min-h-screen bg-gray-900 flex flex-col items-center justify-center p-6 text-center text-white">
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6 text-center text-ink">
         <ShieldAlert className="w-24 h-24 text-red-500 mb-6" />
-        <h1 className="text-4xl font-bold mb-4">Multiple Tabs Blocked</h1>
-        <p className="text-xl text-white/85 max-w-2xl mb-8">
+        <h1 className="text-2xl md:text-3xl font-semibold mb-4">Multiple Tabs Blocked</h1>
+        <p className="text-base text-gray-600 max-w-2xl mb-8">
           For security reasons, you can only have the LMS open in one tab at a time. 
           Please close this tab and return to your original session.
         </p>
@@ -118,7 +118,7 @@ export default function StudentLayout({ children }) {
             bc.postMessage(`FORCE_LOGOUT|${sessionStorage.getItem('myTabId')}`); // Tell other tabs to logout
             setIsDuplicateTab(false); // Let this tab continue!
           }}
-          className="mt-6 px-8 py-3 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold transition-colors shadow-lg"
+          className="btn btn-danger min-h-11 mt-6 px-8"
         >
           Use This Tab Instead
         </button>
@@ -187,16 +187,16 @@ export default function StudentLayout({ children }) {
       <main className="p-4 md:p-6 h-full">
         {isRestricted ? (
           <div className="flex flex-col items-center justify-center h-[70vh] text-center max-w-lg mx-auto animate-fade-in">
-            <div className="w-24 h-24 bg-orange-400 rounded-3xl flex items-center justify-center mb-8 shadow-xl shadow-red-500/20 transform rotate-3">
-              <BookOpen size={48} className="text-white transform -rotate-3" />
+            <div className="w-20 h-20 bg-accent-100 text-accent-700 rounded-2xl flex items-center justify-center mb-6">
+              <BookOpen size={40} />
             </div>
-            <h2 className="text-3xl font-display font-bold text-surface-900 dark:text-white mb-4">
+            <h2 className="text-2xl font-semibold text-ink mb-3">
               Upgrade Your Plan
             </h2>
-            <p className="text-surface-600 dark:text-surface-400 text-lg mb-8 leading-relaxed">
+            <p className="text-gray-600 text-base mb-6 leading-relaxed">
               You currently do not have access to this feature. Upgrade your course package to unlock premium study materials, live classes, and daily practice problems.
             </p>
-            <button onClick={() => window.location.href = '/'} className="bg-accent-600 hover:from-accent-500 hover:to-accent-600 text-white font-bold py-4 px-8 rounded-2xl shadow-lg shadow-accent-500/30 transition-all transform hover:-translate-y-1">
+            <button onClick={() => window.location.href = '/'} className="btn btn-primary min-h-11 px-8">
               View Available Courses
             </button>
           </div>

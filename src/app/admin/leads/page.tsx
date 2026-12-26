@@ -58,7 +58,7 @@ export default function LeadsPage() {
           <Button variant="outline" size="sm" icon={RefreshCw} loading={loading} onClick={() => void load()}>Refresh</Button>
         </div>
         <div className="table-wrapper border-x-0 border-b-0 rounded-none">
-          <table className="data-table">
+          <table className="data-table my-0 border-0 [&_th]:border-0 [&_td]:border-0">
             <thead><tr><th>Student</th><th>Goal / class</th><th>Contact</th><th>Last sign-in</th><th>State</th></tr></thead>
             <tbody>
               {leads.map(lead => <tr key={lead._id}>

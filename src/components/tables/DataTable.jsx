@@ -115,16 +115,16 @@ export function DataTable({
     <div className={cn('flex flex-col gap-3', className)}>
       {/* Toolbar */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
-        <div className="flex items-center gap-2 flex-wrap">
+        <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto">
           {searchable && (
-            <div className="relative">
+            <div className="relative w-full sm:w-64">
               <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-surface-400" />
               <input
                 type="text"
                 placeholder={searchPlaceholder}
                 value={search}
                 onChange={e => { setSearch(e.target.value); setPage(1); }}
-                className="form-input pl-8 w-56 h-8 text-xs"
+                className="form-input pl-8 h-10"
               />
             </div>
           )}
@@ -143,12 +143,13 @@ export function DataTable({
             </div>
           )}
         </div>
-        <div className="flex items-center gap-2">{actions}</div>
+        <div className="flex items-center gap-2 flex-wrap">{actions}</div>
       </div>
 
       {/* Table */}
-      <div className="table-wrapper overflow-x-auto">
-        <table className="data-table w-full whitespace-nowrap">
+      <div className="table-wrapper overflow-x-auto bg-white">
+        {/* Reset the global rich-text table rules (cell borders, outer margin) meant for question HTML. */}
+        <table className="data-table w-full whitespace-nowrap my-0 border-0 [&_th]:border-0 [&_td]:border-0">
           <thead>
             <tr>
               {selectable && (
@@ -207,16 +208,16 @@ export function DataTable({
       {/* Pagination */}
       {total > 0 && (
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
-          <div className="flex items-center gap-2 text-surface-500 dark:text-surface-400">
+          <div className="flex items-center flex-wrap justify-center gap-2 text-surface-500 dark:text-surface-400">
             <span>Rows per page:</span>
-            <select value={pageSize} onChange={e => { setPageSize(Number(e.target.value)); setPage(1); }} className="form-select w-auto h-8 text-xs px-2 py-1">
+            <select value={pageSize} onChange={e => { setPageSize(Number(e.target.value)); setPage(1); }} className="form-select w-auto h-10 text-sm px-2 py-1">
               {[5, 10, 20, 50].map(n => <option key={n} value={n}>{n}</option>)}
             </select>
             <span>{(page - 1) * pageSize + 1}–{Math.min(page * pageSize, total)} of {total}</span>
           </div>
           <div className="flex items-center gap-1">
-            <button className="btn-ghost btn-icon p-1.5" onClick={() => setPage(1)} disabled={page === 1}>«</button>
-            <button className="btn-ghost btn-icon p-1.5" onClick={() => setPage(p => p - 1)} disabled={page === 1}>
+            <button className="btn-ghost btn-icon w-9 h-10" onClick={() => setPage(1)} disabled={page === 1}>«</button>
+            <button className="btn-ghost btn-icon w-9 h-10" onClick={() => setPage(p => p - 1)} disabled={page === 1}>
               <ChevronLeft size={16} />
             </button>
             {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
@@ -226,15 +227,15 @@ export function DataTable({
                 p = start + i;
               }
               return (
-                <button key={p} onClick={() => setPage(p)} className={cn('w-8 h-8 rounded-lg text-xs font-medium transition-all', p === page ? 'bg-primary text-white' : 'btn-ghost')}>
+                <button key={p} onClick={() => setPage(p)} className={cn('w-9 h-10 rounded-lg text-sm font-medium transition-colors', p === page ? 'bg-primary text-white' : 'btn-ghost')}>
                   {p}
                 </button>
               );
             })}
-            <button className="btn-ghost btn-icon p-1.5" onClick={() => setPage(p => p + 1)} disabled={page === totalPages}>
+            <button className="btn-ghost btn-icon w-9 h-10" onClick={() => setPage(p => p + 1)} disabled={page === totalPages}>
               <ChevronRight size={16} />
             </button>
-            <button className="btn-ghost btn-icon p-1.5" onClick={() => setPage(totalPages)} disabled={page === totalPages}>»</button>
+            <button className="btn-ghost btn-icon w-9 h-10" onClick={() => setPage(totalPages)} disabled={page === totalPages}>»</button>
           </div>
         </div>
       )}
@@ -286,20 +287,20 @@ export function RowActions({ actions }) {
 
   return (
     <div className="relative" ref={ref}>
-      <button className="btn-ghost btn-icon p-1.5" onClick={handleClick}>
+      <button className="btn-ghost btn-icon w-10 h-10" onClick={handleClick}>
         <MoreHorizontal size={16} />
       </button>
       {open && createPortal(
         <div 
           ref={menuRef}
           style={{ top: coords.top, left: coords.left }}
-          className="absolute z-[100] w-44 bg-white dark:bg-surface-800 rounded-xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.3)] border border-surface-100 dark:border-surface-700 py-1 animate-fade-in"
+          className="absolute z-[100] w-44 bg-white dark:bg-surface-800 rounded-xl shadow-lg border border-surface-200 dark:border-surface-700 py-1 animate-fade-in"
         >
           {actions.map((action, i) => (
             <button
               key={i}
               onClick={(e) => { e.stopPropagation(); action.onClick(); setOpen(false); }}
-              className={cn('w-full flex items-center gap-2.5 px-3 py-2 text-sm hover:bg-surface-50 dark:hover:bg-surface-700 transition-colors text-left', action.danger ? 'text-danger-600 dark:text-danger-400' : 'text-surface-700 dark:text-surface-300')}
+              className={cn('w-full flex items-center gap-2.5 px-3 py-2.5 text-sm hover:bg-surface-50 dark:hover:bg-surface-700 transition-colors text-left', action.danger ? 'text-danger-600 dark:text-danger-400' : 'text-surface-700 dark:text-surface-300')}
             >
               {action.icon && <action.icon size={14} />}
               {action.label}

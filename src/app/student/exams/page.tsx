@@ -63,7 +63,7 @@ export default function StudentExams() {
   };
 
   return (
-    <div className="space-y-6 animate-fade-in p-6">
+    <div className="space-y-6 animate-fade-in">
       <PageHeader
         title="My Exams"
         subtitle="View and attempt your assigned online tests"
@@ -83,7 +83,7 @@ export default function StudentExams() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {exams.map(exam => (
-            <Card key={exam._id} className="p-5 hover:shadow-md transition-shadow flex flex-col h-full">
+            <Card key={exam._id} className="p-5 transition-shadow flex flex-col h-full">
               <div className="flex justify-between items-start mb-4">
                 <h3 className="font-bold text-lg text-gray-900 leading-tight">{exam.title}</h3>
                 {getStatusBadge(exam)}
@@ -120,7 +120,7 @@ export default function StudentExams() {
               <div className="mt-6">
                 {(exam.submissionStatus === 'NOT_STARTED' || exam.submissionStatus === 'IN_PROGRESS') && isExamActive(exam) ? (
                   <Button 
-                    variant="gradient" 
+                    variant="primary" 
                     className="w-full" 
                     icon={Play}
                     onClick={() => router.push(`/student/exams/${exam._id}/play`)}

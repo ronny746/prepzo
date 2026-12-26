@@ -809,7 +809,7 @@ export default function QuestionBanks() {
           {displayClasses.map(cls => (
             <Card 
               key={cls._id} 
-              className={`p-4 cursor-pointer hover:shadow-md transition-all group border-l-4 ${cls.count === 0 ? 'border-l-gray-300 opacity-70' : 'border-l-primary-500'}`}
+              className={`p-4 cursor-pointer transition-all group ${cls.count === 0 ? 'opacity-70' : ''}`}
               onClick={() => navigateTo({ type: 'CLASS', id: cls._id, name: cls.name })}
             >
               <div className="flex justify-between items-start mb-2">
@@ -871,7 +871,7 @@ export default function QuestionBanks() {
           {classSubjects.map(sub => (
             <Card 
               key={sub._id} 
-              className={`p-4 cursor-pointer hover:shadow-md transition-all group border-l-4 ${sub.count === 0 ? 'border-l-gray-300 opacity-70' : 'border-l-primary-500'}`}
+              className={`p-4 cursor-pointer transition-all group ${sub.count === 0 ? 'opacity-70' : ''}`}
               onClick={() => navigateTo({ type: 'SUBJECT', id: sub._id, name: sub.name, ref: sub.hNode })}
             >
               <div className="flex justify-between items-start mb-2">
@@ -921,7 +921,7 @@ export default function QuestionBanks() {
         {subjectNode.chapters.map(ch => (
           <Card 
             key={ch._id} 
-            className={`p-4 cursor-pointer hover:shadow-md transition-all border-l-4 relative group ${ch.isUnpublished ? 'border-l-gray-300 opacity-60' : 'border-l-blue-400'}`}
+            className={`p-4 cursor-pointer transition-all relative group ${ch.isUnpublished ? 'opacity-60' : ''}`}
             onClick={() => navigateTo({ type: 'CHAPTER', id: ch._id, name: ch.name, ref: ch })}
           >
             <div className="absolute top-4 right-4 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -931,7 +931,7 @@ export default function QuestionBanks() {
                 { label: 'Move to Recycle Bin', icon: Trash2, danger: true, onClick: (e) => handleDeleteSubFolder(e, 'chapter', ch._id) }
               ]} />
             </div>
-            <Folder className={`w-8 h-8 mb-2 ${ch.isUnpublished ? 'text-gray-400' : 'text-blue-400'}`} />
+            <Folder className={`w-8 h-8 mb-2 ${ch.isUnpublished ? 'text-gray-400' : 'text-secondary-400'}`} />
             <h3 className="font-bold text-gray-800 line-clamp-1">{ch.name} {ch.isUnpublished && <span className="text-xs text-red-500 font-normal ml-2">(Unpublished)</span>}</h3>
             <p className="text-sm text-gray-500 mt-1">{ch.count} Questions</p>
             {ch.count > 0 && (
@@ -961,7 +961,7 @@ export default function QuestionBanks() {
         {chapterNode.topics.map(t => (
           <Card 
             key={t._id} 
-            className={`p-4 cursor-pointer hover:shadow-md transition-all border-l-4 relative group ${t.isUnpublished ? 'border-l-gray-300 opacity-60' : 'border-l-purple-400'}`}
+            className={`p-4 cursor-pointer transition-all relative group ${t.isUnpublished ? 'opacity-60' : ''}`}
             onClick={() => navigateTo({ type: 'TOPIC', id: t._id, name: t.name, ref: t })}
           >
             <div className="absolute top-4 right-4 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -1049,7 +1049,7 @@ export default function QuestionBanks() {
             </div>
 
             {q.explanation && (
-              <div className="mt-4 p-3 bg-blue-50 text-blue-800 text-sm rounded border border-blue-100">
+              <div className="mt-4 p-3 bg-secondary-50 text-secondary-800 text-sm rounded border border-secondary-100">
                 <strong>Solution:</strong>
                 <div dangerouslySetInnerHTML={{ __html: q.explanation }} className="mt-1" />
               </div>
@@ -1075,10 +1075,8 @@ export default function QuestionBanks() {
     const setPaperPath = isPart ? setPartPaperPath : setFullPaperPath;
     const paperData = isPart ? partPaperData : fullPaperData;
     const paperTypeName = isPart ? 'Part Paper' : 'Full Paper';
-    const borderColor = isPart ? 'border-l-indigo-500' : 'border-l-blue-500';
-    const iconColor = isPart ? 'text-indigo-500' : 'text-blue-500';
-    const subBorderColor = isPart ? 'border-l-indigo-400' : 'border-l-blue-400';
-    const subIconColor = isPart ? 'text-indigo-400' : 'text-blue-400';
+    const iconColor = isPart ? 'text-indigo-500' : 'text-primary';
+    const subIconColor = isPart ? 'text-indigo-400' : 'text-secondary-400';
 
     // Level 0: Class Folders for Papers
     if (paperPath.length === 0) {
@@ -1123,7 +1121,7 @@ export default function QuestionBanks() {
               {displayClasses.map(cls => (
                 <Card 
                   key={cls._id} 
-                  className={`p-4 border-l-4 ${cls.papersCount === 0 ? 'border-l-gray-300 opacity-70' : borderColor} relative group cursor-pointer hover:shadow-md transition-shadow`}
+                  className={`p-4 ${cls.papersCount === 0 ? 'opacity-70' : ''} relative group cursor-pointer transition-shadow`}
                   onClick={() => setPaperPath([{ type: 'CLASS', id: cls._id, name: cls.name }])}
                 >
                   <div className="flex justify-between items-start mb-2">
@@ -1172,7 +1170,7 @@ export default function QuestionBanks() {
             {classPapers.map(paper => (
               <Card 
                 key={paper._id} 
-                className={`p-4 border-l-4 ${borderColor} relative group cursor-pointer hover:shadow-md transition-shadow`}
+                className={`p-4 relative group cursor-pointer transition-shadow`}
                 onClick={() => handlePaperClick(paper, bankType)}
               >
                 <div className="absolute top-4 right-4 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -1228,7 +1226,7 @@ export default function QuestionBanks() {
             {paperSubjects.map((sub: any) => (
               <Card 
                 key={sub.name} 
-                className={`p-4 cursor-pointer hover:shadow-md transition-all border-l-4 relative group ${sub.unpublished ? 'border-l-gray-300 opacity-60' : subBorderColor}`}
+                className={`p-4 cursor-pointer transition-all relative group ${sub.unpublished ? 'opacity-60' : ''}`}
                 onClick={() => setPaperPath([...paperPath, sub.name])}
               >
                 <div className="absolute top-4 right-4 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -1269,7 +1267,7 @@ export default function QuestionBanks() {
             {subjectChapters.map((ch: any) => (
               <Card 
                 key={ch.name} 
-                className={`p-4 cursor-pointer hover:shadow-md transition-all border-l-4 relative group ${ch.unpublished ? 'border-l-gray-300 opacity-60' : subBorderColor}`}
+                className={`p-4 cursor-pointer transition-all relative group ${ch.unpublished ? 'opacity-60' : ''}`}
                 onClick={() => setPaperPath([...paperPath, ch.name])}
               >
                 <div className="absolute top-4 right-4 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -1311,7 +1309,7 @@ export default function QuestionBanks() {
             {chapterTopics.map((t: any) => (
               <Card 
                 key={t.name} 
-                className={`p-4 cursor-pointer hover:shadow-md transition-all border-l-4 relative group ${t.unpublished ? 'border-l-gray-300 opacity-60' : 'border-l-purple-400'}`}
+                className={`p-4 cursor-pointer transition-all relative group ${t.unpublished ? 'opacity-60' : ''}`}
                 onClick={() => setPaperPath([...paperPath, t.name])}
               >
                 <div className="absolute top-4 right-4 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -1372,7 +1370,7 @@ export default function QuestionBanks() {
                   <span className={`px-2.5 py-0.5 rounded-full border font-medium ${
                     (q.difficulty || 'Medium') === 'Easy' ? 'bg-success-50 text-success-700 border-success-100' :
                     (q.difficulty || 'Medium') === 'Medium' ? 'bg-amber-50 text-amber-700 border-amber-100' :
-                    'bg-rose-50 text-rose-700 border-rose-100'
+                    'bg-danger-50 text-danger-700 border-danger-100'
                   }`}>
                     Difficulty: {q.difficulty || 'Medium'}
                   </span>
@@ -1392,9 +1390,9 @@ export default function QuestionBanks() {
                 </div>
                 
                 {q.explanation && (
-                  <div className="ml-10 mt-4 p-3 bg-blue-50 border border-blue-100 rounded-lg">
-                    <p className="text-sm font-semibold text-blue-900 mb-1">Explanation:</p>
-                    <div className="text-sm text-blue-800" dangerouslySetInnerHTML={{ __html: q.explanation }} />
+                  <div className="ml-10 mt-4 p-3 bg-secondary-50 border border-secondary-100 rounded-lg">
+                    <p className="text-sm font-semibold text-secondary-900 mb-1">Explanation:</p>
+                    <div className="text-sm text-secondary-800" dangerouslySetInnerHTML={{ __html: q.explanation }} />
                   </div>
                 )}
               </Card>
@@ -1428,7 +1426,7 @@ export default function QuestionBanks() {
               {visibleExamPapers.map((exam) => (
                 <Card
                   key={exam._id}
-                  className="p-4 border-l-4 border-l-amber-500 relative group cursor-pointer hover:shadow-md transition-shadow"
+                  className="p-4 relative group cursor-pointer transition-shadow"
                   onClick={() => handleExamPaperClick(exam)}
                 >
                   <div className="flex items-center gap-2 mb-2">
@@ -1454,7 +1452,7 @@ export default function QuestionBanks() {
     const questions = examPaperData?.questions || [];
     return (
       <div className="space-y-4">
-        <Card className="p-5 border-l-4 border-l-amber-500">
+        <Card className="p-5">
           <div className="flex items-start justify-between gap-4">
             <div>
               <h2 className="text-xl font-bold text-gray-900">{exam.title}</h2>
@@ -1589,7 +1587,7 @@ export default function QuestionBanks() {
       <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-200">
         {/* Tab Switcher (Visible when at root of tab) */}
         {!hasActivePath && (
-          <div className="flex bg-gray-100 p-1 rounded-lg w-fit mb-6">
+          <div className="flex max-w-full overflow-x-auto scrollbar-hide [&>button]:shrink-0 [&>button]:whitespace-nowrap bg-gray-100 p-1 rounded-lg w-fit mb-6">
             <button
               className={`px-6 py-2 rounded-md font-medium text-sm transition-all ${
                 activeTab === 'CLASS_FOLDERS'
@@ -1853,19 +1851,19 @@ export default function QuestionBanks() {
               
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-2 p-3 bg-gray-50 border border-gray-200 rounded-lg shadow-inner">
                 <div>
-                  <label className="text-xs font-semibold text-gray-500 block mb-1 uppercase ">Subject</label>
+                  <label className="text-xs font-semibold text-gray-500 block mb-1 ">Subject</label>
                   <input type="text" className="w-full border border-gray-300 rounded p-1.5 text-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500 bg-white" value={editingQuestion.subjectName || (typeof editingQuestion.subject === 'string' ? editingQuestion.subject : editingQuestion.subject?.name) || ''} onChange={(e) => setEditingQuestion({...editingQuestion, subjectName: e.target.value})} placeholder="Subject name" />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-gray-500 block mb-1 uppercase ">Chapter</label>
+                  <label className="text-xs font-semibold text-gray-500 block mb-1 ">Chapter</label>
                   <input type="text" className="w-full border border-gray-300 rounded p-1.5 text-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500 bg-white" value={editingQuestion.chapterName || (typeof editingQuestion.chapter === 'string' ? editingQuestion.chapter : editingQuestion.chapter?.name) || ''} onChange={(e) => setEditingQuestion({...editingQuestion, chapterName: e.target.value})} placeholder="e.g. Kinematics" />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-gray-500 block mb-1 uppercase ">Topic</label>
+                  <label className="text-xs font-semibold text-gray-500 block mb-1 ">Topic</label>
                   <input type="text" className="w-full border border-gray-300 rounded p-1.5 text-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500 bg-white" value={editingQuestion.topicName || (typeof editingQuestion.topic === 'string' ? editingQuestion.topic : editingQuestion.topic?.name) || ''} onChange={(e) => setEditingQuestion({...editingQuestion, topicName: e.target.value})} placeholder="e.g. Motion in 1D" />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-gray-500 block mb-1 uppercase ">Difficulty</label>
+                  <label className="text-xs font-semibold text-gray-500 block mb-1 ">Difficulty</label>
                   <select className="w-full border border-gray-300 rounded p-1.5 text-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500 bg-white" value={editingQuestion.difficulty || 'Medium'} onChange={(e) => setEditingQuestion({...editingQuestion, difficulty: e.target.value})}>
                     <option value="Easy">Easy</option>
                     <option value="Medium">Medium</option>

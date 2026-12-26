@@ -276,7 +276,7 @@ export default function AdminSettingsPage() {
   if (loading) {
     return (
       <div className="flex justify-center py-12">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
       </div>
     );
   }
@@ -292,7 +292,7 @@ export default function AdminSettingsPage() {
       <Card className="p-6 border border-gray-100 shadow-md">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-gray-100">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center shadow-sm">
+            <div className="w-10 h-10 bg-primary-50 text-primary-600 rounded-xl flex items-center justify-center shadow-sm">
               <ImageIcon size={20} />
             </div>
             <div>
@@ -302,23 +302,23 @@ export default function AdminSettingsPage() {
           </div>
           <button
             onClick={handleOpenAddModal}
-            className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm transition-all flex items-center gap-2 shadow-md hover:shadow-indigo-500/20 active:scale-95 shrink-0"
+            className="px-4 py-2.5 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-xl text-sm transition-all flex items-center gap-2 active:scale-95 shrink-0"
           >
             <Plus size={18} /> Add New Banner
           </button>
         </div>
 
         {/* Dimension & Aspect Ratio Guideline Banner */}
-        <div className="mb-6 p-4 bg-indigo-50/70 border border-indigo-200/80 rounded-2xl flex items-start gap-3">
-          <div className="p-2 bg-indigo-100 text-indigo-700 rounded-xl shrink-0 mt-0.5">
+        <div className="mb-6 p-4 bg-primary-50/70 border border-primary-200/80 rounded-2xl flex items-start gap-3">
+          <div className="p-2 bg-primary-100 text-primary-700 rounded-xl shrink-0 mt-0.5">
             <ImageIcon size={18} />
           </div>
-          <div className="text-xs text-indigo-900 leading-relaxed">
-            <p className="font-bold text-sm text-indigo-950 mb-0.5">📐 Recommended Image Size & Aspect Ratio</p>
+          <div className="text-xs text-primary-900 leading-relaxed">
+            <p className="font-bold text-sm text-primary-950 mb-0.5">Recommended Image Size & Aspect Ratio</p>
             <p className="font-medium">
-              Please use rectangular images in a <strong className="font-bold">16:9 aspect ratio</strong> (e.g. <span className="font-mono bg-white px-1.5 py-0.5 rounded text-indigo-800 font-bold border border-indigo-200">1920×1080</span>, <span className="font-mono bg-white px-1.5 py-0.5 rounded text-indigo-800 font-bold border border-indigo-200">1280×720</span>, or <span className="font-mono bg-white px-1.5 py-0.5 rounded text-indigo-800 font-bold border border-indigo-200">1600×900</span> pixels).
+              Please use rectangular images in a <strong className="font-bold">16:9 aspect ratio</strong> (e.g. <span className="font-mono bg-white px-1.5 py-0.5 rounded text-primary-800 font-bold border border-primary-200">1920×1080</span>, <span className="font-mono bg-white px-1.5 py-0.5 rounded text-primary-800 font-bold border border-primary-200">1280×720</span>, or <span className="font-mono bg-white px-1.5 py-0.5 rounded text-primary-800 font-bold border border-primary-200">1600×900</span> pixels).
             </p>
-            <p className="mt-1 text-indigo-700 font-medium">
+            <p className="mt-1 text-primary-700 font-medium">
               You can upload as many banners as you like. All active banners will automatically cycle in a smooth 16:9 carousel on the student dashboard and main website.
             </p>
           </div>
@@ -338,7 +338,7 @@ export default function AdminSettingsPage() {
             <p className="text-xs text-gray-400 mt-1 max-w-sm mx-auto">Create your first 16:9 promotional banner to show announcements to users.</p>
             <button
               onClick={handleOpenAddModal}
-              className="mt-4 px-4 py-2 bg-indigo-600 text-white text-xs font-bold rounded-xl hover:bg-indigo-700 transition-colors"
+              className="mt-4 px-4 py-2 bg-primary-600 text-white text-xs font-bold rounded-xl hover:bg-primary-700 transition-colors"
             >
               + Add Banner
             </button>
@@ -348,14 +348,14 @@ export default function AdminSettingsPage() {
             {banners.map((banner) => (
               <div 
                 key={banner._id}
-                className={`group bg-white rounded-2xl border transition-all overflow-hidden flex flex-col relative shadow-sm ${banner.isActive ? 'border-gray-200 hover:shadow-lg hover:border-indigo-300' : 'border-gray-200 opacity-60 bg-gray-50'}`}
+                className={`group bg-white rounded-2xl border transition-all overflow-hidden flex flex-col relative shadow-sm ${banner.isActive ? 'border-gray-200 hover:border-primary-300' : 'border-gray-200 opacity-60 bg-gray-50'}`}
               >
                 {/* 16:9 Aspect Ratio Image Container */}
                 <div className="w-full aspect-[16/9] max-h-52 relative bg-black/90 overflow-hidden">
                   <img 
                     src={banner.imageUrl} 
                     alt={banner.title || 'Banner'} 
-                    className="w-full h-full object-contain mx-auto transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-contain mx-auto transition-transform duration-500"
                   />
 
                   {/* Status Tag Overlay */}
@@ -398,7 +398,7 @@ export default function AdminSettingsPage() {
                       {banner.title || <span className="text-gray-400 italic">Untitled Banner</span>}
                     </h4>
                     {banner.linkUrl ? (
-                      <p className="text-xs text-indigo-600 font-medium truncate flex items-center gap-1">
+                      <p className="text-xs text-primary-600 font-medium truncate flex items-center gap-1">
                         <LinkIcon size={12} className="shrink-0" /> {banner.linkUrl}
                       </p>
                     ) : (
@@ -420,11 +420,11 @@ export default function AdminSettingsPage() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden border border-gray-100"
+              className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden border border-gray-100"
             >
               <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center">
                     <ImageIcon size={18} />
                   </div>
                   <h3 className="font-bold text-gray-900 text-base">{editingBanner ? 'Edit Banner' : 'Add New Banner'}</h3>
@@ -437,7 +437,7 @@ export default function AdminSettingsPage() {
               <form onSubmit={handleSaveBanner} className="p-6 space-y-4">
                 {/* 16:9 Image Preview Box */}
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 uppercase mb-2">
+                  <label className="block text-xs font-bold text-gray-700 mb-2">
                     Banner Image (16:9 Aspect Ratio) *
                   </label>
                   <div className="w-full aspect-[16/9] max-h-56 rounded-2xl bg-gray-50 border-2 border-dashed border-gray-200 overflow-hidden relative flex flex-col items-center justify-center group">
@@ -457,7 +457,7 @@ export default function AdminSettingsPage() {
                         <ImageIcon className="mx-auto text-gray-300 mb-2" size={32} />
                         <p className="text-xs font-bold text-gray-600">Upload 16:9 Banner Image</p>
                         <p className="text-xs text-gray-400 mt-0.5">Recommended: 1920×1080 or 1280×720 px</p>
-                        <label className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-indigo-50 text-indigo-600 hover:bg-indigo-100 rounded-xl text-xs font-bold cursor-pointer transition-colors">
+                        <label className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-primary-50 text-primary-600 hover:bg-primary-100 rounded-xl text-xs font-bold cursor-pointer transition-colors">
                           <Upload size={14} />
                           {uploadingImage ? 'Uploading...' : 'Choose File'}
                           <input type="file" accept="image/*" className="hidden" onChange={handleFileUpload} disabled={uploadingImage} />
@@ -469,7 +469,7 @@ export default function AdminSettingsPage() {
 
                 {/* Direct Image URL input option */}
                 <div>
-                  <label className="block text-xs font-bold text-gray-600 uppercase mb-1">
+                  <label className="block text-xs font-bold text-gray-600 mb-1">
                     Or Enter Image URL
                   </label>
                   <input
@@ -482,7 +482,7 @@ export default function AdminSettingsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-gray-600 uppercase mb-1">
+                  <label className="block text-xs font-bold text-gray-600 mb-1">
                     Banner Title (Optional)
                   </label>
                   <input
@@ -495,7 +495,7 @@ export default function AdminSettingsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-gray-600 uppercase mb-1">
+                  <label className="block text-xs font-bold text-gray-600 mb-1">
                     Click Link / Destination URL (Optional)
                   </label>
                   <input
@@ -509,7 +509,7 @@ export default function AdminSettingsPage() {
                 </div>
 
                 <div className="flex items-center justify-between pt-2">
-                  <span className="text-xs font-bold text-gray-700 uppercase ">Publish Banner Immediately</span>
+                  <span className="text-xs font-bold text-gray-700 ">Publish Banner Immediately</span>
                   <label className="relative inline-flex items-center cursor-pointer">
                     <input 
                       type="checkbox" 
@@ -517,7 +517,7 @@ export default function AdminSettingsPage() {
                       checked={bannerForm.isActive}
                       onChange={(e) => setBannerForm({ ...bannerForm, isActive: e.target.checked })}
                     />
-                    <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                    <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-600"></div>
                   </label>
                 </div>
 
@@ -532,7 +532,7 @@ export default function AdminSettingsPage() {
                   <button
                     type="submit"
                     disabled={savingBanner || !bannerForm.imageUrl}
-                    className="px-5 py-2.5 bg-indigo-600 text-white text-xs font-bold rounded-xl hover:bg-indigo-700 transition-all flex items-center gap-2 disabled:opacity-50 shadow-md"
+                    className="px-5 py-2.5 bg-primary-600 text-white text-xs font-bold rounded-xl hover:bg-primary-700 transition-all flex items-center gap-2 disabled:opacity-50"
                   >
                     {savingBanner ? (
                       <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -552,7 +552,7 @@ export default function AdminSettingsPage() {
       <Card className="p-6 border border-gray-100 shadow-md">
         {/* Authentication Settings */}
         <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
-          <div className="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center shadow-sm">
+          <div className="w-10 h-10 bg-secondary-50 text-primary rounded-xl flex items-center justify-center shadow-sm">
             <Lock size={20} />
           </div>
           <div>
@@ -588,14 +588,14 @@ export default function AdminSettingsPage() {
                 checked={settings.enableStudentPasswordLogin}
                 onChange={(e) => setSettings({ ...settings, enableStudentPasswordLogin: e.target.checked })}
               />
-              <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+              <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
             </label>
           </div>
         </div>
 
         {/* Mobile App Update Controls */}
         <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100 pt-4">
-          <div className="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center shadow-sm">
+          <div className="w-10 h-10 bg-primary-50 text-primary-600 rounded-xl flex items-center justify-center shadow-sm">
             <Smartphone size={20} />
           </div>
           <div>
@@ -635,7 +635,7 @@ export default function AdminSettingsPage() {
                 placeholder="e.g. 1.0.1"
                 value={settings.latestVersion}
                 onChange={(e) => setSettings({ ...settings, latestVersion: e.target.value })}
-                className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-primary focus:outline-none"
               />
             </div>
             <div>
@@ -645,7 +645,7 @@ export default function AdminSettingsPage() {
                 placeholder="e.g. 1.0.0"
                 value={settings.minRequiredVersion}
                 onChange={(e) => setSettings({ ...settings, minRequiredVersion: e.target.value })}
-                className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-primary focus:outline-none"
               />
             </div>
           </div>
@@ -657,7 +657,7 @@ export default function AdminSettingsPage() {
               placeholder="e.g. https://prepzo.com/download or Play Store link"
               value={settings.updateUrl}
               onChange={(e) => setSettings({ ...settings, updateUrl: e.target.value })}
-              className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500 focus:outline-none"
+              className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-primary focus:outline-none"
             />
           </div>
 
@@ -668,7 +668,7 @@ export default function AdminSettingsPage() {
               placeholder="Enter details about this update..."
               value={settings.updateNotes}
               onChange={(e) => setSettings({ ...settings, updateNotes: e.target.value })}
-              className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500 focus:outline-none"
+              className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-primary focus:outline-none"
             />
           </div>
 
@@ -683,7 +683,7 @@ export default function AdminSettingsPage() {
                 placeholder={t('admin.settings.supportContact.phonePlaceholder')}
                 value={settings.supportPhone}
                 onChange={(e) => setSettings({ ...settings, supportPhone: e.target.value })}
-                className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-primary focus:outline-none"
               />
             </div>
             <div>
@@ -693,7 +693,7 @@ export default function AdminSettingsPage() {
                 placeholder={t('admin.settings.supportContact.whatsappPlaceholder')}
                 value={settings.supportWhatsapp}
                 onChange={(e) => setSettings({ ...settings, supportWhatsapp: e.target.value })}
-                className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-primary focus:outline-none"
               />
             </div>
             <div>
@@ -703,7 +703,7 @@ export default function AdminSettingsPage() {
                 placeholder={t('admin.settings.supportContact.emailPlaceholder')}
                 value={settings.supportEmail}
                 onChange={(e) => setSettings({ ...settings, supportEmail: e.target.value })}
-                className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-primary focus:outline-none"
               />
             </div>
             <div>
@@ -713,7 +713,7 @@ export default function AdminSettingsPage() {
                 placeholder={t('admin.settings.supportContact.websitePlaceholder')}
                 value={settings.supportWebsite}
                 onChange={(e) => setSettings({ ...settings, supportWebsite: e.target.value })}
-                className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-primary focus:outline-none"
               />
             </div>
             </div>
@@ -724,7 +724,7 @@ export default function AdminSettingsPage() {
           <button 
             onClick={handleSaveSettings}
             disabled={saving}
-            className="px-6 py-2.5 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2 disabled:opacity-50"
+            className="px-6 py-2.5 bg-primary text-white font-semibold rounded-lg hover:bg-primary-700 transition-colors flex items-center gap-2 disabled:opacity-50"
           >
             {saving ? (
               <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>

@@ -316,7 +316,7 @@ export default function QuestionBankBuilder() {
           </Card>
 
           {stagedQuestions && (
-            <div className="bg-amber-50 border-l-4 border-amber-500 p-5 rounded-lg shadow-sm flex flex-col md:flex-row md:items-center justify-between sticky top-4 z-40 gap-4">
+            <div className="bg-amber-50 border border-amber-200 p-5 rounded-xl flex flex-col md:flex-row md:items-center justify-between sticky top-4 z-40 gap-4">
               <div>
                  <h2 className="text-lg font-bold text-amber-900">Review Uploaded Questions</h2>
                  <p className="text-sm text-amber-700">Please review these {stagedQuestions.length} newly uploaded questions. You can edit or delete them below.</p>
@@ -405,7 +405,7 @@ export default function QuestionBankBuilder() {
                           
                           <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-4 p-3 bg-white border rounded-lg shadow-sm">
                             <div>
-                              <label className="text-xs font-semibold text-gray-500 block mb-1 uppercase ">Type</label>
+                              <label className="text-xs font-semibold text-gray-500 block mb-1 ">Type</label>
                               <select 
                                 className="w-full border rounded p-1.5 text-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500 font-semibold"
                                 value={editQuestionState.type || 'MCQ'} 
@@ -425,19 +425,19 @@ export default function QuestionBankBuilder() {
                               </select>
                             </div>
                             <div>
-                              <label className="text-xs font-semibold text-gray-500 block mb-1 uppercase ">Subject</label>
+                              <label className="text-xs font-semibold text-gray-500 block mb-1 ">Subject</label>
                               <input type="text" className="w-full border rounded p-1.5 text-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500" value={editQuestionState.subjectName || (typeof editQuestionState.subject === 'string' ? editQuestionState.subject : editQuestionState.subject?.name) || ''} onChange={(e) => setEditQuestionState({...editQuestionState, subjectName: e.target.value})} placeholder="Subject name" />
                             </div>
                             <div>
-                              <label className="text-xs font-semibold text-gray-500 block mb-1 uppercase ">Chapter</label>
+                              <label className="text-xs font-semibold text-gray-500 block mb-1 ">Chapter</label>
                               <input type="text" className="w-full border rounded p-1.5 text-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500" value={editQuestionState.chapterName || (typeof editQuestionState.chapter === 'string' ? editQuestionState.chapter : editQuestionState.chapter?.name) || ''} onChange={(e) => setEditQuestionState({...editQuestionState, chapterName: e.target.value})} placeholder="e.g. Kinematics" />
                             </div>
                             <div>
-                              <label className="text-xs font-semibold text-gray-500 block mb-1 uppercase ">Topic</label>
+                              <label className="text-xs font-semibold text-gray-500 block mb-1 ">Topic</label>
                               <input type="text" className="w-full border rounded p-1.5 text-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500" value={editQuestionState.topicName || (typeof editQuestionState.topic === 'string' ? editQuestionState.topic : editQuestionState.topic?.name) || ''} onChange={(e) => setEditQuestionState({...editQuestionState, topicName: e.target.value})} placeholder="e.g. Motion in 1D" />
                             </div>
                             <div>
-                              <label className="text-xs font-semibold text-gray-500 block mb-1 uppercase ">Difficulty</label>
+                              <label className="text-xs font-semibold text-gray-500 block mb-1 ">Difficulty</label>
                               <select className="w-full border rounded p-1.5 text-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500" value={editQuestionState.difficulty || 'Medium'} onChange={(e) => setEditQuestionState({...editQuestionState, difficulty: e.target.value})}>
                                 <option value="Easy">Easy</option>
                                 <option value="Medium">Medium</option>
@@ -463,16 +463,16 @@ export default function QuestionBankBuilder() {
 
                           {/* Numerical / Subjective Answer Input */}
                           {(!editQuestionState.options || editQuestionState.options.length === 0 || ['INTEGER', 'NUMERICAL', 'FILL_BLANKS', 'SUBJECTIVE'].includes(editQuestionState.type)) && (
-                            <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
-                              <label className="text-xs font-bold text-blue-900 block mb-1">Correct Answer / Value ([Ans])</label>
+                            <div className="p-3 bg-secondary-50 border border-secondary-200 rounded-lg">
+                              <label className="text-xs font-bold text-secondary-900 block mb-1">Correct Answer / Value ([Ans])</label>
                               <input 
                                 type="text" 
-                                className="w-full border border-blue-300 rounded p-2 text-sm font-mono focus:border-primary-500 focus:ring-1 focus:ring-primary-500 bg-white" 
+                                className="w-full border border-secondary-300 rounded p-2 text-sm font-mono focus:border-primary-500 focus:ring-1 focus:ring-primary-500 bg-white" 
                                 value={editQuestionState.correctAnswerText || ''} 
                                 onChange={(e) => setEditQuestionState({...editQuestionState, correctAnswerText: e.target.value})} 
                                 placeholder="e.g. 1 or 45 or True" 
                               />
-                              <p className="text-xs text-blue-600 mt-1">Numerical or text answer evaluated automatically.</p>
+                              <p className="text-xs text-primary mt-1">Numerical or text answer evaluated automatically.</p>
                             </div>
                           )}
 
@@ -580,8 +580,8 @@ export default function QuestionBankBuilder() {
                               <div className="flex flex-wrap gap-2 mb-1">
                                 <span className="text-xs bg-indigo-100 text-indigo-700 px-2 rounded-full font-semibold">{q.type || 'MCQ'}</span>
                                 <span className="text-xs bg-gray-200 text-gray-700 px-2 rounded-full">{q.subjectName || (typeof q.subject === 'string' ? q.subject : q.subject?.name) || 'General'}</span>
-                                {(q.chapterName || (typeof q.chapter === 'string' ? q.chapter : q.chapter?.name)) && (q.chapterName || (typeof q.chapter === 'string' ? q.chapter : q.chapter?.name)) !== 'General' && <span className="text-xs bg-purple-100 text-purple-700 px-2 rounded-full">Ch: {q.chapterName || (typeof q.chapter === 'string' ? q.chapter : q.chapter?.name)}</span>}
-                                {(q.topicName || (typeof q.topic === 'string' ? q.topic : q.topic?.name)) && (q.topicName || (typeof q.topic === 'string' ? q.topic : q.topic?.name)) !== 'General' && <span className="text-xs bg-blue-100 text-blue-700 px-2 rounded-full">Topic: {q.topicName || (typeof q.topic === 'string' ? q.topic : q.topic?.name)}</span>}
+                                {(q.chapterName || (typeof q.chapter === 'string' ? q.chapter : q.chapter?.name)) && (q.chapterName || (typeof q.chapter === 'string' ? q.chapter : q.chapter?.name)) !== 'General' && <span className="text-xs bg-primary-100 text-primary-700 px-2 rounded-full">Ch: {q.chapterName || (typeof q.chapter === 'string' ? q.chapter : q.chapter?.name)}</span>}
+                                {(q.topicName || (typeof q.topic === 'string' ? q.topic : q.topic?.name)) && (q.topicName || (typeof q.topic === 'string' ? q.topic : q.topic?.name)) !== 'General' && <span className="text-xs bg-secondary-100 text-secondary-700 px-2 rounded-full">Topic: {q.topicName || (typeof q.topic === 'string' ? q.topic : q.topic?.name)}</span>}
                                 {q.difficulty && <span className={`text-xs px-2 rounded-full ${q.difficulty === 'Easy' ? 'bg-green-100 text-green-700' : q.difficulty === 'Hard' ? 'bg-red-100 text-red-700' : 'bg-yellow-100 text-yellow-700'}`}>{q.difficulty}</span>}
                               </div>
                               <div className="text-gray-900 font-medium" dangerouslySetInnerHTML={{ __html: q.questionText }} />
@@ -603,9 +603,9 @@ export default function QuestionBankBuilder() {
                             </div>
                           ) : (
                             <div className="pl-11 py-1">
-                              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-50 border border-blue-200 text-blue-900 rounded-lg text-sm font-semibold">
+                              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-secondary-50 border border-secondary-200 text-secondary-900 rounded-lg text-sm font-semibold">
                                 <span>Correct Answer / Value:</span>
-                                <span className="font-mono bg-white px-2 py-0.5 rounded border border-blue-300 text-blue-700 font-bold">
+                                <span className="font-mono bg-white px-2 py-0.5 rounded border border-secondary-300 text-secondary-700 font-bold">
                                   {q.correctAnswerText || 'Not specified'}
                                 </span>
                               </div>
@@ -617,7 +617,7 @@ export default function QuestionBankBuilder() {
                           {q.explanation && (
                             <div className="pl-11 mt-2">
                               <p className="text-xs font-semibold text-gray-500 mb-1">Solution / Explanation:</p>
-                              <div className="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg border border-blue-100" dangerouslySetInnerHTML={{ __html: q.explanation }} />
+                              <div className="text-sm text-gray-700 bg-secondary-50 p-3 rounded-lg border border-secondary-100" dangerouslySetInnerHTML={{ __html: q.explanation }} />
                             </div>
                           )}
                         </>

@@ -126,13 +126,13 @@ export default function ExamResults() {
       header: 'Actions',
       cell: (row) => (
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" onClick={() => openSnapshots(row)} icon={Camera}>
+          <Button className="min-h-10" variant="outline" size="sm" onClick={() => openSnapshots(row)} icon={Camera}>
             Snapshots
           </Button>
-          <Button variant="outline" size="sm" onClick={() => router.push(`/teacher/students/${row.student?._id || row.student?.id || (typeof row.student === 'string' ? row.student : '')}/performance`)} icon={LineChart}>
+          <Button className="min-h-10" variant="outline" size="sm" onClick={() => router.push(`/teacher/students/${row.student?._id || row.student?.id || (typeof row.student === 'string' ? row.student : '')}/performance`)} icon={LineChart}>
             Overall
           </Button>
-          <Button variant="primary" size="sm" onClick={() => router.push(`${window.location.pathname}/${row._id}/analysis`)} icon={AlertCircle}>
+          <Button className="min-h-10" variant="primary" size="sm" onClick={() => router.push(`${window.location.pathname}/${row._id}/analysis`)} icon={AlertCircle}>
             Analysis
           </Button>
         </div>
@@ -173,14 +173,14 @@ export default function ExamResults() {
               <h3 className="text-lg font-semibold text-white">
                 Proctoring Snapshots
                 {selectedSubmission && (
-                  <span className="ml-2 text-sm font-normal text-surface-400">
+                  <span className="ml-2 text-sm font-normal text-surface-500">
                     - {selectedSubmission.student ? `${selectedSubmission.student.firstName} ${selectedSubmission.student.lastName}` : selectedSubmission.publicUser?.name}
                   </span>
                 )}
               </h3>
               <button
                 onClick={() => setSnapshotsOpen(false)}
-                className="p-1 text-surface-400 hover:text-white transition-colors"
+                className="min-h-10 min-w-10 inline-flex items-center justify-center p-1 text-surface-500 hover:text-white transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -192,7 +192,7 @@ export default function ExamResults() {
                   <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
                 </div>
               ) : snapshots.length === 0 ? (
-                <div className="flex flex-col items-center justify-center h-64 text-surface-400">
+                <div className="flex flex-col items-center justify-center h-64 text-surface-500">
                   <Camera className="w-12 h-12 mb-4 opacity-50" />
                   <p>No snapshots captured for this submission.</p>
                 </div>
@@ -208,14 +208,14 @@ export default function ExamResults() {
                     
                     {/* Navigation Arrows */}
                     <button 
-                      className="absolute left-4 top-1/2 -translate-y-1/2 p-2 bg-black/50 hover:bg-black/80 text-white rounded-full transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                      className="min-h-10 min-w-10 inline-flex items-center justify-center absolute left-4 top-1/2 -translate-y-1/2 p-2 bg-black/50 hover:bg-black/80 text-white rounded-full transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                       onClick={() => setCurrentSnapshotIdx(p => Math.max(0, p - 1))}
                       disabled={currentSnapshotIdx === 0}
                     >
                       <ChevronLeft className="w-6 h-6" />
                     </button>
                     <button 
-                      className="absolute right-4 top-1/2 -translate-y-1/2 p-2 bg-black/50 hover:bg-black/80 text-white rounded-full transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                      className="min-h-10 min-w-10 inline-flex items-center justify-center absolute right-4 top-1/2 -translate-y-1/2 p-2 bg-black/50 hover:bg-black/80 text-white rounded-full transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                       onClick={() => setCurrentSnapshotIdx(p => Math.min(snapshots.length - 1, p + 1))}
                       disabled={currentSnapshotIdx === snapshots.length - 1}
                     >

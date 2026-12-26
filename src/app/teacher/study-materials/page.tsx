@@ -239,39 +239,37 @@ export default function TeacherStudyMaterialsPage() {
 
       {/* Batch Control Header & Unlocking Overview */}
       {selectedBatch && (
-        <div className="rounded-3xl bg-primary text-white p-6 shadow-xl border border-gray-800 flex flex-col md:flex-row md:items-center justify-between gap-5 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-accent-100 rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
-
-          <div className="relative z-10 space-y-1.5">
+        <div className="rounded-2xl bg-white p-5 border border-gray-200 flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3 py-1 rounded-lg text-xs font-black uppercase bg-accent text-ink shadow-sm">
+              <span className="px-3 py-1 rounded-lg text-xs font-semibold bg-primary-100 text-primary-700">
                 Active Batch
               </span>
               {selectedCourse && (
-                <span className="px-3 py-1 rounded-lg text-xs font-bold bg-white/10 text-gray-200 border border-white/15">
+                <span className="px-3 py-1 rounded-lg text-xs font-bold bg-gray-100 text-gray-700">
                   Course: {selectedCourse.name}
                 </span>
               )}
             </div>
             
-            <h2 className="text-2xl font-black text-white tracking-tight">
+            <h2 className="text-xl font-semibold text-ink">
               {selectedBatch.name} {selectedBatch.section ? `• Section ${selectedBatch.section}` : ''}
             </h2>
 
-            <p className="text-xs sm:text-sm text-white/85 font-medium max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-gray-600 max-w-2xl leading-relaxed">
               Unlock materials when you teach corresponding topics. Students in this batch only get access to unlocked materials.
             </p>
           </div>
 
-          <div className="relative z-10 flex flex-wrap items-center gap-2.5 shrink-0">
-            <div className="px-3.5 py-2 rounded-2xl bg-white/10 border border-white/15 text-xs font-bold text-white flex items-center gap-2.5 shadow-sm">
-              <CheckCircle2 size={16} className="text-emerald-400" />
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div className="px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs font-semibold text-ink flex items-center gap-2.5">
+              <CheckCircle2 size={16} className="text-emerald-600" />
               <span>{unlockedCount} / {filteredData.filter(d => d.type !== 'FOLDER').length} Unlocked</span>
             </div>
 
             <button
               onClick={() => handleBatchUnlockAll(true)}
-              className="px-4 py-2.5 rounded-2xl text-xs font-black bg-emerald-500 hover:bg-emerald-600 text-white transition-all shadow-md shadow-emerald-500/20 flex items-center gap-1.5"
+              className="min-h-10 px-4 py-2.5 rounded-xl text-sm font-semibold bg-primary hover:bg-primary-700 text-white transition-all flex items-center gap-1.5"
             >
               <Unlock size={14} />
               <span>Unlock Folder</span>
@@ -279,7 +277,7 @@ export default function TeacherStudyMaterialsPage() {
 
             <button
               onClick={() => handleBatchUnlockAll(false)}
-              className="px-4 py-2.5 rounded-2xl text-xs font-black bg-white/15 hover:bg-white/25 text-white transition-all border border-white/20 flex items-center gap-1.5"
+              className="min-h-10 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white hover:bg-gray-50 text-ink transition-colors border border-gray-200 flex items-center gap-1.5"
             >
               <Lock size={14} />
               <span>Lock Folder</span>
@@ -290,12 +288,12 @@ export default function TeacherStudyMaterialsPage() {
 
       <div className="flex flex-col lg:flex-row gap-6 h-[calc(100vh-270px)] min-h-[580px]">
         {/* Drive Sidebar */}
-        <div className={`flex-shrink-0 flex flex-col gap-2 bg-white rounded-3xl border border-gray-200/80 p-4 shadow-sm overflow-y-auto transition-all duration-300 relative ${isSidebarOpen ? 'w-full lg:w-72 opacity-100' : 'w-0 opacity-0 p-0 border-0 overflow-hidden hidden lg:flex'}`}>
+        <div className={`flex-shrink-0 flex flex-col gap-2 bg-white rounded-2xl border border-gray-200/80 p-4 overflow-y-auto transition-all duration-300 relative ${isSidebarOpen ? 'w-full lg:w-72 opacity-100' : 'w-0 opacity-0 p-0 border-0 overflow-hidden hidden lg:flex'}`}>
           <div className="flex items-center justify-between mb-2 px-3">
-            <h3 className="text-xs font-black text-gray-400 uppercase whitespace-nowrap">Your Batches</h3>
+            <h3 className="text-xs font-semibold text-gray-500 whitespace-nowrap">Your Batches</h3>
             <button 
               onClick={() => setIsSidebarOpen(false)}
-              className="text-gray-400 hover:text-gray-600 transition-colors"
+              className="text-gray-500 hover:text-gray-600 transition-colors"
             >
               <Menu size={16} />
             </button>
@@ -304,7 +302,7 @@ export default function TeacherStudyMaterialsPage() {
           <div className="space-y-4 overflow-y-auto pr-1">
             {groupedBatches.map((group, idx) => (
               <div key={idx} className="space-y-1">
-                <div className="px-3 pt-1 flex items-center gap-1.5 text-xs font-bold text-gray-400 uppercase ">
+                <div className="px-3 pt-1 flex items-center gap-1.5 text-xs font-bold text-gray-500">
                   <GraduationCap size={13} className="text-amber-500" />
                   <span className="truncate">{group.courseName}</span>
                 </div>
@@ -317,14 +315,14 @@ export default function TeacherStudyMaterialsPage() {
                     <button
                       key={bId}
                       onClick={() => { setSelectedBatchId(bId); setCurrentPath('/'); }}
-                      className={`w-full flex items-center justify-between px-3.5 py-3 rounded-2xl transition-all text-sm ${
+                      className={`w-full flex items-center justify-between px-3.5 py-3 rounded-xl transition-all text-sm ${
                         isSelected
-                          ? "bg-primary text-white font-bold shadow-md shadow-navy/20"
+                          ? "bg-primary text-white font-bold "
                           : "text-gray-700 hover:bg-gray-100 font-medium"
                       }`}
                     >
                       <div className="flex items-center gap-2.5 truncate">
-                        <Folder size={18} className={isSelected ? "text-white fill-accent/30" : "text-white/85 fill-gray-100"} />
+                        <Folder size={18} className={isSelected ? "text-white fill-accent/30" : "text-gray-500 fill-gray-100"} />
                         <span className="truncate">{cls.name} {cls.section || ''}</span>
                       </div>
                     </button>
@@ -339,7 +337,7 @@ export default function TeacherStudyMaterialsPage() {
         {!isSidebarOpen && (
           <button 
             onClick={() => setIsSidebarOpen(true)}
-            className="hidden lg:flex items-center justify-center w-10 h-10 bg-white border border-gray-200 shadow-sm rounded-xl text-gray-500 hover:text-primary transition-colors shrink-0"
+            className="hidden lg:flex items-center justify-center w-10 h-10 bg-white border border-gray-200 rounded-xl text-gray-500 hover:text-primary transition-colors shrink-0"
             title="Expand Sidebar"
           >
             <Menu size={20} />
@@ -347,7 +345,7 @@ export default function TeacherStudyMaterialsPage() {
         )}
 
         {/* Drive Content */}
-        <div className="flex-1 bg-white rounded-3xl border border-gray-200/80 shadow-sm overflow-hidden flex flex-col min-w-0">
+        <div className="flex-1 bg-white rounded-2xl border border-gray-200/80 overflow-hidden flex flex-col min-w-0">
           <FileExplorer 
             files={filteredData} 
             currentPath={currentPath}

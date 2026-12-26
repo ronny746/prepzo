@@ -13,7 +13,7 @@ import {
   FileCheck, 
   Star, 
   ChevronRight, 
-  TrendingUp, 
+  
   Compass, 
   Search, 
   Sparkles, 
@@ -26,6 +26,14 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import toast from "react-hot-toast";
 import { studentAPI } from "@/api/index.js";
+import { courseColor } from '@/lib/courseColor';
+import { courseClassLabel } from '@/lib/courseClass';
+
+/** Light ground and dark text of a course's own colour, as on the public CourseCard. */
+const courseTint = (color?: string) => ({
+  ink: `color-mix(in srgb, ${courseColor(color)}, black 40%)`,
+  tint: `color-mix(in srgb, ${courseColor(color)}, white 88%)`,
+});
 
 export default function MyBatchesPage() {
   const router = useRouter();
@@ -152,74 +160,45 @@ export default function MyBatchesPage() {
   };
 
   return (
-    <div className="animate-fade-in max-w-7xl mx-auto space-y-8 pb-16">
+    <div className="animate-fade-in max-w-7xl mx-auto space-y-6 pb-16">
       
-      {/* Page Header */}
-      <header className="relative overflow-hidden rounded-3xl bg-primary p-8 md:p-10 text-white shadow-xl border border-gray-800">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-accent-100 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
-        
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full text-xs font-black uppercase bg-accent text-ink">
-                Academic Hub
-              </span>
-              <span className="text-xs font-semibold text-white/85">
-                Target: <strong className="text-white">{studentGoal}</strong> • {studentClass}
-              </span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-              My Courses & Batch Explorer
-            </h1>
-            <p className="text-sm text-white/85 max-w-xl font-medium">
-              Access your enrolled classrooms, daily DPPs, and explore specialized preparatory batches for your target goal.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-3 bg-black/40 px-5 py-3 rounded-2xl border border-white/10">
-              <TrendingUp className="text-white" size={24} />
-              <div>
-                <p className="text-xs font-bold text-white/85 uppercase ">Enrolled Batches</p>
-                <p className="text-2xl font-black text-white leading-none mt-0.5">{batches.length}</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3 bg-black/40 px-5 py-3 rounded-2xl border border-white/10">
-              <Compass className="text-emerald-400" size={24} />
-              <div>
-                <p className="text-xs font-bold text-white/85 uppercase ">Available Batches</p>
-                <p className="text-2xl font-black text-white leading-none mt-0.5">{availableCourses.length}</p>
-              </div>
-            </div>
-          </div>
-        </div>
+      {/* Page Header: plain title block, counts kept as one line of text. */}
+      <header className="space-y-1">
+        <h1 className="text-2xl md:text-[1.75rem] font-semibold leading-tight text-ink">
+          My Courses & Batch Explorer
+        </h1>
+        <p className="text-sm text-gray-600">
+          Target: <strong className="font-semibold text-ink">{studentGoal}</strong> • {studentClass}
+        </p>
+        <p className="text-sm text-gray-600">
+          Enrolled Batches: <strong className="font-semibold text-ink">{batches.length}</strong> · Available Batches: <strong className="font-semibold text-ink">{availableCourses.length}</strong>
+        </p>
       </header>
 
       {/* Main Mode Navigation Tabs (Enrolled vs Explore) */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-200 pb-4">
-        <div className="flex items-center gap-2 bg-gray-100 p-1.5 rounded-2xl w-fit">
+        <div className="flex flex-wrap items-center gap-2 bg-gray-100 p-1.5 rounded-2xl w-fit max-w-full">
           <button
             onClick={() => setActiveTab('ENROLLED')}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all ${
+            className={`flex min-h-10 items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-colors ${
               activeTab === 'ENROLLED'
-                ? 'bg-primary text-white shadow-md'
+                ? 'bg-white text-primary-700 shadow-sm'
                 : 'text-gray-600 hover:text-gray-900'
             }`}
           >
-            <LayoutList size={16} className={activeTab === 'ENROLLED' ? 'text-white' : ''} />
+            <LayoutList size={16} className={activeTab === 'ENROLLED' ? 'text-primary-700' : ''} />
             <span>My Enrolled Courses ({batches.length})</span>
           </button>
 
           <button
             onClick={() => setActiveTab('EXPLORE')}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all ${
+            className={`flex min-h-10 items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-colors ${
               activeTab === 'EXPLORE'
-                ? 'bg-primary text-white shadow-md'
+                ? 'bg-white text-primary-700 shadow-sm'
                 : 'text-gray-600 hover:text-gray-900'
             }`}
           >
-            <Compass size={16} className={activeTab === 'EXPLORE' ? 'text-white' : ''} />
+            <Compass size={16} className={activeTab === 'EXPLORE' ? 'text-primary-700' : ''} />
             <span>Explore goal-based batches</span>
             <span className="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
           </button>
@@ -233,7 +212,7 @@ export default function MyBatchesPage() {
               placeholder="Search batches, exams, subjects..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-gray-200 text-xs sm:text-sm font-medium focus:border-primary focus:ring-4 focus:ring-blue-500/10 outline-none transition-all"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-gray-200 text-sm font-medium focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none transition-all"
             />
           </div>
         )}
@@ -245,23 +224,23 @@ export default function MyBatchesPage() {
           {loading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[1, 2, 3].map(i => (
-                <div key={i} className="h-72 bg-gray-100 rounded-3xl animate-pulse border border-gray-200"></div>
+                <div key={i} className="h-72 bg-gray-100 rounded-2xl animate-pulse border border-gray-200"></div>
               ))}
             </div>
           ) : batches.length === 0 ? (
-            <div className="text-center py-16 bg-white rounded-3xl border border-dashed border-gray-300 p-8 space-y-4">
+            <div className="text-center py-12 bg-white rounded-2xl border border-dashed border-gray-300 p-8 space-y-4">
               <div className="w-16 h-16 bg-amber-50 rounded-2xl flex items-center justify-center mx-auto text-accent-700">
                 <LayoutList size={32} />
               </div>
               <div>
-                <h3 className="text-xl font-black text-gray-900">No Enrolled Courses Yet</h3>
+                <h3 className="text-xl font-semibold text-gray-900">No Enrolled Courses Yet</h3>
                 <p className="text-sm text-gray-500 mt-1 max-w-md mx-auto">
                   You are currently not enrolled in any academic batches. Explore our top recommended batches tailored for <strong>{studentGoal}</strong>.
                 </p>
               </div>
               <button 
                 onClick={() => setActiveTab('EXPLORE')} 
-                className="px-6 py-3 bg-primary hover:bg-primary-700 text-white font-black text-xs sm:text-sm rounded-xl shadow-lg transition-all"
+                className="btn btn-primary min-h-11 whitespace-normal"
               >
                 Explore {studentGoal} Batches Now
               </button>
@@ -280,54 +259,55 @@ export default function MyBatchesPage() {
                 const isNursing = course.targetExam === NURSING_GOAL;
                 const isEnded = course.endDate && new Date(course.endDate) < new Date();
                 const courseId = course._id || batch.courseId?._id || batch.courseId || batch._id;
+                const { ink, tint } = courseTint(course.color);
 
                 return (
                   <motion.div 
                     key={batch._id} 
                     variants={itemVariants} 
-                    className="flex flex-col bg-white rounded-3xl shadow-sm border border-gray-200/90 overflow-hidden hover:shadow-xl hover:border-primary/40 hover:-translate-y-0.5 transition-all duration-300 group"
+                    className="flex flex-col bg-white rounded-2xl shadow-card border border-gray-200 overflow-hidden"
                   >
                     {/* Header Banner */}
-                    <div className="p-6 bg-primary text-white relative flex flex-col justify-between space-y-3">
+                    <div className="p-5 relative flex flex-col justify-between space-y-3" style={{ background: tint, color: ink }}>
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <div className="flex items-center gap-1.5 flex-wrap">
                           {course.targetExam && (
-                            <span className="bg-accent text-ink px-2.5 py-0.5 rounded-full text-xs font-black uppercase shadow-xs">
+                            <span className="bg-white px-2.5 py-0.5 rounded-full text-xs font-semibold">
                               {course.targetExam}
                             </span>
                           )}
-                          {course.targetClass && (
-                            <span className="bg-white/15 px-2.5 py-0.5 rounded-full text-xs font-bold text-white/90 border border-white/20">
-                              {course.targetClass}
+                          {courseClassLabel(course) && (
+                            <span className="bg-white px-2.5 py-0.5 rounded-full text-xs font-medium">
+                              {courseClassLabel(course)}
                             </span>
                           )}
                         </div>
 
-                        <div className="bg-white/10 px-2.5 py-0.5 rounded-full text-xs font-bold text-white border border-white/20 flex items-center gap-1">
+                        <div className="bg-white px-2.5 py-0.5 rounded-full text-xs font-medium text-ink flex items-center gap-1">
                           {isEnded ? (
-                            <><span className="w-2 h-2 rounded-full bg-red-400"></span> Concluded</>
+                            <><span className="w-2 h-2 rounded-full bg-red-500"></span> Concluded</>
                           ) : (
                             <><span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span> Active</>
                           )}
                         </div>
                       </div>
 
-                      <h3 className="text-base sm:text-lg font-bold text-white leading-snug line-clamp-2">
+                      <h3 className="text-lg font-semibold leading-snug line-clamp-2" style={{ color: ink }}>
                         {course.name || batch.name}
                       </h3>
                     </div>
                     
-                    <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
+                    <div className="p-5 flex-1 flex flex-col justify-between space-y-5">
                       <div>
                         <div className="flex justify-between items-start mb-4">
                           <div>
-                            <p className="text-xs font-bold text-gray-400 uppercase mb-0.5">Assigned Batch</p>
+                            <p className="text-xs font-bold text-gray-500 mb-0.5">Assigned Batch</p>
                             <p className="text-gray-900 font-bold text-sm flex items-center gap-2">
                               {batch.name} {batch.section && <span className="text-xs bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-md font-bold">Sec {batch.section}</span>}
                             </p>
                           </div>
                           <div className="text-right">
-                            <p className="text-xs font-bold text-gray-400 uppercase mb-0.5">Classmates</p>
+                            <p className="text-xs font-bold text-gray-500 mb-0.5">Classmates</p>
                             <p className="text-gray-800 font-bold text-xs flex items-center justify-end gap-1">
                               <Users size={14} className="text-primary" /> {batch.students?.length || 1} Enrolled
                             </p>
@@ -337,29 +317,29 @@ export default function MyBatchesPage() {
                         {/* Quick Action Grid */}
                         <div className="grid grid-cols-2 gap-2.5 pt-4 border-t border-gray-100">
                           {access.liveClasses && (
-                            <button onClick={() => router.push('/student/live-classes')} className="flex items-center gap-2.5 p-2.5 rounded-xl bg-gray-50 hover:bg-emerald-50 text-gray-700 hover:text-primary transition-all border border-gray-200/70 font-semibold">
+                            <button onClick={() => router.push('/student/live-classes')} className="flex items-center gap-2.5 min-h-11 p-2.5 rounded-xl bg-gray-50 hover:bg-primary-50 text-gray-700 hover:text-primary transition-all border border-gray-200/70 font-semibold">
                               <Video size={15} className="text-primary shrink-0" />
                               <span className="text-xs font-bold">Live Classes</span>
                             </button>
                           )}
 
                           {access.studyMaterials && (
-                            <button onClick={() => router.push(isNursing ? `/student/course/${courseId}?tab=classroom` : '/student/study-materials')} className="flex items-center gap-2.5 p-2.5 rounded-xl bg-gray-50 hover:bg-purple-50 text-gray-700 hover:text-purple-700 transition-all border border-gray-200/70 font-semibold">
-                              <BookOpen size={15} className="text-purple-600 shrink-0" />
+                            <button onClick={() => router.push(isNursing ? `/student/course/${courseId}?tab=classroom` : '/student/study-materials')} className="flex items-center gap-2.5 min-h-11 p-2.5 rounded-xl bg-gray-50 hover:bg-primary-50 text-gray-700 hover:text-primary transition-all border border-gray-200/70 font-semibold">
+                              <BookOpen size={15} className="text-primary shrink-0" />
                               <span className="text-xs font-bold">Materials</span>
                             </button>
                           )}
                           
                           {access.dpps && (
-                            <button onClick={() => router.push('/student/dpp')} className="flex items-center gap-2.5 p-2.5 rounded-xl bg-gray-50 hover:bg-amber-50 text-gray-700 hover:text-amber-700 transition-all border border-gray-200/70 font-semibold">
-                              <PenTool size={15} className="text-amber-600 shrink-0" />
+                            <button onClick={() => router.push('/student/dpp')} className="flex items-center gap-2.5 min-h-11 p-2.5 rounded-xl bg-gray-50 hover:bg-primary-50 text-gray-700 hover:text-primary transition-all border border-gray-200/70 font-semibold">
+                              <PenTool size={15} className="text-primary shrink-0" />
                               <span className="text-xs font-bold">Daily DPPs</span>
                             </button>
                           )}
                           
                           {access.testSeries && (
-                            <button onClick={() => router.push(isNursing ? `/student/course/${courseId}?tab=classroom` : '/student/exams')} className="flex items-center gap-2.5 p-2.5 rounded-xl bg-gray-50 hover:bg-blue-50 text-gray-700 hover:text-blue-700 transition-all border border-gray-200/70 font-semibold">
-                              <FileCheck size={15} className="text-blue-600 shrink-0" />
+                            <button onClick={() => router.push(isNursing ? `/student/course/${courseId}?tab=classroom` : '/student/exams')} className="flex items-center gap-2.5 min-h-11 p-2.5 rounded-xl bg-gray-50 hover:bg-primary-50 text-gray-700 hover:text-primary transition-all border border-gray-200/70 font-semibold">
+                              <FileCheck size={15} className="text-primary shrink-0" />
                               <span className="text-xs font-bold">Mock Exams</span>
                             </button>
                           )}
@@ -369,8 +349,7 @@ export default function MyBatchesPage() {
                       {/* View Overview Link */}
                       <button
                         onClick={() => router.push(`/student/course/${courseId}?tab=classroom`)}
-                        className="w-full py-3 rounded-xl text-white text-xs font-bold transition-all shadow-md flex items-center justify-center gap-1.5 hover:opacity-95 cursor-pointer"
-                        style={{ background: '#059669' }}
+                        className="btn btn-primary min-h-11 w-full whitespace-normal"
                       >
                         <span>View Course Content & Schedule</span>
                         <ArrowRight size={14} />
@@ -384,19 +363,19 @@ export default function MyBatchesPage() {
           )}
 
           {/* Quick Explore Teaser inside Enrolled Tab */}
-          <div className="mt-12 p-6 sm:p-8 rounded-3xl bg-amber-50 border border-amber-200/60 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="mt-12 p-6 rounded-2xl bg-white border border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-6">
             <div className="space-y-1 text-center sm:text-left">
-              <span className="text-xs font-black uppercase px-2.5 py-0.5 rounded-full bg-primary text-white">
+              <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-primary text-white">
                 Looking for more?
               </span>
-              <h3 className="text-xl font-black text-ink">Explore Other Academic Batches & Test Series</h3>
-              <p className="text-xs text-gray-600 font-medium">
+              <h3 className="text-xl font-semibold text-ink">Explore Other Academic Batches & Test Series</h3>
+              <p className="text-sm text-gray-600">
                 Browse our complete catalogue of live crash courses, intensive revision batches, and test series for {studentGoal}.
               </p>
             </div>
             <button
               onClick={() => setActiveTab('EXPLORE')}
-              className="px-6 py-3 rounded-2xl bg-primary hover:bg-primary-700 text-white font-black text-xs sm:text-sm transition-all shadow-md flex items-center gap-2 shrink-0"
+              className="btn btn-outline min-h-11 shrink-0"
             >
               <Compass size={16} />
               <span>Explore {studentGoal} Batches</span>
@@ -414,9 +393,9 @@ export default function MyBatchesPage() {
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
             <button
               onClick={() => setSelectedGoalFilter('RECOMMENDED')}
-              className={`px-4 py-2 rounded-xl text-xs font-black whitespace-nowrap transition-all border flex items-center gap-1.5 ${
+              className={`min-h-10 px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors border flex items-center gap-1.5 ${
                 selectedGoalFilter === 'RECOMMENDED'
-                  ? 'bg-primary text-white border-primary shadow-md ring-2 ring-accent/30'
+                  ? 'bg-primary-100 text-primary-700 border-primary'
                   : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
               }`}
             >
@@ -426,13 +405,13 @@ export default function MyBatchesPage() {
 
             <button
               onClick={() => setSelectedGoalFilter('CLASS')}
-              className={`px-4 py-2 rounded-xl text-xs font-black whitespace-nowrap transition-all border ${
+              className={`min-h-10 px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors border ${
                 selectedGoalFilter === 'CLASS'
-                  ? 'bg-primary text-white border-primary shadow-md ring-2 ring-accent/30'
+                  ? 'bg-primary-100 text-primary-700 border-primary'
                   : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
               }`}
             >
-              📚 Same Class ({studentClass})
+              Same Class ({studentClass})
             </button>
 
           </div>
@@ -441,21 +420,21 @@ export default function MyBatchesPage() {
           {loadingCourses ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[1, 2, 3, 4, 5, 6].map(i => (
-                <div key={i} className="h-80 bg-gray-100 rounded-3xl animate-pulse border border-gray-200"></div>
+                <div key={i} className="h-80 bg-gray-100 rounded-2xl animate-pulse border border-gray-200"></div>
               ))}
             </div>
           ) : filteredAvailableCourses.length === 0 ? (
-            <div className="text-center py-16 bg-white rounded-3xl border border-gray-200 p-8 space-y-3">
+            <div className="text-center py-12 bg-white rounded-2xl border border-gray-200 p-8 space-y-3">
               <div className="w-14 h-14 rounded-2xl bg-gray-100 text-gray-500 flex items-center justify-center mx-auto">
                 <BookOpen size={26} />
               </div>
-              <h4 className="font-black text-gray-800 text-base">No batches found for this selection</h4>
+              <h4 className="font-semibold text-gray-800 text-base">No batches found for this selection</h4>
               <p className="text-xs text-gray-500 max-w-sm mx-auto">
                 Try clearing your search query. Only courses matching {studentGoal} are shown here.
               </p>
               <button
                 onClick={() => { setSelectedGoalFilter('RECOMMENDED'); setSearchQuery(''); }}
-                className="px-5 py-2.5 rounded-xl bg-primary text-white text-xs font-black hover:bg-primary-700 transition-all"
+                className="btn btn-primary min-h-11"
               >
                 Reset search
               </button>
@@ -472,6 +451,8 @@ export default function MyBatchesPage() {
                 const isAlreadyEnrolled = enrolledCourseIds.has(cId?.toString());
                 const isGoalMatch = matchesStudentGoal(course);
                 
+                const { ink, tint } = courseTint(course.color);
+
                 const discount = course.actualFee && course.fee && course.actualFee > course.fee
                   ? Math.round(((course.actualFee - course.fee) / course.actualFee) * 100)
                   : null;
@@ -480,54 +461,54 @@ export default function MyBatchesPage() {
                   <motion.div
                     key={cId}
                     variants={itemVariants}
-                    className="flex flex-col rounded-3xl overflow-hidden border border-gray-200/90 bg-white transition-all duration-300 shadow-sm hover:shadow-xl hover:border-primary/40 hover:-translate-y-0.5 group"
+                    className="flex flex-col rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-card"
                   >
                     {/* Header */}
-                    <div className="p-6 bg-primary text-white relative space-y-3">
+                    <div className="p-5 relative space-y-3" style={{ background: tint, color: ink }}>
                       <div className="flex items-center gap-2 flex-wrap">
                         {isAlreadyEnrolled ? (
-                          <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-[#10B981] text-white flex items-center gap-1 shadow-sm">
+                          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-primary text-white flex items-center gap-1">
                             <CheckCircle2 size={11} /> Enrolled
                           </span>
                         ) : isGoalMatch ? (
-                          <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-accent text-ink flex items-center gap-1 shadow-sm">
+                          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-accent text-ink flex items-center gap-1">
                             <Sparkles size={11} /> Goal Match
                           </span>
                         ) : null}
 
                         {course.targetExam && (
-                          <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 uppercase text-white">
+                          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white">
                             {course.targetExam}
                           </span>
                         )}
-                        {course.targetClass && (
-                          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-white/10 border border-white/20 text-white/90">
-                            {course.targetClass}
+                        {courseClassLabel(course) && (
+                          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-white">
+                            {courseClassLabel(course)}
                           </span>
                         )}
                         {course.badge && (
-                          <span className="ml-auto text-xs font-black px-2.5 py-0.5 rounded-full bg-amber-400 text-gray-900">
+                          <span className="ml-auto text-xs font-semibold px-2.5 py-0.5 rounded-full bg-accent text-ink">
                             {course.badge}
                           </span>
                         )}
                       </div>
 
-                      <h3 className="text-white font-bold text-base sm:text-lg leading-snug line-clamp-2">
+                      <h3 className="font-semibold text-lg leading-snug line-clamp-2" style={{ color: ink }}>
                         {course.name}
                       </h3>
                       {course.subtitle && (
-                        <p className="text-white/85 text-xs font-medium line-clamp-1">
+                        <p className="text-sm line-clamp-1">
                           {course.subtitle}
                         </p>
                       )}
                     </div>
 
                     {/* Card Body */}
-                    <div className="flex-1 flex flex-col p-6 justify-between space-y-5">
+                    <div className="flex-1 flex flex-col p-5 justify-between space-y-5">
                       
                       {/* Feature Bullets */}
                       <div className="space-y-2">
-                        <p className="text-xs font-bold uppercase text-gray-400">Curriculum Inclusions</p>
+                        <p className="text-sm font-semibold text-gray-600">Curriculum Inclusions</p>
                         <ul className="space-y-1.5">
                           {(course.features || [
                             "Interactive Live Classes & Archives",
@@ -535,7 +516,7 @@ export default function MyBatchesPage() {
                             "All India Test Series (AITS) CBT",
                             "24/7 Doubt Engine Support"
                           ]).slice(0, 3).map((f: string, fi: number) => (
-                            <li key={fi} className="flex items-start gap-2 text-xs text-gray-700">
+                            <li key={fi} className="flex items-start gap-2 text-sm text-gray-700">
                               <CheckCircle2 size={14} className="text-primary shrink-0 mt-0.5" />
                               <span className="leading-tight font-medium line-clamp-1">{f}</span>
                             </li>
@@ -548,11 +529,11 @@ export default function MyBatchesPage() {
                         <div>
                           <div className="flex items-baseline gap-1.5">
                             {course.actualFee && course.actualFee > (course.fee || 0) && (
-                              <span className="text-xs font-bold text-gray-400 line-through">
+                              <span className="text-xs font-bold text-gray-500 line-through">
                                 ₹{course.actualFee.toLocaleString()}
                               </span>
                             )}
-                            <span className="text-xl font-black text-ink">
+                            <span className="text-xl font-semibold text-ink">
                               ₹{course.fee?.toLocaleString() || 0}
                             </span>
                           </div>
@@ -565,10 +546,10 @@ export default function MyBatchesPage() {
 
                         <button
                           onClick={() => router.push(`/student/course/${cId}`)}
-                          className={`px-4 py-2.5 rounded-xl font-bold text-xs transition-all shadow-sm flex items-center gap-1.5 ${
+                          className={`min-h-11 px-4 py-2.5 rounded-lg font-semibold text-sm transition-colors flex items-center gap-1.5 ${
                             isAlreadyEnrolled
-                              ? 'bg-emerald-100 text-emerald-800 border border-emerald-300 font-black'
-                              : 'bg-primary hover:bg-[#047857] text-white shadow-md'
+                              ? 'bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold'
+                              : 'bg-primary hover:bg-primary-700 text-white'
                           }`}
                         >
                           <span>{isAlreadyEnrolled ? 'Go to Batch' : 'Explore Batch'}</span>

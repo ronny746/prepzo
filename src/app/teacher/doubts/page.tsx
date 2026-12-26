@@ -195,11 +195,11 @@ export default function TeacherDoubtsPage() {
   return (
     <div className="space-y-4 pb-20">
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center text-amber-600 shadow-sm">
+        <div className="w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center text-amber-600">
           <MessageSquare size={20} />
         </div>
         <div>
-          <h1 className="text-xl font-bold text-gray-900">Student Doubts</h1>
+          <h1 className="text-2xl md:text-[1.75rem] font-semibold text-ink">Student Doubts</h1>
           <p className="text-gray-500 text-xs">Manage and resolve doubts asked by your students.</p>
         </div>
       </div>
@@ -210,19 +210,19 @@ export default function TeacherDoubtsPage() {
           <div className="flex p-1 bg-gray-100 rounded-xl">
             <button
               onClick={() => setActiveTab('PENDING')}
-              className={`px-4 py-2 text-sm font-bold rounded-lg transition-colors ${activeTab === 'PENDING' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+              className={`min-h-10 inline-flex items-center justify-center px-4 py-2 text-sm font-bold rounded-lg transition-colors ${activeTab === 'PENDING' ? 'bg-white text-gray-900 ' : 'text-gray-500 hover:text-gray-700'}`}
             >
               Pending Doubts ({doubts.filter((d: any) => d.status !== 'RESOLVED' && (selectedBatch === 'ALL' || d.batchId?._id === selectedBatch)).length})
             </button>
             <button
               onClick={() => setActiveTab('RESOLVED')}
-              className={`px-4 py-2 text-sm font-bold rounded-lg transition-colors ${activeTab === 'RESOLVED' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+              className={`min-h-10 inline-flex items-center justify-center px-4 py-2 text-sm font-bold rounded-lg transition-colors ${activeTab === 'RESOLVED' ? 'bg-white text-gray-900 ' : 'text-gray-500 hover:text-gray-700'}`}
             >
               Resolved ({doubts.filter((d: any) => d.status === 'RESOLVED' && (selectedBatch === 'ALL' || d.batchId?._id === selectedBatch)).length})
             </button>
           </div>
           <select 
-            className="p-2.5 text-sm font-bold bg-white text-gray-700 border border-gray-200 rounded-xl outline-none shadow-sm focus:ring-2 focus:ring-gray-200 min-w-[200px]"
+            className="min-h-10 p-2.5 text-sm font-bold bg-white text-gray-700 border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-gray-200 min-w-[200px]"
             value={selectedBatch}
             onChange={(e) => setSelectedBatch(e.target.value)}
           >
@@ -238,9 +238,9 @@ export default function TeacherDoubtsPage() {
         </div>
       )}
 
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
+      <div className="bg-white rounded-2xl border border-gray-100 p-4">
         {loading ? (
-          <div className="flex flex-col items-center justify-center py-16 text-gray-400">
+          <div className="flex flex-col items-center justify-center py-16 text-gray-500">
             <Loader2 className="w-8 h-8 animate-spin mb-3 text-amber-500" />
             <p className="font-medium text-sm">Loading doubts...</p>
           </div>
@@ -258,10 +258,10 @@ export default function TeacherDoubtsPage() {
               .filter((d: any) => selectedBatch === "ALL" || d.batchId?._id === selectedBatch)
               .filter((d: any) => activeTab === 'RESOLVED' ? d.status === 'RESOLVED' : d.status !== 'RESOLVED')
               .map((doubt: any) => (
-              <div key={doubt._id} className="bg-white border border-gray-200 rounded-xl p-3.5 shadow-sm hover:shadow-md hover:border-amber-200 transition-all">
+              <div key={doubt._id} className="bg-white border border-gray-200 rounded-xl p-3.5 hover:border-amber-200 transition-all">
                 <div className="flex justify-between items-center mb-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-xs font-black text-gray-600 shadow-sm border border-gray-300/50 shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-xs font-semibold text-gray-600 border border-gray-300/50 shrink-0">
                       {doubt.studentId?.firstName?.charAt(0) || 'S'}
                     </div>
                     <div>
@@ -284,7 +284,7 @@ export default function TeacherDoubtsPage() {
 
                 {/* Question Section */}
                 <div className="bg-gray-50/80 rounded-lg p-3 mb-3 border border-gray-100">
-                  <h5 className="text-xs font-black text-gray-400 uppercase mb-1.5">Student's Question</h5>
+                  <h5 className="text-xs font-semibold text-gray-500 mb-1.5">Student's Question</h5>
                   <div className="text-gray-800 text-sm prose prose-sm max-w-none prose-p:my-0.5 prose-ul:my-0.5" dangerouslySetInnerHTML={{ __html: doubt.question }} />
                   
                   {/* Student Attachments */}
@@ -296,12 +296,12 @@ export default function TeacherDoubtsPage() {
                         const isImage = url.match(/.(jpeg|jpg|gif|png|webp)$/i);
 
                         if (isAudio) {
-                          return <audio key={idx} src={url} controls className="h-10 w-64 rounded-full shadow-sm border border-gray-200" />;
+                          return <audio key={idx} src={url} controls className="h-10 w-64 rounded-full border border-gray-200" />;
                         }
 
                         if (isVideo) {
                           return (
-                            <div key={idx} className="rounded-xl overflow-hidden shadow-sm border border-gray-200 bg-black w-48 h-28 flex items-center justify-center">
+                            <div key={idx} className="rounded-xl overflow-hidden border border-gray-200 bg-black w-48 h-28 flex items-center justify-center">
                               <video src={url} controls className="w-full h-full object-contain" />
                             </div>
                           );
@@ -325,8 +325,8 @@ export default function TeacherDoubtsPage() {
 
                 {/* Solution Section */}
                 {doubt.status === 'RESOLVED' ? (
-                  <div className="bg-green-50 rounded-xl p-4 border border-green-100 shadow-sm">
-                    <h5 className="text-xs font-black text-green-700 uppercase mb-2">Your Solution</h5>
+                  <div className="bg-green-50 rounded-xl p-4 border border-green-100">
+                    <h5 className="text-xs font-semibold text-green-700 mb-2">Your Solution</h5>
                     <div className="text-green-900 text-sm prose prose-sm prose-green max-w-none prose-p:my-0.5 prose-ul:my-0.5" dangerouslySetInnerHTML={{ __html: doubt.solution }} />
                     
                     {/* Solution Attachments */}
@@ -338,12 +338,12 @@ export default function TeacherDoubtsPage() {
                           const isImage = url.match(/.(jpeg|jpg|gif|png|webp)$/i);
 
                           if (isAudio) {
-                            return <audio key={idx} src={url} controls className="h-10 w-64 rounded-full shadow-sm border border-gray-200" />;
+                            return <audio key={idx} src={url} controls className="h-10 w-64 rounded-full border border-gray-200" />;
                           }
 
                           if (isVideo) {
                             return (
-                              <div key={idx} className="rounded-xl overflow-hidden shadow-sm border border-gray-200 bg-black w-48 h-28 flex items-center justify-center">
+                              <div key={idx} className="rounded-xl overflow-hidden border border-gray-200 bg-black w-48 h-28 flex items-center justify-center">
                                 <video src={url} controls className="w-full h-full object-contain" />
                               </div>
                             );
@@ -386,7 +386,7 @@ export default function TeacherDoubtsPage() {
                               <button 
                                 type="button" 
                                 onClick={stopRecording}
-                                className="text-xs font-bold text-red-700 bg-red-100 hover:bg-red-200 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 animate-pulse"
+                                className="min-h-10 text-xs font-bold text-red-700 bg-red-100 hover:bg-red-200 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
                               >
                                 <span className="w-2 h-2 rounded-full bg-red-600"></span>
                                 {formatTime(recordingTime)} - Stop
@@ -395,7 +395,7 @@ export default function TeacherDoubtsPage() {
                               <button 
                                 type="button" 
                                 onClick={startRecording}
-                                className="text-xs font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
+                                className="min-h-10 text-xs font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
                               >
                                 <Mic size={14} />
                                 Record Voice
@@ -404,7 +404,7 @@ export default function TeacherDoubtsPage() {
                             <button 
                               type="button" 
                               onClick={() => fileInputRef.current?.click()}
-                              className="text-xs font-bold text-amber-700 bg-amber-100 hover:bg-amber-200 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
+                              className="min-h-10 text-xs font-bold text-amber-700 bg-amber-100 hover:bg-amber-200 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
                             >
                               {isUploading && !isRecording ? <Loader2 size={14} className="animate-spin" /> : <Paperclip size={14} />}
                               {isUploading && !isRecording ? 'Uploading...' : 'Attach Image/File'}
@@ -428,11 +428,11 @@ export default function TeacherDoubtsPage() {
                                 if (isAudio) {
                                   return (
                                     <div key={idx} className="relative group">
-                                      <audio src={url} controls className="h-10 w-64 rounded-full shadow-sm border border-gray-200" />
+                                      <audio src={url} controls className="h-10 w-64 rounded-full border border-gray-200" />
                                       <button 
                                         type="button"
                                         onClick={() => removeAttachment(idx)}
-                                        className="absolute -top-2 -right-2 bg-red-500 rounded-full p-1 text-white shadow-md hover:bg-red-600 transition-colors z-10"
+                                        className="min-h-10 min-w-10 inline-flex items-center justify-center absolute -top-2 -right-2 bg-red-500 rounded-full p-1 text-white hover:bg-red-600 transition-colors z-10"
                                       >
                                         <X size={12} />
                                       </button>
@@ -442,12 +442,12 @@ export default function TeacherDoubtsPage() {
 
                                 if (isVideo) {
                                   return (
-                                    <div key={idx} className="relative group rounded-xl overflow-hidden shadow-sm border border-gray-200 bg-black w-40 h-24 flex items-center justify-center">
+                                    <div key={idx} className="relative group rounded-xl overflow-hidden border border-gray-200 bg-black w-40 h-24 flex items-center justify-center">
                                       <video src={url} controls className="w-full h-full object-contain" />
                                       <button 
                                         type="button"
                                         onClick={() => removeAttachment(idx)}
-                                        className="absolute -top-2 -right-2 bg-red-500 rounded-full p-1 text-white shadow-md hover:bg-red-600 transition-colors z-10"
+                                        className="min-h-10 min-w-10 inline-flex items-center justify-center absolute -top-2 -right-2 bg-red-500 rounded-full p-1 text-white hover:bg-red-600 transition-colors z-10"
                                       >
                                         <X size={12} />
                                       </button>
@@ -461,7 +461,7 @@ export default function TeacherDoubtsPage() {
                                       <img src={url} alt="Attachment" className="w-full h-full object-cover" />
                                     ) : (
                                       <a href={url} target="_blank" rel="noopener noreferrer" className="w-full h-full flex flex-col items-center justify-center text-xs text-gray-500 hover:bg-gray-100 transition-colors">
-                                        <Paperclip size={20} className="mb-1 text-gray-400" />
+                                        <Paperclip size={20} className="mb-1 text-gray-500" />
                                       </a>
                                     )}
                                     <button 
@@ -481,14 +481,14 @@ export default function TeacherDoubtsPage() {
                         <div className="flex gap-2 justify-end pt-2 border-t border-amber-100/50">
                           <button 
                             onClick={() => { setResolvingId(""); setSolution(""); setSolutionAttachments([]); }}
-                            className="px-5 py-2.5 text-sm font-bold text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-xl transition-colors"
+                            className="min-h-10 inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-xl transition-colors"
                           >
                             Cancel
                           </button>
                           <button 
                             onClick={() => handleResolve(doubt._id)}
                             disabled={submitting || isUploading}
-                            className="px-6 py-2.5 text-sm font-bold bg-amber-500 hover:from-amber-600 hover:to-amber-700 text-white rounded-xl transition-all shadow-md shadow-amber-500/20 flex items-center gap-2 disabled:opacity-50"
+                            className="min-h-10 px-6 py-2.5 text-sm font-bold bg-amber-500 hover:from-amber-600 hover:to-amber-700 text-white rounded-xl transition-all flex items-center gap-2 disabled:opacity-50"
                           >
                             {submitting ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
                             {submitting ? 'Sending...' : 'Submit Solution'}
@@ -498,7 +498,7 @@ export default function TeacherDoubtsPage() {
                     ) : (
                       <button 
                         onClick={() => startResolving(doubt._id)}
-                        className="w-full py-4 border-2 border-dashed border-gray-200 hover:border-amber-400 hover:bg-amber-50 text-gray-500 hover:text-amber-700 font-bold rounded-2xl transition-all shadow-sm"
+                        className="w-full py-4 border-2 border-dashed border-gray-200 hover:border-amber-400 hover:bg-amber-50 text-gray-500 hover:text-amber-700 font-bold rounded-2xl transition-all"
                       >
                         Write Solution
                       </button>

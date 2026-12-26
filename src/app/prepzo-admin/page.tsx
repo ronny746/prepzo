@@ -82,39 +82,27 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen flex" style={{ background: '#f6faf7' }}>
+    <div className="min-h-screen flex bg-white">
       {/* Left Panel */}
       <div
-        className="hidden lg:flex lg:w-[52%] relative overflow-hidden flex-col justify-between p-12"
-        style={{ background: '#0A7A55' }}
+        className="hidden lg:flex lg:w-[52%] flex-col justify-between gap-10 p-12 bg-primary-100"
       >
-        {/* Decorative blobs */}
-        <div className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden">
-          <div className="absolute -top-24 -left-24 w-80 h-80 rounded-full opacity-20" style={{ background: 'radial-gradient(circle, #7b3fa0, transparent)' }} />
-          <div className="absolute bottom-0 right-0 w-96 h-96 rounded-full opacity-15" style={{ background: 'radial-gradient(circle, #e8470a, transparent)' }} />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-5 border border-white" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full opacity-5 border border-white" />
-        </div>
 
         {/* Logo */}
-        <div className="relative z-10">
-          <PrepzoLogo size="xl" variant="light" />
-          <p className="text-emerald-300/90 text-xs font-bold uppercase mt-2">
+        <div>
+          <PrepzoLogo size="xl" variant="dark" />
+          <p className="text-primary-700 text-sm font-semibold mt-2">
             Admin Management Portal
           </p>
         </div>
 
         {/* Center Content */}
-        <div className="relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 mb-6">
-            <Shield size={13} className="text-orange-300" />
-            <span className="text-white/80 text-xs font-medium">Secure Admin Access</span>
-          </div>
-          <h1 className="text-4xl font-black text-white leading-tight mb-4">
+        <div>
+          <h1 className="text-4xl font-semibold text-ink leading-tight mb-4">
             Manage Your<br />
-            <span style={{ color: '#E8A400' }}>Institution</span> Smartly
+            <span className="text-primary-700">Institution</span> Smartly
           </h1>
-          <p className="text-white/60 text-base leading-relaxed mb-8 max-w-sm">
+          <p className="text-gray-700 text-base leading-relaxed mb-8 max-w-sm">
             Complete control over academics, students, faculty, exams, and analytics — all in one powerful dashboard.
           </p>
 
@@ -127,18 +115,18 @@ export default function AdminLogin() {
                 transition={{ delay: i * 0.1 + 0.3 }}
                 className="flex items-center gap-3"
               >
-                <div className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(255,255,255,0.12)' }}>
-                  <f.icon size={15} className="text-white" />
+                <div className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 bg-white">
+                  <f.icon size={15} className="text-primary-700" />
                 </div>
-                <span className="text-white/70 text-sm">{f.text}</span>
+                <span className="text-ink text-sm">{f.text}</span>
               </motion.div>
             ))}
           </div>
         </div>
 
         {/* Footer Quote */}
-        <div className="relative z-10">
-          <p className="text-white/40 text-xs">© 2026 Prepzo. All rights reserved.</p>
+        <div>
+          <p className="text-gray-600 text-xs">© 2026 Prepzo. All rights reserved.</p>
         </div>
       </div>
 
@@ -156,22 +144,22 @@ export default function AdminLogin() {
           </div>
 
           <div className="mb-8">
-            <h2 className="text-2xl font-black text-gray-900">Admin Sign In</h2>
+            <h2 className="text-2xl md:text-[1.75rem] font-semibold text-ink">Admin Sign In</h2>
             <p className="text-gray-500 text-sm mt-1">Use your registered email to receive a secure OTP</p>
           </div>
 
           <form noValidate onSubmit={showOtpInput ? handleVerifyOtp : handleSendOtp} className="space-y-5">
             {!showOtpInput ? (
               <div>
-                <label className="block text-xs font-bold text-gray-600 uppercase mb-2">Email Address</label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
                 <div className="relative">
-                  <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+                  <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500" />
                   <input
                     type="email"
                     value={email}
                     onChange={e => setEmail(e.target.value)}
                     placeholder="prepzo333@gmail.com"
-                    className="w-full pl-10 pr-4 py-3 rounded-xl border-2 border-gray-100 bg-white text-gray-800 placeholder-gray-400 focus:outline-none focus:border-primary-500 transition-all text-sm font-medium"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 bg-white text-gray-800 placeholder-gray-400 focus:outline-none focus:border-primary-500 transition-all text-sm font-medium"
                     required
                   />
                 </div>
@@ -179,11 +167,11 @@ export default function AdminLogin() {
             ) : (
               <div>
                 <div className="flex items-center justify-between gap-3 mb-2">
-                  <label className="block text-xs font-bold text-gray-600 uppercase ">Email OTP</label>
-                  <button type="button" onClick={() => { setShowOtpInput(false); setOtp(''); }} className="text-xs font-semibold text-primary-700 hover:underline">Change email</button>
+                  <label className="block text-sm font-medium text-gray-700">Email OTP</label>
+                  <button type="button" onClick={() => { setShowOtpInput(false); setOtp(''); }} className="min-h-10 text-sm font-semibold text-primary-700 hover:underline">Change email</button>
                 </div>
                 <div className="relative">
-                  <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+                  <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500" />
                   <input
                     type="text"
                     inputMode="numeric"
@@ -192,7 +180,7 @@ export default function AdminLogin() {
                     value={otp}
                     onChange={e => setOtp(e.target.value.replace(/\D/g, ''))}
                     placeholder="Enter 6-digit OTP"
-                    className="w-full pl-10 pr-4 py-3 rounded-xl border-2 border-gray-100 bg-white text-gray-800 placeholder-gray-400 focus:outline-none focus:border-primary-500 transition-all text-sm font-medium "
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 bg-white text-gray-800 placeholder-gray-400 focus:outline-none focus:border-primary-500 transition-all text-sm font-medium "
                     required
                   />
                 </div>
@@ -204,8 +192,7 @@ export default function AdminLogin() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 rounded-xl font-bold text-white text-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-60 flex items-center justify-center gap-2 mt-2"
-              style={{ background: '#0A7A55' }}
+              className="w-full py-3.5 rounded-xl font-bold text-white text-sm transition-all bg-primary hover:bg-primary-700 disabled:opacity-60 flex items-center justify-center gap-2 mt-2"
             >
               {loading ? (
                 <>
@@ -222,7 +209,7 @@ export default function AdminLogin() {
           </form>
 
           <div className="mt-6 p-4 rounded-xl bg-primary-50 border border-primary-100">
-            <p className="text-xs text-primary-700 font-medium text-center">🔒 This portal is for authorized administrators only. Unauthorized access is prohibited.</p>
+            <p className="text-xs text-primary-700 font-medium text-center">This portal is for authorized administrators only. Unauthorized access is prohibited.</p>
           </div>
         </motion.div>
       </div>

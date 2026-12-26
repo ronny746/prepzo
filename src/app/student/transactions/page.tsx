@@ -119,7 +119,7 @@ export default function StudentTransactionsPage() {
       {/* Header */}
       <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-surface-900 dark:text-white tracking-tight">
+          <h1 className="text-2xl md:text-[1.75rem] font-semibold text-ink leading-tight">
             My Transactions & Fee Plans
           </h1>
           <p className="text-sm font-medium text-surface-500 mt-1">
@@ -128,7 +128,7 @@ export default function StudentTransactionsPage() {
         </div>
         <button
           onClick={fetchData}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-surface-800 border border-surface-200 dark:border-surface-700 hover:bg-surface-50 text-surface-700 dark:text-surface-200 rounded-xl font-semibold text-sm shadow-sm transition-all"
+          className="inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2 bg-white dark:bg-surface-800 border border-surface-200 dark:border-surface-700 hover:bg-surface-50 text-surface-700 dark:text-surface-200 rounded-xl font-semibold text-sm shadow-sm transition-all"
         >
           <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
           Refresh
@@ -145,14 +145,14 @@ export default function StudentTransactionsPage() {
           <div className="flex items-start gap-3.5">
             <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 font-bold ${
               isUrgentOverdue
-                ? 'bg-rose-600 text-white'
-                : 'bg-amber-500 text-white'
+                ? 'bg-rose-100 text-rose-700'
+                : 'bg-amber-200 text-amber-900'
             }`}>
-              <BellRing size={20} className="animate-bounce" />
+              <BellRing size={20} />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className={`text-xs font-black uppercase px-2 py-0.5 rounded-full ${
+              <div className="flex flex-wrap items-center gap-2">
+                <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
                   isUrgentOverdue ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'
                 }`}>
                   {isUrgentOverdue ? 'Payment Overdue' : 'Payment Reminder'}
@@ -161,7 +161,7 @@ export default function StudentTransactionsPage() {
                   Installment #{urgentInstallment.installmentNumber} of {urgentInstallment.course?.name || 'Course'}
                 </span>
               </div>
-              <h3 className="text-base font-black text-surface-900 dark:text-white mt-1">
+              <h3 className="text-base font-semibold text-surface-900 dark:text-white mt-1">
                 Amount Due: ₹{Number(urgentInstallment.amount || 0).toLocaleString()}
                 <span className="text-xs font-medium text-surface-500 ml-2">
                   (Due by: {new Date(urgentInstallment.dueDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })})
@@ -175,7 +175,7 @@ export default function StudentTransactionsPage() {
 
           <Link
             href={`/checkout/${urgentInstallment.course?._id || urgentInstallment.course}`}
-            className="px-5 py-2.5 bg-surface-900 hover:bg-surface-800 dark:bg-white dark:hover:bg-surface-100 text-white dark:text-surface-900 rounded-xl font-black text-xs shadow-md transition-all flex items-center gap-1.5 shrink-0"
+            className="btn btn-primary min-h-11 shrink-0"
           >
             <span>Pay Installment Now</span>
             <ArrowRight size={14} />
@@ -187,34 +187,34 @@ export default function StudentTransactionsPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-800 rounded-2xl p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-surface-400 uppercase ">Total Transactions</span>
-            <div className="w-10 h-10 rounded-xl bg-accent-50 dark:bg-accent-950/40 text-accent-600 dark:text-accent-400 flex items-center justify-center font-bold">
+            <span className="text-xs font-bold text-surface-500">Total Transactions</span>
+            <div className="w-10 h-10 rounded-xl bg-secondary-100 text-secondary-700 flex items-center justify-center font-bold">
               <Receipt size={20} />
             </div>
           </div>
-          <p className="text-3xl font-black text-surface-900 dark:text-white mt-2">{transactions.length}</p>
+          <p className="text-3xl font-semibold text-surface-900 dark:text-white mt-2">{transactions.length}</p>
           <span className="text-xs text-surface-500">Verified payment receipts</span>
         </div>
 
         <div className="bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-800 rounded-2xl p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-surface-400 uppercase ">Total Amount Paid</span>
+            <span className="text-xs font-bold text-surface-500">Total Amount Paid</span>
             <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
               <CheckCircle2 size={20} />
             </div>
           </div>
-          <p className="text-3xl font-black text-emerald-600 dark:text-emerald-400 mt-2">₹{totalSpent.toLocaleString()}</p>
+          <p className="text-3xl font-semibold text-emerald-600 dark:text-emerald-400 mt-2">₹{totalSpent.toLocaleString()}</p>
           <span className="text-xs text-surface-500">Cumulative tuition fees cleared</span>
         </div>
       </div>
 
       {/* Active Installment Schedules (if any dues exist) */}
       {dues.some(d => d.installments?.length > 0) && (
-        <div className="bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-800 rounded-2xl shadow-sm overflow-hidden p-6 space-y-4">
-          <div className="flex items-center justify-between border-b border-surface-100 dark:border-surface-800 pb-3">
+        <div className="bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-800 rounded-2xl shadow-sm overflow-hidden p-4 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-surface-100 dark:border-surface-800 pb-3">
             <div className="flex items-center gap-2">
-              <Layers className="text-blue-600" size={18} />
-              <h2 className="text-base font-black text-surface-900 dark:text-white">Active Installment Schedules</h2>
+              <Layers className="text-primary" size={18} />
+              <h2 className="text-base font-semibold text-surface-900 dark:text-white">Active Installment Schedules</h2>
             </div>
             <span className="text-xs font-bold text-surface-500">
               Approved by Institute Administration
@@ -236,7 +236,7 @@ export default function StudentTransactionsPage() {
 
                   <Link
                     href={`/checkout/${plan.courseId?._id || plan.courseId}`}
-                    className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-sm transition-all"
+                    className="btn btn-outline min-h-10"
                   >
                     Pay Next Installment
                   </Link>
@@ -261,13 +261,13 @@ export default function StudentTransactionsPage() {
                       >
                         <div className="flex items-center justify-between font-bold">
                           <span>Inst #{inst.installmentNumber}</span>
-                          <span className={`px-1.5 py-0.5 rounded text-xs font-black uppercase ${
+                          <span className={`px-1.5 py-0.5 rounded text-xs font-semibold ${
                             isPaid ? 'bg-emerald-200 text-emerald-900' : isOverdue ? 'bg-rose-200 text-rose-900' : 'bg-gray-100 text-gray-700'
                           }`}>
                             {isPaid ? 'PAID' : isOverdue ? 'OVERDUE' : 'PENDING'}
                           </span>
                         </div>
-                        <div className="text-sm font-black mt-1">₹{Number(inst.amount || 0).toLocaleString()}</div>
+                        <div className="text-sm font-semibold mt-1">₹{Number(inst.amount || 0).toLocaleString()}</div>
                         <div className="text-xs opacity-75 mt-0.5">
                           {isPaid ? `Paid: ${new Date(inst.paidAt || inst.dueDate).toLocaleDateString()}` : `Due: ${new Date(inst.dueDate).toLocaleDateString()}`}
                         </div>
@@ -284,31 +284,31 @@ export default function StudentTransactionsPage() {
       {/* Transactions Table / List */}
       <div className="bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-800 rounded-2xl shadow-sm overflow-hidden">
         <div className="p-5 border-b border-surface-100 dark:border-surface-800 flex items-center gap-2">
-          <CreditCard className="text-accent-600" size={20} />
+          <CreditCard className="text-primary" size={20} />
           <h2 className="text-lg font-bold text-surface-900 dark:text-white">Transaction History</h2>
         </div>
 
         <div className="overflow-x-auto">
           {loading ? (
             <div className="flex items-center justify-center h-56">
-              <Loader2 className="w-8 h-8 text-accent-600 animate-spin" />
+              <Loader2 className="w-8 h-8 text-primary animate-spin" />
             </div>
           ) : transactions.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-64 text-surface-400">
+            <div className="flex flex-col items-center justify-center h-64 px-4 text-center text-surface-500">
               <CreditCard size={48} className="mb-4 opacity-20" />
               <p className="font-medium text-base">No payment transactions found</p>
-              <p className="text-xs text-surface-400 mt-1">Enrolled courses and payment receipts will appear here.</p>
+              <p className="text-xs text-surface-500 mt-1">Enrolled courses and payment receipts will appear here.</p>
             </div>
           ) : (
             <table className="w-full text-left">
               <thead>
                 <tr className="bg-surface-50/80 dark:bg-surface-800/50 border-b border-surface-100 dark:border-surface-800">
-                  <th className="px-6 py-4 text-xs font-black text-surface-400 uppercase ">Enrolled Batch & Course</th>
-                  <th className="px-6 py-4 text-xs font-black text-surface-400 uppercase ">Price / Amount Paid</th>
-                  <th className="px-6 py-4 text-xs font-black text-surface-400 uppercase ">Transaction ID & Method</th>
-                  <th className="px-6 py-4 text-xs font-black text-surface-400 uppercase ">Date</th>
-                  <th className="px-6 py-4 text-xs font-black text-surface-400 uppercase ">Status</th>
-                  <th className="px-6 py-4 text-xs font-black text-surface-400 uppercase text-right">{t('student.transactions.receipt.column')}</th>
+                  <th className="px-6 py-4 text-xs font-semibold text-surface-500">Enrolled Batch & Course</th>
+                  <th className="px-6 py-4 text-xs font-semibold text-surface-500">Price / Amount Paid</th>
+                  <th className="px-6 py-4 text-xs font-semibold text-surface-500">Transaction ID & Method</th>
+                  <th className="px-6 py-4 text-xs font-semibold text-surface-500">Date</th>
+                  <th className="px-6 py-4 text-xs font-semibold text-surface-500">Status</th>
+                  <th className="px-6 py-4 text-xs font-semibold text-surface-500 text-right">{t('student.transactions.receipt.column')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-surface-100 dark:divide-surface-800">
@@ -317,7 +317,7 @@ export default function StudentTransactionsPage() {
                     {/* Enrolled Batch & Course */}
                     <td className="px-6 py-4">
                       <div className="flex flex-col gap-1.5">
-                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800/50 self-start">
+                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-secondary-100 text-secondary-700 self-start">
                           <Layers size={14} />
                           <span>{txn.batchName}</span>
                         </div>
@@ -330,7 +330,7 @@ export default function StudentTransactionsPage() {
 
                     {/* Price / Amount */}
                     <td className="px-6 py-4">
-                      <div className="font-black text-surface-900 dark:text-white text-base">
+                      <div className="font-semibold text-surface-900 dark:text-white text-base">
                         ₹{Number(txn.amountPaid || 0).toLocaleString()}
                       </div>
                       {txn.installmentNumber && (
@@ -345,7 +345,7 @@ export default function StudentTransactionsPage() {
                       <div className="font-mono text-xs font-bold text-surface-800 dark:text-surface-200">
                         {txn.transactionId}
                       </div>
-                      <div className="text-xs font-bold text-surface-400 uppercase mt-0.5">
+                      <div className="text-xs font-bold text-surface-500 mt-0.5">
                         Payment via {txn.paymentMethod || 'ONLINE'}
                       </div>
                     </td>
@@ -355,7 +355,7 @@ export default function StudentTransactionsPage() {
                       <div className="text-xs font-semibold text-surface-700 dark:text-surface-300">
                         {new Date(txn.createdAt).toLocaleDateString()}
                       </div>
-                      <div className="text-xs font-medium text-surface-400">
+                      <div className="text-xs font-medium text-surface-500">
                         {new Date(txn.createdAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })}
                       </div>
                     </td>
@@ -365,17 +365,17 @@ export default function StudentTransactionsPage() {
                       {txn.status === 'SUCCESS' || txn.status === 'PAID' ? (
                         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/50">
                           <CheckCircle2 size={14} className="text-emerald-600 dark:text-emerald-400" />
-                          <span className="text-xs font-black text-emerald-700 dark:text-emerald-300 uppercase ">SUCCESS</span>
+                          <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-300">SUCCESS</span>
                         </div>
                       ) : txn.status === 'FAILED' ? (
                         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/50">
                           <XCircle size={14} className="text-red-600 dark:text-red-400" />
-                          <span className="text-xs font-black text-red-700 dark:text-red-300 uppercase ">FAILED</span>
+                          <span className="text-xs font-semibold text-red-700 dark:text-red-300">FAILED</span>
                         </div>
                       ) : (
                         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/50">
                           <Clock size={14} className="text-amber-600 dark:text-amber-400" />
-                          <span className="text-xs font-black text-amber-700 dark:text-amber-300 uppercase ">PENDING</span>
+                          <span className="text-xs font-semibold text-amber-700 dark:text-amber-300">PENDING</span>
                         </div>
                       )}
                     </td>
@@ -388,17 +388,17 @@ export default function StudentTransactionsPage() {
                           onClick={() => downloadReceipt(txn)}
                           disabled={downloadingId === txn._id}
                           title={t('student.transactions.receipt.tooltip')}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary hover:bg-[#03643f] dark:bg-white dark:hover:bg-surface-100 text-white dark:text-primary text-xs font-bold shadow-sm ring-1 ring-accent/40 transition-all disabled:opacity-60 disabled:cursor-wait whitespace-nowrap"
+                          className="inline-flex min-h-10 items-center gap-1.5 px-3.5 py-2 rounded-lg border border-gray-200 bg-white text-primary-700 hover:bg-primary-50 text-xs font-semibold transition-colors disabled:opacity-60 disabled:cursor-wait whitespace-nowrap"
                         >
                           {downloadingId === txn._id ? (
                             <Loader2 size={14} className="animate-spin" />
                           ) : (
-                            <Download size={14} className="text-white" />
+                            <Download size={14} />
                           )}
                           <span>{downloadingId === txn._id ? t('student.transactions.receipt.preparing') : t('student.transactions.receipt.button')}</span>
                         </button>
                       ) : (
-                        <span className="text-xs font-semibold text-surface-300 dark:text-surface-600">—</span>
+                        <span className="text-xs font-semibold text-surface-500">—</span>
                       )}
                     </td>
                   </tr>

@@ -536,7 +536,7 @@ export default function OneOnOnePage() {
           <div className="p-8 sm:p-12 rounded-3xl bg-primary text-white shadow-sm border border-white/10 relative overflow-hidden">
 
             <div className="relative z-10 text-center max-w-2xl mx-auto mb-10">
-              <div className="inline-flex items-center gap-2 rounded-full bg-primary-100 text-emerald-300 border border-emerald-500/30 px-3.5 py-1 text-xs font-bold mb-4">
+              <div className="inline-flex items-center gap-2 rounded-full bg-primary-100 text-primary-700 px-3.5 py-1 text-xs font-bold mb-4">
                 <Sparkles className="w-3.5 h-3.5" />
                 Book Your 1:1 Diagnostic & Consultation
               </div>

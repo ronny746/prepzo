@@ -25,7 +25,7 @@ const KIND = {
 const kindOf = (k?: string) => (k && k in KIND ? (k as keyof typeof KIND) : 'MINOR');
 
 // Subject accents help the eye find "my subject" down a long list; the name is always shown.
-const SUBJECT_DOT = ['bg-sky-500', 'bg-orange-500', 'bg-emerald-600', 'bg-rose-500', 'bg-violet-500', 'bg-teal-500'];
+const SUBJECT_DOT = ['bg-sky-500', 'bg-orange-500', 'bg-emerald-600', 'bg-rose-500', 'bg-amber-500', 'bg-teal-500'];
 
 /**
  * Split the series into the blocks students actually experience: chapter-wise

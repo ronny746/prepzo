@@ -127,15 +127,15 @@ export default function BatchCohortAnalysisView({
   return (
     <div className="space-y-6 animate-fade-in">
       {/* 1. OVERALL BATCH & SUBJECT ANALYSIS SUMMARY HEADER */}
-      <div className="bg-emerald-50 dark:from-surface-900 dark:to-surface-800 p-5 rounded-2xl border border-emerald-200 dark:border-surface-700 shadow-xs space-y-5">
+      <div className="bg-white dark:bg-surface-900 p-5 rounded-2xl border border-gray-200 dark:border-surface-700 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-primary text-white flex items-center justify-center font-bold shadow-xs shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-primary-100 text-primary-700 flex items-center justify-center font-bold shrink-0">
               <BarChart3 size={24} />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-black uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
+                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
                   Cohort Intelligence
                 </span>
                 <span className="text-xs font-bold text-gray-700 dark:text-gray-300">
@@ -161,7 +161,7 @@ export default function BatchCohortAnalysisView({
                 <select
                   value={batchId}
                   onChange={(e) => onSelectBatch(e.target.value)}
-                  className="px-3 py-1.5 rounded-xl border border-gray-200 bg-white dark:bg-surface-800 text-xs font-bold text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="min-h-10 px-3 py-1.5 rounded-xl border border-gray-200 bg-white dark:bg-surface-800 text-xs font-bold text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                 >
                   <option value="all">All Batches</option>
                   {batches.map((b: any) => (
@@ -178,7 +178,7 @@ export default function BatchCohortAnalysisView({
               <select
                 value={selectedSubject}
                 onChange={(e) => setSelectedSubject(e.target.value)}
-                className="px-3 py-1.5 rounded-xl border border-gray-200 bg-white dark:bg-surface-800 text-xs font-bold text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                className="min-h-10 px-3 py-1.5 rounded-xl border border-gray-200 bg-white dark:bg-surface-800 text-xs font-bold text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
               >
                 <option value="ALL">All Subjects ({availableSubjects.length})</option>
                 {availableSubjects.map((sub: string) => (
@@ -190,7 +190,7 @@ export default function BatchCohortAnalysisView({
             {selectedSubject !== 'ALL' && (
               <button
                 onClick={() => setSelectedSubject('ALL')}
-                className="px-2.5 py-1.5 rounded-xl text-xs font-bold text-gray-500 hover:text-gray-800 bg-gray-100 hover:bg-gray-200 transition-colors"
+                className="min-h-10 inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl text-xs font-bold text-gray-500 hover:text-gray-800 bg-gray-100 hover:bg-gray-200 transition-colors"
                 title="Reset Subject Filter"
               >
                 <X size={13} />
@@ -200,32 +200,32 @@ export default function BatchCohortAnalysisView({
         </div>
 
         {/* High-Level KPI Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-2 border-t border-emerald-100 dark:border-surface-700">
-          <div className="bg-white dark:bg-surface-800 p-3 rounded-xl border border-emerald-100 dark:border-surface-700 text-center shadow-xs">
-            <p className="text-xs text-gray-400 font-bold uppercase">Enrolled Students</p>
-            <p className="text-lg font-black text-gray-900 dark:text-white mt-0.5">{overall.totalStudents}</p>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-2 border-t border-gray-200 dark:border-surface-700">
+          <div className="bg-white dark:bg-surface-800 p-3 rounded-xl border border-gray-200 dark:border-surface-700 text-center">
+            <p className="text-xs text-gray-500 font-bold">Enrolled Students</p>
+            <p className="text-lg font-semibold text-gray-900 dark:text-white mt-0.5">{overall.totalStudents}</p>
           </div>
-          <div className="bg-white dark:bg-surface-800 p-3 rounded-xl border border-emerald-100 dark:border-surface-700 text-center shadow-xs">
-            <p className="text-xs text-gray-400 font-bold uppercase">Evaluated Students</p>
-            <p className="text-lg font-black text-primary mt-0.5">{overall.evaluatedStudentsCount}</p>
+          <div className="bg-white dark:bg-surface-800 p-3 rounded-xl border border-gray-200 dark:border-surface-700 text-center">
+            <p className="text-xs text-gray-500 font-bold">Evaluated Students</p>
+            <p className="text-lg font-semibold text-primary mt-0.5">{overall.evaluatedStudentsCount}</p>
           </div>
-          <div className="bg-white dark:bg-surface-800 p-3 rounded-xl border border-emerald-100 dark:border-surface-700 text-center shadow-xs">
-            <p className="text-xs text-gray-400 font-bold uppercase">Exams Conducted</p>
-            <p className="text-lg font-black text-blue-600 mt-0.5">{overall.totalExamsConducted}</p>
+          <div className="bg-white dark:bg-surface-800 p-3 rounded-xl border border-gray-200 dark:border-surface-700 text-center">
+            <p className="text-xs text-gray-500 font-bold">Exams Conducted</p>
+            <p className="text-lg font-semibold text-blue-600 mt-0.5">{overall.totalExamsConducted}</p>
           </div>
-          <div className="bg-white dark:bg-surface-800 p-3 rounded-xl border border-emerald-100 dark:border-surface-700 text-center shadow-xs">
-            <p className="text-xs text-gray-400 font-bold uppercase">Batch Avg Accuracy</p>
-            <p className={cn("text-lg font-black mt-0.5", overall.batchAverageAccuracy >= 70 ? "text-emerald-600" : overall.batchAverageAccuracy >= 40 ? "text-amber-600" : "text-rose-600")}>
+          <div className="bg-white dark:bg-surface-800 p-3 rounded-xl border border-gray-200 dark:border-surface-700 text-center">
+            <p className="text-xs text-gray-500 font-bold">Batch Avg Accuracy</p>
+            <p className={cn("text-lg font-semibold mt-0.5", overall.batchAverageAccuracy >= 70 ? "text-emerald-600" : overall.batchAverageAccuracy >= 40 ? "text-amber-600" : "text-rose-600")}>
               {overall.batchAverageAccuracy}%
             </p>
           </div>
-          <div className="bg-white dark:bg-surface-800 p-3 rounded-xl border border-emerald-100 dark:border-surface-700 text-center shadow-xs">
-            <p className="text-xs text-gray-400 font-bold uppercase">Batch Avg Score</p>
-            <p className="text-lg font-black text-gray-900 dark:text-white mt-0.5">{overall.batchAverageScore}</p>
+          <div className="bg-white dark:bg-surface-800 p-3 rounded-xl border border-gray-200 dark:border-surface-700 text-center">
+            <p className="text-xs text-gray-500 font-bold">Batch Avg Score</p>
+            <p className="text-lg font-semibold text-gray-900 dark:text-white mt-0.5">{overall.batchAverageScore}</p>
           </div>
-          <div className="bg-white dark:bg-surface-800 p-3 rounded-xl border border-emerald-100 dark:border-surface-700 text-center shadow-xs">
-            <p className="text-xs text-gray-400 font-bold uppercase">Needs Attention</p>
-            <p className="text-lg font-black text-[#881337] mt-0.5">{overall.performanceTiers?.needsAttention || 0} st.</p>
+          <div className="bg-white dark:bg-surface-800 p-3 rounded-xl border border-gray-200 dark:border-surface-700 text-center">
+            <p className="text-xs text-gray-500 font-bold">Needs Attention</p>
+            <p className="text-lg font-semibold text-rose-800 mt-0.5">{overall.performanceTiers?.needsAttention || 0} st.</p>
           </div>
         </div>
       </div>
@@ -235,9 +235,9 @@ export default function BatchCohortAnalysisView({
         <button
           onClick={() => setActiveTab('students')}
           className={cn(
-            "px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2",
+            "min-h-10 px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2",
             activeTab === 'students'
-              ? "bg-primary text-white shadow-xs"
+              ? "bg-primary text-white "
               : "bg-surface-100 dark:bg-surface-800 text-surface-600 hover:bg-surface-200"
           )}
         >
@@ -246,9 +246,9 @@ export default function BatchCohortAnalysisView({
         <button
           onClick={() => setActiveTab('subjects')}
           className={cn(
-            "px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2",
+            "min-h-10 px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2",
             activeTab === 'subjects'
-              ? "bg-primary text-white shadow-xs"
+              ? "bg-primary text-white "
               : "bg-surface-100 dark:bg-surface-800 text-surface-600 hover:bg-surface-200"
           )}
         >
@@ -257,9 +257,9 @@ export default function BatchCohortAnalysisView({
         <button
           onClick={() => setActiveTab('exams')}
           className={cn(
-            "px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2",
+            "min-h-10 px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2",
             activeTab === 'exams'
-              ? "bg-primary text-white shadow-xs"
+              ? "bg-primary text-white "
               : "bg-surface-100 dark:bg-surface-800 text-surface-600 hover:bg-surface-200"
           )}
         >
@@ -273,7 +273,7 @@ export default function BatchCohortAnalysisView({
           {/* Search & Tier Filters */}
           <div className="flex flex-wrap items-center justify-between gap-3 bg-surface-50 dark:bg-surface-900/60 p-3.5 rounded-2xl border border-surface-200 dark:border-surface-800">
             <div className="relative min-w-[240px] max-w-sm">
-              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-surface-400" />
+              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-surface-500" />
               <input
                 type="text"
                 placeholder="Search student by name, roll no, email..."
@@ -288,7 +288,7 @@ export default function BatchCohortAnalysisView({
               <button
                 onClick={() => setFilterTier('ALL')}
                 className={cn(
-                  "px-2.5 py-1 rounded-lg font-bold text-xs",
+                  "min-h-10 inline-flex items-center justify-center px-2.5 py-1 rounded-lg font-bold text-xs",
                   filterTier === 'ALL' ? "bg-gray-800 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                 )}
               >
@@ -297,7 +297,7 @@ export default function BatchCohortAnalysisView({
               <button
                 onClick={() => setFilterTier('TOP_PERFORMER')}
                 className={cn(
-                  "px-2.5 py-1 rounded-lg font-bold text-xs",
+                  "min-h-10 inline-flex items-center justify-center px-2.5 py-1 rounded-lg font-bold text-xs",
                   filterTier === 'TOP_PERFORMER' ? "bg-emerald-600 text-white" : "bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
                 )}
               >
@@ -306,7 +306,7 @@ export default function BatchCohortAnalysisView({
               <button
                 onClick={() => setFilterTier('AVERAGE')}
                 className={cn(
-                  "px-2.5 py-1 rounded-lg font-bold text-xs",
+                  "min-h-10 inline-flex items-center justify-center px-2.5 py-1 rounded-lg font-bold text-xs",
                   filterTier === 'AVERAGE' ? "bg-amber-600 text-white" : "bg-amber-50 text-amber-800 hover:bg-amber-100"
                 )}
               >
@@ -315,8 +315,8 @@ export default function BatchCohortAnalysisView({
               <button
                 onClick={() => setFilterTier('NEEDS_ATTENTION')}
                 className={cn(
-                  "px-2.5 py-1 rounded-lg font-bold text-xs",
-                  filterTier === 'NEEDS_ATTENTION' ? "bg-[#881337] text-white" : "bg-rose-50 text-rose-800 hover:bg-rose-100"
+                  "min-h-10 inline-flex items-center justify-center px-2.5 py-1 rounded-lg font-bold text-xs",
+                  filterTier === 'NEEDS_ATTENTION' ? "bg-rose-800 text-white" : "bg-rose-50 text-rose-800 hover:bg-rose-100"
                 )}
               >
                 Needs Attention ({overall.performanceTiers?.needsAttention || 0})
@@ -329,7 +329,7 @@ export default function BatchCohortAnalysisView({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-surface-200 dark:border-surface-700 bg-surface-50/80 dark:bg-surface-800 text-gray-500 uppercase text-xs font-bold">
+                  <tr className="border-b border-surface-200 dark:border-surface-700 bg-surface-50/80 dark:bg-surface-800 text-gray-500 text-xs font-bold">
                     <th className="p-3.5">Student</th>
                     <th className="p-3.5">Roll No</th>
                     <th className="p-3.5 text-center">Exams Taken</th>
@@ -354,7 +354,7 @@ export default function BatchCohortAnalysisView({
                                   <p className="font-semibold text-gray-900 dark:text-white text-xs">
                                     {st.firstName} {st.lastName}
                                   </p>
-                                  <p className="text-xs text-gray-400">{st.email}</p>
+                                  <p className="text-xs text-gray-500">{st.email}</p>
                                 </div>
                               </div>
                             </td>
@@ -365,17 +365,17 @@ export default function BatchCohortAnalysisView({
                               {st.totalExams}
                             </td>
                             <td className="p-3.5 text-center font-bold text-gray-800 dark:text-gray-200">
-                              {st.avgScore} <span className="text-xs text-gray-400">pts</span>
+                              {st.avgScore} <span className="text-xs text-gray-500">pts</span>
                             </td>
                             <td className="p-3.5 text-center">
                               <span className={cn(
-                                "px-2.5 py-1 rounded-full text-xs font-black shadow-2xs inline-block",
+                                "px-2.5 py-1 rounded-full text-xs font-semibold inline-block",
                                 st.overallAccuracy >= 70
                                   ? "bg-emerald-100 text-emerald-800 border border-emerald-200"
                                   : st.overallAccuracy >= 40
                                   ? "bg-amber-100 text-amber-800 border border-amber-200"
                                   : st.totalExams > 0
-                                  ? "bg-[#881337] text-white"
+                                  ? "bg-rose-800 text-white"
                                   : "bg-gray-100 text-gray-500"
                               )}>
                                 {st.totalExams > 0 ? `${st.overallAccuracy}%` : '—'}
@@ -392,24 +392,24 @@ export default function BatchCohortAnalysisView({
                                   </p>
                                 </div>
                               ) : (
-                                <span className="text-gray-400 text-xs">No tests taken</span>
+                                <span className="text-gray-500 text-xs">No tests taken</span>
                               )}
                             </td>
                             <td className="p-3.5 text-center">
                               {st.performanceTier === 'TOP_PERFORMER' ? (
-                                <span className="px-2 py-0.5 rounded-md text-xs font-black uppercase bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                                   Top Performer
                                 </span>
                               ) : st.performanceTier === 'AVERAGE' ? (
-                                <span className="px-2 py-0.5 rounded-md text-xs font-black uppercase bg-amber-50 text-amber-700 border border-amber-200">
+                                <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
                                   On Track
                                 </span>
                               ) : st.performanceTier === 'NEEDS_ATTENTION' ? (
-                                <span className="px-2 py-0.5 rounded-md text-xs font-black uppercase bg-[#881337] text-white">
+                                <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-800 text-white">
                                   Needs Attention
                                 </span>
                               ) : (
-                                <span className="text-xs text-gray-400 font-semibold">Not Evaluated</span>
+                                <span className="text-xs text-gray-500 font-semibold">Not Evaluated</span>
                               )}
                             </td>
                             <td className="p-3.5 text-right">
@@ -417,7 +417,7 @@ export default function BatchCohortAnalysisView({
                                 {st.exams && st.exams.length > 0 && (
                                   <button
                                     onClick={() => setExpandedStudentId(isExpanded ? null : st._id)}
-                                    className="p-1 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors"
+                                    className="min-h-10 min-w-10 inline-flex items-center justify-center p-1 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors"
                                     title="View student exams history"
                                   >
                                     {isExpanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
@@ -425,7 +425,7 @@ export default function BatchCohortAnalysisView({
                                 )}
                                 <button
                                   onClick={() => navigateToStudent(st._id)}
-                                  className="px-2.5 py-1 rounded-lg text-xs font-bold bg-primary text-white hover:bg-primary-700 transition-colors inline-flex items-center gap-1 shadow-xs"
+                                  className="min-h-10 px-2.5 py-1 rounded-lg text-xs font-bold bg-primary text-white hover:bg-primary-700 transition-colors inline-flex items-center gap-1"
                                 >
                                   Deep Dive <ChevronRight size={13} />
                                 </button>
@@ -448,7 +448,7 @@ export default function BatchCohortAnalysisView({
                                   </div>
                                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
                                     {st.exams.map((ex: any, idx: number) => (
-                                      <div key={idx} className="p-3 rounded-xl bg-white dark:bg-surface-800 border border-gray-200 dark:border-surface-700 shadow-2xs space-y-1">
+                                      <div key={idx} className="p-3 rounded-xl bg-white dark:bg-surface-800 border border-gray-200 dark:border-surface-700 space-y-1">
                                         <p className="font-bold text-xs text-gray-900 dark:text-white truncate">{ex.examTitle}</p>
                                         <div className="flex items-center justify-between text-xs text-gray-500">
                                           <span>Score: <strong className="text-gray-800 dark:text-gray-200">{ex.score} / {ex.totalMarks}</strong></span>
@@ -459,7 +459,7 @@ export default function BatchCohortAnalysisView({
                                             {ex.accuracy}% acc.
                                           </span>
                                         </div>
-                                        <p className="text-xs text-gray-400">Date: {new Date(ex.date).toLocaleDateString()}</p>
+                                        <p className="text-xs text-gray-500">Date: {new Date(ex.date).toLocaleDateString()}</p>
                                       </div>
                                     ))}
                                   </div>
@@ -472,7 +472,7 @@ export default function BatchCohortAnalysisView({
                     })
                   ) : (
                     <tr>
-                      <td colSpan={8} className="p-8 text-center text-xs text-gray-400">
+                      <td colSpan={8} className="p-8 text-center text-xs text-gray-500">
                         No students match the selected filter.
                       </td>
                     </tr>
@@ -497,7 +497,7 @@ export default function BatchCohortAnalysisView({
                 <div
                   key={subj.subject}
                   className={cn(
-                    "p-4 rounded-2xl border transition-all bg-white dark:bg-surface-800 shadow-xs",
+                    "p-4 rounded-2xl border transition-all bg-white dark:bg-surface-800 ",
                     selectedSubject === subj.subject ? "border-primary ring-2 ring-emerald-100" : "border-surface-200 hover:border-emerald-300"
                   )}
                 >
@@ -512,14 +512,14 @@ export default function BatchCohortAnalysisView({
 
                   <div className="grid grid-cols-2 gap-2 my-3 text-xs">
                     <div className="bg-surface-50 dark:bg-surface-900/40 p-2 rounded-xl text-center">
-                      <p className="text-xs text-gray-400 font-bold uppercase">Batch Accuracy</p>
-                      <p className={cn("text-base font-black", subj.batchAverageAccuracy >= 70 ? "text-emerald-600" : subj.batchAverageAccuracy >= 40 ? "text-amber-600" : "text-rose-600")}>
+                      <p className="text-xs text-gray-500 font-bold">Batch Accuracy</p>
+                      <p className={cn("text-base font-semibold", subj.batchAverageAccuracy >= 70 ? "text-emerald-600" : subj.batchAverageAccuracy >= 40 ? "text-amber-600" : "text-rose-600")}>
                         {subj.batchAverageAccuracy}%
                       </p>
                     </div>
                     <div className="bg-surface-50 dark:bg-surface-900/40 p-2 rounded-xl text-center">
-                      <p className="text-xs text-gray-400 font-bold uppercase">Avg Score</p>
-                      <p className="text-base font-black text-gray-800 dark:text-white">
+                      <p className="text-xs text-gray-500 font-bold">Avg Score</p>
+                      <p className="text-base font-semibold text-gray-800 dark:text-white">
                         {subj.batchAverageScore}
                       </p>
                     </div>
@@ -529,16 +529,16 @@ export default function BatchCohortAnalysisView({
                   <div className="flex items-center justify-between text-xs font-bold pt-2 border-t border-gray-100 dark:border-surface-700">
                     <span className="text-emerald-700">Strong: {subj.strongStudentsCount}</span>
                     <span className="text-amber-700">Avg: {subj.averageStudentsCount}</span>
-                    <span className="text-[#881337]">Weak: {subj.weakStudentsCount}</span>
+                    <span className="text-rose-800">Weak: {subj.weakStudentsCount}</span>
                   </div>
 
                   {/* Weak topics list in this subject */}
                   {subj.topWeakTopics && subj.topWeakTopics.length > 0 && (
                     <div className="mt-2.5 pt-2 border-t border-gray-100 dark:border-surface-700">
-                      <p className="text-xs font-bold text-gray-400 uppercase mb-1">Critical Topics in {subj.subject}:</p>
+                      <p className="text-xs font-bold text-gray-500 mb-1">Critical Topics in {subj.subject}:</p>
                       <div className="flex flex-wrap gap-1">
                         {subj.topWeakTopics.map((wt: any) => (
-                          <span key={wt.topic} className="text-xs font-bold px-1.5 py-0.5 rounded bg-[#881337] text-white">
+                          <span key={wt.topic} className="text-xs font-bold px-1.5 py-0.5 rounded bg-rose-800 text-white">
                             {wt.topic} ({wt.affectedStudentsCount} st.)
                           </span>
                         ))}
@@ -566,7 +566,7 @@ export default function BatchCohortAnalysisView({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-800 text-gray-500 uppercase text-xs font-bold">
+                  <tr className="border-b border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-800 text-gray-500 text-xs font-bold">
                     <th className="p-3 sticky left-0 bg-surface-50 dark:bg-surface-800 z-10">Student</th>
                     <th className="p-3 text-center">Roll No</th>
                     {availableSubjects.map((sub: string) => (
@@ -582,7 +582,7 @@ export default function BatchCohortAnalysisView({
                     <tr key={st._id} className="hover:bg-surface-50 dark:hover:bg-surface-800/50 transition-colors">
                       <td className="p-3 sticky left-0 bg-white dark:bg-surface-900 z-10">
                         <p className="font-semibold text-gray-900 dark:text-white text-xs">{st.firstName} {st.lastName}</p>
-                        <p className="text-xs text-gray-400">{st.email}</p>
+                        <p className="text-xs text-gray-500">{st.email}</p>
                       </td>
                       <td className="p-3 text-center font-bold text-gray-600 dark:text-gray-300">
                         {st.rollNo || '—'}
@@ -593,7 +593,7 @@ export default function BatchCohortAnalysisView({
                         const stSub = st.subjects?.[sub];
                         if (!stSub || stSub.attempted === 0) {
                           return (
-                            <td key={sub} className="p-3 text-center text-gray-400 text-xs">
+                            <td key={sub} className="p-3 text-center text-gray-500 text-xs">
                               —
                             </td>
                           );
@@ -607,12 +607,12 @@ export default function BatchCohortAnalysisView({
                           <td key={sub} className="p-3 text-center">
                             <div className="inline-flex flex-col items-center">
                               <span className={cn(
-                                "px-2 py-0.5 rounded-full text-xs font-black shadow-2xs",
+                                "px-2 py-0.5 rounded-full text-xs font-semibold ",
                                 isStrong
                                   ? "bg-emerald-100 text-emerald-800 border border-emerald-200"
                                   : isAverage
                                   ? "bg-amber-100 text-amber-800 border border-amber-200"
-                                  : "bg-[#881337] text-white"
+                                  : "bg-rose-800 text-white"
                               )}>
                                 {stSub.accuracy}%
                               </span>
@@ -632,7 +632,7 @@ export default function BatchCohortAnalysisView({
                       <td className="p-3 text-right">
                         <button
                           onClick={() => navigateToStudent(st._id)}
-                          className="px-2.5 py-1 rounded-lg text-xs font-bold bg-primary text-white hover:bg-primary-600 transition-colors inline-flex items-center gap-1 shadow-xs"
+                          className="min-h-10 px-2.5 py-1 rounded-lg text-xs font-bold bg-primary text-white hover:bg-primary-600 transition-colors inline-flex items-center gap-1"
                         >
                           Analyze <ChevronRight size={13} />
                         </button>
@@ -662,7 +662,7 @@ export default function BatchCohortAnalysisView({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-800 text-gray-500 uppercase text-xs font-bold">
+                  <tr className="border-b border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-800 text-gray-500 text-xs font-bold">
                     <th className="p-3">Exam Title</th>
                     <th className="p-3">Exam Type</th>
                     <th className="p-3">Date</th>
@@ -686,12 +686,12 @@ export default function BatchCohortAnalysisView({
                       </td>
                       <td className="p-3 text-center">
                         <span className="font-bold text-gray-800 dark:text-gray-200">{exam.submissionsCount}</span>
-                        <span className="text-xs text-gray-400 ml-1">({exam.attendanceRate}%)</span>
+                        <span className="text-xs text-gray-500 ml-1">({exam.attendanceRate}%)</span>
                       </td>
                       <td className="p-3 text-center font-bold text-gray-900 dark:text-white">
-                        {exam.averageScore} <span className="text-xs text-gray-400">/ {exam.totalMarks}</span>
+                        {exam.averageScore} <span className="text-xs text-gray-500">/ {exam.totalMarks}</span>
                       </td>
-                      <td className="p-3 text-center font-black text-emerald-600">
+                      <td className="p-3 text-center font-semibold text-emerald-600">
                         {exam.highestScore}
                       </td>
                       <td className="p-3 text-center">
@@ -708,7 +708,7 @@ export default function BatchCohortAnalysisView({
               </table>
             </div>
           ) : (
-            <p className="text-xs text-gray-400 text-center py-8">No exams have been completed for this batch yet.</p>
+            <p className="text-xs text-gray-500 text-center py-8">No exams have been completed for this batch yet.</p>
           )}
         </Card>
       )}

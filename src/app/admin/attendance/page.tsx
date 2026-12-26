@@ -372,10 +372,10 @@ export default function AdminAttendancePage() {
           </p>
         </Card>
         <Card 
-          className="p-4 text-center cursor-pointer hover:border-blue-400 transition-colors"
+          className="p-4 text-center cursor-pointer hover:border-secondary-400 transition-colors"
           onClick={() => setActiveTab('logs')}
         >
-          <p className="text-2xl font-black text-blue-600">{attendanceRegisters.length}</p>
+          <p className="text-2xl font-black text-primary">{attendanceRegisters.length}</p>
           <p className="text-xs font-bold text-surface-500 mt-1 flex items-center justify-center gap-1.5">
             <CalendarCheck size={13} /> Registers Logged
           </p>
@@ -402,7 +402,6 @@ export default function AdminAttendancePage() {
           </p>
           {pendingLeavesCount > 0 && (
             <span className="absolute top-2 right-2 flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
             </span>
           )}
@@ -411,7 +410,7 @@ export default function AdminAttendancePage() {
 
       {/* Main Mode Tabs */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-surface-200 dark:border-surface-800 pb-3">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => { setActiveTab('batches'); setSelectedBatchId(null); }}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
@@ -519,16 +518,16 @@ export default function AdminAttendancePage() {
                     return (
                       <Card
                         key={batch._id}
-                        className="p-5 hover:shadow-lg hover:border-primary/40 transition-all duration-200 cursor-pointer flex flex-col justify-between group rounded-2xl border-surface-200 dark:border-surface-800"
+                        className="p-5 hover:border-primary/40 transition-all duration-200 cursor-pointer flex flex-col justify-between group rounded-2xl border-surface-200 dark:border-surface-800"
                         onClick={() => setSelectedBatchId(String(batch._id))}
                       >
                         <div>
                           {/* Badges */}
                           <div className="flex items-center justify-between gap-2 mb-3">
-                            <span className="text-xs font-extrabold uppercase px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900/50 truncate max-w-[170px]">
+                            <span className="text-xs font-extrabold px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900/50 truncate max-w-[170px]">
                               {courseName}
                             </span>
-                            <span className="text-xs font-bold uppercase px-2 py-0.5 rounded-lg bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300">
+                            <span className="text-xs font-bold px-2 py-0.5 rounded-lg bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300">
                               {batch.type || 'offline'}
                             </span>
                           </div>
@@ -562,15 +561,15 @@ export default function AdminAttendancePage() {
                           {/* Key Statistics Grid */}
                           <div className="grid grid-cols-2 gap-2 mt-3">
                             <div className="p-2.5 rounded-xl bg-surface-50 dark:bg-surface-800/40 text-left">
-                              <p className="text-xs uppercase font-bold text-surface-400">Students</p>
+                              <p className="text-xs font-bold text-surface-400">Students</p>
                               <p className="text-xs font-bold text-surface-800 dark:text-white mt-0.5 flex items-center gap-1">
                                 <Users size={12} className="text-primary" /> {enrolledCount} Enrolled
                               </p>
                             </div>
                             <div className="p-2.5 rounded-xl bg-surface-50 dark:bg-surface-800/40 text-left">
-                              <p className="text-xs uppercase font-bold text-surface-400">Sessions</p>
+                              <p className="text-xs font-bold text-surface-400">Sessions</p>
                               <p className="text-xs font-bold text-surface-800 dark:text-white mt-0.5 flex items-center gap-1">
-                                <CalendarCheck size={12} className="text-blue-600" /> {stats.totalRegisters} Recorded
+                                <CalendarCheck size={12} className="text-primary" /> {stats.totalRegisters} Recorded
                               </p>
                             </div>
                           </div>
@@ -700,7 +699,7 @@ export default function AdminAttendancePage() {
 
                   {/* Student Attendance Table */}
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs border-collapse">
+                    <table className="w-full text-left text-xs border-collapse my-0 border-0 [&_th]:border-0 [&_td]:border-0">
                       <thead>
                         <tr className="border-b border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-800/60 font-bold text-surface-600 dark:text-surface-300">
                           <th className="p-3">Student</th>
@@ -787,7 +786,7 @@ export default function AdminAttendancePage() {
               {batchTab === 'registers' && (
                 <Card className="p-4 md:p-5 shadow-sm space-y-4">
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs border-collapse">
+                    <table className="w-full text-left text-xs border-collapse my-0 border-0 [&_th]:border-0 [&_td]:border-0">
                       <thead>
                         <tr className="border-b border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-800/60 font-bold text-surface-600 dark:text-surface-300">
                           <th className="p-3">Date</th>
@@ -925,7 +924,7 @@ export default function AdminAttendancePage() {
                         </div>
 
                         {/* Status Badge */}
-                        <span className={`text-xs font-extrabold uppercase px-2.5 py-1 rounded-xl border ${
+                        <span className={`text-xs font-extrabold capitalize px-2.5 py-1 rounded-xl border ${
                           isPending 
                             ? 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300'
                             : isApproved
@@ -1013,7 +1012,7 @@ export default function AdminAttendancePage() {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
+            <table className="w-full text-left text-xs border-collapse my-0 border-0 [&_th]:border-0 [&_td]:border-0">
               <thead>
                 <tr className="border-b border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-800/60 font-bold text-surface-600 dark:text-surface-300">
                   <th className="p-3">Date</th>
@@ -1083,15 +1082,15 @@ export default function AdminAttendancePage() {
           <ModalBody className="space-y-4">
             <div className="grid grid-cols-3 gap-2 text-center p-3 rounded-xl bg-surface-50 dark:bg-surface-800">
               <div>
-                <p className="text-xs uppercase font-bold text-surface-400">Subject</p>
+                <p className="text-xs font-bold text-surface-400">Subject</p>
                 <p className="text-xs font-bold text-surface-900 dark:text-white mt-0.5">{selectedRegister.subjectId?.name || 'General'}</p>
               </div>
               <div>
-                <p className="text-xs uppercase font-bold text-surface-400">Total Enrolled</p>
+                <p className="text-xs font-bold text-surface-400">Total Enrolled</p>
                 <p className="text-xs font-bold text-surface-900 dark:text-white mt-0.5">{(selectedRegister.records || []).length} Students</p>
               </div>
               <div>
-                <p className="text-xs uppercase font-bold text-surface-400">Teacher</p>
+                <p className="text-xs font-bold text-surface-400">Teacher</p>
                 <p className="text-xs font-bold text-surface-900 dark:text-white mt-0.5">
                   {selectedRegister.teacherId ? `${selectedRegister.teacherId.firstName} ${selectedRegister.teacherId.lastName || ''}`.trim() : 'Faculty'}
                 </p>
@@ -1114,7 +1113,7 @@ export default function AdminAttendancePage() {
                       </div>
                     </div>
                     <div>
-                      <span className={`px-2.5 py-0.5 rounded-lg text-xs font-bold uppercase ${
+                      <span className={`px-2.5 py-0.5 rounded-lg text-xs font-bold capitalize ${
                         rec.status === 'present' 
                           ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                           : rec.status === 'late'
@@ -1146,19 +1145,19 @@ export default function AdminAttendancePage() {
           <ModalBody className="space-y-4">
             <div className="grid grid-cols-4 gap-2 text-center p-3 rounded-xl bg-surface-50 dark:bg-surface-800">
               <div>
-                <p className="text-xs uppercase font-bold text-surface-400">Total Sessions</p>
+                <p className="text-xs font-bold text-surface-400">Total Sessions</p>
                 <p className="text-xs font-bold text-surface-900 dark:text-white mt-0.5">{selectedStudentHistory.totalSessions}</p>
               </div>
               <div>
-                <p className="text-xs uppercase font-bold text-emerald-600">Present</p>
+                <p className="text-xs font-bold text-emerald-600">Present</p>
                 <p className="text-xs font-bold text-emerald-600 mt-0.5">{selectedStudentHistory.presentCount}</p>
               </div>
               <div>
-                <p className="text-xs uppercase font-bold text-red-600">Absent</p>
+                <p className="text-xs font-bold text-red-600">Absent</p>
                 <p className="text-xs font-bold text-red-600 mt-0.5">{selectedStudentHistory.absentCount}</p>
               </div>
               <div>
-                <p className="text-xs uppercase font-bold text-surface-400">Overall Rate</p>
+                <p className="text-xs font-bold text-surface-400">Overall Rate</p>
                 <p className="text-xs font-black text-primary mt-0.5">{selectedStudentHistory.percentage}%</p>
               </div>
             </div>
@@ -1173,7 +1172,7 @@ export default function AdminAttendancePage() {
                     <p className="text-xs text-surface-400">{sess.subject} • Faculty: {sess.teacher}</p>
                   </div>
                   <div>
-                    <span className={`px-2.5 py-0.5 rounded-lg text-xs font-bold uppercase ${
+                    <span className={`px-2.5 py-0.5 rounded-lg text-xs font-bold capitalize ${
                       sess.status === 'present'
                         ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                         : sess.status === 'late'

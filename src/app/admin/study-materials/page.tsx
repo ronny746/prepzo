@@ -443,9 +443,9 @@ export default function AdminStudyMaterialsPage() {
 
       {/* Info Alert for Material Bank */}
       {selectedNav === 'bank' && (
-        <div className="p-4 rounded-2xl bg-accent-50 border border-amber-200/60 flex items-center justify-between gap-4">
+        <div className="p-4 rounded-2xl bg-white border border-gray-200 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-accent-100 text-accent-700 flex items-center justify-center shrink-0">
               <Archive size={20} />
             </div>
             <div>
@@ -468,7 +468,7 @@ export default function AdminStudyMaterialsPage() {
         {/* Drive Sidebar */}
         <div className={`flex-shrink-0 flex flex-col gap-2 bg-white rounded-2xl border border-gray-100 p-4 shadow-sm overflow-y-auto transition-all duration-300 relative ${isSidebarOpen ? 'w-full lg:w-72 opacity-100' : 'w-0 opacity-0 p-0 border-0 overflow-hidden hidden lg:flex'}`}>
           <div className="flex items-center justify-between mb-2 px-3">
-            <h3 className="text-xs font-bold text-gray-400 uppercase whitespace-nowrap">Repository & Courses</h3>
+            <h3 className="text-xs font-bold text-gray-400 whitespace-nowrap">Repository & Courses</h3>
             <button 
               onClick={() => setIsSidebarOpen(false)}
               className="text-gray-400 hover:text-gray-600 transition-colors"
@@ -482,15 +482,15 @@ export default function AdminStudyMaterialsPage() {
             onClick={() => { setSelectedNav('bank'); setCurrentPath('/'); }}
             className={`flex items-center justify-between px-3.5 py-3 rounded-xl transition-all text-sm font-bold ${
               selectedNav === 'bank'
-                ? "bg-amber-500 text-white shadow-md shadow-amber-500/20"
-                : "text-gray-700 hover:bg-amber-50 hover:text-amber-800"
+                ? "bg-primary-100 text-primary-700"
+                : "text-gray-700 hover:bg-gray-50"
             }`}
           >
             <div className="flex items-center gap-3 truncate">
-              <Archive size={18} className={selectedNav === 'bank' ? "text-white" : "text-amber-500"} />
+              <Archive size={18} className={selectedNav === 'bank' ? "text-primary-700" : "text-gray-500"} />
               <span className="truncate">Material Bank</span>
             </div>
-            <span className={`px-2 py-0.5 rounded-full text-xs font-black ${selectedNav === 'bank' ? 'bg-white/20 text-white' : 'bg-amber-100 text-amber-800'}`}>
+            <span className={`px-2 py-0.5 rounded-full text-xs font-black ${selectedNav === 'bank' ? 'bg-white text-primary-700' : 'bg-gray-100 text-gray-700'}`}>
               {bankMaterialsCount}
             </span>
           </button>
@@ -512,7 +512,7 @@ export default function AdminStudyMaterialsPage() {
           
           {/* 3. COURSES SECTION */}
           <div className="px-3 flex items-center justify-between mb-1">
-            <h3 className="text-xs font-bold text-gray-400 uppercase ">Courses</h3>
+            <h3 className="text-xs font-bold text-gray-400 ">Courses</h3>
             <span className="text-xs font-bold text-gray-400">{courses.length}</span>
           </div>
 
@@ -568,7 +568,7 @@ export default function AdminStudyMaterialsPage() {
         <div className="flex-1 bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col min-w-0">
           <div className="px-5 py-3.5 bg-gray-50/70 border-b border-gray-100 flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-gray-500 uppercase ">Current View:</span>
+              <span className="text-xs font-bold text-gray-500 ">Current View:</span>
               <span className="text-sm font-black text-gray-900">{currentViewTitle}</span>
               <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-primary-100 text-primary-800">
                 {filteredData.length} item{filteredData.length !== 1 ? 's' : ''}
@@ -622,7 +622,7 @@ export default function AdminStudyMaterialsPage() {
               Select all courses that should have access to <b>{materialToAssign?.title}</b>.
               {materialToAssign?.type === 'FOLDER' && (
                 <span className="block text-amber-700 text-xs font-bold mt-1 bg-amber-50 p-2.5 rounded-xl border border-amber-200/60">
-                  ⚡ Note: Assigning this folder will automatically apply these course assignments to all files and subfolders inside it!
+                  Note: Assigning this folder will automatically apply these course assignments to all files and subfolders inside it!
                 </span>
               )}
             </p>
@@ -696,7 +696,7 @@ export default function AdminStudyMaterialsPage() {
                         <p className="text-sm font-bold truncate">{c.name}</p>
                         <div className="flex items-center gap-2 mt-0.5">
                           {c.tag && (
-                            <span className="text-xs font-semibold uppercase px-1.5 py-0.2 bg-gray-100 text-gray-600 rounded">
+                            <span className="text-xs font-semibold px-1.5 py-0.2 bg-gray-100 text-gray-600 rounded">
                               {c.tag}
                             </span>
                           )}

@@ -25,11 +25,10 @@ const ComprehensiveAccordion = ({ data }) => {
         return (
           <div key={subject} className={`bg-white dark:bg-surface-800 rounded-xl border transition-all duration-300 shadow-sm ${isExpanded ? 'border-primary-200 ring-1 ring-primary-100' : 'border-surface-200 hover:border-primary-300'}`}>
             <div 
-              className={`flex flex-col sm:flex-row justify-between items-start sm:items-center p-5 cursor-pointer transition-colors ${isExpanded ? 'bg-primary-50/50 dark:bg-primary-900/10 rounded-t-xl' : 'rounded-xl'}`}
+              className={`flex flex-col sm:flex-row justify-between items-start sm:items-center p-4 sm:p-5 cursor-pointer transition-colors ${isExpanded ? 'bg-primary-50/50 dark:bg-primary-900/10 rounded-t-xl' : 'rounded-xl'}`}
               onClick={() => setExpandedSubject(isExpanded ? null : subject)}
             >
-              <h4 className="text-xl font-bold text-surface-800 dark:text-surface-100 flex items-center gap-3 mb-3 sm:mb-0">
-                <div className={`w-1.5 h-6 rounded-full transition-colors ${isExpanded ? 'bg-primary-600' : 'bg-surface-300 dark:bg-surface-600'}`}></div>
+              <h4 className="text-lg font-semibold text-surface-800 dark:text-surface-100 flex items-center gap-3 mb-3 sm:mb-0">
                 {subject}
               </h4>
               <div className="flex flex-wrap items-center gap-2 sm:gap-4 w-full sm:w-auto">
@@ -57,7 +56,7 @@ const ComprehensiveAccordion = ({ data }) => {
                         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 pb-2 border-b border-surface-200 dark:border-surface-700 gap-2">
                           <h5 className="font-bold text-surface-800 dark:text-surface-200 text-lg flex items-center gap-2">
                             {topNode.topic}
-                            {isWeak && <span className="text-xs uppercase font-bold bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 px-2 py-0.5 rounded border border-rose-200 dark:border-rose-800">Weak</span>}
+                            {isWeak && <span className="text-xs font-bold bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 px-2 py-0.5 rounded border border-rose-200 dark:border-rose-800">Weak</span>}
                           </h5>
                           <div className="flex gap-4">
                              <span className="text-sm font-bold text-surface-600 dark:text-surface-400">Score: <span className={topNode.marksObtained < 0 ? 'text-rose-600' : 'text-primary-600'}>{topNode.marksObtained}</span> / {topNode.totalPossibleMarks}</span>
@@ -81,7 +80,7 @@ const ComprehensiveAccordion = ({ data }) => {
                             const colorClass = diff === 'Easy' ? 'bg-success-500 text-success-600' : diff === 'Medium' ? 'bg-amber-500 text-amber-600' : 'bg-rose-500 text-rose-600';
                             
                             return (
-                              <div key={diff} className="bg-white dark:bg-surface-800 p-4 rounded-lg shadow-sm border border-surface-100 dark:border-surface-700 hover:shadow-md transition-shadow">
+                              <div key={diff} className="bg-white dark:bg-surface-800 p-4 rounded-lg shadow-sm border border-surface-100 dark:border-surface-700 transition-shadow">
                                 <div className="flex justify-between items-center mb-4 pb-2 border-b border-surface-100 dark:border-surface-700">
                                   <span className={`font-bold ${colorClass.split(' ')[1]}`}>{diff} Level</span>
                                   <span className="text-xs font-semibold text-surface-500 bg-surface-100 dark:bg-surface-700 px-2 py-0.5 rounded-full">{diffNode.totalQuestions} Questions</span>
@@ -255,8 +254,8 @@ export default function StudentPerformanceDashboard({ studentId, onExamClick, on
 
   if (!data || (totalExamsTaken === 0 && totalDppsTaken === 0)) {
     return (
-      <div className="text-center py-16 bg-surface-50 dark:bg-surface-900/50 rounded-2xl border-2 border-dashed border-surface-200 dark:border-surface-700 space-y-3">
-        <div className="w-20 h-20 bg-emerald-100 dark:bg-emerald-900/30 text-primary rounded-full flex items-center justify-center mx-auto mb-2">
+      <div className="text-center px-4 py-16 bg-white dark:bg-surface-900/50 rounded-2xl border-2 border-dashed border-surface-200 dark:border-surface-700 space-y-3">
+        <div className="w-20 h-20 bg-primary-100 dark:bg-emerald-900/30 text-primary rounded-full flex items-center justify-center mx-auto mb-2">
           <BookOpen size={32} />
         </div>
         <h3 className="text-xl font-bold text-gray-800 dark:text-white">No Performance Data Yet</h3>
@@ -272,9 +271,9 @@ export default function StudentPerformanceDashboard({ studentId, onExamClick, on
   const recentDpps = dppData?.recentDpps || [];
 
   const statCards = [
-    { label: 'Exams Taken', value: overall.totalExamsTaken, icon: FileText, color: 'text-blue-500', bg: 'bg-blue-100 dark:bg-blue-900/30' },
-    { label: 'Avg Score', value: `${overall.averageScore}`, icon: Target, color: 'text-green-500', bg: 'bg-green-100 dark:bg-green-900/30' },
-    { label: 'Overall Acc.', value: `${overall.overallPercentage}%`, icon: Award, color: 'text-purple-500', bg: 'bg-purple-100 dark:bg-purple-900/30' },
+    { label: 'Exams Taken', value: overall.totalExamsTaken, icon: FileText, color: 'text-secondary-700', bg: 'bg-secondary-100 dark:bg-blue-900/30' },
+    { label: 'Avg Score', value: `${overall.averageScore}`, icon: Target, color: 'text-primary-700', bg: 'bg-primary-100 dark:bg-green-900/30' },
+    { label: 'Overall Acc.', value: `${overall.overallPercentage}%`, icon: Award, color: 'text-accent-700', bg: 'bg-accent-100 dark:bg-purple-900/30' },
   ];
 
   const renderExamsTab = () => (
@@ -295,14 +294,13 @@ export default function StudentPerformanceDashboard({ studentId, onExamClick, on
             {statCards.map((stat, i) => (
               <motion.div
                 key={i}
-                whileHover={{ y: -5 }}
-                className="bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-700 rounded-2xl p-6 flex items-center gap-5 shadow-sm"
+                className="bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-700 rounded-2xl p-5 flex items-center gap-4 shadow-card"
               >
                 <div className={`w-14 h-14 rounded-full flex items-center justify-center ${stat.bg} ${stat.color}`}>
                   <stat.icon size={28} />
                 </div>
                 <div>
-                  <p className="text-surface-500 font-medium text-sm uppercase mb-1">{stat.label}</p>
+                  <p className="text-surface-500 font-medium text-sm mb-1">{stat.label}</p>
                   <h4 className="text-3xl font-bold text-surface-900 dark:text-white">{stat.value}</h4>
                 </div>
               </motion.div>
@@ -317,10 +315,10 @@ export default function StudentPerformanceDashboard({ studentId, onExamClick, on
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-black uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-800">
+                    <span className="text-xs font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-800">
                       Subject Deep-Dive
                     </span>
-                    <h4 className="text-base font-black text-gray-900">{selectedSubject}</h4>
+                    <h4 className="text-base font-semibold text-gray-900">{selectedSubject}</h4>
                   </div>
                   <p className="text-xs text-gray-500 mt-0.5">Performance breakdown for {selectedSubject} across evaluations</p>
                 </div>
@@ -328,20 +326,20 @@ export default function StudentPerformanceDashboard({ studentId, onExamClick, on
 
               <div className="flex flex-wrap items-center gap-3 text-xs">
                 <div className="bg-white px-3.5 py-2 rounded-xl border border-blue-100 text-center shadow-xs">
-                  <p className="text-xs text-gray-400 font-bold uppercase">Accuracy</p>
-                  <p className="text-base font-black text-blue-600">{currentSubjectNode.accuracy}%</p>
+                  <p className="text-xs text-gray-500 font-bold">Accuracy</p>
+                  <p className="text-base font-semibold text-blue-600">{currentSubjectNode.accuracy}%</p>
                 </div>
                 <div className="bg-white px-3.5 py-2 rounded-xl border border-blue-100 text-center shadow-xs">
-                  <p className="text-xs text-gray-400 font-bold uppercase">Score</p>
-                  <p className="text-base font-black text-gray-800">{currentSubjectNode.marksObtained} / {currentSubjectNode.totalPossibleMarks}</p>
+                  <p className="text-xs text-gray-500 font-bold">Score</p>
+                  <p className="text-base font-semibold text-gray-800">{currentSubjectNode.marksObtained} / {currentSubjectNode.totalPossibleMarks}</p>
                 </div>
                 <div className="bg-white px-3.5 py-2 rounded-xl border border-blue-100 text-center shadow-xs">
-                  <p className="text-xs text-gray-400 font-bold uppercase">Questions</p>
-                  <p className="text-base font-black text-gray-800">{currentSubjectNode.totalQuestions}</p>
+                  <p className="text-xs text-gray-500 font-bold">Questions</p>
+                  <p className="text-base font-semibold text-gray-800">{currentSubjectNode.totalQuestions}</p>
                 </div>
                 <div className="bg-white px-3.5 py-2 rounded-xl border border-blue-100 text-center shadow-xs">
-                  <p className="text-xs text-gray-400 font-bold uppercase">Weak Topics</p>
-                  <p className="text-base font-black text-rose-600">
+                  <p className="text-xs text-gray-500 font-bold">Weak Topics</p>
+                  <p className="text-base font-semibold text-rose-600">
                     {(currentSubjectNode.topics || []).filter((t: any) => parseFloat(t.accuracy) < 50).length}
                   </p>
                 </div>
@@ -349,14 +347,14 @@ export default function StudentPerformanceDashboard({ studentId, onExamClick, on
             </div>
           )}
 
-          <Card className="p-6 overflow-hidden">
+          <Card className="p-4 sm:p-6 overflow-hidden">
             <h3 className="text-lg font-bold mb-6 flex items-center gap-2">
               <Target className="text-primary-500" /> Comprehensive Exam Performance Breakdown {selectedSubject !== 'ALL' ? `(${selectedSubject})` : ''}
             </h3>
             <ComprehensiveAccordion data={displayedSubjectWise} />
           </Card>
 
-          <Card className="p-6 overflow-hidden">
+          <Card className="p-4 sm:p-6 overflow-hidden">
             <h3 className="text-lg font-bold mb-6 flex items-center gap-2">
               <Clock className="text-primary-500" /> Past Exams History
             </h3>
@@ -395,7 +393,7 @@ export default function StudentPerformanceDashboard({ studentId, onExamClick, on
                           </td>
                           <td className="py-4 font-medium">
                             <span className={exam.score < 0 ? 'text-rose-500' : 'text-primary-600 dark:text-primary-400'}>{exam.score}</span>
-                            <span className="text-surface-400 text-xs ml-1">/ {exam.totalMarks}</span>
+                            <span className="text-surface-500 text-xs ml-1">/ {exam.totalMarks}</span>
                           </td>
                           <td className="py-4">
                             <span className={`px-2 py-1 rounded text-xs font-medium ${
@@ -455,7 +453,7 @@ export default function StudentPerformanceDashboard({ studentId, onExamClick, on
           </div>
           <button
             onClick={() => onDppClick ? onDppClick() : window.location.assign('/student/dpp')}
-            className="px-5 py-2.5 rounded-xl font-bold text-xs bg-primary hover:bg-primary-700 text-white shadow-md transition-all inline-flex items-center gap-2"
+            className="btn btn-primary min-h-11"
           >
             <BookOpen size={14} /> Go to DPP Practice
           </button>
@@ -463,30 +461,30 @@ export default function StudentPerformanceDashboard({ studentId, onExamClick, on
       ) : (
         <>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <motion.div whileHover={{ y: -5 }} className="bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-700 rounded-2xl p-6 flex items-center gap-5 shadow-sm">
-              <div className="w-14 h-14 rounded-full flex items-center justify-center bg-blue-100 text-blue-500">
+            <motion.div className="bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-700 rounded-2xl p-5 flex items-center gap-4 shadow-card">
+              <div className="w-14 h-14 rounded-full flex items-center justify-center bg-secondary-100 text-secondary-700">
                 <FileText size={28} />
               </div>
               <div>
-                <p className="text-surface-500 font-medium text-sm uppercase mb-1">DPPs Completed</p>
+                <p className="text-surface-500 font-medium text-sm mb-1">DPPs Completed</p>
                 <h4 className="text-3xl font-bold text-surface-900 dark:text-white">{dppOverall.totalDppsTaken}</h4>
               </div>
             </motion.div>
-            <motion.div whileHover={{ y: -5 }} className="bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-700 rounded-2xl p-6 flex items-center gap-5 shadow-sm">
-              <div className="w-14 h-14 rounded-full flex items-center justify-center bg-green-100 text-green-500">
+            <motion.div className="bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-700 rounded-2xl p-5 flex items-center gap-4 shadow-card">
+              <div className="w-14 h-14 rounded-full flex items-center justify-center bg-primary-100 text-primary-700">
                 <Target size={28} />
               </div>
               <div>
-                <p className="text-surface-500 font-medium text-sm uppercase mb-1">Avg Score</p>
+                <p className="text-surface-500 font-medium text-sm mb-1">Avg Score</p>
                 <h4 className="text-3xl font-bold text-surface-900 dark:text-white">{dppOverall.averageScore}</h4>
               </div>
             </motion.div>
-            <motion.div whileHover={{ y: -5 }} className="bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-700 rounded-2xl p-6 flex items-center gap-5 shadow-sm">
-              <div className="w-14 h-14 rounded-full flex items-center justify-center bg-purple-100 text-purple-500">
+            <motion.div className="bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-700 rounded-2xl p-5 flex items-center gap-4 shadow-card">
+              <div className="w-14 h-14 rounded-full flex items-center justify-center bg-accent-100 text-accent-700">
                 <Award size={28} />
               </div>
               <div>
-                <p className="text-surface-500 font-medium text-sm uppercase mb-1">Overall Acc.</p>
+                <p className="text-surface-500 font-medium text-sm mb-1">Overall Acc.</p>
                 <h4 className="text-3xl font-bold text-surface-900 dark:text-white">{dppOverall.overallPercentage}%</h4>
               </div>
             </motion.div>
@@ -500,10 +498,10 @@ export default function StudentPerformanceDashboard({ studentId, onExamClick, on
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-black uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
+                    <span className="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
                       DPP Subject Deep-Dive
                     </span>
-                    <h4 className="text-base font-black text-gray-900">{selectedSubject}</h4>
+                    <h4 className="text-base font-semibold text-gray-900">{selectedSubject}</h4>
                   </div>
                   <p className="text-xs text-gray-500 mt-0.5">DPP practice accuracy and evaluated topics in {selectedSubject}</p>
                 </div>
@@ -511,20 +509,20 @@ export default function StudentPerformanceDashboard({ studentId, onExamClick, on
 
               <div className="flex flex-wrap items-center gap-3 text-xs">
                 <div className="bg-white px-3.5 py-2 rounded-xl border border-emerald-100 text-center shadow-xs">
-                  <p className="text-xs text-gray-400 font-bold uppercase">Accuracy</p>
-                  <p className="text-base font-black text-emerald-600">{currentDppSubjectNode.accuracy}%</p>
+                  <p className="text-xs text-gray-500 font-bold">Accuracy</p>
+                  <p className="text-base font-semibold text-emerald-600">{currentDppSubjectNode.accuracy}%</p>
                 </div>
                 <div className="bg-white px-3.5 py-2 rounded-xl border border-emerald-100 text-center shadow-xs">
-                  <p className="text-xs text-gray-400 font-bold uppercase">Score</p>
-                  <p className="text-base font-black text-gray-800">{currentDppSubjectNode.marksObtained} / {currentDppSubjectNode.totalPossibleMarks}</p>
+                  <p className="text-xs text-gray-500 font-bold">Score</p>
+                  <p className="text-base font-semibold text-gray-800">{currentDppSubjectNode.marksObtained} / {currentDppSubjectNode.totalPossibleMarks}</p>
                 </div>
                 <div className="bg-white px-3.5 py-2 rounded-xl border border-emerald-100 text-center shadow-xs">
-                  <p className="text-xs text-gray-400 font-bold uppercase">Questions</p>
-                  <p className="text-base font-black text-gray-800">{currentDppSubjectNode.totalQuestions}</p>
+                  <p className="text-xs text-gray-500 font-bold">Questions</p>
+                  <p className="text-base font-semibold text-gray-800">{currentDppSubjectNode.totalQuestions}</p>
                 </div>
                 <div className="bg-white px-3.5 py-2 rounded-xl border border-emerald-100 text-center shadow-xs">
-                  <p className="text-xs text-gray-400 font-bold uppercase">Weak Topics</p>
-                  <p className="text-base font-black text-rose-600">
+                  <p className="text-xs text-gray-500 font-bold">Weak Topics</p>
+                  <p className="text-base font-semibold text-rose-600">
                     {(currentDppSubjectNode.topics || []).filter((t: any) => parseFloat(t.accuracy) < 50).length}
                   </p>
                 </div>
@@ -532,17 +530,17 @@ export default function StudentPerformanceDashboard({ studentId, onExamClick, on
             </div>
           )}
 
-          <Card className="p-6 overflow-hidden">
+          <Card className="p-4 sm:p-6 overflow-hidden">
             <h3 className="text-lg font-bold mb-6 flex items-center gap-2">
               <Target className="text-primary-500" /> Comprehensive DPP Performance Breakdown {selectedSubject !== 'ALL' ? `(${selectedSubject})` : ''}
             </h3>
             <ComprehensiveAccordion data={displayedDppSubjectWise} />
           </Card>
 
-          <Card className="p-6 overflow-hidden">
+          <Card className="p-4 sm:p-6 overflow-hidden">
             <div className="flex justify-between items-center mb-6">
               <h3 className="text-lg font-bold flex items-center gap-2">
-                <FileText className="text-purple-500" /> DPP Performance & Results History
+                <FileText className="text-primary-500" /> DPP Performance & Results History
               </h3>
             </div>
             
@@ -583,7 +581,7 @@ export default function StudentPerformanceDashboard({ studentId, onExamClick, on
                           {new Date(dpp.date).toLocaleDateString()}
                         </td>
                         <td className="p-4 text-center">
-                          <div className="font-bold text-purple-600 dark:text-purple-400 text-base">{dpp.score} / {dpp.totalMarks}</div>
+                          <div className="font-bold text-surface-900 dark:text-white text-base">{dpp.score} / {dpp.totalMarks}</div>
                         </td>
                         <td className="p-4 text-center">
                           <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
@@ -641,7 +639,7 @@ export default function StudentPerformanceDashboard({ studentId, onExamClick, on
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-black uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
+              <span className="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
                 Performance Cohort
               </span>
               {student && (
@@ -664,7 +662,7 @@ export default function StudentPerformanceDashboard({ studentId, onExamClick, on
               <select
                 value={selectedBatch}
                 onChange={(e) => setSelectedBatch(e.target.value)}
-                className="px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-xs font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary"
+                className="min-h-10 max-w-[14rem] px-3 py-2 rounded-lg border border-gray-200 bg-gray-50 text-xs font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary"
               >
                 <option value="ALL">All Batches ({availableBatches.length})</option>
                 {availableBatches.map((b: any) => (
@@ -682,7 +680,7 @@ export default function StudentPerformanceDashboard({ studentId, onExamClick, on
             <select
               value={selectedSubject}
               onChange={(e) => setSelectedSubject(e.target.value)}
-              className="px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-xs font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary"
+              className="min-h-10 max-w-[14rem] px-3 py-2 rounded-lg border border-gray-200 bg-gray-50 text-xs font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary"
             >
               <option value="ALL">All Subjects ({availableSubjects.length})</option>
               {availableSubjects.map((sub: string) => (
@@ -694,7 +692,7 @@ export default function StudentPerformanceDashboard({ studentId, onExamClick, on
           {(selectedSubject !== 'ALL' || selectedBatch !== 'ALL') && (
             <button
               onClick={() => { setSelectedSubject('ALL'); setSelectedBatch('ALL'); }}
-              className="px-3 py-1.5 rounded-xl text-xs font-bold bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors"
+              className="min-h-10 px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors"
             >
               Reset Filters
             </button>

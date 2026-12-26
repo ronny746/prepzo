@@ -20,16 +20,16 @@ export function Badge({ children, variant = 'primary', dot = false, className })
 // ─── Avatar ───────────────────────────────────────────────────────────────────
 export function Avatar({ name, src, size = 'md', className }) {
   const sizes = { xs: 'w-5 h-5 text-xs', sm: 'w-7 h-7 text-xs', md: 'w-9 h-9 text-sm', lg: 'w-11 h-11 text-base', xl: 'w-14 h-14 text-lg' };
+  // Soft brand tints with dark text of the same colour; picked by first letter so a person keeps one colour.
   const colors = [
-    'from-primary to-secondary', 'from-accent to-primary',
-    'from-success to-accent', 'from-warning to-danger', 'from-secondary to-danger'
+    'bg-primary-100 text-primary-700', 'bg-secondary-100 text-secondary-700', 'bg-accent-100 text-accent-700'
   ];
   const colorClass = colors[(name?.charCodeAt(0) || 0) % colors.length];
 
   if (src) return <img src={src} alt={name} className={cn('avatar', sizes[size], className)} />;
 
   return (
-    <div className={cn('rounded-full flex items-center justify-center font-semibold text-white bg-gradient-to-br flex-shrink-0', sizes[size], `bg-gradient-to-br ${colorClass}`, className)}>
+    <div className={cn('rounded-full flex items-center justify-center font-semibold flex-shrink-0', sizes[size], colorClass, className)}>
       {getInitials(name)}
     </div>
   );
@@ -65,9 +65,9 @@ export function StatCard({ title, value, change, icon: Icon, color = 'primary', 
     <div className="stat-card">
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1 min-w-0">
-          <p className="text-xs font-medium text-surface-500 dark:text-surface-400 truncate">{title}</p>
+          <p className="text-sm font-medium text-surface-500 dark:text-surface-400 truncate">{title}</p>
           <p className="text-2xl font-bold mt-1 text-surface-800 dark:text-white">{formatted}</p>
-          {subtitle && <p className="text-xs text-surface-400 mt-0.5">{subtitle}</p>}
+          {subtitle && <p className="text-xs text-surface-500 mt-0.5">{subtitle}</p>}
           {change !== undefined && (
             <div className={cn('flex items-center gap-1 text-xs font-medium mt-2', isPositive ? 'text-success-600' : 'text-danger-500')}>
               {isPositive ? <TrendingUp size={12} /> : <TrendingDown size={12} />}
@@ -112,7 +112,7 @@ export function EmptyState({ icon: Icon, title, description, action }) {
       )}
       <h3 className="text-base font-semibold text-surface-700 dark:text-surface-200 mb-1">{title}</h3>
       {description && (
-        <p className="text-sm text-surface-400 dark:text-surface-500 mb-4 max-w-xs">{description}</p>
+        <p className="text-sm text-surface-500 dark:text-surface-400 mb-4 max-w-xs">{description}</p>
       )}
       {action}
     </div>

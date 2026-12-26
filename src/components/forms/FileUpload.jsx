@@ -123,7 +123,7 @@ export function FileUpload({
         <button 
           type="button"
           onClick={removeFile}
-          className="p-1.5 text-surface-400 hover:text-danger-500 hover:bg-danger-50 dark:hover:bg-danger-900/20 rounded-lg transition-colors"
+          className="w-10 h-10 flex items-center justify-center flex-shrink-0 text-surface-500 hover:text-danger-500 hover:bg-danger-50 dark:hover:bg-danger-900/20 rounded-lg transition-colors"
         >
           <X size={18} />
         </button>

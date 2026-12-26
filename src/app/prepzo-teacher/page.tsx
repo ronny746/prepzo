@@ -88,39 +88,27 @@ export default function TeacherLogin() {
   };
 
   return (
-    <div className="min-h-screen flex" style={{ background: '#f6faf7' }}>
+    <div className="min-h-screen flex bg-white">
       {/* Left Panel */}
       <div
-        className="hidden lg:flex lg:w-[52%] relative overflow-hidden flex-col justify-between p-12"
-        style={{ background: 'linear-gradient(145deg, #0f4c1f 0%, #1a7a35 40%, #0f6b5e 100%)' }}
+        className="hidden lg:flex lg:w-[52%] flex-col justify-between gap-10 p-12 bg-primary-100"
       >
-        {/* Decorative blobs */}
-        <div className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden">
-          <div className="absolute -top-24 -left-24 w-80 h-80 rounded-full opacity-20" style={{ background: 'radial-gradient(circle, #34d399, transparent)' }} />
-          <div className="absolute bottom-0 right-0 w-96 h-96 rounded-full opacity-15" style={{ background: 'radial-gradient(circle, #f59e0b, transparent)' }} />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-5 border border-white" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full opacity-5 border border-white" />
-        </div>
 
         {/* Logo */}
-        <div className="relative z-10">
-          <PrepzoLogo size="xl" variant="light" />
-          <p className="text-emerald-300/90 text-xs font-bold uppercase mt-2">
+        <div>
+          <PrepzoLogo size="xl" variant="dark" />
+          <p className="text-primary-700 text-sm font-semibold mt-2">
             Teacher Portal System
           </p>
         </div>
 
         {/* Center Content */}
-        <div className="relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 mb-6">
-            <GraduationCap size={13} className="text-green-300" />
-            <span className="text-white/80 text-xs font-medium">Teacher Portal</span>
-          </div>
-          <h1 className="text-4xl font-black text-white leading-tight mb-4">
+        <div>
+          <h1 className="text-4xl font-semibold text-ink leading-tight mb-4">
             Empower Your<br />
-            <span style={{ color: '#6ee7b7' }}>Students</span> Today
+            <span className="text-primary-700">Students</span> Today
           </h1>
-          <p className="text-white/60 text-base leading-relaxed mb-8 max-w-sm">
+          <p className="text-gray-700 text-base leading-relaxed mb-8 max-w-sm">
             Your complete teaching toolkit — live classes, materials, assignments, doubts, and performance insights.
           </p>
 
@@ -133,17 +121,17 @@ export default function TeacherLogin() {
                 transition={{ delay: i * 0.1 + 0.3 }}
                 className="flex items-center gap-3"
               >
-                <div className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(255,255,255,0.12)' }}>
-                  <f.icon size={15} className="text-white" />
+                <div className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 bg-white">
+                  <f.icon size={15} className="text-primary-700" />
                 </div>
-                <span className="text-white/70 text-sm">{f.text}</span>
+                <span className="text-ink text-sm">{f.text}</span>
               </motion.div>
             ))}
           </div>
         </div>
 
-        <div className="relative z-10">
-          <p className="text-white/40 text-xs">© 2026 Prepzo. All rights reserved.</p>
+        <div>
+          <p className="text-gray-600 text-xs">© 2026 Prepzo. All rights reserved.</p>
         </div>
       </div>
 
@@ -161,7 +149,7 @@ export default function TeacherLogin() {
           </div>
 
           <div className="mb-8">
-            <h2 className="text-2xl font-black text-gray-900">Teacher Sign In</h2>
+            <h2 className="text-2xl md:text-[1.75rem] font-semibold text-ink">Teacher Sign In</h2>
             <p className="text-gray-500 text-sm mt-1">Enter your credentials to access the teacher dashboard</p>
           </div>
 
@@ -170,19 +158,19 @@ export default function TeacherLogin() {
             {!showOtpInput && (
               <div>
                 <div className="mb-3 grid grid-cols-2 rounded-xl bg-gray-100 p-1" role="group" aria-label="Choose sign-in method">
-                  <button type="button" onClick={() => { setAuthMethod('email'); setEmail(''); }} className={`rounded-lg px-3 py-2 text-xs font-bold transition-colors ${authMethod === 'email' ? 'bg-white text-green-800 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}>Email OTP</button>
-                  <button type="button" onClick={() => { setAuthMethod('mobile'); setEmail(''); }} className={`rounded-lg px-3 py-2 text-xs font-bold transition-colors ${authMethod === 'mobile' ? 'bg-white text-green-800 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}>Mobile OTP</button>
+                  <button type="button" onClick={() => { setAuthMethod('email'); setEmail(''); }} className={`min-h-10 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${authMethod === 'email' ? 'bg-white text-primary-700 ' : 'text-gray-500 hover:text-gray-700'}`}>Email OTP</button>
+                  <button type="button" onClick={() => { setAuthMethod('mobile'); setEmail(''); }} className={`min-h-10 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${authMethod === 'mobile' ? 'bg-white text-primary-700 ' : 'text-gray-500 hover:text-gray-700'}`}>Mobile OTP</button>
                 </div>
-                <label className="block text-xs font-bold text-gray-600 uppercase mb-2">{authMethod === 'email' ? 'Email address' : 'Registered mobile number'}</label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">{authMethod === 'email' ? 'Email address' : 'Registered mobile number'}</label>
                 <div className="relative">
-                  {authMethod === 'email' ? <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" /> : <Phone size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />}
+                  {authMethod === 'email' ? <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500" /> : <Phone size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500" />}
                   <input
                     type={authMethod === 'email' ? 'email' : 'tel'}
                     value={email}
                     onChange={e => setEmail(e.target.value)}
                     placeholder={authMethod === 'email' ? 'teacher@prepzo.com' : '9876543210'}
                     inputMode={authMethod === 'email' ? 'email' : 'numeric'}
-                    className="w-full pl-10 pr-4 py-3 rounded-xl border-2 border-gray-100 bg-white text-gray-800 placeholder-gray-400 focus:outline-none focus:border-green-500 transition-all text-sm font-medium"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 bg-white text-gray-800 placeholder-gray-400 focus:outline-none focus:border-primary-500 transition-all text-sm font-medium"
                     required
                   />
                 </div>
@@ -192,23 +180,23 @@ export default function TeacherLogin() {
             {/* OTP */}
             {showOtpInput && (
               <div>
-                <label className="block text-xs font-bold text-gray-600 uppercase mb-2">Enter OTP</label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Enter OTP</label>
                 <div className="relative">
-                  <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+                  <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500" />
                   <input
                     type="text"
                     maxLength={6}
                     value={otp}
                     onChange={e => setOtp(e.target.value)}
                     placeholder="Enter 6-digit OTP"
-                    className="w-full pl-10 pr-4 py-3 rounded-xl border-2 border-gray-100 bg-white text-gray-800 placeholder-gray-400 focus:outline-none focus:border-green-500 transition-all text-sm font-medium text-center"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 bg-white text-gray-800 placeholder-gray-400 focus:outline-none focus:border-primary-500 transition-all text-sm font-medium text-center"
                     required
                   />
                 </div>
                 <button 
                   type="button" 
                   onClick={() => setShowOtpInput(false)}
-                  className="text-xs text-green-600 mt-2 hover:underline"
+                  className="min-h-10 text-sm text-primary-700 hover:underline"
                 >
                   Change {authMethod === 'email' ? 'email' : 'mobile number'}
                 </button>
@@ -218,8 +206,7 @@ export default function TeacherLogin() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 rounded-xl font-bold text-white text-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-60 flex items-center justify-center gap-2 mt-2"
-              style={{ background: '#0A7A55' }}
+              className="w-full py-3.5 rounded-xl font-bold text-white text-sm transition-all bg-primary hover:bg-primary-700 disabled:opacity-60 flex items-center justify-center gap-2 mt-2"
             >
               {loading ? (
                 <>
@@ -235,8 +222,8 @@ export default function TeacherLogin() {
             </button>
           </form>
 
-          <div className="mt-6 p-4 rounded-xl bg-green-50 border border-green-100">
-            <p className="text-xs text-green-700 font-medium text-center">🎓 This portal is exclusively for Prepzo faculty members.</p>
+          <div className="mt-6 p-4 rounded-xl bg-primary-50 border border-primary-100">
+            <p className="text-xs text-primary-700 font-medium text-center">This portal is exclusively for Prepzo faculty members.</p>
           </div>
         </motion.div>
       </div>

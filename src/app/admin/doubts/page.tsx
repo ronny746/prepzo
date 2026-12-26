@@ -82,7 +82,7 @@ export default function AdminDoubtsPage() {
       {/* Top Stats Cards */}
       <div className="grid grid-cols-3 gap-4">
         <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-500 flex-shrink-0">
+          <div className="w-10 h-10 rounded-full bg-secondary-50 flex items-center justify-center text-primary flex-shrink-0">
             <MessageSquare size={18} />
           </div>
           <div>
@@ -175,7 +175,7 @@ export default function AdminDoubtsPage() {
             </div>
             
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
+              <table className="w-full text-left text-sm my-0 border-0 [&_th]:border-0 [&_td]:border-0">
                 <thead className="bg-gray-50 text-gray-500 text-xs font-semibold">
                   <tr>
                     <th className="px-4 py-3">Student</th>
@@ -196,7 +196,7 @@ export default function AdminDoubtsPage() {
                       <tr key={d._id} className="hover:bg-gray-50/60 transition-colors">
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-2">
-                            <div className="w-7 h-7 rounded-full bg-blue-100 flex items-center justify-center text-xs font-black text-blue-700 flex-shrink-0">
+                            <div className="w-7 h-7 rounded-full bg-secondary-100 flex items-center justify-center text-xs font-black text-secondary-700 flex-shrink-0">
                               {d.studentId?.firstName?.charAt(0) || 'S'}
                             </div>
                             <span className="font-medium text-gray-800 text-xs">{d.studentId?.firstName} {d.studentId?.lastName}</span>
@@ -204,7 +204,7 @@ export default function AdminDoubtsPage() {
                         </td>
                         <td className="px-4 py-3 text-gray-600 text-xs">{d.teacherId?.firstName} {d.teacherId?.lastName || <span className="text-gray-400 italic">Unassigned</span>}</td>
                         <td className="px-4 py-3">
-                          <span className="inline-block bg-blue-50 text-blue-700 px-2 py-0.5 rounded-md text-xs font-medium">
+                          <span className="inline-block bg-secondary-50 text-secondary-700 px-2 py-0.5 rounded-md text-xs font-medium">
                             {d.batchId?.name} {d.batchId?.section ? `- ${d.batchId.section}` : ''}
                           </span>
                         </td>
@@ -245,13 +245,13 @@ export default function AdminDoubtsPage() {
           onClick={() => setSelectedDoubt(null)}
         >
           <div
-            className="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+            className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
             onClick={e => e.stopPropagation()}
           >
             {/* Modal Header */}
             <div className="flex items-start justify-between p-6 border-b border-gray-100">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-sm font-black text-blue-700">
+                <div className="w-10 h-10 rounded-full bg-secondary-100 flex items-center justify-center text-sm font-black text-secondary-700">
                   {selectedDoubt.studentId?.firstName?.charAt(0) || 'S'}
                 </div>
                 <div>
@@ -281,7 +281,7 @@ export default function AdminDoubtsPage() {
             {/* Question */}
             <div className="p-6">
               <div className="mb-5">
-                <h4 className="text-xs font-black text-gray-400 uppercase mb-2">Student's Question</h4>
+                <h4 className="text-xs font-black text-gray-400 mb-2">Student's Question</h4>
                 <div
                   className="text-gray-800 text-sm prose prose-sm max-w-none prose-p:my-1"
                   dangerouslySetInnerHTML={{ __html: selectedDoubt.question }}
@@ -300,7 +300,7 @@ export default function AdminDoubtsPage() {
                     <div className="w-6 h-6 rounded-full bg-green-200 flex items-center justify-center text-xs font-black text-green-800">
                       {selectedDoubt.teacherId?.firstName?.charAt(0) || 'T'}
                     </div>
-                    <span className="text-xs font-black text-green-800 uppercase ">Solution by {selectedDoubt.teacherId?.firstName} {selectedDoubt.teacherId?.lastName}</span>
+                    <span className="text-xs font-black text-green-800 capitalize ">Solution by {selectedDoubt.teacherId?.firstName} {selectedDoubt.teacherId?.lastName}</span>
                   </div>
                   <div
                     className="text-green-900 text-sm prose prose-sm prose-green max-w-none prose-p:my-1"

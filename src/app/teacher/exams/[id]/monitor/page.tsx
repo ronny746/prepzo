@@ -64,7 +64,7 @@ export default function LiveMonitor() {
             <ArrowLeft className="w-5 h-5" />
           </Button>
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">Live Monitor: {exam?.title}</h1>
+            <h1 className="text-2xl md:text-[1.75rem] font-semibold text-ink">Live Monitor: {exam?.title}</h1>
             <p className="text-sm text-gray-500 flex items-center">
                Last refreshed: {lastRefreshed.toLocaleTimeString()} 
                <RefreshCw className="w-3 h-3 ml-2 text-primary-500 animate-spin" />
@@ -88,8 +88,8 @@ export default function LiveMonitor() {
             <p className="text-2xl font-bold text-gray-900">{submittedCount}</p>
           </div>
         </Card>
-        <Card className="p-4 flex items-center gap-4 bg-error-50 border-error-100">
-          <div className="p-3 bg-error-100 rounded-full text-error-600"><AlertTriangle /></div>
+        <Card className="p-4 flex items-center gap-4 bg-red-50 border-red-100">
+          <div className="p-3 bg-red-100 rounded-full text-red-700"><AlertTriangle /></div>
           <div>
             <p className="text-sm text-gray-600 font-medium">Total Violations</p>
             <p className="text-2xl font-bold text-gray-900">{totalViolations}</p>
@@ -112,13 +112,13 @@ export default function LiveMonitor() {
                 )}
                 
                 {data.status === 'IN_PROGRESS' && (
-                  <div className="absolute top-3 left-3 px-2 py-1 bg-primary-500 text-white text-xs font-bold rounded flex items-center shadow-lg">
-                    <span className="w-2 h-2 bg-white rounded-full animate-pulse mr-2"></span> LIVE
+                  <div className="absolute top-3 left-3 px-2 py-1 bg-primary-500 text-white text-xs font-bold rounded flex items-center">
+                    <span className="w-2 h-2 bg-white rounded-full mr-2"></span> LIVE
                   </div>
                 )}
 
                 {data.status.includes('SUBMITTED') && (
-                  <div className="absolute top-3 left-3 px-2 py-1 bg-success-500 text-white text-xs font-bold rounded shadow-lg">
+                  <div className="absolute top-3 left-3 px-2 py-1 bg-success-500 text-white text-xs font-bold rounded">
                     SUBMITTED
                   </div>
                 )}

@@ -70,8 +70,8 @@ export function BannerCarousel({
 
   if (loading) {
     return (
-      <div className={`w-full ${aspectRatio} ${maxHeight} bg-gray-100 dark:bg-gray-800 rounded-3xl animate-pulse flex items-center justify-center ${className}`}>
-        <ImageIcon className="text-gray-300 dark:text-gray-600 animate-bounce" size={40} />
+      <div className={`w-full ${aspectRatio} ${maxHeight} bg-gray-100 dark:bg-gray-800 rounded-2xl animate-pulse flex items-center justify-center ${className}`}>
+        <ImageIcon className="text-gray-300 dark:text-gray-600" size={40} />
       </div>
     );
   }
@@ -99,10 +99,10 @@ export function BannerCarousel({
   const hasLink = !!(currentBanner?.linkUrl && currentBanner.linkUrl.trim());
 
   return (
-    <div className={`relative w-full overflow-hidden rounded-3xl group shadow-xl border border-gray-100 dark:border-gray-800 ${className}`}>
+    <div className={`relative w-full overflow-hidden rounded-2xl group shadow-sm border border-gray-100 dark:border-gray-800 ${className}`}>
       {/* 16:9 Aspect Ratio Container with max-height constraint */}
       <div 
-        className={`w-full ${aspectRatio} ${maxHeight} relative overflow-hidden bg-black/90 ${hasLink ? 'cursor-pointer' : ''}`} 
+        className={`w-full ${aspectRatio} ${maxHeight} relative overflow-hidden bg-primary-100 ${hasLink ? 'cursor-pointer' : ''}`} 
         onClick={handleBannerClick}
       >
         <AnimatePresence mode="wait">
@@ -120,14 +120,14 @@ export function BannerCarousel({
 
         {/* Title & Link Overlay */}
         {(currentBanner.title || currentBanner.linkUrl) && (
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-4 md:p-6 text-white flex items-end justify-between pointer-events-none">
+          <div className="absolute inset-x-0 bottom-0 p-4 md:p-6 text-white flex items-end justify-between pointer-events-none">
             {currentBanner.title && (
-              <h3 className="text-lg md:text-2xl font-bold font-display drop-shadow-md leading-tight line-clamp-1">
+              <h3 className="rounded-lg bg-ink/80 px-3 py-1.5 text-base md:text-xl font-semibold leading-tight line-clamp-1">
                 {currentBanner.title}
               </h3>
             )}
             {currentBanner.linkUrl && (
-              <span className="text-xs font-bold bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-full flex items-center gap-1.5 ml-auto border border-white/30 text-white transition-all shadow-md pointer-events-auto cursor-pointer">
+              <span className="text-xs font-bold bg-white px-3 py-2 rounded-lg flex items-center gap-1.5 ml-auto text-ink transition-colors pointer-events-auto cursor-pointer">
                 Learn More <ExternalLink size={12} />
               </span>
             )}

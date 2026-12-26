@@ -1,5 +1,7 @@
 "use client";
 
+import { courseColor } from '@/lib/courseColor';
+
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
@@ -29,6 +31,7 @@ import {
   PhoneCall
 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
+import { courseClassLabel } from '@/lib/courseClass';
 import { t } from '@/lib/i18n';
 import { NURSING_GOAL } from '@/lib/examGoals';
 import NursingCourseContent from '@/components/course/NursingCourseContent';
@@ -168,32 +171,32 @@ function RazorpayPaymentModal({ course, onClose, onAuthError }: { course: any; o
   return (
     <div className="fixed inset-0 z-[60] bg-black/60 flex items-center justify-center p-4">
       <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
-        className="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-gray-100">
+        className="bg-white rounded-2xl shadow-sm max-w-md w-full overflow-hidden border border-gray-100">
         
-        <div className="bg-primary text-white p-6 flex items-center justify-between">
+        <div className="p-6 border-b border-gray-200 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center font-black text-xl text-white">
+            <div className="w-10 h-10 rounded-xl bg-primary-100 flex items-center justify-center font-semibold text-xl text-primary-700">
               ₹
             </div>
             <div>
-              <h3 className="font-bold text-white text-base">Course Checkout</h3>
-              <p className="text-xs text-white font-medium">Secured by Razorpay</p>
+              <h3 className="font-semibold text-ink text-base">Course Checkout</h3>
+              <p className="text-xs text-gray-600">Secured by Razorpay</p>
             </div>
           </div>
-          <button onClick={onClose} className="p-2 text-white/70 hover:text-white hover:bg-white/10 rounded-xl transition-colors"><X size={20} /></button>
+          <button onClick={onClose} className="p-2.5 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"><X size={20} /></button>
         </div>
 
         <div className="p-6 sm:p-7">
           <div className="rounded-2xl border border-gray-200/80 bg-gray-50/80 p-5 mb-6 space-y-3">
             <div>
-              <span className="text-xs font-bold text-ink uppercase ">Selected Course</span>
+              <span className="text-xs font-bold text-ink">Selected Course</span>
               <h4 className="font-bold text-gray-900 text-base leading-tight mt-0.5">{course.name}</h4>
             </div>
             <div className="flex justify-between items-center pt-3 border-t border-gray-200 border-dashed">
               <span className="text-sm font-semibold text-gray-500">Total Payable</span>
               <span className="flex items-baseline gap-2">
                 {coupon && <span className="text-sm font-bold text-gray-400 line-through">₹{course.fee?.toLocaleString() || 0}</span>}
-                <span className="text-2xl font-black text-gray-900">₹{payable.toLocaleString('en-IN')}</span>
+                <span className="text-2xl font-semibold text-gray-900">₹{payable.toLocaleString('en-IN')}</span>
               </span>
             </div>
           </div>
@@ -206,8 +209,7 @@ function RazorpayPaymentModal({ course, onClose, onAuthError }: { course: any; o
           </div>
 
           <button onClick={handlePay} disabled={loading}
-            className="w-full py-4 rounded-2xl text-white font-black text-base transition-all shadow-xl shadow-blue-950/20 hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2"
-            style={{ background: '#0A7A55' }}>
+            className="btn btn-primary min-h-11 w-full text-base">
             {loading ? (
               <>
                 <Loader2 size={18} className="animate-spin text-white" />
@@ -216,12 +218,12 @@ function RazorpayPaymentModal({ course, onClose, onAuthError }: { course: any; o
             ) : (
               <>
                 <span>{payable <= 0 ? t('checkout.coupon.enrolFreeButton') : `Pay ₹${payable.toLocaleString('en-IN')} via Razorpay`}</span>
-                <ArrowRight size={18} className="text-white" />
+                <ArrowRight size={18} className="text-primary" />
               </>
             )}
           </button>
 
-          <p className="text-xs text-center text-gray-400 font-medium mt-4 flex items-center justify-center gap-1.5">
+          <p className="text-xs text-center text-gray-500 font-medium mt-4 flex items-center justify-center gap-1.5">
             <Shield size={13} /> 256-bit Encrypted • UPI, Cards, Netbanking Supported
           </p>
         </div>
@@ -437,22 +439,22 @@ export default function StudentCourseDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-4 bg-[#F8FAFC]">
+      <div className="min-h-screen flex flex-col items-center justify-center p-4">
         <Loader2 className="w-10 h-10 text-ink animate-spin mb-3" />
-        <p className="text-xs font-bold text-gray-500 uppercase ">Loading Course Details...</p>
+        <p className="text-xs font-bold text-gray-500">Loading Course Details...</p>
       </div>
     );
   }
 
   if (!course) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-[#F8FAFC]">
+      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center">
         <div className="w-16 h-16 rounded-2xl bg-gray-100 flex items-center justify-center text-gray-400 mb-4">
           <BookOpen size={28} />
         </div>
-        <h2 className="text-xl font-black text-gray-800">Course Not Found</h2>
+        <h2 className="text-xl font-semibold text-gray-800">Course Not Found</h2>
         <p className="text-xs text-gray-500 mt-1 max-w-sm">The course you are looking for might have expired or been removed.</p>
-        <button onClick={() => router.push('/student/batches')} className="mt-5 px-5 py-2.5 rounded-xl bg-primary text-white text-xs font-black shadow-md">
+        <button onClick={() => router.push('/student/batches')} className="btn btn-primary min-h-11 mt-5">
           Browse Available Courses
         </button>
       </div>
@@ -466,6 +468,8 @@ export default function StudentCourseDetailPage() {
   // Active preferences
   const targetGoal = user?.metadata?.targetExam || course.targetExam || 'NEET';
   const targetClass = course.targetClass || user?.metadata?.studentClass || 'Class 11';
+  // "ALL" is a stored value, not a word for students.
+  const classText = courseClassLabel(course) || user?.metadata?.studentClass || 'Class 11';
 
   // Filter other courses (exclude current course)
   const otherCourses = allCourses.filter(c => {
@@ -547,7 +551,6 @@ export default function StudentCourseDetailPage() {
   const dynamicFeatures = (course.features && course.features.length > 0) ? course.features : [];
   const dynamicBestFor = (course.bestFor && course.bestFor.length > 0) ? course.bestFor : [];
   const isJeeSeries = /jee/i.test(String(course.targetExam || '')) || isJoshJeeCourse(course);
-  const scheduleEyebrow = `${isJeeSeries ? 'Josh schedule' : 'Course schedule'} · ${course.targetExam || 'Exam preparation'}`;
   const scheduleTitle = isJeeSeries ? 'Build your exam power, date by date.' : 'Build your exam preparation, step by step.';
   const scheduleSubtitle = isJeeSeries
     ? 'One ladder from chapter tests to part tests to full mocks, planned around both JEE Main sessions.'
@@ -557,37 +560,37 @@ export default function StudentCourseDetailPage() {
     : ['Live course schedule', 'Chapter practice', 'Full-length assessments'];
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] font-sans pb-24 text-gray-900">
+    <div className="min-h-screen font-sans pb-24 text-gray-900">
       
       {/* Top Breadcrumb & Actions Bar */}
-      <div className="bg-primary text-white border-b border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button 
               onClick={() => router.push('/student/batches')}
-              className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white/85 hover:text-white transition-colors shrink-0"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-600 hover:bg-gray-50 transition-colors shrink-0"
               title="Back"
             >
               <ArrowLeft size={18} />
             </button>
-            <div className="flex items-center gap-2 text-xs font-semibold text-white/85 truncate">
-              <Link href="/student/dashboard" className="hover:text-white transition-colors shrink-0">Dashboard</Link>
+            <div className="flex items-center gap-2 min-w-0 text-sm text-gray-600 truncate">
+              <Link href="/student/dashboard" className="py-2.5 hover:text-primary transition-colors shrink-0">Dashboard</Link>
               <span>/</span>
-              <Link href="/student/batches" className="hover:text-white transition-colors shrink-0">Courses</Link>
+              <Link href="/student/batches" className="py-2.5 hover:text-primary transition-colors shrink-0">Courses</Link>
               <span>/</span>
-              <span className="text-gray-200 truncate">{course.name}</span>
+              <span className="text-ink truncate">{course.name}</span>
             </div>
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
             {isEnrolled ? (
-              <span className="px-3.5 py-1.5 rounded-full text-xs font-black bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5">
+              <span className="px-3 py-1.5 rounded-full text-xs font-semibold bg-primary-100 text-primary-700 flex items-center gap-1.5">
                 <CheckCircle2 size={14} /> Enrolled Student
               </span>
             ) : (
               <button
                 onClick={handleBuyClick}
-                className="px-4 py-2 rounded-xl text-xs font-black bg-accent text-ink hover:bg-[#C98B0B] transition-all shadow-md flex items-center gap-1.5"
+                className="btn btn-accent min-h-11"
               >
                 <span>Enroll Now</span>
                 <span>•</span>
@@ -599,77 +602,73 @@ export default function StudentCourseDetailPage() {
       </div>
 
       {/* Hero Header */}
-      <section className="bg-primary text-white pt-8 pb-10 border-b border-gray-800 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-accent-100 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
+      <section className="pt-4 pb-6">
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="space-y-4 max-w-3xl">
+            <div className="space-y-3 max-w-3xl">
               
               {/* Badges Bar */}
               <div className="flex flex-wrap items-center gap-2">
                 {course.targetExam && (
-                  <span className="px-3 py-1 rounded-lg text-xs font-black uppercase bg-accent text-ink shadow-sm">
+                  <span className="px-3 py-1 rounded-lg text-xs font-semibold bg-accent-100 text-accent-700">
                     {course.targetExam}
                   </span>
                 )}
-                {course.targetClass && course.targetClass !== 'ALL' && (
-                  <span className="px-3 py-1 rounded-lg text-xs font-bold bg-white/15 text-white border border-white/20">
-                    {course.targetClass}
+                {courseClassLabel(course) && (
+                  <span className="px-3 py-1 rounded-lg text-xs font-bold bg-white text-gray-700 border border-gray-200">
+                    {courseClassLabel(course)}
                   </span>
                 )}
                 {course.medium && course.medium !== 'ALL' && (
-                  <span className="px-3 py-1 rounded-lg text-xs font-bold bg-white/10 text-gray-200 border border-white/15">
+                  <span className="px-3 py-1 rounded-lg text-xs font-bold bg-white text-gray-700 border border-gray-200">
                     {course.medium} Medium
                   </span>
                 )}
                 {course.badge && (
-                  <span className="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  <span className="px-3 py-1 rounded-lg text-xs font-bold bg-secondary-100 text-secondary-700">
                     {course.badge}
                   </span>
                 )}
                 {isEnrolled && (
-                  <span className="px-3 py-1 rounded-lg text-xs font-black bg-emerald-500 text-white shadow-sm flex items-center gap-1">
+                  <span className="px-3 py-1 rounded-lg text-xs font-semibold bg-primary-100 text-primary-700 flex items-center gap-1">
                     <CheckCircle2 size={13} /> Active Enrolled
                   </span>
                 )}
               </div>
 
-              {/* Josh-style schedule headline */}
-              <p className="text-xs sm:text-xs font-black uppercase text-white">{scheduleEyebrow}</p>
-              <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
-                {scheduleTitle}
-              </h1>
-
-              <p className="text-sm sm:text-base text-white/85 font-medium leading-relaxed max-w-2xl">{scheduleSubtitle}</p>
-              <p className="text-base sm:text-lg text-white/90 font-bold">{course.name}</p>
-
+              {/* Course name first, as on the public course page */}
+              <h1 className="text-2xl md:text-[1.75rem] font-semibold text-ink leading-tight">{course.name}</h1>
               {course.subtitle && (
-                <p className="text-sm sm:text-base text-white/85 font-medium leading-relaxed max-w-2xl">
+                <p className="text-base text-gray-600 leading-relaxed max-w-2xl">
                   {course.subtitle}
                 </p>
               )}
+              <div className="max-w-2xl">
+                <p className="font-semibold text-primary-700">{scheduleTitle}</p>
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">{scheduleSubtitle}</p>
+              </div>
 
               {/* Quick Metadata Bar */}
-              <div className="pt-2 flex flex-wrap items-center gap-3 sm:gap-4 text-xs text-white/85 font-medium">
+              <div className="pt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-600">
                 {scheduleChips.map((chip) => (
-                  <div key={chip} className="flex items-center gap-1.5 bg-black/30 px-3 py-1.5 rounded-lg border border-white/10">
-                    <Sparkles size={14} className="text-white" />
+                  <div key={chip} className="flex items-center gap-1.5">
+                    <Sparkles size={14} className="text-primary" />
                     <span>{chip}</span>
                   </div>
                 ))}
-                <div className="flex items-center gap-1.5 bg-black/30 px-3 py-1.5 rounded-lg border border-white/10">
-                  <Clock size={14} className="text-white" />
-                  <span>Duration: <strong className="text-white">{calculateDuration(course.startDate, course.endDate, course.duration)}</strong></span>
+                <div className="flex items-center gap-1.5">
+                  <Clock size={14} className="text-primary" />
+                  <span>Duration: <strong className="text-ink">{calculateDuration(course.startDate, course.endDate, course.duration)}</strong></span>
                 </div>
                 {course.startDate && (
-                  <div className="flex items-center gap-1.5 bg-black/30 px-3 py-1.5 rounded-lg border border-white/10">
-                    <Calendar size={14} className="text-white" />
-                    <span>Starts: <strong className="text-white">{new Date(course.startDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</strong></span>
+                  <div className="flex items-center gap-1.5">
+                    <Calendar size={14} className="text-primary" />
+                    <span>Starts: <strong className="text-ink">{new Date(course.startDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</strong></span>
                   </div>
                 )}
-                <div className="flex items-center gap-1.5 bg-black/30 px-3 py-1.5 rounded-lg border border-white/10">
-                  <Video size={14} className="text-white" />
+                <div className="flex items-center gap-1.5">
+                  <Video size={14} className="text-primary" />
                   <span>Interactive Learning</span>
                 </div>
               </div>
@@ -685,7 +684,7 @@ export default function StudentCourseDetailPage() {
                     const el = document.getElementById('classroom-content');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+                  className="btn btn-primary min-h-11 w-full sm:w-auto"
                 >
                   <Play size={18} fill="currentColor" />
                   <span>Access Course Content</span>
@@ -697,68 +696,68 @@ export default function StudentCourseDetailPage() {
       </section>
 
       {/* Sticky Navigation Tabs */}
-      <div id="classroom-content" className="sticky top-0 z-40 bg-white border-b border-gray-200 shadow-xs">
+      <div id="classroom-content" className="sticky top-0 z-40 bg-white border-b border-gray-200 ">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <nav className="flex items-center space-x-1 sm:space-x-6 overflow-x-auto no-scrollbar py-1">
             <button
               onClick={() => setActiveTab('description')}
-              className={`py-3.5 px-3 text-xs sm:text-sm font-black border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
+              className={`py-3.5 px-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'description'
                   ? 'border-primary text-ink'
-                  : 'border-transparent text-gray-500 hover:text-gray-900'
+                  : 'border-transparent text-gray-600 hover:text-gray-900'
               }`}
             >
-              <BookOpen size={16} className={activeTab === 'description' ? 'text-accent-700' : ''} />
+              <BookOpen size={16} className={activeTab === 'description' ? 'text-primary' : ''} />
               <span>Overview</span>
             </button>
 
             <button
               onClick={() => setActiveTab('classroom')}
-              className={`py-3.5 px-3 text-xs sm:text-sm font-black border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
+              className={`py-3.5 px-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'classroom'
                   ? 'border-primary text-ink'
-                  : 'border-transparent text-gray-500 hover:text-gray-900'
+                  : 'border-transparent text-gray-600 hover:text-gray-900'
               }`}
             >
-              <Layers size={16} className={activeTab === 'classroom' ? 'text-accent-700' : ''} />
+              <Layers size={16} className={activeTab === 'classroom' ? 'text-primary' : ''} />
               <span>{isNursing ? t('course.nursing.tab') : `Subjects (${courseSubjects.length})`}</span>
             </button>
 
             {!isNursing && (
             <button
               onClick={() => setActiveTab('test-series')}
-              className={`py-3.5 px-3 text-xs sm:text-sm font-black border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
+              className={`py-3.5 px-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'test-series'
                   ? 'border-primary text-ink'
-                  : 'border-transparent text-gray-500 hover:text-gray-900'
+                  : 'border-transparent text-gray-600 hover:text-gray-900'
               }`}
             >
-              <FileCheck size={16} className={activeTab === 'test-series' ? 'text-accent-700' : ''} />
+              <FileCheck size={16} className={activeTab === 'test-series' ? 'text-primary' : ''} />
               <span>Test Series / Exams ({exams.length})</span>
             </button>
             )}
 
             <button
               onClick={() => setActiveTab('faculties')}
-              className={`py-3.5 px-3 text-xs sm:text-sm font-black border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
+              className={`py-3.5 px-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'faculties'
                   ? 'border-primary text-ink'
-                  : 'border-transparent text-gray-500 hover:text-gray-900'
+                  : 'border-transparent text-gray-600 hover:text-gray-900'
               }`}
             >
-              <GraduationCap size={16} className={activeTab === 'faculties' ? 'text-accent-700' : ''} />
+              <GraduationCap size={16} className={activeTab === 'faculties' ? 'text-primary' : ''} />
               <span>Faculties ({course.faculties?.length || 0})</span>
             </button>
 
             <button
               onClick={() => setActiveTab('faqs')}
-              className={`py-3.5 px-3 text-xs sm:text-sm font-black border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
+              className={`py-3.5 px-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'faqs'
                   ? 'border-primary text-ink'
-                  : 'border-transparent text-gray-500 hover:text-gray-900'
+                  : 'border-transparent text-gray-600 hover:text-gray-900'
               }`}
             >
-              <HelpCircle size={16} className={activeTab === 'faqs' ? 'text-accent-700' : ''} />
+              <HelpCircle size={16} className={activeTab === 'faqs' ? 'text-primary' : ''} />
               <span>FAQs ({courseFaqs.length})</span>
             </button>
           </nav>
@@ -781,9 +780,8 @@ export default function StudentCourseDetailPage() {
                 )}
                 {/* About Box: only the course's own description, no invented copy */}
                 {course.description && (
-                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xs">
-                  <h2 className="text-xl font-black text-ink mb-4 flex items-center gap-2.5">
-                    <span className="w-2.5 h-6 bg-accent rounded-full inline-block" />
+                <div className="bg-white rounded-2xl p-5 sm:p-8 border border-gray-200 shadow-card">
+                  <h2 className="text-xl font-semibold text-ink mb-4 flex items-center gap-2.5">
                     About This Course
                   </h2>
                   <p className="text-gray-700 text-sm sm:text-base leading-relaxed font-medium whitespace-pre-wrap">
@@ -793,19 +791,18 @@ export default function StudentCourseDetailPage() {
                 )}
 
                 {/* Batch Deliverables Grid */}
-                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xs">
-                  <h2 className="text-xl font-black text-ink mb-6 flex items-center gap-2.5">
-                    <span className="w-2.5 h-6 bg-accent rounded-full inline-block" />
+                <div className="bg-white rounded-2xl p-5 sm:p-8 border border-gray-200 shadow-card">
+                  <h2 className="text-xl font-semibold text-ink mb-6 flex items-center gap-2.5">
                     Key Batch Deliverables
                   </h2>
                   <div className="grid sm:grid-cols-2 gap-4">
                     {deliverables.map((item: any, idx: number) => (
                       <div key={idx} className="p-4 rounded-2xl bg-gray-50 border border-gray-200/60 flex items-start gap-3.5">
-                        <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0">
+                        <div className="w-10 h-10 rounded-xl bg-primary-100 text-primary-700 flex items-center justify-center shrink-0">
                           {item.icon}
                         </div>
                         <div>
-                          <h4 className="font-black text-gray-900 text-sm">{item.title}</h4>
+                          <h4 className="font-semibold text-gray-900 text-sm">{item.title}</h4>
                           <p className="text-xs text-gray-600 mt-0.5 leading-relaxed">{item.desc}</p>
                         </div>
                       </div>
@@ -815,10 +812,9 @@ export default function StudentCourseDetailPage() {
 
                 {/* Features List */}
                 {dynamicFeatures.length > 0 && (
-                  <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xs">
-                    <h2 className="text-xl font-black text-ink mb-6 flex items-center gap-2.5">
-                      <span className="w-2.5 h-6 bg-accent rounded-full inline-block" />
-                      What You Will Get
+                  <div className="bg-white rounded-2xl p-5 sm:p-8 border border-gray-200 shadow-card">
+                    <h2 className="text-xl font-semibold text-ink mb-6 flex items-center gap-2.5">
+                        What You Will Get
                     </h2>
                     <div className="grid sm:grid-cols-2 gap-3.5">
                       {dynamicFeatures.map((feat: string, idx: number) => (
@@ -833,15 +829,14 @@ export default function StudentCourseDetailPage() {
 
                 {/* Best Suited For */}
                 {dynamicBestFor.length > 0 && (
-                  <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xs">
-                    <h2 className="text-xl font-black text-ink mb-5 flex items-center gap-2.5">
-                      <span className="w-2.5 h-6 bg-accent rounded-full inline-block" />
-                      Target Audience
+                  <div className="bg-white rounded-2xl p-5 sm:p-8 border border-gray-200 shadow-card">
+                    <h2 className="text-xl font-semibold text-ink mb-5 flex items-center gap-2.5">
+                        Target Audience
                     </h2>
                     <div className="flex flex-wrap gap-2.5">
                       {dynamicBestFor.map((bf: string, idx: number) => (
-                        <span key={idx} className="px-4 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm font-bold">
-                          🎯 {bf}
+                        <span key={idx} className="px-4 py-2 rounded-xl bg-accent-100 text-accent-700 text-sm font-semibold">
+                          {bf}
                         </span>
                       ))}
                     </div>
@@ -852,20 +847,19 @@ export default function StudentCourseDetailPage() {
 
             {/* TAB 2: CLASSROOM / SUBJECTS */}
             {showNursing && (activeTab === 'classroom' || activeTab === 'test-series') && (
-              <div className="rounded-3xl border border-gray-200 bg-white p-4 sm:p-8">
-                <h2 className="mb-4 text-xl font-black text-ink">{t('course.nursing.heading')}</h2>
+              <div className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-8">
+                <h2 className="mb-4 text-xl font-semibold text-ink">{t('course.nursing.heading')}</h2>
                 <NursingCourseContent />
               </div>
             )}
 
             {activeTab === 'classroom' && !showNursing && (
               <div className="space-y-6 animate-fadeIn">
-                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xs">
+                <div className="bg-white rounded-2xl p-5 sm:p-8 border border-gray-200 shadow-card">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                     <div>
-                      <h2 className="text-xl font-black text-ink flex items-center gap-2.5">
-                        <span className="w-2.5 h-6 bg-accent rounded-full inline-block" />
-                        Subjects & Syllabus Breakdown
+                      <h2 className="text-xl font-semibold text-ink flex items-center gap-2.5">
+                            Subjects & Syllabus Breakdown
                       </h2>
                       <p className="text-xs sm:text-sm text-gray-500 font-medium mt-1">
                         Topic roadmaps, lecture structure, and DPP allocations configured for this batch.
@@ -890,30 +884,30 @@ export default function StudentCourseDetailPage() {
                           <div key={sIdx} className="p-5 rounded-2xl bg-gray-50 border border-gray-200/80 flex flex-col justify-between">
                             <div>
                               <div className="flex items-center justify-between mb-3">
-                                <h4 className="font-black text-gray-900 text-base flex items-center gap-2">
-                                  <span>{subject.icon || '📖'}</span>
+                                <h4 className="font-semibold text-gray-900 text-base flex items-center gap-2">
+                                  {subject.icon && <span>{subject.icon}</span>}
                                   <span>{subject.name}</span>
                                 </h4>
-                                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-primary text-white">
+                                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-primary-100 text-primary-700">
                                   Subject
                                 </span>
                               </div>
 
                               <div className="space-y-1.5 text-xs text-gray-600 font-medium mb-3">
                                 {subject.chaptersCount ? (
-                                  <p>📚 <strong>{subject.chaptersCount}</strong> Structured Chapters</p>
+                                  <p> <strong>{subject.chaptersCount}</strong> Structured Chapters</p>
                                 ) : null}
                                 {subject.dppsCount ? (
-                                  <p>📝 <strong>{subject.dppsCount}</strong> Daily DPP Sets</p>
+                                  <p><strong>{subject.dppsCount}</strong> Daily DPP Sets</p>
                                 ) : null}
                                 {subject.testsCount ? (
-                                  <p>🎯 <strong>{subject.testsCount}</strong> Chapter/Part Tests</p>
+                                  <p><strong>{subject.testsCount}</strong> Chapter/Part Tests</p>
                                 ) : null}
                               </div>
 
                               {subject.topics && subject.topics.length > 0 && (
                                 <div className="pt-2 border-t border-gray-200/60">
-                                  <p className="text-xs font-bold text-gray-500 uppercase mb-1.5">Syllabus Highlights</p>
+                                  <p className="text-xs font-bold text-gray-500 mb-1.5">Syllabus Highlights</p>
                                   <div className="flex flex-wrap gap-1">
                                     {subject.topics.map((topic: string, tIdx: number) => (
                                       <span key={tIdx} className="text-xs px-2 py-0.5 rounded-md bg-white border border-gray-200 text-gray-700 font-medium">
@@ -935,7 +929,7 @@ export default function StudentCourseDetailPage() {
                       <div className="space-y-4">
                         <div className="flex items-center justify-between flex-wrap gap-2">
                           <div>
-                            <h3 className="text-base font-black text-ink flex items-center gap-2">
+                            <h3 className="text-base font-semibold text-ink flex items-center gap-2">
                               <Sparkles size={18} className="text-accent-700" /> Your Available Course Learning Modules
                             </h3>
                             <p className="text-xs text-gray-500 font-medium">Access your live sessions, study notes, DPPs, and exams for this course</p>
@@ -949,16 +943,16 @@ export default function StudentCourseDetailPage() {
                           {/* Live Classes Module */}
                           <div 
                             onClick={() => router.push('/student/live-classes')}
-                            className="p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-200/80 hover:border-emerald-500 hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
+                            className="p-5 rounded-2xl bg-primary-100 border border-transparent hover:border-primary transition-all cursor-pointer group flex flex-col justify-between"
                           >
                             <div className="space-y-2">
-                              <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                              <div className="w-10 h-10 rounded-xl bg-white text-primary-700 flex items-center justify-center">
                                 <Video size={20} />
                               </div>
                               <h4 className="font-bold text-gray-900 text-sm">Live Classes & Lectures</h4>
                               <p className="text-xs text-gray-600 leading-relaxed">Join interactive live streaming lectures and watch recorded sessions.</p>
                             </div>
-                            <span className="mt-4 text-xs font-black text-emerald-700 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            <span className="mt-4 text-xs font-semibold text-primary-700 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                               Join Classes <ArrowRight size={13} />
                             </span>
                           </div>
@@ -966,16 +960,16 @@ export default function StudentCourseDetailPage() {
                           {/* Study Materials Module */}
                           <div 
                             onClick={() => router.push('/student/study-materials')}
-                            className="p-5 rounded-2xl bg-purple-50 border-2 border-purple-200/80 hover:border-purple-500 hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
+                            className="p-5 rounded-2xl bg-secondary-100 border border-transparent hover:border-secondary transition-all cursor-pointer group flex flex-col justify-between"
                           >
                             <div className="space-y-2">
-                              <div className="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                              <div className="w-10 h-10 rounded-xl bg-white text-secondary-700 flex items-center justify-center">
                                 <BookOpen size={20} />
                               </div>
                               <h4 className="font-bold text-gray-900 text-sm">Study Materials & Notes</h4>
                               <p className="text-xs text-gray-600 leading-relaxed">View protected lecture PDFs, theory modules, formula sheets, and summaries.</p>
                             </div>
-                            <span className="mt-4 text-xs font-black text-purple-700 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            <span className="mt-4 text-xs font-semibold text-secondary-700 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                               Open Materials <ArrowRight size={13} />
                             </span>
                           </div>
@@ -983,16 +977,16 @@ export default function StudentCourseDetailPage() {
                           {/* DPPs Module */}
                           <div 
                             onClick={() => router.push('/student/dpp')}
-                            className="p-5 rounded-2xl bg-amber-50 border-2 border-amber-200/80 hover:border-amber-500 hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
+                            className="p-5 rounded-2xl bg-accent-100 border border-transparent hover:border-accent-600 transition-all cursor-pointer group flex flex-col justify-between"
                           >
                             <div className="space-y-2">
-                              <div className="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                              <div className="w-10 h-10 rounded-xl bg-white text-accent-700 flex items-center justify-center">
                                 <FileCheck size={20} />
                               </div>
                               <h4 className="font-bold text-gray-900 text-sm">Daily Practice (DPPs)</h4>
                               <p className="text-xs text-gray-600 leading-relaxed">Solve daily topic-wise question sets with immediate performance analytics.</p>
                             </div>
-                            <span className="mt-4 text-xs font-black text-amber-700 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            <span className="mt-4 text-xs font-semibold text-accent-700 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                               Practice DPPs <ArrowRight size={13} />
                             </span>
                           </div>
@@ -1000,16 +994,16 @@ export default function StudentCourseDetailPage() {
                           {/* Test Series Module */}
                           <div 
                             onClick={() => router.push('/student/exams')}
-                            className="p-5 rounded-2xl bg-blue-50 border-2 border-blue-200/80 hover:border-blue-500 hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
+                            className="p-5 rounded-2xl bg-gray-50 border border-gray-200 hover:border-gray-400 transition-all cursor-pointer group flex flex-col justify-between"
                           >
                             <div className="space-y-2">
-                              <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                              <div className="w-10 h-10 rounded-xl bg-white text-primary-700 flex items-center justify-center">
                                 <Trophy size={20} />
                               </div>
                               <h4 className="font-bold text-gray-900 text-sm">Online Test Series</h4>
                               <p className="text-xs text-gray-600 leading-relaxed">Attempt real online mock exams, chapter tests, and check detailed analysis.</p>
                             </div>
-                            <span className="mt-4 text-xs font-black text-blue-700 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            <span className="mt-4 text-xs font-semibold text-primary-700 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                               Take Exams <ArrowRight size={13} />
                             </span>
                           </div>
@@ -1018,11 +1012,11 @@ export default function StudentCourseDetailPage() {
                     ) : (
                       <div className="p-6 rounded-2xl bg-gray-50 border border-gray-200 text-center space-y-3">
                         <Layers size={32} className="mx-auto text-gray-400" />
-                        <h4 className="font-black text-gray-800 text-base">Enroll to Access Full Classroom</h4>
+                        <h4 className="font-semibold text-gray-800 text-base">Enroll to Access Full Classroom</h4>
                         <p className="text-xs text-gray-500 max-w-md mx-auto">Get full access to live lecture streams, daily DPP downloads, annotated PDF notes, and subject recordings.</p>
                         <button
                           onClick={handleBuyClick}
-                          className="px-6 py-2.5 rounded-xl bg-primary text-white font-bold text-xs hover:bg-primary-700 transition-all shadow-md"
+                          className="btn btn-primary min-h-11"
                         >
                           Enroll in Batch Now
                         </button>
@@ -1037,12 +1031,11 @@ export default function StudentCourseDetailPage() {
             {activeTab === 'test-series' && !isNursing && (
               <div className="space-y-6 animate-fadeIn">
                 <TestSchedulePlanner schedule={course.testSchedule} />
-                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xs">
+                <div className="bg-white rounded-2xl p-5 sm:p-8 border border-gray-200 shadow-card">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                     <div>
-                      <h2 className="text-xl font-black text-ink flex items-center gap-2.5">
-                        <span className="w-2.5 h-6 bg-accent rounded-full inline-block" />
-                        Real Online Mock Exams & Test Series
+                      <h2 className="text-xl font-semibold text-ink flex items-center gap-2.5">
+                            Real Online Mock Exams & Test Series
                       </h2>
                       <p className="text-xs sm:text-sm text-gray-500 font-medium mt-1">
                         Real computer-based exam simulator with instant All India Rank and AI analysis.
@@ -1081,18 +1074,18 @@ export default function StudentCourseDetailPage() {
                           >
                             <div className="space-y-1.5">
                               <div className="flex items-center gap-2">
-                                <span className="px-2.5 py-0.5 rounded-md text-xs font-black uppercase bg-primary text-white">
+                                <span className="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-primary-100 text-primary-700">
                                   {exam.status || 'PUBLISHED'}
                                 </span>
                                 <span className="text-xs font-bold text-gray-500">Test #{idx + 1}</span>
                               </div>
-                              <h4 className="font-black text-gray-900 text-base">{exam.title}</h4>
+                              <h4 className="font-semibold text-gray-900 text-base">{exam.title}</h4>
                               <div className="flex flex-wrap items-center gap-3 text-xs text-gray-500 font-medium">
-                                <span>⏱ {exam.settings?.durationMinutes || 180} Mins</span>
+                                <span>{exam.settings?.durationMinutes || 180} Mins</span>
                                 <span>•</span>
-                                <span>📊 {exam.totalMarks || 300} Total Marks</span>
+                                <span>{exam.totalMarks || 300} Total Marks</span>
                                 <span>•</span>
-                                <span>❓ {exam.totalQuestions || 0} Questions</span>
+                                <span>{exam.totalQuestions || 0} Questions</span>
                                 {exam.score !== null && exam.score !== undefined && (
                                   <>
                                     <span>•</span>
@@ -1106,7 +1099,7 @@ export default function StudentCourseDetailPage() {
                               isCompleted ? (
                                 <button
                                   onClick={() => router.push(`/student/exams/${exam._id}/analysis`)}
-                                  className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition-all shadow-xs flex items-center justify-center gap-1.5 self-start sm:self-center"
+                                  className="btn btn-outline min-h-11 bg-white self-start sm:self-center"
                                 >
                                   <span>View Analysis</span>
                                   <ArrowRight size={14} />
@@ -1114,7 +1107,7 @@ export default function StudentCourseDetailPage() {
                               ) : (
                                 <button
                                   onClick={() => router.push(`/student/exams/${exam._id}/play`)}
-                                  className="px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-700 text-white font-black text-xs transition-all shadow-xs flex items-center justify-center gap-1.5 self-start sm:self-center"
+                                  className="btn btn-primary min-h-11 self-start sm:self-center"
                                 >
                                   <span>{isInProgress ? 'Resume Test' : 'Attempt Test'}</span>
                                   <ArrowRight size={14} />
@@ -1123,7 +1116,7 @@ export default function StudentCourseDetailPage() {
                             ) : (
                               <button
                                 onClick={handleBuyClick}
-                                className="px-4 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs transition-all self-start sm:self-center"
+                                className="btn min-h-11 bg-gray-100 hover:bg-gray-200 text-gray-800 self-start sm:self-center"
                               >
                                 Unlock with Batch
                               </button>
@@ -1140,9 +1133,8 @@ export default function StudentCourseDetailPage() {
             {/* TAB 4: FACULTIES */}
             {activeTab === 'faculties' && (
               <div className="space-y-6 animate-fadeIn">
-                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xs">
-                  <h2 className="text-xl font-black text-ink mb-2 flex items-center gap-2.5">
-                    <span className="w-2.5 h-6 bg-accent rounded-full inline-block" />
+                <div className="bg-white rounded-2xl p-5 sm:p-8 border border-gray-200 shadow-card">
+                  <h2 className="text-xl font-semibold text-ink mb-2 flex items-center gap-2.5">
                     Faculty Mentors Roster
                   </h2>
                   <p className="text-xs sm:text-sm text-gray-500 font-medium mb-6">
@@ -1157,10 +1149,10 @@ export default function StudentCourseDetailPage() {
                         const bio = f.metadata?.bio || f.metadata?.experience || '';
                         
                         return (
-                          <div key={f._id} className="p-6 rounded-3xl bg-gray-50 border border-gray-200/80 hover:border-gray-300 hover:shadow-md transition-all flex flex-col justify-between">
+                          <div key={f._id} className="p-6 rounded-2xl bg-gray-50 border border-gray-200/80 hover:border-gray-300 transition-all flex flex-col justify-between">
                             <div>
                               <div className="flex items-center gap-4 mb-4">
-                                <div className="w-16 h-16 rounded-2xl bg-primary text-white font-black text-lg flex items-center justify-center shadow-md overflow-hidden shrink-0">
+                                <div className="w-16 h-16 rounded-2xl bg-primary-100 text-primary-700 font-semibold text-lg flex items-center justify-center overflow-hidden shrink-0">
                                   {f.profilePictureUrl ? (
                                     <img src={f.profilePictureUrl} alt={name} className="w-full h-full object-cover" />
                                   ) : (
@@ -1168,8 +1160,8 @@ export default function StudentCourseDetailPage() {
                                   )}
                                 </div>
                                 <div>
-                                  <h3 className="font-black text-gray-900 text-lg leading-tight">{name}</h3>
-                                  <span className="inline-block mt-1 text-xs font-bold px-3 py-1 rounded-full bg-primary text-white">
+                                  <h3 className="font-semibold text-gray-900 text-lg leading-tight">{name}</h3>
+                                  <span className="inline-block mt-1 text-xs font-bold px-3 py-1 rounded-full bg-primary-100 text-primary-700">
                                     {subject}
                                   </span>
                                 </div>
@@ -1203,9 +1195,8 @@ export default function StudentCourseDetailPage() {
             {/* TAB 5: FAQS */}
             {activeTab === 'faqs' && (
               <div className="space-y-6 animate-fadeIn">
-                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xs">
-                  <h2 className="text-xl font-black text-ink mb-2 flex items-center gap-2.5">
-                    <span className="w-2.5 h-6 bg-accent rounded-full inline-block" />
+                <div className="bg-white rounded-2xl p-5 sm:p-8 border border-gray-200 shadow-card">
+                  <h2 className="text-xl font-semibold text-ink mb-2 flex items-center gap-2.5">
                     Frequently Asked Questions
                   </h2>
                   <p className="text-xs sm:text-sm text-gray-500 font-medium mb-6">
@@ -1228,7 +1219,7 @@ export default function StudentCourseDetailPage() {
                           <div key={idx} className="border border-gray-200/80 rounded-2xl overflow-hidden">
                             <button
                               onClick={() => setOpenFaq(isOpen ? null : idx)}
-                              className="w-full p-4 sm:p-5 text-left font-black text-gray-900 text-sm sm:text-base flex items-center justify-between gap-4 bg-gray-50/50 hover:bg-gray-50 transition-colors"
+                              className="w-full p-4 sm:p-5 text-left font-semibold text-gray-900 text-sm sm:text-base flex items-center justify-between gap-4 bg-gray-50/50 hover:bg-gray-50 transition-colors"
                             >
                               <span>{faq.question}</span>
                               <ChevronDown size={18} className={`text-gray-500 transition-transform shrink-0 ${isOpen ? 'rotate-180' : ''}`} />
@@ -1269,9 +1260,9 @@ export default function StudentCourseDetailPage() {
                 <div className="min-w-0 shrink-0">
                   <div className="flex items-baseline gap-1.5">
                     {course.actualFee && course.actualFee > course.fee && (
-                      <span className="text-xs font-semibold text-gray-400 line-through">₹{course.actualFee.toLocaleString()}</span>
+                      <span className="text-xs font-semibold text-gray-500 line-through">₹{course.actualFee.toLocaleString()}</span>
                     )}
-                    <span className="text-xl font-extrabold text-ink">₹{course.fee?.toLocaleString() || 0}</span>
+                    <span className="text-xl font-semibold text-ink">₹{course.fee?.toLocaleString() || 0}</span>
                   </div>
                   {discountPercent ? <span className="text-xs font-bold text-emerald-700">{discountPercent}% OFF</span> : null}
                 </div>
@@ -1297,11 +1288,10 @@ export default function StudentCourseDetailPage() {
                 ) : (
                   <button
                     onClick={handleBuyClick}
-                    className="flex-1 lg:flex-none lg:min-w-[240px] lg:px-8 rounded-xl py-3 text-sm font-bold flex items-center justify-center gap-2"
-                    style={{ background: '#0A7A55' }}
+                    className="flex-1 lg:flex-none lg:min-w-[240px] lg:px-8 rounded-xl py-3 text-sm font-semibold flex items-center justify-center gap-2 bg-primary hover:bg-primary-700"
                   >
                     <span className="text-white">{user ? 'Enroll Now' : 'Login to Enroll'}</span>
-                    <ArrowRight size={16} className="text-white" />
+                    <ArrowRight size={16} className="text-primary" />
                   </button>
                 )}
               </div>
@@ -1314,15 +1304,15 @@ export default function StudentCourseDetailPage() {
         <section className="mt-16 pt-12 border-t border-gray-200">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
-              <div className="flex items-center gap-2 mb-2">
-                <span className="px-3 py-1 rounded-full text-xs font-black uppercase bg-primary text-white flex items-center gap-1.5 shadow-xs">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2">
+                <span className="text-sm font-semibold text-primary-700 flex items-center gap-1.5">
                   <Compass size={14} /> Recommended Batches
                 </span>
                 <span className="text-xs font-bold text-gray-500">
-                  Target: <strong className="text-gray-800">{targetGoal}</strong> • {targetClass}
+                  Target: <strong className="text-gray-800">{targetGoal}</strong> • {classText}
                 </span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-ink tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-semibold text-ink">
                 Explore Other Batches & Courses
               </h2>
               <p className="text-xs sm:text-sm text-gray-500 font-medium mt-1">
@@ -1334,24 +1324,24 @@ export default function StudentCourseDetailPage() {
             <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
               <button
                 onClick={() => setExploreFilter('GOAL')}
-                className={`px-3.5 py-2 rounded-xl text-xs font-black whitespace-nowrap transition-all border ${
+                className={`min-h-10 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors border ${
                   exploreFilter === 'GOAL'
-                    ? 'bg-primary text-white border-primary shadow-md ring-2 ring-accent/30'
+                    ? 'bg-primary-100 text-primary-700 border-primary'
                     : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
                 }`}
               >
-                🎯 {targetGoal} Batches
+                {targetGoal} Batches
               </button>
 
               <button
                 onClick={() => setExploreFilter('CLASS')}
-                className={`px-3.5 py-2 rounded-xl text-xs font-black whitespace-nowrap transition-all border ${
+                className={`min-h-10 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors border ${
                   exploreFilter === 'CLASS'
-                    ? 'bg-primary text-white border-primary shadow-md ring-2 ring-accent/30'
+                    ? 'bg-primary-100 text-primary-700 border-primary'
                     : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
                 }`}
               >
-                📚 {targetClass}
+                {classText}
               </button>
 
             </div>
@@ -1361,7 +1351,7 @@ export default function StudentCourseDetailPage() {
           {loadingOtherCourses ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[1, 2, 3].map(i => (
-                <div key={i} className="bg-white rounded-3xl p-6 border border-gray-200/70 animate-pulse space-y-4">
+                <div key={i} className="bg-white rounded-2xl p-6 border border-gray-200/70 animate-pulse space-y-4">
                   <div className="h-6 bg-gray-100 rounded w-2/3" />
                   <div className="h-4 bg-gray-100 rounded w-1/3" />
                   <div className="h-24 bg-gray-100 rounded-2xl" />
@@ -1369,15 +1359,15 @@ export default function StudentCourseDetailPage() {
               ))}
             </div>
           ) : filteredExploreCourses.length === 0 ? (
-            <div className="text-center py-12 bg-white rounded-3xl border border-gray-200 p-8 space-y-3">
+            <div className="text-center py-12 bg-white rounded-2xl border border-gray-200 p-8 space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-gray-100 text-gray-500 flex items-center justify-center mx-auto">
                 <BookOpen size={24} />
               </div>
-              <h4 className="font-black text-gray-800 text-base">No other upgrade courses found</h4>
+              <h4 className="font-semibold text-gray-800 text-base">No other upgrade courses found</h4>
               <p className="text-xs text-gray-500">Only not-yet-enrolled courses matching your learning goal are shown.</p>
               <button
                 onClick={() => setExploreFilter('GOAL')}
-                className="px-5 py-2 rounded-xl bg-primary text-white text-xs font-black hover:bg-primary-700 transition-all"
+                className="btn btn-primary min-h-11"
               >
                 Show goal courses
               </button>
@@ -1391,51 +1381,54 @@ export default function StudentCourseDetailPage() {
                   : null;
 
                 const isGoalMatch = otherCourse.targetExam === targetGoal || !otherCourse.targetExam;
+                // Same light ground and dark text of the course colour as the public CourseCard.
+                const ink = `color-mix(in srgb, ${courseColor(otherCourse.color)}, black 40%)`;
+                const tint = `color-mix(in srgb, ${courseColor(otherCourse.color)}, white 88%)`;
 
                 return (
                   <div
                     key={cId}
-                    className="flex flex-col rounded-3xl overflow-hidden border border-gray-200/80 bg-white transition-all duration-300 shadow-xs hover:shadow-xl hover:border-primary group"
+                    className="flex flex-col rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-card"
                   >
                     {/* Header Banner */}
-                    <div className="px-6 pt-6 pb-5 bg-primary text-white relative">
+                    <div className="px-5 pt-5 pb-4" style={{ background: tint, color: ink }}>
                       <div className="flex items-center gap-2 mb-3 flex-wrap">
                         {isGoalMatch && (
-                          <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-accent text-ink flex items-center gap-1 shadow-xs">
+                          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-accent text-ink flex items-center gap-1">
                             <Sparkles size={11} /> Preference Match
                           </span>
                         )}
                         {otherCourse.targetExam && (
-                          <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 uppercase ">
+                          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white">
                             {otherCourse.targetExam}
                           </span>
                         )}
-                        {otherCourse.targetClass && (
-                          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-white/10 border border-white/20">
-                            {otherCourse.targetClass}
+                        {courseClassLabel(otherCourse) && (
+                          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-white">
+                            {courseClassLabel(otherCourse)}
                           </span>
                         )}
                         {otherCourse.badge && (
-                          <span className="ml-auto text-xs font-black px-2.5 py-0.5 rounded-full bg-amber-400 text-gray-900">
+                          <span className="ml-auto text-xs font-semibold px-2.5 py-0.5 rounded-full bg-accent text-ink">
                             {otherCourse.badge}
                           </span>
                         )}
                       </div>
 
-                      <h3 className="text-white font-black text-lg leading-tight mb-1 line-clamp-2">
+                      <h3 className="font-semibold text-lg leading-snug mb-1 line-clamp-2" style={{ color: ink }}>
                         {otherCourse.name}
                       </h3>
-                      <p className="text-white/85 text-xs line-clamp-1">
+                      <p className="text-sm line-clamp-1">
                         {otherCourse.subtitle || otherCourse.description || 'Structured comprehensive exam batch.'}
                       </p>
                     </div>
 
                     {/* Body */}
-                    <div className="flex-1 flex flex-col p-6 justify-between space-y-5">
+                    <div className="flex-1 flex flex-col p-5 justify-between space-y-5">
                       
                       {/* Features */}
                       <div className="space-y-2">
-                        <p className="text-xs font-black uppercase text-gray-400">Batch Highlights</p>
+                        <p className="text-xs font-semibold text-gray-500">Batch Highlights</p>
                         <ul className="space-y-1.5">
                           {(otherCourse.features || [
                             "Interactive Live Classes & HD Recordings",
@@ -1443,7 +1436,7 @@ export default function StudentCourseDetailPage() {
                             "Real Online Exam Test Series",
                             "24/7 Verified Doubt Assistance"
                           ]).slice(0, 3).map((f: string, fi: number) => (
-                            <li key={fi} className="flex items-start gap-2 text-xs text-gray-700">
+                            <li key={fi} className="flex items-start gap-2 text-sm text-gray-700">
                               <CheckCircle2 size={14} className="text-emerald-600 shrink-0 mt-0.5" />
                               <span className="leading-tight font-medium line-clamp-1">{f}</span>
                             </li>
@@ -1456,11 +1449,11 @@ export default function StudentCourseDetailPage() {
                         <div>
                           <div className="flex items-baseline gap-1.5">
                             {otherCourse.actualFee && otherCourse.actualFee > (otherCourse.fee || 0) && (
-                              <span className="text-xs font-bold text-gray-400 line-through">
+                              <span className="text-xs font-bold text-gray-500 line-through">
                                 ₹{otherCourse.actualFee.toLocaleString()}
                               </span>
                             )}
-                            <span className="text-xl font-black text-ink">
+                            <span className="text-xl font-semibold text-ink">
                               ₹{otherCourse.fee?.toLocaleString() || 0}
                             </span>
                           </div>
@@ -1476,7 +1469,7 @@ export default function StudentCourseDetailPage() {
                             router.push(`/student/course/${cId}`);
                             window.scrollTo({ top: 0, behavior: 'smooth' });
                           }}
-                          className="px-4 py-2.5 rounded-xl bg-primary hover:bg-primary-700 text-white font-black text-xs transition-all shadow-xs flex items-center gap-1.5 group-hover:scale-105"
+                          className="btn btn-primary min-h-11"
                         >
                           <span>Explore Batch</span>
                           <ArrowRight size={14} />

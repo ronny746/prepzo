@@ -108,9 +108,9 @@ export default function TeacherAnnouncementsPage() {
       />
 
       {/* Info Banner */}
-      <section className="grid gap-5 md:grid-cols-[1fr_auto] rounded-2xl border border-amber-200 bg-amber-50/60 p-5 dark:border-amber-900/50 dark:bg-amber-950/20">
+      <section className="grid gap-5 md:grid-cols-[1fr_auto] rounded-2xl border border-gray-200 bg-white p-5 dark:border-surface-700 dark:bg-surface-900">
         <div className="flex gap-3.5">
-          <div className="h-fit rounded-xl bg-amber-100 dark:bg-amber-900/50 p-3 text-amber-700 dark:text-amber-300 shrink-0">
+          <div className="h-fit rounded-xl bg-primary-100 p-3 text-primary-700 shrink-0">
             <Megaphone size={22} />
           </div>
           <div>
@@ -126,9 +126,9 @@ export default function TeacherAnnouncementsPage() {
       </section>
 
       {/* Form Card */}
-      <Card className="p-5 md:p-7 shadow-sm">
+      <Card className="p-5 md:p-7">
         <div className="flex items-start gap-3.5 border-b border-surface-100 dark:border-surface-800 pb-4">
-          <div className="rounded-xl bg-[#ecfdf5] dark:bg-emerald-950/40 p-3 text-primary shrink-0">
+          <div className="rounded-xl bg-primary-100 dark:bg-emerald-950/40 p-3 text-primary shrink-0">
             <BellRing size={22} />
           </div>
           <div>
@@ -148,7 +148,7 @@ export default function TeacherAnnouncementsPage() {
               Recipient Audience
             </label>
             <select
-              className="w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary"
+              className="min-h-10 w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary"
               value={audience}
               onChange={(e) => {
                 setAudience(e.target.value as Audience);
@@ -167,7 +167,7 @@ export default function TeacherAnnouncementsPage() {
               Notification Style
             </label>
             <select
-              className="w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary"
+              className="min-h-10 w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary"
               value={type}
               onChange={(e) => setType(e.target.value)}
             >
@@ -184,7 +184,7 @@ export default function TeacherAnnouncementsPage() {
                 Target Assigned Batch
               </label>
               <select
-                className="w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary"
+                className="min-h-10 w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary"
                 value={batchId}
                 onChange={(e) => setBatchId(e.target.value)}
                 disabled={loading}
@@ -206,7 +206,7 @@ export default function TeacherAnnouncementsPage() {
                 Select Student
               </label>
               <select
-                className="w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary"
+                className="min-h-10 w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary"
                 value={userId}
                 onChange={(e) => setUserId(e.target.value)}
                 disabled={loading}
@@ -227,7 +227,7 @@ export default function TeacherAnnouncementsPage() {
               <label className="block text-xs font-bold text-surface-700 dark:text-surface-300">
                 Announcement Title
               </label>
-              <span className="text-xs text-surface-400">{title.length} / 100</span>
+              <span className="text-xs text-surface-500">{title.length} / 100</span>
             </div>
             <input
               className="w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary"
@@ -245,7 +245,7 @@ export default function TeacherAnnouncementsPage() {
               <label className="block text-xs font-bold text-surface-700 dark:text-surface-300">
                 Announcement Message
               </label>
-              <span className="text-xs text-surface-400">{message.length} / 1000</span>
+              <span className="text-xs text-surface-500">{message.length} / 1000</span>
             </div>
             <textarea
               className="w-full p-3 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 text-xs font-normal focus:outline-none focus:ring-2 focus:ring-primary min-h-32 resize-none"
@@ -269,7 +269,7 @@ export default function TeacherAnnouncementsPage() {
               <Users size={14} className="text-primary" />
               Targeting: <span className="font-bold text-surface-700 dark:text-surface-200">{audienceLabels[audience]}</span>
             </p>
-            <Button type="submit" variant="primary" loading={sending} className="font-bold shadow-sm">
+            <Button type="submit" variant="primary" loading={sending} className="font-bold">
               <Send size={15} className="mr-1.5" /> Broadcast Announcement
             </Button>
           </div>

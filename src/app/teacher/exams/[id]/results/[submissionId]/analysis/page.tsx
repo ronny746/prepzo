@@ -142,7 +142,7 @@ export default function AdminExamAnalysis() {
                   'bg-rose-100 text-rose-800 border-rose-200';
 
                 return (
-                  <div key={topic} className="flex items-center justify-between p-3 border rounded-xl bg-white shadow-sm">
+                  <div key={topic} className="flex items-center justify-between p-3 border rounded-xl bg-white">
                     <div>
                       <div className="font-semibold text-gray-900 text-sm">{topic}</div>
                       <div className="text-xs text-gray-500 mt-0.5">
@@ -182,7 +182,7 @@ export default function AdminExamAnalysis() {
             const isCorrect = q.isCorrect;
 
             return (
-              <div key={q._id} className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+              <div key={q._id} className="bg-white p-6 rounded-xl border border-gray-100">
                 <div className="flex justify-between items-start mb-4">
                   <div className="flex gap-3 items-start">
                     <span className="bg-gray-100 text-gray-700 font-bold px-3 py-1 rounded">Q {index + 1}</span>

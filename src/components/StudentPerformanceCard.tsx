@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { TrendingUp, Video, Target, FileText, ChevronRight } from 'lucide-react';
+import { Video, Target, FileText, ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { studentAPI } from '@/api/index.js';
@@ -71,10 +71,10 @@ export default function StudentPerformanceCard() {
     <div className="space-y-3">
       {/* Header */}
       <div className="flex items-center justify-between px-1">
-        <h2 className="text-xl font-bold text-surface-900 dark:text-white">My Performance</h2>
+        <h2 className="text-xl font-semibold text-ink">My Performance</h2>
         <Link 
           href="/student/performance" 
-          className="flex items-center gap-1 text-sm font-semibold text-accent-600 hover:text-accent-700 dark:text-accent-400 transition-colors"
+          className="flex min-h-10 items-center gap-1 text-sm font-semibold text-primary hover:text-primary-700 transition-colors"
         >
           View Details
           <ChevronRight size={16} />
@@ -85,56 +85,44 @@ export default function StudentPerformanceCard() {
       <motion.div 
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-2xl bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-800 p-6 shadow-sm space-y-6"
+        className="rounded-2xl bg-white border border-gray-200 p-5 sm:p-6 shadow-card space-y-6"
       >
         {loading ? (
           <div className="flex items-center justify-center py-10">
-            <div className="w-8 h-8 border-4 border-accent-600 border-t-transparent rounded-full animate-spin"></div>
+            <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
           </div>
         ) : (
           <>
             {/* Top Grid: Overall + Subject Accuracy */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
               {/* Overall Accuracy */}
-              <div className="md:col-span-5 flex flex-col justify-center space-y-2">
-                <span className="text-xs font-bold text-surface-400 uppercase ">
-                  OVERALL ACCURACY
-                </span>
-                <span className="text-4xl md:text-5xl font-black text-surface-900 dark:text-white tracking-tight">
+              <div className="md:col-span-5 flex flex-col space-y-2">
+                <span className="text-sm text-gray-600">Overall accuracy</span>
+                <span className="text-4xl md:text-5xl font-semibold text-ink tracking-tight">
                   {overallAccuracyStr}
                 </span>
-                <div>
-                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/50">
-                    <TrendingUp size={14} />
-                    Overall Accuracy
-                  </span>
+                <div aria-hidden="true" className="h-2.5 w-full overflow-hidden rounded-full bg-primary-100">
+                  <div className="h-full bg-primary" style={{ width: `${Math.min(Math.max(parseFloat(overallAccuracyStr) || 0, 0), 100)}%` }} />
                 </div>
               </div>
 
-              {/* Divider */}
-              <div className="hidden md:block md:col-span-1 flex justify-center">
-                <div className="h-28 w-px bg-surface-200 dark:bg-surface-800" />
-              </div>
-
               {/* Subject Accuracy Progress Bars */}
-              <div className="md:col-span-6 space-y-3">
-                <span className="text-xs font-bold text-surface-400 uppercase block mb-1">
-                  SUBJECT ACCURACY
-                </span>
+              <div className="md:col-span-7 space-y-3 md:border-l md:border-gray-200 md:pl-6">
+                <span className="text-sm text-gray-600 block mb-1">Subject accuracy</span>
 
                 {subjectAccuracies.length ? subjectAccuracies.map((subject, index) => (
                   <div className="space-y-1" key={subject.name}>
-                    <div className="flex justify-between text-xs font-bold"><span className="text-surface-700 dark:text-surface-300">{subject.name}</span><span className="text-surface-400">{subject.accuracy.toFixed(1)}%</span></div>
-                    <div className="w-full h-2 rounded-full bg-surface-100 dark:bg-surface-800 overflow-hidden"><div className={['bg-emerald-500', 'bg-amber-500', 'bg-indigo-500', 'bg-violet-500'][index]} style={{ width: `${Math.min(Math.max(subject.accuracy, 0), 100)}%` }} /></div>
+                    <div className="flex justify-between gap-3 text-sm"><span className="text-gray-800">{subject.name}</span><span className="text-gray-600">{subject.accuracy.toFixed(1)}%</span></div>
+                    <div className="w-full h-2 rounded-full bg-gray-100 overflow-hidden"><div className={`h-full ${['bg-primary', 'bg-secondary', 'bg-accent', 'bg-gray-400'][index]}`} style={{ width: `${Math.min(Math.max(subject.accuracy, 0), 100)}%` }} /></div>
                   </div>
-                )) : <p className="text-sm text-surface-500">Subject accuracy will appear after your first submitted assessment.</p>}
+                )) : <p className="text-sm text-gray-600">Subject accuracy will appear after your first submitted assessment.</p>}
               </div>
             </div>
 
             {/* Bottom KPI Grid */}
             <div className="pt-4 border-t border-surface-100 dark:border-surface-800 grid grid-cols-3 gap-4 text-center md:text-left">
               <Link href="/student/exams" className="flex flex-col md:flex-row items-center gap-3 p-2 rounded-xl hover:bg-surface-50 dark:hover:bg-surface-800/50 transition-colors">
-                <div className="w-10 h-10 rounded-xl bg-accent-50 dark:bg-accent-950/50 text-accent-600 dark:text-accent-400 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-primary-100 text-primary-700 flex items-center justify-center shrink-0">
                   <Video size={20} />
                 </div>
                 <div>
@@ -144,7 +132,7 @@ export default function StudentPerformanceCard() {
               </Link>
 
               <Link href="/student/dpp" className="flex flex-col md:flex-row items-center gap-3 p-2 rounded-xl hover:bg-surface-50 dark:hover:bg-surface-800/50 transition-colors">
-                <div className="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-secondary-100 text-secondary-700 flex items-center justify-center shrink-0">
                   <Target size={20} />
                 </div>
                 <div>
@@ -154,7 +142,7 @@ export default function StudentPerformanceCard() {
               </Link>
 
               <Link href="/student/practice" className="flex flex-col md:flex-row items-center gap-3 p-2 rounded-xl hover:bg-surface-50 dark:hover:bg-surface-800/50 transition-colors">
-                <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-accent-100 text-accent-700 flex items-center justify-center shrink-0">
                   <FileText size={20} />
                 </div>
                 <div>

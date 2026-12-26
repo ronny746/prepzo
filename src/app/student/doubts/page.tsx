@@ -257,18 +257,13 @@ export default function StudentDoubtsPage() {
   return (
     <div className="space-y-4 pb-20">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-primary-50 rounded-xl flex items-center justify-center text-primary-600 shadow-sm border border-primary-100/50">
-            <MessageSquare size={20} />
-          </div>
-          <div>
-            <h1 className="text-xl font-display font-bold text-surface-900">Q&A / Doubts</h1>
-            <p className="text-surface-500 text-xs">Ask your doubts and view solutions for your batch.</p>
-          </div>
+        <div>
+            <h1 className="text-2xl md:text-[1.75rem] font-semibold leading-tight text-ink">Q&A / Doubts</h1>
+            <p className="text-gray-600 text-sm mt-1">Ask your doubts and view solutions for your batch.</p>
         </div>
         <button
           onClick={() => setShowForm(true)}
-          className="bg-primary-600 hover:bg-primary-700 text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-sm transition-colors flex items-center gap-2"
+          className="btn btn-primary min-h-11"
         >
           <span className="text-lg leading-none">+</span> Ask Doubt
         </button>
@@ -277,17 +272,17 @@ export default function StudentDoubtsPage() {
       {/* Ask a Doubt Modal */}
       {showForm && (
         <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto flex flex-col">
+          <div className="bg-white rounded-2xl shadow-sm max-w-2xl w-full max-h-[90vh] overflow-y-auto flex flex-col">
             <div className="flex items-center justify-between p-5 border-b border-gray-100 sticky top-0 bg-white/90 z-10">
               <h2 className="text-lg font-bold text-gray-900">Ask a New Doubt</h2>
-              <button onClick={() => setShowForm(false)} className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 transition-colors">
+              <button onClick={() => setShowForm(false)} className="w-10 h-10 flex items-center justify-center rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-600 transition-colors">
                 <X size={16} />
               </button>
             </div>
             
             <div className="p-5">
               <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-bold text-surface-700 mb-1">Batch</label>
                     <select 
@@ -332,7 +327,7 @@ export default function StudentDoubtsPage() {
                 <div>
                   <label className="block text-xs font-bold text-surface-700 mb-1">Attachments (Images, PDF, Video)</label>
                   <div className="flex flex-col gap-3">
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <div className="relative">
                         <input
                           type="file"
@@ -354,7 +349,7 @@ export default function StudentDoubtsPage() {
                       <div className="relative flex items-center bg-gray-50 rounded-lg border border-gray-200">
                         {isRecording ? (
                           <>
-                            <div className="px-4 py-2 flex items-center gap-2 text-red-500 font-bold text-sm bg-red-50 rounded-l-lg animate-pulse">
+                            <div className="px-4 py-2 flex items-center gap-2 text-red-500 font-bold text-sm bg-red-50 rounded-l-lg">
                               <span className="w-2 h-2 rounded-full bg-red-500"></span>
                               {formatTime(recordingTime)}
                             </div>
@@ -446,7 +441,7 @@ export default function StudentDoubtsPage() {
                 <button 
                   type="submit" 
                   disabled={submitting}
-                  className="w-full mt-4 py-3 px-4 bg-primary hover:from-primary-700 hover:to-primary-800 text-white font-bold rounded-xl shadow-lg shadow-primary-500/30 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="btn btn-primary min-h-11 w-full mt-4"
                 >
                   {submitting ? <Loader2 size={18} className="animate-spin" /> : <UploadCloud size={18} />}
                   {submitting ? 'Submitting...' : 'Post Doubt'}
@@ -463,21 +458,21 @@ export default function StudentDoubtsPage() {
           <div className="flex p-1 bg-gray-100 rounded-xl">
             <button
               onClick={() => setActiveTab('MY_DOUBTS')}
-              className={`px-4 py-2 text-xs font-bold rounded-lg transition-colors ${activeTab === 'MY_DOUBTS' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+              className={`min-h-10 px-4 py-2 text-sm font-semibold rounded-lg transition-colors ${activeTab === 'MY_DOUBTS' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-800'}`}
             >
               My Doubts
             </button>
             <button
               onClick={() => setActiveTab('PUBLIC_FEED')}
-              className={`px-4 py-2 text-xs font-bold rounded-lg transition-colors ${activeTab === 'PUBLIC_FEED' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+              className={`min-h-10 px-4 py-2 text-sm font-semibold rounded-lg transition-colors ${activeTab === 'PUBLIC_FEED' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-800'}`}
             >
               Public Feed
             </button>
           </div>
-          <div className="flex items-center gap-2 w-full sm:w-auto">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             {activeTab === 'MY_DOUBTS' && (
               <select
-                className="p-2 text-xs font-bold bg-white text-surface-700 border border-surface-200 rounded-xl outline-none shadow-sm focus:ring-2 focus:ring-surface-200"
+                className="min-h-10 p-2 text-xs font-semibold bg-white text-surface-700 border border-surface-200 rounded-xl outline-none shadow-sm focus:ring-2 focus:ring-surface-200"
                 value={myDoubtsFilter}
                 onChange={(e: any) => setMyDoubtsFilter(e.target.value)}
               >
@@ -486,18 +481,18 @@ export default function StudentDoubtsPage() {
                 <option value="RESOLVED">Resolved</option>
               </select>
             )}
-            <div className="relative flex-1 sm:flex-none">
+            <div className="relative min-w-[10rem] flex-1 sm:flex-none">
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
               <input
                 type="text"
                 placeholder="Search doubts..."
                 value={searchFeed}
                 onChange={e => setSearchFeed(e.target.value)}
-                className="pl-8 pr-3 py-2 bg-white border border-gray-200 rounded-xl text-xs outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all w-48"
+                className="min-h-10 pl-8 pr-3 py-2 bg-white border border-gray-200 rounded-xl text-xs outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all w-full sm:w-48"
               />
             </div>
             <select 
-              className="p-2 text-xs font-bold bg-white text-surface-700 border border-surface-200 rounded-xl outline-none shadow-sm focus:ring-2 focus:ring-surface-200"
+              className="min-h-10 p-2 text-xs font-semibold bg-white text-surface-700 border border-surface-200 rounded-xl outline-none shadow-sm focus:ring-2 focus:ring-surface-200"
               value={selectedBatch}
               onChange={(e) => setSelectedBatch(e.target.value)}
             >
@@ -559,10 +554,10 @@ export default function StudentDoubtsPage() {
                 })
                 .filter((d: any) => activeTab === 'MY_DOUBTS' && myDoubtsFilter !== 'ALL' ? d.status === myDoubtsFilter : true)
                 .filter((d: any) => !searchFeed || d.question?.toLowerCase().includes(searchFeed.toLowerCase()) || (d.studentId?.firstName + ' ' + d.studentId?.lastName).toLowerCase().includes(searchFeed.toLowerCase())).map((doubt: any) => (
-                <div key={doubt._id} className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                <div key={doubt._id} className="bg-white rounded-2xl p-4 border border-gray-200 shadow-card">
                   <div className="flex justify-between items-center mb-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center text-xs font-black text-primary-700 shadow-sm border border-primary-200/50">
+                      <div className="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center text-xs font-semibold text-primary-700 shadow-sm border border-primary-200/50">
                         {doubt.studentId?.firstName?.charAt(0) || doubt.studentId?.name?.charAt(0) || 'S'}
                       </div>
                       <div>
@@ -585,7 +580,7 @@ export default function StudentDoubtsPage() {
                   
                   {/* Question Area */}
                   <div className="mb-3">
-                    <h3 className="text-xs font-black text-surface-400 uppercase mb-1.5">Question</h3>
+                    <h3 className="text-xs font-semibold text-surface-500 mb-1.5">Question</h3>
                     <div className="text-surface-800 text-sm prose prose-sm max-w-none prose-p:my-0.5 prose-ul:my-0.5" dangerouslySetInnerHTML={{ __html: doubt.question }} />
                     
                     {doubt.attachments && doubt.attachments.length > 0 && (
@@ -606,10 +601,10 @@ export default function StudentDoubtsPage() {
                   {doubt.status === 'RESOLVED' && (
                     <div className="bg-green-50 rounded-xl p-3.5 border border-green-100">
                       <div className="flex items-center gap-2 mb-2">
-                        <div className="w-5 h-5 rounded-full bg-green-200 flex items-center justify-center text-xs font-black text-green-800">
+                        <div className="w-5 h-5 rounded-full bg-green-200 flex items-center justify-center text-xs font-semibold text-green-800">
                           {doubt.teacherId?.firstName?.charAt(0) || 'T'}
                         </div>
-                        <span className="text-xs font-black text-green-800 uppercase">Solution by {doubt.teacherId?.firstName} {doubt.teacherId?.lastName}</span>
+                        <span className="text-xs font-semibold text-green-800">Solution by {doubt.teacherId?.firstName} {doubt.teacherId?.lastName}</span>
                       </div>
                       <div className="text-green-900 text-sm prose prose-sm prose-green max-w-none prose-p:my-0.5 prose-ul:my-0.5" dangerouslySetInnerHTML={{ __html: doubt.solution }} />
                       {doubt.solutionAttachments && doubt.solutionAttachments.length > 0 && (

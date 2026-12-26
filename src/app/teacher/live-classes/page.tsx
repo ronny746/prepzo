@@ -259,20 +259,20 @@ export default function TeacherLiveClassesPage() {
       {/* TIMETABLE SECTION AT TOP (CLICKABLE TO OPEN TIMETABLE PAGE WITH BATCH FILTER) */}
       {/* ========================================================================= */}
       <section 
-        className="bg-white rounded-2xl border border-emerald-200/80 p-5 shadow-sm hover:shadow-md transition-all relative group cursor-pointer"
+        className="bg-white rounded-2xl border border-gray-200 p-5 hover:border-primary-300 transition-all relative group cursor-pointer"
         onClick={() => openTimetablePage()}
       >
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-emerald-100 pb-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-gray-200 pb-4">
           <div className="flex items-start gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0 shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0">
               <CalendarDays size={20} />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base md:text-lg font-black text-gray-800">
+                <h2 className="text-base md:text-lg font-semibold text-gray-800">
                   Weekly Timetable
                 </h2>
-                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[#ecfdf5] text-primary border border-primary/20">
+                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-primary-100 text-primary border border-primary/20">
                   Teacher Only
                 </span>
               </div>
@@ -285,14 +285,14 @@ export default function TeacherLiveClassesPage() {
           {/* Batch Filter & Open Button */}
           <div className="flex flex-wrap items-center gap-2.5" onClick={(e) => e.stopPropagation()}>
             {/* Batch Filter Dropdown */}
-            <div className="flex items-center gap-1.5 bg-white border border-gray-200 rounded-xl px-3 py-1.5 shadow-xs">
-              <Filter size={13} className="text-gray-400" />
+            <div className="flex items-center gap-1.5 bg-white border border-gray-200 rounded-xl px-3 py-1.5">
+              <Filter size={13} className="text-gray-500" />
               <select
                 value={timetableBatchFilter}
                 onChange={(e) => {
                   setTimetableBatchFilter(e.target.value);
                 }}
-                className="bg-transparent text-xs font-bold text-gray-700 focus:outline-none cursor-pointer"
+                className="min-h-10 bg-transparent text-xs font-bold text-gray-700 focus:outline-none cursor-pointer"
               >
                 <option value="ALL">All Assigned Batches ({batches.length})</option>
                 {batches.map((batch: any) => (
@@ -306,7 +306,7 @@ export default function TeacherLiveClassesPage() {
             <button
               type="button"
               onClick={() => openTimetablePage()}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-primary text-white text-xs font-bold shadow-sm hover:bg-[#15632b] transition-all"
+              className="min-h-10 flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary-700 transition-all"
             >
               <span>Open Full Timetable</span>
               <ArrowUpRight size={14} />
@@ -327,24 +327,24 @@ export default function TeacherLiveClassesPage() {
                 }}
                 className={`rounded-xl p-2.5 border transition-all text-left flex flex-col justify-between ${
                   isToday
-                    ? 'border-primary bg-white shadow-sm ring-1 ring-primary/20'
+                    ? 'border-primary bg-white ring-1 ring-primary/20'
                     : 'border-gray-200/70 bg-white/80 hover:bg-white hover:border-primary/40'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-gray-800">{label.slice(0, 3)}</span>
-                    <span className="text-xs text-gray-400">{date.getDate()}</span>
+                    <span className="text-xs text-gray-500">{date.getDate()}</span>
                   </div>
                   {isToday && (
-                    <span className="inline-block mt-0.5 text-xs font-black px-1.5 py-0.2 rounded bg-primary text-white">
+                    <span className="inline-block mt-0.5 text-xs font-semibold px-1.5 py-0.2 rounded bg-primary text-white">
                       TODAY
                     </span>
                   )}
                 </div>
 
                 <div className="mt-2 pt-1.5 border-t border-gray-100 flex items-center justify-between">
-                  <span className={`text-xs font-bold ${dayClasses.length > 0 ? 'text-primary' : 'text-gray-400'}`}>
+                  <span className={`text-xs font-bold ${dayClasses.length > 0 ? 'text-primary' : 'text-gray-500'}`}>
                     {topTimetableLoading ? '...' : `${dayClasses.length} ${dayClasses.length === 1 ? 'class' : 'classes'}`}
                   </span>
                 </div>
@@ -381,7 +381,7 @@ export default function TeacherLiveClassesPage() {
               variant="outline"
               size="sm"
               onClick={() => setSelectedBatchId('')}
-              className="text-xs"
+              className="min-h-10 text-xs"
             >
               <ArrowLeft size={14} className="mr-1.5" /> View All Batches
             </Button>
@@ -393,9 +393,9 @@ export default function TeacherLiveClassesPage() {
           <button
             type="button"
             onClick={() => setSelectedBatchId('')}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
+            className={`min-h-10 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
               !selectedBatchId
-                ? 'bg-primary text-white shadow-sm'
+                ? 'bg-primary text-white '
                 : 'bg-surface-100 dark:bg-surface-800 text-surface-700 dark:text-surface-300 hover:bg-surface-200'
             }`}
           >
@@ -414,16 +414,16 @@ export default function TeacherLiveClassesPage() {
                 key={batch._id}
                 type="button"
                 onClick={() => setSelectedBatchId(batch._id)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-2 ${
+                className={`min-h-10 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-2 ${
                   isBatchSelected
-                    ? 'bg-primary text-white shadow-sm'
+                    ? 'bg-primary text-white '
                     : 'bg-surface-100 dark:bg-surface-800 text-surface-700 dark:text-surface-300 hover:bg-surface-200'
                 }`}
               >
                 <span>{batch.name}{batch.section ? ` · Sec ${batch.section}` : ''}</span>
                 {hasOngoingClass && (
                   <span className="flex h-2 w-2 relative">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                   </span>
                 )}
@@ -445,16 +445,16 @@ export default function TeacherLiveClassesPage() {
                 <div
                   key={batch._id}
                   onClick={() => setSelectedBatchId(batch._id)}
-                  className={`cursor-pointer rounded-2xl border p-4 transition-all hover:shadow-md flex flex-col justify-between ${
+                  className={`cursor-pointer rounded-2xl border p-4 transition-all flex flex-col justify-between ${
                     activeInBatch
-                      ? 'border-emerald-300 bg-emerald-50/70 shadow-sm dark:border-emerald-800 dark:bg-emerald-950/20'
+                      ? 'border-emerald-300 bg-emerald-50/70 dark:border-emerald-800 dark:bg-emerald-950/20'
                       : 'border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 hover:border-primary/50'
                   }`}
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <span className="text-xs font-bold text-surface-400 uppercase ">
+                        <span className="text-xs font-bold text-surface-500">
                           {batch.courseId?.name || 'Course'}
                         </span>
                         <h3 className="font-bold text-sm text-surface-900 dark:text-white truncate mt-0.5">
@@ -471,7 +471,7 @@ export default function TeacherLiveClassesPage() {
                         {(batch.students || []).length} enrolled students
                       </span>
                       {activeInBatch ? (
-                        <span className="flex items-center gap-1 font-bold text-emerald-700 dark:text-emerald-300 text-xs animate-pulse">
+                        <span className="flex items-center gap-1 font-bold text-emerald-700 dark:text-emerald-300 text-xs">
                           <Radio size={12} /> LIVE NOW
                         </span>
                       ) : null}
@@ -484,7 +484,7 @@ export default function TeacherLiveClassesPage() {
                       <Button
                         size="sm"
                         variant="success"
-                        className="text-xs py-1 px-2.5 h-7"
+                        className="min-h-10 text-xs py-1 px-2.5 "
                         onClick={(e) => {
                           e.stopPropagation();
                           rejoin(activeInBatch);
@@ -529,9 +529,9 @@ export default function TeacherLiveClassesPage() {
                 <button
                   type="button"
                   onClick={() => setViewMode('DAILY')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                  className={`min-h-10 inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-bold transition ${
                     viewMode === 'DAILY'
-                      ? 'bg-white dark:bg-surface-900 text-surface-900 dark:text-white shadow-sm'
+                      ? 'bg-white dark:bg-surface-900 text-surface-900 dark:text-white '
                       : 'text-surface-600 dark:text-surface-400'
                   }`}
                 >
@@ -540,9 +540,9 @@ export default function TeacherLiveClassesPage() {
                 <button
                   type="button"
                   onClick={() => setViewMode('WEEKLY')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                  className={`min-h-10 inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-bold transition ${
                     viewMode === 'WEEKLY'
-                      ? 'bg-white dark:bg-surface-900 text-surface-900 dark:text-white shadow-sm'
+                      ? 'bg-white dark:bg-surface-900 text-surface-900 dark:text-white '
                       : 'text-surface-600 dark:text-surface-400'
                   }`}
                 >
@@ -557,7 +557,7 @@ export default function TeacherLiveClassesPage() {
                 <button
                   type="button"
                   onClick={() => changeDateBy(-1)}
-                  className="p-1 hover:bg-surface-200 dark:hover:bg-surface-700 rounded-lg text-surface-600 dark:text-surface-300 transition"
+                  className="min-h-10 min-w-10 inline-flex items-center justify-center p-1 hover:bg-surface-200 dark:hover:bg-surface-700 rounded-lg text-surface-600 dark:text-surface-300 transition"
                   title="Previous Day"
                 >
                   <ChevronLeft size={16} />
@@ -572,7 +572,7 @@ export default function TeacherLiveClassesPage() {
                 <button
                   type="button"
                   onClick={() => changeDateBy(1)}
-                  className="p-1 hover:bg-surface-200 dark:hover:bg-surface-700 rounded-lg text-surface-600 dark:text-surface-300 transition"
+                  className="min-h-10 min-w-10 inline-flex items-center justify-center p-1 hover:bg-surface-200 dark:hover:bg-surface-700 rounded-lg text-surface-600 dark:text-surface-300 transition"
                   title="Next Day"
                 >
                   <ChevronRight size={16} />
@@ -581,7 +581,7 @@ export default function TeacherLiveClassesPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedDate(localDateValue())}
-                    className="px-2 py-0.5 text-xs font-bold text-primary hover:underline"
+                    className="min-h-10 inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold text-primary hover:underline"
                   >
                     Today
                   </button>
@@ -589,7 +589,7 @@ export default function TeacherLiveClassesPage() {
               </div>
             )}
 
-            <Button
+            <Button className="min-h-10"
               type="button"
               variant="outline"
               size="sm"
@@ -627,7 +627,7 @@ export default function TeacherLiveClassesPage() {
                     key={dayName}
                     className={`rounded-2xl border p-4 ${
                       isTodayDay
-                        ? 'border-primary/40 bg-[#f7fdf9] dark:bg-surface-900 shadow-sm'
+                        ? 'border-primary/40 bg-primary-50 dark:bg-surface-900 '
                         : 'border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900'
                     }`}
                   >
@@ -661,7 +661,7 @@ export default function TeacherLiveClassesPage() {
                           </div>
                         ))
                       ) : (
-                        <p className="text-xs text-surface-400 italic py-4 text-center">
+                        <p className="text-xs text-surface-500 italic py-4 text-center">
                           No class scheduled
                         </p>
                       )}
@@ -682,7 +682,7 @@ export default function TeacherLiveClassesPage() {
               </div>
             ) : classesWithLiveState.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-surface-300 bg-surface-50 p-8 text-center dark:border-surface-700 dark:bg-surface-900/50">
-                <CalendarDays className="mx-auto text-surface-400" size={28} aria-hidden="true" />
+                <CalendarDays className="mx-auto text-surface-500" size={28} aria-hidden="true" />
                 <h3 className="mt-3 font-semibold text-surface-800 dark:text-white">
                   No classes assigned for this date {selectedBatchObj ? `in ${selectedBatchObj.name}` : ''}
                 </h3>
@@ -700,7 +700,7 @@ export default function TeacherLiveClassesPage() {
                   {/* Batch Section Header */}
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-surface-200 dark:border-surface-700 pb-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-lg bg-[#ecfdf5] text-primary dark:bg-emerald-950/40 flex items-center justify-center font-bold text-xs">
+                      <div className="w-8 h-8 rounded-lg bg-primary-100 text-primary dark:bg-emerald-950/40 flex items-center justify-center font-bold text-xs">
                         <GraduationCap size={16} />
                       </div>
                       <div>
@@ -719,7 +719,7 @@ export default function TeacherLiveClassesPage() {
                         variant="outline"
                         size="sm"
                         onClick={() => openTimetablePage(batchId)}
-                        className="text-xs font-semibold text-primary hover:bg-[#ecfdf5]"
+                        className="min-h-10 text-xs font-semibold text-primary hover:bg-primary-100"
                       >
                         <CalendarDays size={13} className="mr-1" /> Batch Timetable
                       </Button>
@@ -728,7 +728,7 @@ export default function TeacherLiveClassesPage() {
                         variant="ghost"
                         size="sm"
                         onClick={() => setSelectedBatchId(batchId)}
-                        className="text-xs font-semibold text-surface-700 hover:bg-surface-200"
+                        className="min-h-10 text-xs font-semibold text-surface-700 hover:bg-surface-200"
                       >
                         Focus batch →
                       </Button>
@@ -755,7 +755,7 @@ export default function TeacherLiveClassesPage() {
                         ? 'border-emerald-300 bg-emerald-50/80 dark:border-emerald-800 dark:bg-emerald-950/30'
                         : afterEnd
                         ? 'border-surface-200 bg-surface-50/80 dark:border-surface-700 dark:bg-surface-900/50'
-                        : 'border-surface-200 bg-white dark:border-surface-700 dark:bg-surface-900 shadow-sm';
+                        : 'border-surface-200 bg-white dark:border-surface-700 dark:bg-surface-900 ';
 
                       return (
                         <article
@@ -768,7 +768,7 @@ export default function TeacherLiveClassesPage() {
                                 <span
                                   className={`rounded-full px-2.5 py-1 text-xs font-bold ${
                                     liveClass
-                                      ? 'bg-emerald-600 text-white animate-pulse'
+                                      ? 'bg-emerald-600 text-white'
                                       : afterEnd
                                       ? 'bg-surface-200 text-surface-600 dark:bg-surface-800 dark:text-surface-300'
                                       : beforeStart
@@ -820,7 +820,7 @@ export default function TeacherLiveClassesPage() {
                                     <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-800">
                                       <p className="font-semibold">End class for all students?</p>
                                       <div className="mt-2 flex gap-2">
-                                        <Button
+                                        <Button className="min-h-10"
                                           type="button"
                                           size="sm"
                                           variant="outline"
@@ -828,7 +828,7 @@ export default function TeacherLiveClassesPage() {
                                         >
                                           Cancel
                                         </Button>
-                                        <Button
+                                        <Button className="min-h-10"
                                           type="button"
                                           size="sm"
                                           variant="danger"
@@ -840,7 +840,7 @@ export default function TeacherLiveClassesPage() {
                                       </div>
                                     </div>
                                   ) : (
-                                    <Button
+                                    <Button className="min-h-10"
                                       type="button"
                                       variant="danger"
                                       size="sm"

@@ -11,7 +11,7 @@ const SecurePDFViewer = dynamic(() => import('./SecurePDFViewer'), {
   loading: () => (
     <div className="w-full h-full flex flex-col items-center justify-center bg-gray-950 text-gray-400 gap-3">
       <div className="w-8 h-8 rounded-full border-2 border-accent border-t-transparent animate-spin" />
-      <p className="text-xs font-bold uppercase ">Loading Protected Reader...</p>
+      <p className="text-xs font-bold ">Loading Protected Reader...</p>
     </div>
   )
 });
@@ -71,9 +71,9 @@ export default function ResourceViewerModal({ resource, onClose, hideDownload = 
             <div className="flex items-center gap-3 min-w-0">
               <div className="p-2 bg-white/10 rounded-xl shrink-0">
                 {isVideo ? (
-                  <Video className="w-5 h-5 text-blue-400" strokeWidth={2} />
+                  <Video className="w-5 h-5 text-accent" strokeWidth={2} />
                 ) : (
-                  <FileText className="w-5 h-5 text-accent-700" strokeWidth={2} />
+                  <FileText className="w-5 h-5 text-accent" strokeWidth={2} />
                 )}
               </div>
               <div className="min-w-0">
@@ -89,7 +89,7 @@ export default function ResourceViewerModal({ resource, onClose, hideDownload = 
             <div className="flex items-center gap-2">
               <button
                 onClick={onClose}
-                className="p-2 text-gray-400 hover:text-white hover:bg-red-500/20 hover:text-red-400 rounded-full transition-colors"
+                className="w-10 h-10 flex items-center justify-center text-gray-300 hover:bg-red-500/20 hover:text-red-400 rounded-lg transition-colors"
                 title="Close"
               >
                 <X size={20} strokeWidth={2.5} />
