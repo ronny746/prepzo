@@ -67,6 +67,8 @@ function CourseBuilderContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const editId = searchParams.get('id');
+  // Goal to start with when opened from a section page, e.g. Nursing.
+  const initialGoal = EXAM_GOALS.find((g) => g.id === searchParams.get('goal'))?.id;
   const [loading, setLoading] = useState(false);
   const [showBatchModal, setShowBatchModal] = useState(false);
   const [newBatchName, setNewBatchName] = useState('');
@@ -84,7 +86,7 @@ function CourseBuilderContent() {
   const [form, setForm] = useState({
     name: '',
     subtitle: '',
-    tag: 'NEET 2027',
+    tag: initialGoal && initialGoal !== 'NEET' ? '' : 'NEET 2027',
     fee: '',
     actualFee: '',
     duration: '',
@@ -94,7 +96,7 @@ function CourseBuilderContent() {
     color: '#025036',
     popular: false,
     isPublished: true,
-    targetExam: 'NEET',
+    targetExam: initialGoal || 'NEET',
     targetClass: 'ALL',
     medium: 'Hinglish',
     description: '',

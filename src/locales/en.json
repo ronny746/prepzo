@@ -80,6 +80,35 @@
       "deleteRow": "Delete test",
       "preview": "Student preview"
     },
+    "nursing": {
+      "title": "Nursing",
+      "subtitle": "Tests, study material and courses for Nursing Officer (NORCET) students.",
+      "tests": {
+        "tab": "Tests",
+        "create": "Create test",
+        "empty": "No nursing tests yet",
+        "emptyHelp": "Tests you create here appear in the Revision section of nursing students."
+      },
+      "materials": {
+        "tab": "Study material",
+        "create": "Add material",
+        "empty": "No nursing study material yet",
+        "emptyHelp": "Material you add here appears in the Revision section of nursing students."
+      },
+      "courses": {
+        "tab": "Courses",
+        "create": "Create course",
+        "empty": "No nursing courses yet",
+        "emptyHelp": "Courses you create here are shown to students who chose the Nursing goal."
+      },
+      "testMeta": "{subject} · {questions} questions · {marks} marks · {access}",
+      "free": "Free",
+      "paid": "Paid",
+      "published": "Published",
+      "draft": "Not published",
+      "loading": "Loading nursing content",
+      "loadFailed": "Could not load some nursing content. Please reload the page."
+    },
     "coupons": {
       "nav": "Coupons",
       "heading": "Coupons",

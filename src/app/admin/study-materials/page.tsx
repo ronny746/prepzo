@@ -3,6 +3,7 @@
 import { t } from '@/lib/i18n';
 import { REVISION_CLASS_OPTIONS, subjectOptionsFor, keepSubject } from '@/lib/revision';
 import { useState, useEffect, useMemo } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { 
   BookOpen, 
   Plus, 
@@ -37,6 +38,7 @@ import toast from 'react-hot-toast';
 export default function AdminStudyMaterialsPage() {
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState<any[]>([]);
+  const searchParams = useSearchParams();
   const [selectedResource, setSelectedResource] = useState<any>(null);
   const [classes, setClasses] = useState<any[]>([]);
   const [courses, setCourses] = useState<any[]>([]);
@@ -110,6 +112,16 @@ export default function AdminStudyMaterialsPage() {
   useEffect(() => {
     fetchData();
   }, []);
+
+  // Opened from a section page (e.g. Nursing): show the upload form already tagged for it.
+  const presetClass = REVISION_CLASS_OPTIONS.find((o) => o.key === searchParams.get('revisionClass'))?.key;
+  useEffect(() => {
+    if (!presetClass) return;
+    setFormData((f) => ({ ...f, revisionClass: presetClass }));
+    setShowUploadModal(true);
+    // Used once: otherwise going Back to this page would open the form again.
+    window.history.replaceState(null, '', window.location.pathname);
+  }, [presetClass]);
 
   const handleDelete = (id: string) => {
     const resource = data.find(d => d._id === id) || { title: 'this material' };

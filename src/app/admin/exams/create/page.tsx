@@ -29,7 +29,8 @@ export default function ExamBuilder() {
     examType: 'INTERNAL',
     accessMode: 'PAID',
     accessPrice: 0,
-    revisionClass: '',
+    // Set when opened from a section page, e.g. Nursing.
+    revisionClass: REVISION_CLASS_OPTIONS.find((o) => o.key === searchParams.get('revisionClass'))?.key || '',
     revisionSubject: '',
     assignedClasses: [],
     settings: {

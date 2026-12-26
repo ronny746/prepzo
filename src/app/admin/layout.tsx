@@ -1,7 +1,7 @@
 "use client";
 
 import { DashboardLayout, Sidebar, Topbar } from '@/components/layout/index.jsx';
-import { Home, Users, BookOpen, Video, FileText, Settings, CreditCard, LayoutDashboard, Database, UserCheck, UserCircle, Briefcase, FileCheck, MessageSquare, Archive, SlidersHorizontal, BookMarked, CalendarClock, UserRoundSearch, BellRing, CalendarCheck, TicketPercent } from 'lucide-react';
+import { Home, Users, BookOpen, Video, FileText, Settings, CreditCard, LayoutDashboard, Database, UserCheck, UserCircle, Briefcase, FileCheck, MessageSquare, Archive, SlidersHorizontal, BookMarked, CalendarClock, UserRoundSearch, BellRing, CalendarCheck, TicketPercent, HeartPulse } from 'lucide-react';
 import { t } from '@/lib/i18n';
 import { useEffect, useState } from 'react';
 import DeveloperModeListener from '@/components/common/DeveloperModeListener';
@@ -31,6 +31,7 @@ export default function AdminLayout({ children }) {
     {
       label: 'Academics',
       items: [
+        { icon: HeartPulse, label: t('admin.nursing.title'), to: '/admin/nursing' },
         { icon: BookOpen, label: 'Study Materials', to: '/admin/study-materials' },
         { icon: Video, label: 'Live Classes & Timetable', to: '/admin/live-classes' },
         { icon: CalendarCheck, label: 'Attendance', to: '/admin/attendance' },
