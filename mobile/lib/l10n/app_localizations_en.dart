@@ -163,6 +163,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get courseOpenNotesTests => 'Notes & Tests';
 
   @override
+  String get studyNursingTitle => 'Your nursing notes are ready';
+
+  @override
+  String get studyNursingBody =>
+      'Open the PDF notes and tests, chapter by chapter.';
+
+  @override
   String get revisionTitle => 'Revision';
 
   @override

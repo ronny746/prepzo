@@ -5,6 +5,9 @@ class BatchModel {
   final String? courseId;
   final String? courseName;
   final String? courseTag;
+
+  /// Goal the course is for, for example 'NURSING'.
+  final String? courseTargetExam;
   final String? startDate;
   final String? endDate;
   final String? status;
@@ -16,6 +19,7 @@ class BatchModel {
     this.courseId,
     this.courseName,
     this.courseTag,
+    this.courseTargetExam,
     this.startDate,
     this.endDate,
     this.status,
@@ -25,6 +29,7 @@ class BatchModel {
     String? extractedCourseId;
     String? extractedCourseName;
     String? extractedCourseTag;
+    String? extractedCourseTargetExam;
 
     if (json['courseId'] is Map<String, dynamic>) {
       extractedCourseId =
@@ -32,6 +37,7 @@ class BatchModel {
           json['courseId']['id']?.toString();
       extractedCourseName = json['courseId']['name']?.toString();
       extractedCourseTag = json['courseId']['tag']?.toString();
+      extractedCourseTargetExam = json['courseId']['targetExam']?.toString();
     } else if (json['courseId'] != null) {
       extractedCourseId = json['courseId'].toString();
     }
@@ -43,6 +49,7 @@ class BatchModel {
       courseId: extractedCourseId,
       courseName: extractedCourseName,
       courseTag: extractedCourseTag,
+      courseTargetExam: extractedCourseTargetExam,
       startDate: json['startDate']?.toString(),
       endDate: json['endDate']?.toString(),
       status: json['status']?.toString(),

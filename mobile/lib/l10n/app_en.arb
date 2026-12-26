@@ -101,6 +101,8 @@
   "couponEnrolFree": "Enrol free with coupon",
   "couponEnrolledFree": "Coupon applied. You are enrolled!",
   "courseOpenNotesTests": "Notes & Tests",
+  "studyNursingTitle": "Your nursing notes are ready",
+  "studyNursingBody": "Open the PDF notes and tests, chapter by chapter.",
   "revisionTitle": "Revision",
   "revisionChapterTitle": "Chapter {number}: {name}",
   "@revisionChapterTitle": {

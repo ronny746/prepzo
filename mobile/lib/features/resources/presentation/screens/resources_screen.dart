@@ -6,6 +6,8 @@ import 'package:lms/core/widgets/resource_viewer_screen.dart';
 import 'package:lms/features/authentication/presentation/bloc/auth_bloc.dart';
 import 'package:lms/features/resources/data/models/resource.dart';
 import 'package:lms/features/resources/presentation/cubit/resources_cubit.dart';
+import 'package:lms/features/revision/data/revision_models.dart';
+import 'package:lms/l10n/app_localizations.dart';
 import 'package:lms/routes/app_router.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
@@ -203,6 +205,16 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
 
                   final sortedFolders = folders.toList()..sort();
 
+                  // A nursing course keeps its notes in Revision, so this tab
+                  // links to them; its own files, if any, follow below.
+                  final opensRevision =
+                      _currentPath == '/' &&
+                      state.myBatches.any(
+                        (batch) =>
+                            batch.id == state.selectedSection &&
+                            batch.courseTargetExam == RevisionData.nursing,
+                      );
+
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -213,11 +225,34 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                       // Batch section selector chip bar ("My Classes")
                       _buildBatchSelector(state),
 
-                      const SizedBox(height: 16),
-                      _buildBreadcrumbs(pathParts),
-                      const SizedBox(height: 20),
+                      if (opensRevision)
+                        _buildStateMessage(
+                          icon: PhosphorIcons.bookOpen,
+                          title: AppLocalizations.of(
+                            context,
+                          )!.studyNursingTitle,
+                          message: AppLocalizations.of(
+                            context,
+                          )!.studyNursingBody,
+                          actionLabel: AppLocalizations.of(
+                            context,
+                          )!.courseOpenNotesTests,
+                          onAction: () => Navigator.pushNamed(
+                            context,
+                            AppRoutes.revision,
+                            arguments: RevisionData.nursing,
+                          ),
+                        ),
 
-                      if (sortedFolders.isEmpty && files.isEmpty)
+                      if (!opensRevision || filteredResources.isNotEmpty) ...[
+                        const SizedBox(height: 16),
+                        _buildBreadcrumbs(pathParts),
+                        const SizedBox(height: 20),
+                      ],
+
+                      if (!opensRevision &&
+                          sortedFolders.isEmpty &&
+                          files.isEmpty)
                         Center(
                           child: Padding(
                             padding: const EdgeInsets.only(top: 60, bottom: 40),

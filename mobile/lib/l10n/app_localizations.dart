@@ -352,6 +352,18 @@ abstract class AppLocalizations {
   /// **'Notes & Tests'**
   String get courseOpenNotesTests;
 
+  /// No description provided for @studyNursingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your nursing notes are ready'**
+  String get studyNursingTitle;
+
+  /// No description provided for @studyNursingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the PDF notes and tests, chapter by chapter.'**
+  String get studyNursingBody;
+
   /// No description provided for @revisionTitle.
   ///
   /// In en, this message translates to:
