@@ -21,6 +21,7 @@ import {
 import { Button } from '@/components/ui/Button.jsx';
 import { cn } from '@/utils/helpers.js';
 import { useDeveloperStore } from '@/store';
+import { splitTitle } from '@/lib/revision';
 
 export function FileExplorer({ 
   files = [], 
@@ -119,7 +120,8 @@ export function FileExplorer({
       </div>
 
       {/* Content Grid */}
-      <div className="p-4 flex-1 overflow-y-auto">
+      {/* A new key per folder, so each one opens at its top. */}
+      <div key={currentPath} className="p-4 flex-1 overflow-y-auto">
         {folders.length === 0 && currentFiles.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12 text-gray-500">
             <Folder className="w-16 h-16 text-gray-300 mb-4" />
@@ -231,7 +233,7 @@ export function FileExplorer({
                   </div>
                   
                   <div className="p-3.5 bg-white dark:bg-surface-800 flex flex-col items-center justify-center gap-1">
-                    <span className="text-[15px] font-medium text-gray-800 dark:text-gray-100 line-clamp-1 w-full text-center" title={folder.title}>
+                    <span className="text-[15px] font-medium text-gray-800 dark:text-gray-100 line-clamp-2 w-full text-center" title={folder.title}>
                       {folder.title}
                     </span>
                     
@@ -264,6 +266,9 @@ export function FileExplorer({
             {currentFiles.map(file => {
               const isUnlocked = isItemUnlockedForBatch(file);
               const assignedCourses = file.courseIds || [];
+              // Students see the chapter name first: the long subject part
+              // would push it out of the card.
+              const chapter = readOnly && file.revisionOrder != null ? splitTitle(file.title || '') : null;
 
               return (
                 <div 
@@ -382,14 +387,14 @@ export function FileExplorer({
                         <div className="bg-white p-1.5 rounded shrink-0 shadow-sm flex items-center justify-center">
                            {file.type === 'VIDEO' ? <Video className="w-5 h-5 text-red-500 fill-red-100" /> : <FileText className="w-5 h-5 text-red-500 fill-red-100" />}
                         </div>
-                        <span className="text-[15px] font-medium text-white line-clamp-1 w-full" title={file.title}>
-                          {file.title} {file.isActive === false && "(Unpublished)"}
+                        <span className="text-[15px] font-medium text-white line-clamp-2 w-full" title={file.title}>
+                          {chapter ? chapter.name : file.title} {file.isActive === false && "(Unpublished)"}
                         </span>
                      </div>
                      <div className="flex items-center justify-between mt-1.5 pl-11">
                        <span className="text-[11px] text-primary-100/80 line-clamp-1 font-medium">
-                         {file.type} • {
-                           assignedCourses.length > 0 
+                         {chapter?.series || file.type} • {
+                           chapter ? file.type : assignedCourses.length > 0 
                              ? `${assignedCourses.length} Course${assignedCourses.length > 1 ? 's' : ''}` 
                              : ((file.batchId?.name || file.subjectId?.name) ? (file.batchId?.name || 'Global') : 'Material Bank')
                          }
