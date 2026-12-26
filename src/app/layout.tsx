@@ -1,19 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Mulish } from "next/font/google";
+import { Anek_Latin, Onest } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-const mulish = Mulish({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-});
+// Both are variable fonts, so one small file each covers every weight.
+// latin-ext holds the rupee sign.
+const displayFont = Anek_Latin({ variable: "--font-display", subsets: ["latin", "latin-ext"] });
+const sansFont = Onest({ variable: "--font-sans", subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
   title: "Prepzo | Smart prep, learn anytime anywhere",
@@ -47,7 +40,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-IN"
-      className={`${mulish.variable} ${plusJakartaSans.variable} h-full antialiased`}
+      className={`${sansFont.variable} ${displayFont.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans bg-background text-foreground overflow-x-hidden w-full max-w-full">
         <Providers>{children}</Providers>

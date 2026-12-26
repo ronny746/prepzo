@@ -64,7 +64,7 @@ export function HomeBanners() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- goTo only reads refs and count
   }, [count, current, held, hovered]);
 
-  const frame = "aspect-video w-full overflow-hidden bg-[#e7f3ec] lg:rounded-3xl";
+  const frame = "aspect-video w-full overflow-hidden bg-white/10 lg:rounded-2xl";
 
   if (banners === null) return <div className={`${frame} motion-safe:animate-pulse`} aria-hidden="true" />;
   if (count === 0) {
@@ -87,7 +87,7 @@ export function HomeBanners() {
           ref={track}
           onScroll={(event) => setCurrent(Math.round(event.currentTarget.scrollLeft / event.currentTarget.clientWidth))}
           onTouchStart={() => setHeld(true)}
-          className={`${frame} flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:shadow-[0_24px_54px_rgba(0,92,66,.18)]`}
+          className={`${frame} flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:shadow-[0_24px_60px_rgba(0,0,0,.35)] lg:ring-1 lg:ring-white/20`}
         >
           {banners.map((banner, index) => {
             const link = bannerLink(banner.linkUrl);
@@ -122,12 +122,12 @@ export function HomeBanners() {
       </div>
       {count > 1 && (
         <div className="mt-2 flex items-center justify-center">
-          <button type="button" onClick={() => setHeld(!held)} aria-label={t(held ? "home.banners.play" : "home.banners.pause")} className="mr-1 grid h-8 w-8 place-items-center rounded-full text-[#005c42] hover:bg-[#e7f3ec] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#005c42] motion-reduce:hidden">
+          <button type="button" onClick={() => setHeld(!held)} aria-label={t(held ? "home.banners.play" : "home.banners.pause")} className="mr-1 grid h-8 w-8 place-items-center rounded-full text-white hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffc53d] motion-reduce:hidden">
             {held ? <Play aria-hidden="true" size={14} fill="currentColor" /> : <Pause aria-hidden="true" size={14} fill="currentColor" />}
           </button>
           {banners.map((banner, index) => (
-            <button key={banner._id} type="button" onClick={() => pick(index)} aria-label={t("home.banners.goTo", { number: index + 1 })} aria-current={index === current} className="grid h-8 min-w-8 place-items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#005c42]">
-              <span className={`h-2 rounded-full transition-[width,background-color] duration-300 ${index === current ? "w-6 bg-[#005c42]" : "w-2 bg-[#005c42]/30"}`} />
+            <button key={banner._id} type="button" onClick={() => pick(index)} aria-label={t("home.banners.goTo", { number: index + 1 })} aria-current={index === current} className="grid h-8 min-w-8 place-items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffc53d]">
+              <span className={`h-2 rounded-full transition-[width,background-color] duration-300 ${index === current ? "w-6 bg-[#ffc53d]" : "w-2 bg-white/45"}`} />
             </button>
           ))}
         </div>

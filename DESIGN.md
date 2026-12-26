@@ -13,9 +13,9 @@ colors:
   success: "#10B981"
 typography:
   sans:
-    fontFamily: "Mulish, Inter, system-ui, sans-serif"
+    fontFamily: "Onest, system-ui, sans-serif"
   display:
-    fontFamily: "Plus Jakarta Sans, Inter, sans-serif"
+    fontFamily: "Anek Latin, system-ui, sans-serif"
   mono:
     fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace"
 rounded:
@@ -58,7 +58,7 @@ Deep green (`#005C42`) carries institutional hierarchy. Saffron gold (`#E8A400`)
 
 ## Typography
 
-Use Plus Jakarta Sans for page hierarchy and Mulish for operational body text. Preserve readable labels in tables; do not rely on all-caps to distinguish critical status.
+Use Anek Latin for page hierarchy and Onest for operational body text. Preserve readable labels in tables; do not rely on all-caps to distinguish critical status.
 
 ## Layout
 

@@ -114,8 +114,8 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Mulish', 'Inter', 'system-ui', 'sans-serif'],
-        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         'glow-primary': '0 0 20px rgba(99,102,241,0.3)',
