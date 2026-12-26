@@ -23,6 +23,7 @@ import { Button } from '@/components/ui/Button.jsx';
 import { cn } from '@/utils/helpers.js';
 import { useDeveloperStore } from '@/store';
 import { splitTitle } from '@/lib/revision';
+import { t } from '@/lib/i18n';
 
 export function FileExplorer({ 
   files = [], 
@@ -70,6 +71,12 @@ export function FileExplorer({
         || Number(a.type === 'TEST') - Number(b.type === 'TEST'))
     };
   }, [files, currentPath]);
+
+  // Only the student's page has tests, so admins and teachers never see tabs.
+  const [testsTab, setTestsTab] = useState(false);
+  const testCount = currentFiles.filter(f => f.type === 'TEST').length;
+  const hasTabs = testCount > 0 && testCount < currentFiles.length;
+  const shownFiles = hasTabs ? currentFiles.filter(f => (f.type === 'TEST') === testsTab) : currentFiles;
 
   const breadcrumbs = currentPath.split('/').filter(Boolean);
 
@@ -267,7 +274,26 @@ export function FileExplorer({
               );
             })}
 
-            {currentFiles.map(file => {
+            {hasTabs && (
+              <div role="group" aria-label={t('student.study.available')} className="col-span-full flex gap-1 p-1 rounded-2xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-surface-900">
+                {[false, true].map(isTests => (
+                  <button
+                    key={String(isTests)}
+                    type="button"
+                    aria-pressed={testsTab === isTests}
+                    onClick={() => setTestsTab(isTests)}
+                    className={cn(
+                      "flex-1 min-h-[44px] px-3 rounded-xl text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700",
+                      testsTab === isTests ? "bg-primary-700 text-white" : "text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-surface-700"
+                    )}
+                  >
+                    {t(isTests ? 'student.study.testsTab' : 'student.study.notesTab', { count: isTests ? testCount : currentFiles.length - testCount })}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {shownFiles.map(file => {
               const isUnlocked = isItemUnlockedForBatch(file);
               const assignedCourses = file.courseIds || [];
               // Students see the chapter name first: the long subject part

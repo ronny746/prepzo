@@ -228,6 +228,8 @@
     },
     "study": {
       "testKind": "Test",
+      "notesTab": "Notes ({count})",
+      "testsTab": "Tests ({count})",
       "scoreShort": "Score {score} / {total}",
       "testsFailed": "Could not load your tests. Please refresh the page.",
       "available": "Notes & tests",
