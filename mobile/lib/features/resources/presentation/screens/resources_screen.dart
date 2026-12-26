@@ -2,23 +2,30 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lms/core/constants/app_strings.dart';
 import 'package:lms/core/theme/app_theme.dart';
+import 'package:lms/core/utils/split_title.dart';
 import 'package:lms/core/widgets/resource_viewer_screen.dart';
 import 'package:lms/features/authentication/presentation/bloc/auth_bloc.dart';
+import 'package:lms/features/exams/presentation/screens/exam_player_screen.dart';
+import 'package:lms/features/exams/presentation/screens/parent_exam_analysis_screen.dart';
 import 'package:lms/features/resources/data/models/resource.dart';
+import 'package:lms/features/resources/data/models/study_test.dart';
 import 'package:lms/features/resources/presentation/cubit/resources_cubit.dart';
 import 'package:lms/features/revision/data/revision_models.dart';
 import 'package:lms/l10n/app_localizations.dart';
 import 'package:lms/routes/app_router.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
+/// One row of a folder: a file, or a test of the course.
+typedef _Item = ({Resource? file, StudyTest? test, int? order});
+
 class ResourcesScreen extends StatefulWidget {
   const ResourcesScreen({super.key});
 
   @override
-  State<ResourcesScreen> createState() => _ResourcesScreenState();
+  State<ResourcesScreen> createState() => ResourcesScreenState();
 }
 
-class _ResourcesScreenState extends State<ResourcesScreen> {
+class ResourcesScreenState extends State<ResourcesScreen> {
   String _currentPath = '/';
 
   @override
@@ -41,6 +48,14 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
     });
   }
 
+  /// Leaves the open folder; false when already at the top.
+  bool goUp() {
+    if (_currentPath == '/') return false;
+    final parts = _currentPath.split('/').where((p) => p.isNotEmpty).toList();
+    _handleBreadcrumbClick(parts.length - 2, parts);
+    return true;
+  }
+
   void _handleBreadcrumbClick(int index, List<String> parts) {
     if (index == -1) {
       setState(() => _currentPath = '/');
@@ -52,6 +67,7 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final pathParts = _currentPath
         .split('/')
         .where((part) => part.isNotEmpty)
@@ -63,6 +79,8 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
         child: RefreshIndicator(
           onRefresh: _loadData,
           child: SingleChildScrollView(
+            // Each folder opens at its top.
+            key: ValueKey(_currentPath),
             physics: const AlwaysScrollableScrollPhysics(),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -159,9 +177,13 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                         res.batchIds.contains(state.selectedSection);
                   }).toList();
 
+                  final tests = state.tests
+                      .where((t) => t.batchIds.contains(state.selectedSection))
+                      .toList();
+
                   // Folder explorer computation
                   final Set<String> folders = {};
-                  final List<Resource> files = [];
+                  final List<_Item> items = [];
 
                   for (final res in filteredResources) {
                     final resPath = res.folderPath.isNotEmpty
@@ -191,7 +213,7 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                     }
 
                     if (finalResPath == normalizedCurrentPath) {
-                      files.add(res);
+                      items.add((file: res, test: null, order: res.order));
                     } else if (finalResPath.startsWith(normalizedCurrentPath)) {
                       final relativePath = finalResPath.substring(
                         normalizedCurrentPath.length,
@@ -203,17 +225,28 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                     }
                   }
 
-                  final sortedFolders = folders.toList()..sort();
-
-                  // A nursing course keeps its notes in Revision, so this tab
-                  // links to them; its own files, if any, follow below.
-                  final opensRevision =
-                      _currentPath == '/' &&
-                      state.myBatches.any(
-                        (batch) =>
-                            batch.id == state.selectedSection &&
-                            batch.courseTargetExam == RevisionData.nursing,
+                  for (final test in tests) {
+                    if (test.folderPath == _currentPath) {
+                      items.add((file: null, test: test, order: test.order));
+                    } else if (test.folderPath.startsWith(_currentPath)) {
+                      folders.add(
+                        test.folderPath
+                            .substring(_currentPath.length)
+                            .split('/')
+                            .first,
                       );
+                    }
+                  }
+
+                  // The server sends the nursing folders in study order.
+                  final inStudyOrder = state.myBatches.any(
+                    (batch) =>
+                        batch.id == state.selectedSection &&
+                        batch.courseTargetExam == RevisionData.nursing,
+                  );
+                  final sortedFolders = folders.toList();
+                  if (!inStudyOrder) sortedFolders.sort();
+                  final rows = _byChapter(items);
 
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -225,34 +258,11 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                       // Batch section selector chip bar ("My Classes")
                       _buildBatchSelector(state),
 
-                      if (opensRevision)
-                        _buildStateMessage(
-                          icon: PhosphorIcons.bookOpen,
-                          title: AppLocalizations.of(
-                            context,
-                          )!.studyNursingTitle,
-                          message: AppLocalizations.of(
-                            context,
-                          )!.studyNursingBody,
-                          actionLabel: AppLocalizations.of(
-                            context,
-                          )!.courseOpenNotesTests,
-                          onAction: () => Navigator.pushNamed(
-                            context,
-                            AppRoutes.revision,
-                            arguments: RevisionData.nursing,
-                          ),
-                        ),
+                      const SizedBox(height: 16),
+                      _buildBreadcrumbs(pathParts),
+                      const SizedBox(height: 20),
 
-                      if (!opensRevision || filteredResources.isNotEmpty) ...[
-                        const SizedBox(height: 16),
-                        _buildBreadcrumbs(pathParts),
-                        const SizedBox(height: 20),
-                      ],
-
-                      if (!opensRevision &&
-                          sortedFolders.isEmpty &&
-                          files.isEmpty)
+                      if (sortedFolders.isEmpty && rows.isEmpty)
                         Center(
                           child: Padding(
                             padding: const EdgeInsets.only(top: 60, bottom: 40),
@@ -272,17 +282,17 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                                   ),
                                 ),
                                 const SizedBox(height: 16),
-                                const Text(
-                                  'No materials in this section',
-                                  style: TextStyle(
+                                Text(
+                                  l.studyEmptyTitle,
+                                  style: const TextStyle(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 16,
                                   ),
                                 ),
                                 const SizedBox(height: 4),
-                                const Text(
-                                  'Study notes and lectures will appear here.',
-                                  style: TextStyle(
+                                Text(
+                                  l.studyEmptyBody,
+                                  style: const TextStyle(
                                     color: Colors.grey,
                                     fontSize: 12,
                                   ),
@@ -299,7 +309,7 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                             vertical: 8,
                           ),
                           child: Text(
-                            'Subject Folders',
+                            l.studyFolders,
                             style: TextStyle(
                               fontWeight: FontWeight.w900,
                               fontSize: 16,
@@ -309,18 +319,22 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                           ),
                         ),
                         const SizedBox(height: 8),
-                        _buildFoldersGrid(sortedFolders, filteredResources),
+                        _buildFoldersGrid(
+                          sortedFolders,
+                          filteredResources,
+                          tests,
+                        ),
                         const SizedBox(height: 24),
                       ],
 
-                      if (files.isNotEmpty) ...[
+                      if (rows.isNotEmpty) ...[
                         Padding(
                           padding: EdgeInsets.symmetric(
                             horizontal: 4,
                             vertical: 8,
                           ),
                           child: Text(
-                            'Chapter Materials & PDFs',
+                            l.studyFiles,
                             style: TextStyle(
                               fontWeight: FontWeight.w900,
                               fontSize: 16,
@@ -330,7 +344,7 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                           ),
                         ),
                         const SizedBox(height: 8),
-                        _buildFilesList(files),
+                        _buildFilesList(rows),
                       ],
 
                       const SizedBox(height: 100),
@@ -435,22 +449,26 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
           ),
         ),
         SingleChildScrollView(
+          key: const PageStorageKey('study-courses'),
           scrollDirection: Axis.horizontal,
           physics: const BouncingScrollPhysics(),
           child: Row(
             children: [
-              // Global / All Resources Card
-              _buildCourseCard(
-                title: 'All Resources',
-                subtitle: 'Global Repository',
-                icon: PhosphorIcons.globeSimple,
-                isSelected: state.selectedSection == 'global',
-                onTap: () {
-                  context.read<ResourcesCubit>().setSelectedSection('global');
-                  setState(() => _currentPath = '/');
-                },
-              ),
-              const SizedBox(width: 12),
+              // The shared shelf, when it has something or is all there is.
+              if (state.myBatches.isEmpty ||
+                  state.resources.any((r) => r.isShared)) ...[
+                _buildCourseCard(
+                  title: AppLocalizations.of(context)!.studyShared,
+                  subtitle: AppLocalizations.of(context)!.studySharedHint,
+                  icon: PhosphorIcons.globeSimple,
+                  isSelected: state.selectedSection == 'global',
+                  onTap: () {
+                    context.read<ResourcesCubit>().setSelectedSection('global');
+                    setState(() => _currentPath = '/');
+                  },
+                ),
+                const SizedBox(width: 12),
+              ],
               // Enrolled Student Batches Cards
               ...state.myBatches.map((batch) {
                 final isSelected = state.selectedSection == batch.id;
@@ -684,7 +702,9 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
   Widget _buildFoldersGrid(
     List<String> sortedFolders,
     List<Resource> allResources,
+    List<StudyTest> tests,
   ) {
+    final l = AppLocalizations.of(context)!;
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
@@ -703,7 +723,10 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
             ? _currentPath
             : '$_currentPath/';
         final folderFullPath = '$normalizedCurrentPath$folder/';
-        final notesCount = allResources.where((r) {
+        final testCount = tests
+            .where((t) => t.folderPath.startsWith(folderFullPath))
+            .length;
+        final fileCount = allResources.where((r) {
           // Folder records are containers, not items.
           if (r.type.toUpperCase() == 'FOLDER') return false;
           final resPath = r.folderPath.endsWith('/')
@@ -761,7 +784,7 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
-                          '$notesCount ${notesCount == 1 ? 'item' : 'items'}',
+                          l.studyItemCount(fileCount + testCount),
                           style: TextStyle(
                             color: folderColor,
                             fontSize: 10,
@@ -783,7 +806,7 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                             color: AppTheme.ink(context),
                             letterSpacing: -0.3,
                           ),
-                          maxLines: 1,
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
@@ -810,13 +833,70 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
     );
   }
 
-  Widget _buildFilesList(List<Resource> files) {
+  /// Chapter by chapter, the notes before the test; items without a chapter
+  /// position stay last, in the server's order.
+  List<_Item> _byChapter(List<_Item> items) {
+    final chaptered = items.where((i) => i.order != null).toList();
+    final orders = {for (final i in chaptered) i.order!}.toList()..sort();
+    return [
+      for (final order in orders) ...chaptered.where((i) => i.order == order),
+      ...items.where((i) => i.order == null),
+    ];
+  }
+
+  Future<void> _openTest(StudyTest test) async {
+    if (!test.isDone && !test.canPlay) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context)!.revisionNotOpen)),
+      );
+      return;
+    }
+    await Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => test.isDone
+            ? ParentExamAnalysisScreen(examId: test.exam.id)
+            : ExamPlayerScreen(exam: test.exam),
+      ),
+    );
+    // Shows the score of a test that was just taken.
+    if (!test.isDone && mounted) await _loadData();
+  }
+
+  Widget _buildFilesList(List<_Item> items) {
     return ListView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      itemCount: files.length,
+      itemCount: items.length,
       itemBuilder: (context, index) {
-        final resource = files[index];
+        final l = AppLocalizations.of(context)!;
+        final test = items[index].test;
+        if (test != null) {
+          final (:name, :series) = splitTitle(test.exam.title);
+          final exam = test.exam;
+          return _buildRow(
+            icon: PhosphorIcons.clipboardTextBold,
+            color: AppTheme.brandInk(context),
+            title: name,
+            subtitle: [
+              l.revisionTest,
+              ?series,
+              l.revisionTestMeta(
+                exam.totalQuestions ?? 0,
+                exam.totalMarks.toString(),
+                exam.durationMinutes,
+              ),
+            ].join(' · '),
+            score: test.isDone && exam.score != null
+                ? l.revisionScore(
+                    exam.score.toString(),
+                    exam.totalMarks.toString(),
+                  )
+                : null,
+            onTap: () => _openTest(test),
+          );
+        }
+        final resource = items[index].file!;
         final isVideo = resource.type == 'VIDEO';
         final isNote =
             resource.type == 'NOTES' || resource.type == 'PAST_PAPER';
@@ -828,85 +908,115 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
             ? PhosphorIcons.playCircleFill
             : (isNote ? PhosphorIcons.filePdf : PhosphorIcons.link);
 
-        return Container(
-          margin: const EdgeInsets.only(bottom: 12),
-          child: Material(
-            color: AppTheme.card(context),
-            borderRadius: BorderRadius.circular(20),
-            clipBehavior: Clip.antiAlias,
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: AppTheme.soft(context)),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.03),
-                    blurRadius: 16,
-                    offset: const Offset(0, 6),
-                  ),
-                ],
+        final chapter = resource.order == null
+            ? null
+            : splitTitle(resource.title);
+        return _buildRow(
+          icon: icon,
+          color: color,
+          title: chapter?.name ?? resource.title,
+          subtitle: chapter != null
+              ? [l.revisionNotes, ?chapter.series].join(' · ')
+              : resource.description?.isNotEmpty == true
+              ? resource.description!
+              : resource.type,
+          onTap: () {
+            if (resource.fileUrl.isEmpty) return;
+            Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (context) => ResourceViewerScreen(
+                  url: resource.fileUrl,
+                  title: resource.title,
+                  type: resource.type,
+                ),
               ),
-              child: ListTile(
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 6,
-                ),
-                leading: Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: color.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: PhosphorIcon(icon, color: color, size: 22),
-                ),
-                title: Text(
-                  resource.title,
-                  style: TextStyle(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 14,
-                    color: AppTheme.ink(context),
-                    letterSpacing: -0.2,
-                  ),
-                ),
-                subtitle: Padding(
-                  padding: const EdgeInsets.only(top: 4.0),
-                  child: Text(
-                    resource.description?.isNotEmpty == true
-                        ? resource.description!
-                        : resource.type,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Color(0xFF6B7280),
-                      fontSize: 11,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ),
-                trailing: const PhosphorIcon(
-                  PhosphorIcons.caretRight,
-                  color: Colors.grey,
-                  size: 16,
-                ),
-                onTap: () {
-                  if (resource.fileUrl.isNotEmpty) {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => ResourceViewerScreen(
-                          url: resource.fileUrl,
-                          title: resource.title,
-                          type: resource.type,
-                        ),
-                      ),
-                    );
-                  }
-                },
-              ),
-            ),
-          ),
+            );
+          },
         );
       },
+    );
+  }
+
+  Widget _buildRow({
+    required IconData icon,
+    required Color color,
+    required String title,
+    required String subtitle,
+    required VoidCallback onTap,
+    String? score,
+  }) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Material(
+        color: AppTheme.card(context),
+        borderRadius: BorderRadius.circular(20),
+        clipBehavior: Clip.antiAlias,
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: AppTheme.soft(context)),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.03),
+                blurRadius: 16,
+                offset: const Offset(0, 6),
+              ),
+            ],
+          ),
+          child: ListTile(
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 6,
+            ),
+            leading: Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: PhosphorIcon(icon, color: color, size: 22),
+            ),
+            title: Text(
+              title,
+              style: TextStyle(
+                fontWeight: FontWeight.w800,
+                fontSize: 14,
+                color: AppTheme.ink(context),
+                letterSpacing: -0.2,
+              ),
+            ),
+            subtitle: Padding(
+              padding: const EdgeInsets.only(top: 4.0),
+              child: Text(
+                subtitle,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: Color(0xFF6B7280),
+                  fontSize: 11,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+            trailing: score != null
+                ? Text(
+                    score,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w800,
+                      color: AppTheme.brandInk(context),
+                    ),
+                  )
+                : const PhosphorIcon(
+                    PhosphorIcons.caretRight,
+                    color: Colors.grey,
+                    size: 16,
+                  ),
+            onTap: onTap,
+          ),
+        ),
+      ),
     );
   }
 }

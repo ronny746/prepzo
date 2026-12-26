@@ -352,17 +352,47 @@ abstract class AppLocalizations {
   /// **'Notes & Tests'**
   String get courseOpenNotesTests;
 
-  /// No description provided for @studyNursingTitle.
+  /// No description provided for @studyEmptyTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your nursing notes are ready'**
-  String get studyNursingTitle;
+  /// **'No materials in this section'**
+  String get studyEmptyTitle;
 
-  /// No description provided for @studyNursingBody.
+  /// No description provided for @studyEmptyBody.
   ///
   /// In en, this message translates to:
-  /// **'Open the PDF notes and tests, chapter by chapter.'**
-  String get studyNursingBody;
+  /// **'Study notes and lectures will appear here.'**
+  String get studyEmptyBody;
+
+  /// No description provided for @studyShared.
+  ///
+  /// In en, this message translates to:
+  /// **'All Resources'**
+  String get studyShared;
+
+  /// No description provided for @studySharedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For every student'**
+  String get studySharedHint;
+
+  /// No description provided for @studyFolders.
+  ///
+  /// In en, this message translates to:
+  /// **'Folders'**
+  String get studyFolders;
+
+  /// No description provided for @studyFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes & tests'**
+  String get studyFiles;
+
+  /// No description provided for @studyItemCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item} other{{count} items}}'**
+  String studyItemCount(int count);
 
   /// No description provided for @revisionTitle.
   ///

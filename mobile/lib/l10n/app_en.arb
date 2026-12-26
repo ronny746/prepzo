@@ -101,8 +101,18 @@
   "couponEnrolFree": "Enrol free with coupon",
   "couponEnrolledFree": "Coupon applied. You are enrolled!",
   "courseOpenNotesTests": "Notes & Tests",
-  "studyNursingTitle": "Your nursing notes are ready",
-  "studyNursingBody": "Open the PDF notes and tests, chapter by chapter.",
+  "studyEmptyTitle": "No materials in this section",
+  "studyEmptyBody": "Study notes and lectures will appear here.",
+  "studyShared": "All Resources",
+  "studySharedHint": "For every student",
+  "studyFolders": "Folders",
+  "studyFiles": "Notes & tests",
+  "studyItemCount": "{count, plural, =1{1 item} other{{count} items}}",
+  "@studyItemCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
   "revisionTitle": "Revision",
   "revisionChapterTitle": "Chapter {number}: {name}",
   "@revisionChapterTitle": {

@@ -140,10 +140,12 @@ class MainLayoutScreenState extends State<MainLayoutScreen>
 
   void setSelectedIndex(int index) => _onItemTapped(index);
 
-  final List<Widget> _screens = [
+  final _studyKey = GlobalKey<ResourcesScreenState>();
+
+  late final List<Widget> _screens = [
     const StudentDashboardScreen(),
     const StudentExamsScreen(),
-    const ResourcesScreen(),
+    ResourcesScreen(key: _studyKey),
     const StudentResultsScreen(),
     const ProfileScreen(),
     const StudentScheduleScreen(),
@@ -210,11 +212,12 @@ class MainLayoutScreenState extends State<MainLayoutScreen>
   /// the bar, never removed from the lists.
   static const int _studyTabIndex = 2;
 
-  /// Study is hidden for students whose plan has no study material
+  /// Study is hidden for students whose plan has neither notes nor tests
   /// (`GET /users/me/access`). Unknown access counts as allowed.
   bool _isTabVisible(int index, [StudentAccess? access]) {
     final a = access ?? _dashboardCubit.state.access;
-    if (index == _studyTabIndex && !a.studyMaterials) return false;
+    if (index == _studyTabIndex && !a.studyMaterials && !a.testSeries)
+      return false;
     return true;
   }
 
@@ -252,6 +255,12 @@ class MainLayoutScreenState extends State<MainLayoutScreen>
       canPop: false,
       onPopInvokedWithResult: (didPop, result) async {
         if (didPop) return;
+
+        // Inside a Study folder, Back goes up one folder first.
+        if (_selectedIndex == _studyTabIndex &&
+            (_studyKey.currentState?.goUp() ?? false)) {
+          return;
+        }
 
         if (_selectedIndex != 0) {
           _onItemTapped(0);

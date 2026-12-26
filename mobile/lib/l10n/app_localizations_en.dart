@@ -163,11 +163,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get courseOpenNotesTests => 'Notes & Tests';
 
   @override
-  String get studyNursingTitle => 'Your nursing notes are ready';
+  String get studyEmptyTitle => 'No materials in this section';
 
   @override
-  String get studyNursingBody =>
-      'Open the PDF notes and tests, chapter by chapter.';
+  String get studyEmptyBody => 'Study notes and lectures will appear here.';
+
+  @override
+  String get studyShared => 'All Resources';
+
+  @override
+  String get studySharedHint => 'For every student';
+
+  @override
+  String get studyFolders => 'Folders';
+
+  @override
+  String get studyFiles => 'Notes & tests';
+
+  @override
+  String studyItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get revisionTitle => 'Revision';

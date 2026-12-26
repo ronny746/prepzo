@@ -9,6 +9,9 @@ class Resource {
   final String? batchId;
   final List<String> batchIds;
 
+  /// Chapter position of a course note; null for other files.
+  final int? order;
+
   Resource({
     required this.id,
     required this.title,
@@ -19,7 +22,11 @@ class Resource {
     required this.createdAt,
     this.batchId,
     this.batchIds = const [],
+    this.order,
   });
+
+  /// In no batch: shown to every student.
+  bool get isShared => (batchId ?? '').isEmpty && batchIds.isEmpty;
 
   factory Resource.fromJson(Map<String, dynamic> json) {
     String? bId;
@@ -53,6 +60,7 @@ class Resource {
       createdAt: json['createdAt']?.toString() ?? '',
       batchId: bId,
       batchIds: bIds,
+      order: (json['revisionOrder'] as num?)?.toInt(),
     );
   }
 }
