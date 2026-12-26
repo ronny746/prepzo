@@ -1,4 +1,28 @@
 {
+  "catalog": {
+    "title": "Find the course for your exam.",
+    "body": "See the syllabus, tests and price of every course. No sign in needed.",
+    "backHome": "Home",
+    "searchLabel": "Search courses",
+    "searchHint": "Search by exam or course",
+    "clearSearch": "Clear search",
+    "examLabel": "Choose an exam",
+    "exams": {
+      "all": "All",
+      "jee": "JEE",
+      "neet": "NEET",
+      "nursing": "Nursing"
+    },
+    "loading": "Loading courses",
+    "count": "{count} courses",
+    "countOne": "1 course",
+    "noMatch": "No course matches your search. Try another word, or see all courses.",
+    "none": "No course is open right now. Please check again soon.",
+    "failedTitle": "The courses did not load",
+    "failed": "Check your internet and try again.",
+    "showAll": "Show all courses",
+    "retry": "Try again"
+  },
   "home": {
     "nav": {
       "home": "Prepzo home",
@@ -59,6 +83,9 @@
     },
     "footer": {
       "address": "Unacademy tower, Ipil road number 2, Kota, Rajasthan",
+      "phone1": "+91 93116 23522",
+      "phone2": "+91 87963 39455",
+      "email": "contact@prepzo.com",
       "contact": "Contact us",
       "privacy": "Privacy policy",
       "terms": "Terms & conditions",
