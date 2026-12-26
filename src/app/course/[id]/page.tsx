@@ -38,6 +38,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { LoginModal, type PortalUser } from '@/components/LoginModal';
 import { t } from '@/lib/i18n';
 import { NURSING_GOAL } from '@/lib/examGoals';
+import { courseClassLabel } from '@/lib/courseClass';
 
 const calculateDuration = (start: any, end: any, fallback: string) => {
   if (start && end) {
@@ -728,9 +729,9 @@ export default function PublicCourseOverviewPage({ identifier }: { identifier?: 
                     {course.targetExam}
                   </span>
                 )}
-                {course.targetClass && (
+                {courseClassLabel(course) && (
                   <span className="px-3 py-1 rounded-lg text-xs font-bold bg-white/15 text-white backdrop-blur-md border border-white/20">
-                    {course.targetClass}
+                    {courseClassLabel(course)}
                   </span>
                 )}
                 {course.medium && (

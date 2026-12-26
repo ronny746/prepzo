@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight, Atom, BriefcaseMedical, Check, GraduationCap, Stethoscope, type LucideIcon } from "lucide-react";
+import { courseClassLabel } from "@/lib/courseClass";
 import { courseColor } from "@/lib/courseColor";
 import { t } from "@/lib/i18n";
 
@@ -21,6 +22,7 @@ export type Course = {
   description?: string;
   duration?: string;
   targetClass?: string;
+  targetClasses?: string[];
   medium?: string;
 };
 
@@ -84,7 +86,7 @@ export function CourseCard({ course, wide = false }: { course: Course; wide?: bo
   const href = `/explore-courses/${encodeURIComponent(course.slug || course._id)}`;
 
   // "ALL" is how the catalogue stores "no limit"; it says nothing to a student.
-  const facts = [course.targetClass, course.duration, course.medium].filter((fact) => fact && fact !== "ALL");
+  const facts = [courseClassLabel(course), course.duration, course.medium].filter((fact) => fact && fact !== "ALL");
   const features = course.features || [];
 
   return (

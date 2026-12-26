@@ -14,6 +14,7 @@
       "nursing": "Nursing"
     },
     "loading": "Loading courses",
+    "droppers": "droppers",
     "count": "{count} courses",
     "countOne": "1 course",
     "noMatch": "No course matches your search. Try another word, or see all courses.",
