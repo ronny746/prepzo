@@ -188,12 +188,12 @@ export default function StudentTimetablePage() {
         {batches.length > 0 && (
           <div className="flex items-center gap-2 self-start md:self-auto bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-700 p-1.5 rounded-2xl shadow-sm">
             <span className="text-xs font-bold text-surface-500 px-2 flex items-center gap-1.5">
-              <Users size={14} className="text-[#1a7a35]" /> Batch:
+              <Users size={14} className="text-primary" /> Batch:
             </span>
             <select
               value={selectedBatchId}
               onChange={(e) => setSelectedBatchId(e.target.value)}
-              className="bg-surface-50 dark:bg-surface-800 border-none rounded-xl text-xs font-bold px-3 py-1.5 text-surface-900 dark:text-white focus:ring-2 focus:ring-[#1a7a35] outline-none cursor-pointer"
+              className="bg-surface-50 dark:bg-surface-800 border-none rounded-xl text-xs font-bold px-3 py-1.5 text-surface-900 dark:text-white focus:ring-2 focus:ring-primary outline-none cursor-pointer"
             >
               <option value="ALL">All Enrolled Batches</option>
               {batches.map((b: any) => (
@@ -210,13 +210,13 @@ export default function StudentTimetablePage() {
       <section className="space-y-3.5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-emerald-100 dark:bg-emerald-950/50 text-[#1a7a35]">
+            <div className="p-2 rounded-xl bg-emerald-100 dark:bg-emerald-950/50 text-primary">
               <Clock size={18} />
             </div>
             <div>
               <h2 className="text-lg font-bold text-surface-900 dark:text-white flex items-center gap-2">
                 Today's Timetable
-                <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-[#1a7a35]">
+                <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-primary">
                   {DAYS[todayIndex]}
                 </span>
               </h2>
@@ -230,8 +230,8 @@ export default function StudentTimetablePage() {
         </div>
 
         {todayClasses.length === 0 ? (
-          <Card className="p-8 text-center bg-gradient-to-br from-emerald-50/40 via-white to-surface-50 dark:from-surface-900 dark:to-surface-800 border-dashed border-2 border-emerald-200/70 dark:border-surface-700">
-            <div className="w-12 h-12 mx-auto mb-3 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-[#1a7a35] flex items-center justify-center shadow-inner">
+          <Card className="p-8 text-center bg-emerald-50 dark:from-surface-900 dark:to-surface-800 border-dashed border-2 border-emerald-200/70 dark:border-surface-700">
+            <div className="w-12 h-12 mx-auto mb-3 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-primary flex items-center justify-center shadow-inner">
               <Sparkles size={24} />
             </div>
             <h3 className="text-sm md:text-base font-bold text-surface-900 dark:text-white">
@@ -257,7 +257,7 @@ export default function StudentTimetablePage() {
                   key={item._id}
                   className={`relative rounded-2xl p-5 transition-all duration-200 border flex flex-col justify-between shadow-sm ${
                     isOngoing
-                      ? 'bg-gradient-to-br from-emerald-50/80 via-white to-emerald-50/30 dark:from-emerald-950/40 dark:to-surface-900 border-emerald-400 dark:border-emerald-600 ring-2 ring-emerald-400/20 shadow-emerald-500/10'
+                      ? 'bg-emerald-50 dark:from-emerald-950/40 dark:to-surface-900 border-emerald-400 dark:border-emerald-600 ring-2 ring-emerald-400/20 shadow-emerald-500/10'
                       : 'bg-white dark:bg-surface-900 border-surface-200 dark:border-surface-800 hover:border-surface-300 dark:hover:border-surface-700'
                   }`}
                 >
@@ -265,16 +265,16 @@ export default function StudentTimetablePage() {
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
                       <span className="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-xl bg-surface-100 dark:bg-surface-800 text-surface-800 dark:text-surface-200">
-                        <Clock size={13} className="text-[#1a7a35]" />
+                        <Clock size={13} className="text-primary" />
                         {item.startTime} - {item.endTime}
                       </span>
 
                       {isOngoing ? (
-                        <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold px-2.5 py-1 rounded-xl bg-emerald-500 text-white shadow-sm shadow-emerald-500/30 animate-pulse">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-extrabold px-2.5 py-1 rounded-xl bg-emerald-500 text-white shadow-sm shadow-emerald-500/30 animate-pulse">
                           <Radio size={12} /> LIVE NOW
                         </span>
                       ) : (
-                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-surface-100 dark:bg-surface-800 text-surface-500">
+                        <span className="text-xs font-semibold px-2 py-0.5 rounded-lg bg-surface-100 dark:bg-surface-800 text-surface-500">
                           Scheduled
                         </span>
                       )}
@@ -290,7 +290,7 @@ export default function StudentTimetablePage() {
                           <Users size={12} /> {batchName}
                         </span>
                         {item.room && (
-                          <span className="text-[11px] text-surface-400 bg-surface-100 dark:bg-surface-800 px-1.5 py-0.5 rounded">
+                          <span className="text-xs text-surface-400 bg-surface-100 dark:bg-surface-800 px-1.5 py-0.5 rounded">
                             {item.room}
                           </span>
                         )}
@@ -299,7 +299,7 @@ export default function StudentTimetablePage() {
 
                     {/* Teacher Info */}
                     <div className="flex items-center gap-2 text-xs text-surface-600 dark:text-surface-300 mb-4 bg-surface-50/70 dark:bg-surface-800/60 p-2 rounded-xl">
-                      <div className="w-6 h-6 rounded-full bg-surface-200 dark:bg-surface-700 text-surface-700 dark:text-surface-200 flex items-center justify-center text-[10px] font-bold">
+                      <div className="w-6 h-6 rounded-full bg-surface-200 dark:bg-surface-700 text-surface-700 dark:text-surface-200 flex items-center justify-center text-xs font-bold">
                         {teacherName.charAt(0)}
                       </div>
                       <span className="font-semibold truncate">{teacherName}</span>
@@ -406,7 +406,7 @@ export default function StudentTimetablePage() {
                         <div className="flex items-center justify-between gap-1">
                           <span>{dayName}</span>
                           {isToday && (
-                            <span className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-emerald-600 text-white">
+                            <span className="text-xs font-black uppercase px-1.5 py-0.5 rounded bg-emerald-600 text-white">
                               Today
                             </span>
                           )}
@@ -454,16 +454,16 @@ export default function StudentTimetablePage() {
                                 }`}
                               >
                                 <div>
-                                  <div className="font-bold truncate text-[13px]">
+                                  <div className="font-bold truncate text-sm">
                                     {cellSchedule.subjectId?.name || 'Class'}
                                   </div>
-                                  <div className="text-[11px] opacity-80 truncate mt-0.5">
+                                  <div className="text-xs opacity-80 truncate mt-0.5">
                                     {cellSchedule.teacherId
                                       ? `${cellSchedule.teacherId.firstName} ${cellSchedule.teacherId.lastName || ''}`.trim()
                                       : 'Faculty'}
                                   </div>
                                   {selectedBatchId === 'ALL' && cellSchedule.batchId?.name && (
-                                    <div className="text-[10px] opacity-70 truncate font-semibold mt-0.5">
+                                    <div className="text-xs opacity-70 truncate font-semibold mt-0.5">
                                       {cellSchedule.batchId.name}
                                     </div>
                                   )}
@@ -475,14 +475,14 @@ export default function StudentTimetablePage() {
                                       e.stopPropagation();
                                       handleJoinClass(active);
                                     }}
-                                    className="mt-2 w-full py-1 px-2 rounded-lg bg-white text-emerald-700 font-extrabold text-[11px] flex items-center justify-center gap-1 shadow-sm hover:bg-emerald-50"
+                                    className="mt-2 w-full py-1 px-2 rounded-lg bg-white text-emerald-700 font-extrabold text-xs flex items-center justify-center gap-1 shadow-sm hover:bg-emerald-50"
                                   >
                                     <PlayCircle size={13} /> Join Live
                                   </button>
                                 )}
                               </div>
                             ) : (
-                              <div className="h-14 flex items-center justify-center text-[10px] text-surface-300 dark:text-surface-700">
+                              <div className="h-14 flex items-center justify-center text-xs text-surface-300 dark:text-surface-700">
                                 —
                               </div>
                             )}
@@ -504,7 +504,7 @@ export default function StudentTimetablePage() {
 
       {/* Class Details Modal */}
       {showCellModal && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
           <div className="bg-white dark:bg-surface-800 rounded-3xl w-full max-w-sm p-6 text-center relative shadow-2xl border border-surface-200 dark:border-surface-700 animate-in fade-in zoom-in duration-150">
             <button
               onClick={() => setShowCellModal(false)}
@@ -513,7 +513,7 @@ export default function StudentTimetablePage() {
               ✕
             </button>
 
-            <div className="w-12 h-12 mx-auto mb-3 rounded-2xl bg-[#ecfdf5] dark:bg-emerald-950/60 text-[#1a7a35] flex items-center justify-center">
+            <div className="w-12 h-12 mx-auto mb-3 rounded-2xl bg-[#ecfdf5] dark:bg-emerald-950/60 text-primary flex items-center justify-center">
               <BookOpen size={24} />
             </div>
 
@@ -524,20 +524,20 @@ export default function StudentTimetablePage() {
 
             <div className="bg-surface-50 dark:bg-surface-900/80 p-4 rounded-2xl mb-5 grid grid-cols-2 gap-3 text-left border border-surface-200 dark:border-surface-800">
               <div>
-                <div className="text-[10px] uppercase font-bold text-surface-400">Day</div>
+                <div className="text-xs uppercase font-bold text-surface-400">Day</div>
                 <div className="font-bold text-xs text-surface-900 dark:text-white mt-0.5">
                   {DAYS[cellData.dayOfWeek]}
                 </div>
               </div>
               <div>
-                <div className="text-[10px] uppercase font-bold text-surface-400">Timing</div>
+                <div className="text-xs uppercase font-bold text-surface-400">Timing</div>
                 <div className="font-bold text-xs text-surface-900 dark:text-white mt-0.5">
                   {cellData.startTime} - {cellData.endTime}
                 </div>
               </div>
               {cellData.batchName && (
                 <div className="col-span-2 pt-2 border-t border-surface-200 dark:border-surface-800">
-                  <div className="text-[10px] uppercase font-bold text-surface-400">Batch</div>
+                  <div className="text-xs uppercase font-bold text-surface-400">Batch</div>
                   <div className="font-bold text-xs text-surface-900 dark:text-white mt-0.5">
                     {cellData.batchName}
                   </div>

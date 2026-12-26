@@ -1,12 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Latin, Onest } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 
-// Both are variable fonts, so one small file each covers every weight.
-// latin-ext holds the rupee sign.
-const displayFont = Anek_Latin({ variable: "--font-display", subsets: ["latin", "latin-ext"] });
-const sansFont = Onest({ variable: "--font-sans", subsets: ["latin", "latin-ext"] });
+// One family for headings and text. latin-ext holds the rupee sign.
+const font = Poppins({ variable: "--font-sans", weight: ["400", "500", "600", "700"], subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
   title: "Prepzo | Smart prep, learn anytime anywhere",
@@ -40,7 +38,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-IN"
-      className={`${sansFont.variable} ${displayFont.variable} h-full antialiased`}
+      className={`${font.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans bg-background text-foreground overflow-x-hidden w-full max-w-full">
         <Providers>{children}</Providers>

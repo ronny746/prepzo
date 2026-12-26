@@ -2,7 +2,6 @@
   "catalog": {
     "title": "Find the course for your exam.",
     "body": "See the syllabus, tests and price of every course. No sign in needed.",
-    "backHome": "Home",
     "searchLabel": "Search courses",
     "searchHint": "Search by exam or course",
     "clearSearch": "Clear search",
@@ -34,11 +33,13 @@
       "menu": "Toggle navigation"
     },
     "hero": {
-      "title": "Prepare for JEE, NEET and Nursing Officer exams.",
-      "body": "Chapter notes, timed tests and a report after every test, on your phone and on the web.",
+      "title": "Your exam. Your notes. Your tests.",
+      "body": "Chapter notes, timed tests and a report after every test for JEE, NEET and Nursing Officer exams.",
       "courses": "See courses",
       "start": "Start learning",
-      "photoAlt": "Student preparing with Prepzo"
+      "photoAlt": "Student preparing with Prepzo",
+      "exams": "Choose your exam",
+      "all": "All courses"
     },
     "banners": {
       "label": "Offers and announcements",
@@ -84,6 +85,9 @@
     },
     "footer": {
       "address": "Unacademy tower, Ipil road number 2, Kota, Rajasthan",
+      "explore": "Prepzo",
+      "policies": "Policies",
+      "talk": "Talk to us",
       "phone1": "+91 93116 23522",
       "phone2": "+91 87963 39455",
       "email": "contact@prepzo.com",

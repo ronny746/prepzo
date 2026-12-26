@@ -398,10 +398,10 @@ export default function ExamBuilder() {
         <div className="flex-1 mb-2 md:mb-0">
           <h4 className="font-bold text-gray-800 text-sm">{topic.name}</h4>
           <div className="flex flex-wrap gap-2 mt-1">
-            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 border">Total: {topic.count}</span>
-            {topic.difficulties?.Easy > 0 && <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-success-50 text-success-600 border border-success-200">Easy: {topic.difficulties.Easy}</span>}
-            {topic.difficulties?.Medium > 0 && <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-warning-50 text-warning-600 border border-warning-200">Medium: {topic.difficulties.Medium}</span>}
-            {topic.difficulties?.Hard > 0 && <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-error-50 text-error-600 border border-error-200">Hard: {topic.difficulties.Hard}</span>}
+            <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 border">Total: {topic.count}</span>
+            {topic.difficulties?.Easy > 0 && <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-success-50 text-success-600 border border-success-200">Easy: {topic.difficulties.Easy}</span>}
+            {topic.difficulties?.Medium > 0 && <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-warning-50 text-warning-600 border border-warning-200">Medium: {topic.difficulties.Medium}</span>}
+            {topic.difficulties?.Hard > 0 && <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-error-50 text-error-600 border border-error-200">Hard: {topic.difficulties.Hard}</span>}
           </div>
         </div>
         
@@ -1224,7 +1224,7 @@ export default function ExamBuilder() {
                                               setEditQuestionState({...editQuestionState, options: newOpts});
                                             }}
                                           />
-                                          <span className="text-[10px] text-gray-500">Correct</span>
+                                          <span className="text-xs text-gray-500">Correct</span>
                                         </div>
                                       </div>
                                     ))}
@@ -1332,7 +1332,7 @@ export default function ExamBuilder() {
                       <div className="font-semibold text-primary-700 text-xs mb-1">{subj}</div>
                       <ul className="space-y-1">
                         {Object.entries(topics).map(([topic, count]) => (
-                          <li key={topic} className="flex justify-between items-center text-[11px] text-gray-600 bg-gray-50 p-1.5 rounded border border-gray-100 group relative">
+                          <li key={topic} className="flex justify-between items-center text-xs text-gray-600 bg-gray-50 p-1.5 rounded border border-gray-100 group relative">
                             <div className="flex items-center gap-2 overflow-hidden">
                               <button 
                                 onClick={() => handleRemoveQuestionsByGroup(subj, topic)} 
@@ -1408,7 +1408,7 @@ export default function ExamBuilder() {
                             <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
                               {q.options.map((opt, oIdx) => (
                                 <div key={oIdx} className={`p-2.5 rounded-lg border text-sm flex items-start ${opt.isCorrect ? 'bg-success-50 border-success-200 text-success-900' : 'bg-gray-50 border-gray-100 text-gray-600'}`}>
-                                  <span className={`font-bold mr-2 mt-0.5 flex-shrink-0 w-5 h-5 flex items-center justify-center rounded-full text-[10px] ${opt.isCorrect ? 'bg-success-500 text-white' : 'bg-gray-200'}`}>
+                                  <span className={`font-bold mr-2 mt-0.5 flex-shrink-0 w-5 h-5 flex items-center justify-center rounded-full text-xs ${opt.isCorrect ? 'bg-success-500 text-white' : 'bg-gray-200'}`}>
                                     {String.fromCharCode(65 + oIdx)}
                                   </span>
                                   <span className="break-words min-w-0 flex-1 overflow-x-auto" dangerouslySetInnerHTML={{ __html: renderImportedMath(opt.text) }} />

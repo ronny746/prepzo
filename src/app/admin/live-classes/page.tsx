@@ -824,7 +824,7 @@ export default function AdminLiveClassesAndTimetablePage() {
           onClick={() => setActiveTab('TIMETABLE_BUILDER')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold transition-all ${
             activeTab === 'TIMETABLE_BUILDER'
-              ? 'bg-[#1a7a35] text-white shadow-sm'
+              ? 'bg-primary text-white shadow-sm'
               : 'bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-200'
           }`}
         >
@@ -836,7 +836,7 @@ export default function AdminLiveClassesAndTimetablePage() {
           onClick={() => setActiveTab('AUTO_GENERATOR')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold transition-all ${
             activeTab === 'AUTO_GENERATOR'
-              ? 'bg-[#1a7a35] text-white shadow-sm'
+              ? 'bg-primary text-white shadow-sm'
               : 'bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-200'
           }`}
         >
@@ -848,7 +848,7 @@ export default function AdminLiveClassesAndTimetablePage() {
           onClick={() => setActiveTab('DAILY_MONITOR')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold transition-all ${
             activeTab === 'DAILY_MONITOR'
-              ? 'bg-[#1a7a35] text-white shadow-sm'
+              ? 'bg-primary text-white shadow-sm'
               : 'bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-200'
           }`}
         >
@@ -862,10 +862,10 @@ export default function AdminLiveClassesAndTimetablePage() {
       {activeTab === 'AUTO_GENERATOR' && (
         <div className="space-y-6">
           {/* Header Card */}
-          <section className="rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 p-5 dark:border-emerald-900/50 dark:bg-emerald-950/20">
+          <section className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 dark:border-emerald-900/50 dark:bg-emerald-950/20">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-[#1a7a35] text-white flex items-center justify-center shrink-0 shadow-sm">
+                <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0 shadow-sm">
                   <Sparkles size={20} />
                 </div>
                 <div>
@@ -912,7 +912,7 @@ export default function AdminLiveClassesAndTimetablePage() {
               {/* Batch & Days */}
               <Card className="p-5 space-y-4">
                 <h3 className="font-bold text-sm text-surface-900 dark:text-white flex items-center gap-2">
-                  <Layers size={16} className="text-[#1a7a35]" /> 1. Select Target Batch & Days
+                  <Layers size={16} className="text-primary" /> 1. Select Target Batch & Days
                 </h3>
 
                 <div>
@@ -954,7 +954,7 @@ export default function AdminLiveClassesAndTimetablePage() {
                           }}
                           className={`py-1.5 px-2 rounded-xl text-xs font-bold transition ${
                             isSelected
-                              ? 'bg-[#1a7a35] text-white shadow-xs'
+                              ? 'bg-primary text-white shadow-xs'
                               : 'bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-400 hover:bg-surface-200'
                           }`}
                         >
@@ -970,9 +970,9 @@ export default function AdminLiveClassesAndTimetablePage() {
               <Card className="p-5 space-y-4">
                 <div className="flex items-center justify-between">
                   <h3 className="font-bold text-sm text-surface-900 dark:text-white flex items-center gap-2">
-                    <Clock size={16} className="text-[#1a7a35]" /> 2. Time Slots / Periods
+                    <Clock size={16} className="text-primary" /> 2. Time Slots / Periods
                   </h3>
-                  <span className="text-xs font-bold text-[#1a7a35]">
+                  <span className="text-xs font-bold text-primary">
                     {rosterSlots.length} periods
                   </span>
                 </div>
@@ -985,7 +985,7 @@ export default function AdminLiveClassesAndTimetablePage() {
                       className="flex items-center justify-between p-2 rounded-xl border border-surface-100 dark:border-surface-800 bg-surface-50 dark:bg-surface-900/50 text-xs"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="w-5 h-5 rounded-md bg-surface-200 dark:bg-surface-700 flex items-center justify-center font-bold text-[10px]">
+                        <span className="w-5 h-5 rounded-md bg-surface-200 dark:bg-surface-700 flex items-center justify-center font-bold text-xs">
                           {idx + 1}
                         </span>
                         <span className="font-bold text-surface-800 dark:text-surface-200">
@@ -1038,7 +1038,7 @@ export default function AdminLiveClassesAndTimetablePage() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-surface-100 dark:border-surface-800 pb-3">
                   <div>
                     <h3 className="font-bold text-sm md:text-base text-surface-900 dark:text-white flex items-center gap-2">
-                      <UserCheck size={18} className="text-[#1a7a35]" /> 3. Teachers & Subject Roster
+                      <UserCheck size={18} className="text-primary" /> 3. Teachers & Subject Roster
                     </h3>
                     <p className="text-xs text-surface-500 mt-0.5">
                       Assign subjects, teachers, and weekly class counts for this batch.
@@ -1070,7 +1070,7 @@ export default function AdminLiveClassesAndTimetablePage() {
                     >
                       {/* Subject Selection */}
                       <div className="flex-1 min-w-[140px]">
-                        <label className="block text-[10px] font-bold text-surface-500 uppercase mb-0.5">Subject</label>
+                        <label className="block text-xs font-bold text-surface-500 uppercase mb-0.5">Subject</label>
                         <select
                           value={alloc.subjectId}
                           onChange={(e) => {
@@ -1087,7 +1087,7 @@ export default function AdminLiveClassesAndTimetablePage() {
 
                       {/* Teacher Selection */}
                       <div className="flex-1 min-w-[160px]">
-                        <label className="block text-[10px] font-bold text-surface-500 uppercase mb-0.5">Assigned Teacher</label>
+                        <label className="block text-xs font-bold text-surface-500 uppercase mb-0.5">Assigned Teacher</label>
                         <select
                           value={alloc.teacherId}
                           onChange={(e) => {
@@ -1104,7 +1104,7 @@ export default function AdminLiveClassesAndTimetablePage() {
 
                       {/* Classes / Week */}
                       <div className="w-28 shrink-0">
-                        <label className="block text-[10px] font-bold text-surface-500 uppercase mb-0.5">Classes/Wk</label>
+                        <label className="block text-xs font-bold text-surface-500 uppercase mb-0.5">Classes/Wk</label>
                         <input
                           type="number"
                           min={1}
@@ -1254,11 +1254,11 @@ export default function AdminLiveClassesAndTimetablePage() {
                               {isThisDraftSlotHovered && draggedDraftSlot && !isCurrentDraftBeingDragged && (
                                 <div className="absolute inset-1.5 z-20 flex items-center justify-center pointer-events-none rounded-xl">
                                   {slotItem ? (
-                                    <div className="bg-amber-600 text-white font-bold text-[10px] px-2 py-0.5 rounded shadow flex items-center gap-1 animate-pulse">
+                                    <div className="bg-amber-600 text-white font-bold text-xs px-2 py-0.5 rounded shadow flex items-center gap-1 animate-pulse">
                                       <Shuffle size={11} /> Swap with {subObj?.name || 'Class'}
                                     </div>
                                   ) : (
-                                    <div className="bg-[#1a7a35] text-white font-bold text-[10px] px-2 py-0.5 rounded shadow flex items-center gap-1 animate-pulse">
+                                    <div className="bg-primary text-white font-bold text-xs px-2 py-0.5 rounded shadow flex items-center gap-1 animate-pulse">
                                       <ArrowUpRight size={11} /> Move here
                                     </div>
                                   )}
@@ -1295,14 +1295,14 @@ export default function AdminLiveClassesAndTimetablePage() {
                                       <Trash size={12} />
                                     </button>
                                   </div>
-                                  <div className="text-[11px] text-emerald-700 dark:text-emerald-300 truncate text-left mt-1 font-medium">
+                                  <div className="text-xs text-emerald-700 dark:text-emerald-300 truncate text-left mt-1 font-medium">
                                     {teachObj ? `${teachObj.firstName} ${teachObj.lastName || ''}` : 'Teacher'}
                                   </div>
                                 </div>
                               ) : (
                                 <div className="h-12 flex items-center justify-center text-surface-300 dark:text-surface-600 group-hover:text-emerald-600">
                                   <Plus size={16} />
-                                  <span className="text-[10px] ml-1 font-semibold opacity-0 group-hover:opacity-100">Set Slot</span>
+                                  <span className="text-xs ml-1 font-semibold opacity-0 group-hover:opacity-100">Set Slot</span>
                                 </div>
                               )}
                             </td>
@@ -1379,7 +1379,7 @@ export default function AdminLiveClassesAndTimetablePage() {
               <div className="flex flex-col md:flex-row items-center justify-between gap-4 border-b border-surface-100 dark:border-surface-800 pb-4">
                 <div>
                   <h2 className="text-xl font-bold flex items-center gap-2">
-                    <Grid className="text-[#1a7a35]" /> Select Batch for Weekly Timetable
+                    <Grid className="text-primary" /> Select Batch for Weekly Timetable
                   </h2>
                   <p className="text-xs text-surface-500 mt-0.5">
                     Choose a batch to view or edit its active weekly class schedule.
@@ -1408,15 +1408,15 @@ export default function AdminLiveClassesAndTimetablePage() {
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                       onClick={() => setSelectedBatchId(c._id)}
-                      className="cursor-pointer bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-700 hover:border-[#1a7a35] hover:shadow-lg rounded-2xl p-5 flex flex-col justify-between transition-all"
+                      className="cursor-pointer bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-700 hover:border-primary hover:shadow-lg rounded-2xl p-5 flex flex-col justify-between transition-all"
                     >
                       <div>
                         <div className="flex items-center justify-between mb-3">
-                          <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-950/40 text-[#1a7a35] rounded-xl flex items-center justify-center">
+                          <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-950/40 text-primary rounded-xl flex items-center justify-center">
                             <BookOpen size={20} />
                           </div>
                           {active && (
-                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-green-500/10 text-green-600 border border-green-500/20 animate-pulse flex items-center gap-1">
+                            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-500/10 text-green-600 border border-green-500/20 animate-pulse flex items-center gap-1">
                               <span className="w-1.5 h-1.5 rounded-full bg-green-500" /> LIVE NOW
                             </span>
                           )}
@@ -1430,7 +1430,7 @@ export default function AdminLiveClassesAndTimetablePage() {
                       </div>
 
                       <div className="mt-4 pt-3 border-t border-surface-100 dark:border-surface-800 flex items-center justify-between">
-                        <span className="text-xs font-bold text-[#1a7a35]">View Timetable →</span>
+                        <span className="text-xs font-bold text-primary">View Timetable →</span>
                         {active && (
                           <Button
                             size="sm"
@@ -1458,13 +1458,13 @@ export default function AdminLiveClassesAndTimetablePage() {
                   </Button>
                   <div>
                     <h2 className="text-xl font-bold flex items-center gap-2">
-                      <Grid className="text-[#1a7a35]" /> 
+                      <Grid className="text-primary" /> 
                       {classes.find(c => c._id === selectedBatchId)?.name} 
                       {classes.find(c => c._id === selectedBatchId)?.section ? ` · Sec ${classes.find(c => c._id === selectedBatchId)?.section}` : ''}
                       <span className="text-sm font-normal text-surface-500 ml-2">Active Timetable</span>
                     </h2>
                     <p className="text-xs text-surface-500 flex items-center gap-1.5 mt-0.5">
-                      <GripVertical size={13} className="text-[#1a7a35]" />
+                      <GripVertical size={13} className="text-primary" />
                       <span>Drag and drop any class card to move to another slot or swap positions</span>
                     </p>
                   </div>
@@ -1494,7 +1494,7 @@ export default function AdminLiveClassesAndTimetablePage() {
                   onClick={() => setSelectedDayFilter('ALL')}
                   className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
                     selectedDayFilter === 'ALL'
-                      ? 'bg-[#1a7a35] text-white shadow-sm'
+                      ? 'bg-primary text-white shadow-sm'
                       : 'bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-400 hover:bg-surface-200'
                   }`}
                 >
@@ -1507,7 +1507,7 @@ export default function AdminLiveClassesAndTimetablePage() {
                     onClick={() => setSelectedDayFilter(String(idx))}
                     className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
                       String(selectedDayFilter) === String(idx)
-                        ? 'bg-[#1a7a35] text-white shadow-sm'
+                        ? 'bg-primary text-white shadow-sm'
                         : 'bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-400 hover:bg-surface-200'
                     }`}
                   >
@@ -1543,7 +1543,7 @@ export default function AdminLiveClassesAndTimetablePage() {
                                   });
                                   setShowEditTimeColumnModal(true);
                                 }}
-                                className="p-1 text-surface-500 hover:text-[#1a7a35] rounded"
+                                className="p-1 text-surface-500 hover:text-primary rounded"
                                 title="Edit Time Slot"
                               >
                                 <Edit3 size={13} />
@@ -1601,11 +1601,11 @@ export default function AdminLiveClassesAndTimetablePage() {
                               {isThisCellHovered && draggedSchedule && !isCurrentScheduleBeingDragged && (
                                 <div className="absolute inset-1.5 z-20 flex items-center justify-center pointer-events-none rounded-xl">
                                   {cellSchedule ? (
-                                    <div className="bg-amber-600 text-white font-bold text-[11px] px-2.5 py-1 rounded-lg shadow-lg flex items-center gap-1.5 animate-pulse">
+                                    <div className="bg-amber-600 text-white font-bold text-xs px-2.5 py-1 rounded-lg shadow-lg flex items-center gap-1.5 animate-pulse">
                                       <Shuffle size={12} /> Swap with {cellSchedule.subjectId?.name || 'Class'}
                                     </div>
                                   ) : (
-                                    <div className="bg-[#1a7a35] text-white font-bold text-[11px] px-2.5 py-1 rounded-lg shadow-lg flex items-center gap-1.5 animate-pulse">
+                                    <div className="bg-primary text-white font-bold text-xs px-2.5 py-1 rounded-lg shadow-lg flex items-center gap-1.5 animate-pulse">
                                       <ArrowUpRight size={12} /> Move here
                                     </div>
                                   )}
@@ -1674,9 +1674,9 @@ export default function AdminLiveClassesAndTimetablePage() {
                                   )}
                                 </div>
                               ) : (
-                                <div className="h-14 flex flex-col items-center justify-center text-surface-300 dark:text-surface-600 group-hover:text-[#1a7a35] transition-colors">
+                                <div className="h-14 flex flex-col items-center justify-center text-surface-300 dark:text-surface-600 group-hover:text-primary transition-colors">
                                   <Plus size={18} />
-                                  <span className="text-[10px] opacity-0 group-hover:opacity-100 font-semibold transition-opacity">Add Class</span>
+                                  <span className="text-xs opacity-0 group-hover:opacity-100 font-semibold transition-opacity">Add Class</span>
                                 </div>
                               )}
                             </td>
@@ -1701,7 +1701,7 @@ export default function AdminLiveClassesAndTimetablePage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-surface-100 dark:border-surface-800 pb-4">
               <div>
                 <h2 className="flex items-center gap-2 text-lg font-bold text-surface-900 dark:text-white">
-                  <Clock className="text-[#1a7a35]" size={20} /> Daily Schedule & Live Monitor
+                  <Clock className="text-primary" size={20} /> Daily Schedule & Live Monitor
                 </h2>
                 <p className="mt-0.5 text-xs text-surface-500">
                   Track scheduled classes and live Zoom meetings across all batches for the chosen date.
@@ -1734,7 +1734,7 @@ export default function AdminLiveClassesAndTimetablePage() {
                   >
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                        <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${
                           active ? 'bg-emerald-600 text-white animate-pulse' : 'bg-surface-100 text-surface-700'
                         }`}>
                           {active ? 'LIVE NOW' : 'SCHEDULED'}
@@ -1744,7 +1744,7 @@ export default function AdminLiveClassesAndTimetablePage() {
                       <p className="text-xs text-surface-500 mt-1">
                         Batch: {row.batchId?.name}{row.batchId?.section ? ` · Sec ${row.batchId.section}` : ''} • Teacher: {row.teacherId?.firstName} {row.teacherId?.lastName || ''}
                       </p>
-                      <p className="text-xs font-semibold text-[#1a7a35] mt-1">
+                      <p className="text-xs font-semibold text-primary mt-1">
                         {row.startTime} – {row.endTime}
                       </p>
                     </div>

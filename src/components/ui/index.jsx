@@ -19,7 +19,7 @@ export function Badge({ children, variant = 'primary', dot = false, className })
 
 // ─── Avatar ───────────────────────────────────────────────────────────────────
 export function Avatar({ name, src, size = 'md', className }) {
-  const sizes = { xs: 'w-5 h-5 text-[10px]', sm: 'w-7 h-7 text-xs', md: 'w-9 h-9 text-sm', lg: 'w-11 h-11 text-base', xl: 'w-14 h-14 text-lg' };
+  const sizes = { xs: 'w-5 h-5 text-xs', sm: 'w-7 h-7 text-xs', md: 'w-9 h-9 text-sm', lg: 'w-11 h-11 text-base', xl: 'w-14 h-14 text-lg' };
   const colors = [
     'from-primary to-secondary', 'from-accent to-primary',
     'from-success to-accent', 'from-warning to-danger', 'from-secondary to-danger'

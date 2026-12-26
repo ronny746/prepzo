@@ -149,14 +149,14 @@ export default function StudentDPPPage() {
             activeTab === 'ASSIGNED' ? 'bg-emerald-50/50 border-emerald-300 ring-2 ring-emerald-100' : 'bg-white border-gray-100 hover:border-emerald-200'
           }`}
         >
-          <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#1a7a35] flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-emerald-50 text-primary flex items-center justify-center shrink-0">
             <Sparkles size={24} />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <p className="text-2xl font-black text-gray-900">{stats.assignedTotal}</p>
               {stats.assignedPending > 0 && (
-                <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-rose-500 text-white animate-pulse">
+                <span className="text-xs font-black uppercase px-2 py-0.5 rounded-full bg-rose-500 text-white animate-pulse">
                   {stats.assignedPending} Due
                 </span>
               )}
@@ -207,14 +207,14 @@ export default function StudentDPPPage() {
           onClick={() => setActiveTab('ASSIGNED')}
           className={`flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all ${
             activeTab === 'ASSIGNED'
-              ? 'bg-[#1a7a35] text-white shadow-md'
+              ? 'bg-primary text-white shadow-md'
               : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
           }`}
         >
           <UserCheck size={17} />
           <span>Assigned by Teachers</span>
           {stats.assignedPending > 0 && (
-            <span className={`px-2 py-0.5 rounded-full text-[11px] font-black ${activeTab === 'ASSIGNED' ? 'bg-white text-[#1a7a35]' : 'bg-rose-500 text-white'}`}>
+            <span className={`px-2 py-0.5 rounded-full text-xs font-black ${activeTab === 'ASSIGNED' ? 'bg-white text-primary' : 'bg-rose-500 text-white'}`}>
               {stats.assignedPending} Pending
             </span>
           )}
@@ -224,7 +224,7 @@ export default function StudentDPPPage() {
           onClick={() => setActiveTab('HISTORY')}
           className={`flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all ${
             activeTab === 'HISTORY'
-              ? 'bg-[#1a7a35] text-white shadow-md'
+              ? 'bg-primary text-white shadow-md'
               : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
           }`}
         >
@@ -236,7 +236,7 @@ export default function StudentDPPPage() {
       {/* TAB CONTENT */}
       {loading ? (
         <div className="bg-white rounded-3xl p-16 border border-gray-100 flex flex-col items-center justify-center space-y-3">
-          <div className="w-10 h-10 border-4 border-[#1a7a35] border-t-transparent rounded-full animate-spin" />
+          <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin" />
           <p className="text-sm font-semibold text-gray-500">Loading your DPP assignments...</p>
         </div>
       ) : (
@@ -253,7 +253,7 @@ export default function StudentDPPPage() {
             >
               {teacherAssignedDpps.length === 0 ? (
                 <div className="bg-white rounded-3xl p-12 border border-gray-100 text-center space-y-4 shadow-sm">
-                  <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-[#1a7a35] flex items-center justify-center mx-auto">
+                  <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-primary flex items-center justify-center mx-auto">
                     <CheckCircle size={32} />
                   </div>
                   <div>
@@ -299,7 +299,7 @@ export default function StudentDPPPage() {
                             >
                               <div className="space-y-3">
                                 <div className="flex items-start justify-between gap-2">
-                                  <span className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg ${performanceStyle.badge} text-white flex items-center gap-1 shadow-xs`}>
+                                  <span className={`text-xs font-black uppercase px-2.5 py-1 rounded-lg ${performanceStyle.badge} text-white flex items-center gap-1 shadow-xs`}>
                                     <Sparkles size={11} /> {performanceStyle.label}
                                   </span>
                                   <span className="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
@@ -322,7 +322,7 @@ export default function StudentDPPPage() {
                                       {dpp.filters?.subject || 'General'}
                                     </span>
                                     {topicsList.map((t: string, idx: number) => (
-                                      <span key={idx} className="text-xs font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-[#1a7a35] border border-emerald-200">
+                                      <span key={idx} className="text-xs font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-primary border border-emerald-200">
                                         {t}
                                       </span>
                                     ))}
@@ -332,27 +332,27 @@ export default function StudentDPPPage() {
                                 {/* Info grid */}
                                 <div className="grid grid-cols-3 gap-2 p-2.5 rounded-2xl bg-white border border-gray-100 text-xs">
                                   <div className="text-center">
-                                    <p className="text-gray-400 font-medium text-[10px]">Questions</p>
+                                    <p className="text-gray-400 font-medium text-xs">Questions</p>
                                     <p className="font-bold text-gray-800">{dpp.totalQuestions}</p>
                                   </div>
                                   <div className="text-center border-x border-gray-100">
-                                    <p className="text-gray-400 font-medium text-[10px]">Total Marks</p>
+                                    <p className="text-gray-400 font-medium text-xs">Total Marks</p>
                                     <p className="font-bold text-gray-800">+{dpp.totalMarks || dpp.totalQuestions * 4}</p>
                                   </div>
                                   <div className="text-center">
-                                    <p className="text-gray-400 font-medium text-[10px]">Level</p>
+                                    <p className="text-gray-400 font-medium text-xs">Level</p>
                                     <p className="font-bold text-emerald-700">{dpp.filters?.difficulty || 'Medium'}</p>
                                   </div>
                                 </div>
                               </div>
 
                               <div className="pt-2 flex items-center justify-between gap-3 border-t border-gray-100">
-                                <span className="text-[11px] text-gray-400">
+                                <span className="text-xs text-gray-400">
                                   Assigned on {new Date(dpp.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
                                 </span>
                                 <button
                                   onClick={() => router.push(`/student/dpp/${dpp._id}/play`)}
-                                  className="px-5 py-2.5 rounded-xl font-bold text-xs bg-[#1a7a35] hover:bg-[#146029] text-white shadow-md flex items-center gap-1.5 transition-all"
+                                  className="px-5 py-2.5 rounded-xl font-bold text-xs bg-primary hover:bg-primary-700 text-white shadow-md flex items-center gap-1.5 transition-all"
                                 >
                                   <Play size={13} className="fill-current" />
                                   <span>{isStarted ? 'Resume DPP' : 'Start DPP'}</span>
@@ -387,7 +387,7 @@ export default function StudentDPPPage() {
                               className="bg-white rounded-3xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition-all space-y-3"
                             >
                               <div className="flex items-start justify-between gap-2">
-                                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-gray-100 text-gray-600">
+                                <span className="text-xs font-bold px-2 py-0.5 rounded bg-gray-100 text-gray-600">
                                   {dpp.filters?.subject || 'General'}
                                 </span>
                                 <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
@@ -399,7 +399,7 @@ export default function StudentDPPPage() {
                                 <h4 className="text-sm font-bold text-gray-900">{dpp.title}</h4>
                                 <div className="flex flex-wrap gap-1 mt-1">
                                   {topicsList.map((t: string, idx: number) => (
-                                    <span key={idx} className="text-[11px] font-medium text-gray-500">
+                                    <span key={idx} className="text-xs font-medium text-gray-500">
                                       • {t}
                                     </span>
                                   ))}
@@ -407,7 +407,7 @@ export default function StudentDPPPage() {
                               </div>
 
                               <div className="flex items-center justify-between pt-2 border-t border-gray-100 text-xs">
-                                <span className="text-gray-400 text-[11px]">
+                                <span className="text-gray-400 text-xs">
                                   Completed on {new Date(dpp.completedAt || dpp.createdAt).toLocaleDateString()}
                                 </span>
                                 <button
@@ -447,7 +447,7 @@ export default function StudentDPPPage() {
                     placeholder="Search by title, subject, topic..."
                     value={historySearch}
                     onChange={(e) => setHistorySearch(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs focus:ring-2 focus:ring-[#1a7a35]"
+                    className="w-full pl-9 pr-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs focus:ring-2 focus:ring-primary"
                   />
                 </div>
 
@@ -478,7 +478,7 @@ export default function StudentDPPPage() {
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse text-sm">
                       <thead>
-                        <tr className="border-b border-gray-100 bg-gray-50/80 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+                        <tr className="border-b border-gray-100 bg-gray-50/80 text-xs font-bold text-gray-500 uppercase ">
                           <th className="py-3.5 px-5">DPP Title & Type</th>
                           <th className="py-3.5 px-4">Subject & Topics</th>
                           <th className="py-3.5 px-4 text-center">Questions</th>
@@ -502,7 +502,7 @@ export default function StudentDPPPage() {
                                 <div>
                                   <p className="font-bold text-gray-900 text-xs sm:text-sm">{session.title}</p>
                                   {isTeacher && (
-                                    <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase text-emerald-700 bg-emerald-50 px-2 py-0.2 rounded mt-0.5 border border-emerald-200">
+                                    <span className="inline-flex items-center gap-1 text-xs font-black uppercase text-emerald-700 bg-emerald-50 px-2 py-0.2 rounded mt-0.5 border border-emerald-200">
                                       <Sparkles size={10} /> Teacher Assigned
                                     </span>
                                   )}
@@ -513,7 +513,7 @@ export default function StudentDPPPage() {
                               <td className="py-3.5 px-4">
                                 <div className="space-y-0.5">
                                   <span className="text-xs font-bold text-gray-700">{session.filters?.subject || 'General'}</span>
-                                  <p className="text-[11px] text-gray-400 truncate max-w-xs">
+                                  <p className="text-xs text-gray-400 truncate max-w-xs">
                                     {session.filters?.topics?.join(', ') || session.filters?.topic || 'General Practice'}
                                   </p>
                                 </div>
@@ -528,9 +528,9 @@ export default function StudentDPPPage() {
                               <td className="py-3.5 px-4 text-center">
                                 {isCompleted ? (
                                   <div>
-                                    <span className="font-bold text-sm text-[#1a7a35]">{session.score}</span>
+                                    <span className="font-bold text-sm text-primary">{session.score}</span>
                                     <span className="text-xs text-gray-400"> / {session.totalMarks}</span>
-                                    <p className="text-[10px] font-semibold text-gray-400">{pct}%</p>
+                                    <p className="text-xs font-semibold text-gray-400">{pct}%</p>
                                   </div>
                                 ) : (
                                   <span className="text-xs text-gray-400 font-medium">—</span>
@@ -566,7 +566,7 @@ export default function StudentDPPPage() {
                                   className={`px-3.5 py-1.5 rounded-xl font-bold text-xs transition-all ${
                                     isCompleted 
                                       ? 'bg-gray-100 hover:bg-gray-200 text-gray-800' 
-                                      : 'bg-[#1a7a35] hover:bg-[#146029] text-white shadow-xs'
+                                      : 'bg-primary hover:bg-primary-700 text-white shadow-xs'
                                   }`}
                                 >
                                   {isCompleted ? 'Review Solutions' : 'Resume DPP'}

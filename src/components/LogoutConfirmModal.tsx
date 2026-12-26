@@ -16,7 +16,7 @@ export function LogoutConfirmModal({ isOpen, onClose, onConfirm }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[200]"
+            className="fixed inset-0 bg-black/40 z-[200]"
           />
 
           {/* Modal */}

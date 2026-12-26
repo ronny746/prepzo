@@ -269,7 +269,7 @@ export default function CheckoutClient() {
     return (
       <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-[#025036] flex items-center justify-center text-[#E5A00D] animate-bounce shadow-xl">
+          <div className="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center text-white animate-bounce shadow-xl">
             <BookOpen size={24} />
           </div>
           <p className="text-sm font-semibold text-gray-600">Loading Order Summary...</p>
@@ -289,7 +289,7 @@ export default function CheckoutClient() {
           <p className="text-xs text-gray-500">The course you are attempting to checkout is invalid or no longer active.</p>
           <button
             onClick={() => router.push('/')}
-            className="w-full py-3 rounded-xl bg-[#025036] text-white font-bold text-sm hover:bg-[#014430] transition-all"
+            className="w-full py-3 rounded-xl bg-primary text-white font-bold text-sm hover:bg-primary-700 transition-all"
           >
             Browse All Courses
           </button>
@@ -301,7 +301,7 @@ export default function CheckoutClient() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-gray-900 font-sans pb-16">
       {/* Header */}
-      <header className="sticky top-0 z-40 bg-[#025036]/95 backdrop-blur-md border-b border-white/10 text-white">
+      <header className="sticky top-0 z-40 bg-ink/60 border-b border-white/10 text-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <button
             onClick={() => router.back()}
@@ -315,8 +315,8 @@ export default function CheckoutClient() {
             <PrepzoLogo variant="light" size="sm" />
           </Link>
 
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#E5A00D] bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
-            <ShieldCheck size={16} className="text-[#E5A00D]" />
+          <div className="flex items-center gap-2 text-xs font-semibold text-accent-700 bg-white/10 px-3 py-1.5 rounded-full border border-white/10">
+            <ShieldCheck size={16} className="text-accent-700" />
             <span className="hidden sm:inline">256-Bit SSL Secured</span>
           </div>
         </div>
@@ -328,20 +328,20 @@ export default function CheckoutClient() {
         {/* Title Banner */}
         <div className="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-[#025036] text-xs font-bold mb-2">
-              <Sparkles size={14} className="text-[#E5A00D]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-ink text-xs font-bold mb-2">
+              <Sparkles size={14} className="text-accent-700" />
               <span>Final Enrollment Step</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black text-[#025036] tracking-tight">Review Order & Complete Enrollment</h1>
+            <h1 className="text-2xl sm:text-3xl font-black text-ink tracking-tight">Review Order & Complete Enrollment</h1>
             <p className="text-xs sm:text-sm text-gray-500 mt-1">Verify your selected course details and unlock instant batch access upon payment.</p>
           </div>
 
           {/* Change or Upgrade Button */}
           <button
             onClick={() => setShowUpgradeModal(true)}
-            className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-white border border-gray-200 shadow-sm hover:border-[#025036] hover:shadow-md text-xs font-bold text-[#025036] transition-all group shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-white border border-gray-200 shadow-sm hover:border-primary hover:shadow-md text-xs font-bold text-ink transition-all group shrink-0"
           >
-            <RefreshCw size={15} className="text-[#E5A00D] group-hover:rotate-180 transition-transform duration-500" />
+            <RefreshCw size={15} className="text-accent-700 group-hover:rotate-180 transition-transform duration-500" />
             <span>Switch / Upgrade Course</span>
           </button>
         </div>
@@ -354,15 +354,15 @@ export default function CheckoutClient() {
             
             {/* Course Card */}
             <div className="bg-white rounded-3xl p-6 sm:p-7 shadow-xl shadow-slate-200/50 border border-gray-100 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-amber-400/10 to-blue-600/10 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute top-0 right-0 w-32 h-32 bg-amber-400 rounded-full blur-2xl pointer-events-none" />
               
               <div className="flex items-start justify-between gap-4 mb-4">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#025036] text-[#E5A00D]">
+                  <span className="px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-primary text-white">
                     {course.targetExam || 'IIT-JEE / NEET'}
                   </span>
                   {course.targetClass && (
-                    <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-gray-100 text-gray-700">
+                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-gray-100 text-gray-700">
                       Class {course.targetClass}
                     </span>
                   )}
@@ -386,25 +386,25 @@ export default function CheckoutClient() {
               {/* Quick Specs */}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-4 border-t border-gray-100">
                 <div className="bg-gray-50/80 rounded-2xl p-3 border border-gray-100">
-                  <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Duration</span>
+                  <span className="text-xs font-bold text-gray-400 uppercase block">Duration</span>
                   <span className="text-xs font-black text-gray-900 mt-0.5 flex items-center gap-1">
-                    <Clock size={13} className="text-[#E5A00D]" />
+                    <Clock size={13} className="text-accent-700" />
                     {calculateDuration(course.startDate, course.endDate, 'Full Academic Year')}
                   </span>
                 </div>
 
                 <div className="bg-gray-50/80 rounded-2xl p-3 border border-gray-100">
-                  <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Language</span>
+                  <span className="text-xs font-bold text-gray-400 uppercase block">Language</span>
                   <span className="text-xs font-black text-gray-900 mt-0.5 flex items-center gap-1">
-                    <BookOpen size={13} className="text-[#E5A00D]" />
+                    <BookOpen size={13} className="text-accent-700" />
                     {course.language || 'Hinglish / English'}
                   </span>
                 </div>
 
                 <div className="bg-gray-50/80 rounded-2xl p-3 border border-gray-100 col-span-2 sm:col-span-1">
-                  <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Mode</span>
+                  <span className="text-xs font-bold text-gray-400 uppercase block">Mode</span>
                   <span className="text-xs font-black text-gray-900 mt-0.5 flex items-center gap-1">
-                    <Video size={13} className="text-[#E5A00D]" />
+                    <Video size={13} className="text-accent-700" />
                     Live & Recorded
                   </span>
                 </div>
@@ -413,8 +413,8 @@ export default function CheckoutClient() {
 
             {/* Included Features Checklist */}
             <div className="bg-white rounded-3xl p-6 sm:p-7 shadow-xl shadow-slate-200/50 border border-gray-100 space-y-4">
-              <h3 className="font-bold text-[#025036] text-base flex items-center gap-2">
-                <Award size={18} className="text-[#E5A00D]" />
+              <h3 className="font-bold text-ink text-base flex items-center gap-2">
+                <Award size={18} className="text-accent-700" />
                 <span>Everything Included in Your Subscription</span>
               </h3>
 
@@ -428,12 +428,12 @@ export default function CheckoutClient() {
                   { icon: ShieldCheck, title: 'Official Certificate & Analytics', desc: 'Track progress with performance metrics' }
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-start gap-3 p-3 rounded-2xl bg-gray-50/70 border border-gray-100">
-                    <div className="w-8 h-8 rounded-xl bg-[#025036] text-[#E5A00D] flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center shrink-0 mt-0.5">
                       <item.icon size={16} />
                     </div>
                     <div>
                       <h4 className="text-xs font-bold text-gray-900">{item.title}</h4>
-                      <p className="text-[11px] text-gray-500 mt-0.5">{item.desc}</p>
+                      <p className="text-xs text-gray-500 mt-0.5">{item.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -441,15 +441,15 @@ export default function CheckoutClient() {
             </div>
 
             {/* Upgrade Banner Card */}
-            <div className="bg-gradient-to-r from-[#025036] to-[#014430] rounded-3xl p-6 text-white flex items-center justify-between gap-4 shadow-xl border border-white/10">
+            <div className="bg-primary rounded-3xl p-6 text-white flex items-center justify-between gap-4 shadow-xl border border-white/10">
               <div className="space-y-1">
-                <span className="text-[10px] font-black uppercase tracking-widest text-[#E5A00D]">Need A Different Program?</span>
+                <span className="text-xs font-black uppercase text-white">Need A Different Program?</span>
                 <h4 className="font-bold text-base text-white">Explore Other Batches & Target Programs</h4>
                 <p className="text-xs text-white/70">Compare fee, faculty, and schedules before confirming payment.</p>
               </div>
               <button
                 onClick={() => setShowUpgradeModal(true)}
-                className="px-4 py-2.5 rounded-xl bg-[#E5A00D] text-[#025036] font-black text-xs hover:bg-amber-400 transition-colors shrink-0 shadow-md"
+                className="px-4 py-2.5 rounded-xl bg-accent text-ink font-black text-xs hover:bg-amber-400 transition-colors shrink-0 shadow-md"
               >
                 Upgrade / Switch
               </button>
@@ -466,7 +466,7 @@ export default function CheckoutClient() {
                   <h3 className="font-black text-gray-900 text-lg">Order Summary</h3>
                   <p className="text-xs text-gray-400">Fee Breakdown & Payment Details</p>
                 </div>
-                <div className="w-9 h-9 rounded-2xl bg-amber-50 text-[#E5A00D] flex items-center justify-center font-black text-base">
+                <div className="w-9 h-9 rounded-2xl bg-amber-50 text-accent-700 flex items-center justify-center font-black text-base">
                   ₹
                 </div>
               </div>
@@ -474,35 +474,35 @@ export default function CheckoutClient() {
               {/* Price Calculation */}
               <div className="space-y-3 text-xs">
                 {isInstallmentPlan && (
-                  <div className="p-3.5 bg-gradient-to-r from-blue-50 to-indigo-50/60 rounded-2xl border border-blue-100 text-xs space-y-2 mb-2">
+                  <div className="p-3.5 bg-blue-50 rounded-2xl border border-blue-100 text-xs space-y-2 mb-2">
                     <div className="flex items-center justify-between">
                       <span className="font-black text-blue-900 flex items-center gap-1.5">
-                        <Sparkles size={14} className="text-[#E5A00D]" />
+                        <Sparkles size={14} className="text-accent-700" />
                         Custom Installment Plan Approved
                       </span>
-                      <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold">
+                      <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">
                         {feePlan.installments?.filter((i: any) => i.status === 'PAID').length} of {feePlan.installments?.length} Paid
                       </span>
                     </div>
 
-                    <div className="text-[11px] text-gray-600 flex justify-between">
+                    <div className="text-xs text-gray-600 flex justify-between">
                       <span>Agreed Course Fee:</span>
                       <strong className="text-gray-900">₹{(feePlan.totalCoursePrice || course.fee).toLocaleString()}</strong>
                     </div>
 
-                    <div className="text-[11px] text-gray-600 flex justify-between">
+                    <div className="text-xs text-gray-600 flex justify-between">
                       <span>Paid So Far:</span>
                       <strong className="text-emerald-600">₹{(feePlan.amountPaid || 0).toLocaleString()}</strong>
                     </div>
 
-                    <div className="text-[11px] text-gray-600 flex justify-between">
+                    <div className="text-xs text-gray-600 flex justify-between">
                       <span>Remaining Balance Due:</span>
                       <strong className="text-amber-600">₹{(feePlan.amountDue || 0).toLocaleString()}</strong>
                     </div>
 
                     {nextPendingInstallment && (
                       <div className="mt-1 pt-1.5 border-t border-blue-200/60 flex items-center justify-between font-bold text-blue-950">
-                        <span className="text-[11px]">Active: Installment #{nextPendingInstallment.installmentNumber} (Due: {new Date(nextPendingInstallment.dueDate).toLocaleDateString()}):</span>
+                        <span className="text-xs">Active: Installment #{nextPendingInstallment.installmentNumber} (Due: {new Date(nextPendingInstallment.dueDate).toLocaleDateString()}):</span>
                         <span className="text-sm font-black text-blue-900">₹{payableAmount.toLocaleString()}</span>
                       </div>
                     )}
@@ -540,11 +540,11 @@ export default function CheckoutClient() {
                     <span className="text-sm font-bold text-gray-900 block">
                       {isInstallmentPlan ? `Payable Now (Inst #${nextPendingInstallment?.installmentNumber || 1})` : 'Net Payable Amount'}
                     </span>
-                    <span className="text-[10px] text-gray-400">
+                    <span className="text-xs text-gray-400">
                       {isInstallmentPlan ? 'Instantly unlocks full batch & course materials' : 'All taxes & study portal access included'}
                     </span>
                   </div>
-                  <span className="text-3xl font-black text-[#025036]">
+                  <span className="text-3xl font-black text-ink">
                     ₹{finalPayable.toLocaleString('en-IN')}
                   </span>
                 </div>
@@ -554,14 +554,14 @@ export default function CheckoutClient() {
 
               {/* User Account Info */}
               <div className="rounded-2xl bg-gray-50 p-4 border border-gray-100 text-xs space-y-1.5">
-                <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Student Account</span>
+                <span className="text-xs font-bold text-gray-400 uppercase block">Student Account</span>
                 {user ? (
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="font-bold text-gray-900">{user.firstName} {user.lastName}</p>
-                      <p className="text-[11px] text-gray-500">{user.email || user.phone}</p>
+                      <p className="text-xs text-gray-500">{user.email || user.phone}</p>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Logged In</span>
+                    <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Logged In</span>
                   </div>
                 ) : (
                   <div className="flex items-center justify-between">
@@ -576,11 +576,11 @@ export default function CheckoutClient() {
                 onClick={handlePayNow}
                 disabled={paying || (payableAmount <= 0 && !couponMakesFree)}
                 className="w-full py-4 rounded-2xl text-white font-black text-base transition-all shadow-xl shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 group disabled:opacity-50"
-                style={{ background: 'linear-gradient(135deg, #025036, #014430)' }}
+                style={{ background: '#0A7A55' }}
               >
                 {paying ? (
                   <>
-                    <Loader2 size={18} className="animate-spin text-[#E5A00D]" />
+                    <Loader2 size={18} className="animate-spin text-white" />
                     <span>Opening Razorpay Gateway...</span>
                   </>
                 ) : couponMakesFree ? (
@@ -594,7 +594,7 @@ export default function CheckoutClient() {
                         ? `Pay Installment #${nextPendingInstallment?.installmentNumber || 1} (₹${payableAmount.toLocaleString()})`
                         : `Proceed to Pay ₹${finalPayable.toLocaleString('en-IN')}`}
                     </span>
-                    <ArrowRight size={18} className="text-[#E5A00D] group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight size={18} className="text-white group-hover:translate-x-1 transition-transform" />
                   </>
                 )}
               </button>
@@ -602,10 +602,10 @@ export default function CheckoutClient() {
 
               {/* Trust Badges */}
               <div className="pt-2 text-center space-y-2">
-                <p className="text-[11px] text-gray-400 font-medium flex items-center justify-center gap-1.5">
+                <p className="text-xs text-gray-400 font-medium flex items-center justify-center gap-1.5">
                   <Shield size={13} className="text-emerald-600" /> Authorized Razorpay Payment Aggregator
                 </p>
-                <div className="flex items-center justify-center gap-3 text-[10px] text-gray-400">
+                <div className="flex items-center justify-center gap-3 text-xs text-gray-400">
                   <span>UPI</span> • <span>Google Pay</span> • <span>PhonePe</span> • <span>Cards</span> • <span>Netbanking</span>
                 </div>
               </div>
@@ -619,7 +619,7 @@ export default function CheckoutClient() {
       {/* Upgrade / Change Course Slide-over Modal */}
       <AnimatePresence>
         {showUpgradeModal && (
-          <div className="fixed inset-0 z-[70] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-[70] bg-black/60 flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -627,9 +627,9 @@ export default function CheckoutClient() {
               className="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden border border-gray-100"
             >
               {/* Modal Header */}
-              <div className="bg-[#025036] text-white p-6 flex items-center justify-between shrink-0">
+              <div className="bg-primary text-white p-6 flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-[#E5A00D]">
+                  <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-white">
                     <Sparkles size={20} />
                   </div>
                   <div>
@@ -662,22 +662,22 @@ export default function CheckoutClient() {
                         onClick={() => handleSelectUpgrade(item)}
                         className={`p-5 rounded-2xl border transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                           isSelected
-                            ? 'border-[#025036] bg-amber-50/40 shadow-md ring-2 ring-[#025036]/20'
+                            ? 'border-primary bg-amber-50/40 shadow-md ring-2 ring-primary/20'
                             : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50/80'
                         }`}
                       >
                         <div className="space-y-1.5 flex-1">
                           <div className="flex items-center gap-2">
-                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-[#025036] text-[#E5A00D]">
+                            <span className="px-2.5 py-0.5 rounded-full text-xs font-black uppercase bg-primary text-white">
                               {item.targetExam || 'General'}
                             </span>
                             {item.targetClass && (
-                              <span className="text-[10px] font-bold text-gray-500">
+                              <span className="text-xs font-bold text-white/85">
                                 Class {item.targetClass}
                               </span>
                             )}
                             {isSelected && (
-                              <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold flex items-center gap-1">
+                              <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center gap-1">
                                 <Check size={12} /> Currently Selected
                               </span>
                             )}
@@ -690,7 +690,7 @@ export default function CheckoutClient() {
                           <div className="text-right">
                             <span className="text-lg font-black text-gray-900 block">₹{item.fee?.toLocaleString() || 0}</span>
                             {itemDiscount > 0 && (
-                              <span className="text-[10px] font-bold text-emerald-700 block">
+                              <span className="text-xs font-bold text-emerald-700 block">
                                 {itemDiscount}% OFF
                               </span>
                             )}
@@ -698,8 +698,8 @@ export default function CheckoutClient() {
                           <button
                             className={`mt-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                               isSelected
-                                ? 'bg-[#025036] text-[#E5A00D]'
-                                : 'bg-gray-100 hover:bg-[#025036] hover:text-white text-gray-800'
+                                ? 'bg-primary text-white'
+                                : 'bg-gray-100 hover:bg-primary hover:text-white text-gray-800'
                             }`}
                           >
                             {isSelected ? 'Selected' : 'Switch to This'}

@@ -64,7 +64,7 @@ export function HomeBanners() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- goTo only reads refs and count
   }, [count, current, held, hovered]);
 
-  const frame = "aspect-video w-full overflow-hidden bg-white/10 lg:rounded-2xl";
+  const frame = "aspect-video w-full overflow-hidden bg-primary-100 sm:rounded-2xl";
 
   if (banners === null) return <div className={`${frame} motion-safe:animate-pulse`} aria-hidden="true" />;
   if (count === 0) {
@@ -87,7 +87,7 @@ export function HomeBanners() {
           ref={track}
           onScroll={(event) => setCurrent(Math.round(event.currentTarget.scrollLeft / event.currentTarget.clientWidth))}
           onTouchStart={() => setHeld(true)}
-          className={`${frame} flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:shadow-[0_24px_60px_rgba(0,0,0,.35)] lg:ring-1 lg:ring-white/20`}
+          className={`${frame} flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:shadow-2xl`}
         >
           {banners.map((banner, index) => {
             const link = bannerLink(banner.linkUrl);
@@ -100,7 +100,7 @@ export function HomeBanners() {
             return (
               <div key={banner._id} className="h-full w-full shrink-0 snap-center" aria-hidden={index !== current}>
                 {link ? (
-                  <a href={link.href} tabIndex={tabIndex} {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="block h-full w-full focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-[#e8a400]">
+                  <a href={link.href} tabIndex={tabIndex} {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="block h-full w-full focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-primary">
                     {image}
                   </a>
                 ) : image}
@@ -114,7 +114,7 @@ export function HomeBanners() {
             type="button"
             onClick={() => pick(current + step)}
             aria-label={t(step < 0 ? "home.banners.previous" : "home.banners.next")}
-            className={`absolute top-1/2 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white text-[#005c42] shadow-[0_6px_18px_rgba(0,73,51,.25)] transition-colors hover:bg-[#fff7df] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8a400] lg:grid ${step < 0 ? "-left-5" : "-right-5"}`}
+            className={`absolute top-1/2 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white text-primary shadow-lg transition-colors hover:bg-primary-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:grid ${step < 0 ? "-left-5" : "-right-5"}`}
           >
             {step < 0 ? <ChevronLeft size={22} /> : <ChevronRight size={22} />}
           </button>
@@ -122,12 +122,12 @@ export function HomeBanners() {
       </div>
       {count > 1 && (
         <div className="mt-2 flex items-center justify-center">
-          <button type="button" onClick={() => setHeld(!held)} aria-label={t(held ? "home.banners.play" : "home.banners.pause")} className="mr-1 grid h-8 w-8 place-items-center rounded-full text-white hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffc53d] motion-reduce:hidden">
+          <button type="button" onClick={() => setHeld(!held)} aria-label={t(held ? "home.banners.play" : "home.banners.pause")} className="mr-1 grid h-8 w-8 place-items-center rounded-full text-primary-700 hover:bg-primary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary motion-reduce:hidden">
             {held ? <Play aria-hidden="true" size={14} fill="currentColor" /> : <Pause aria-hidden="true" size={14} fill="currentColor" />}
           </button>
           {banners.map((banner, index) => (
-            <button key={banner._id} type="button" onClick={() => pick(index)} aria-label={t("home.banners.goTo", { number: index + 1 })} aria-current={index === current} className="grid h-8 min-w-8 place-items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffc53d]">
-              <span className={`h-2 rounded-full transition-[width,background-color] duration-300 ${index === current ? "w-6 bg-[#ffc53d]" : "w-2 bg-white/45"}`} />
+            <button key={banner._id} type="button" onClick={() => pick(index)} aria-label={t("home.banners.goTo", { number: index + 1 })} aria-current={index === current} className="grid h-8 min-w-8 place-items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span className={`h-2 rounded-full transition-[width,background-color] duration-300 ${index === current ? "w-6 bg-primary" : "w-2 bg-gray-300"}`} />
             </button>
           ))}
         </div>

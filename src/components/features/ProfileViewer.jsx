@@ -26,7 +26,7 @@ export default function ProfileViewer() {
           <h2 className="text-xl font-bold text-surface-900 dark:text-white">
             {user.firstName} {user.lastName}
           </h2>
-          <p className="text-sm font-medium text-primary mt-1 uppercase tracking-wider">
+          <p className="text-sm font-medium text-primary mt-1 uppercase ">
             {user.role?.replace(/[-_]/g, ' ')}
           </p>
           
@@ -37,7 +37,7 @@ export default function ProfileViewer() {
             <button disabled className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-surface-100 dark:bg-surface-800 text-surface-400 rounded-lg text-sm font-medium cursor-not-allowed opacity-70">
               <Lock size={16} /> Change Password
             </button>
-            <p className="text-[10px] text-surface-400">Profile editing is managed by the Administrator.</p>
+            <p className="text-xs text-surface-400">Profile editing is managed by the Administrator.</p>
           </div>
         </Card>
 

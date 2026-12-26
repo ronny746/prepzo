@@ -40,11 +40,12 @@ export function examsOf(course: Course): Exam[] {
   return (["nursing", "neet", "jee"] as const).filter((exam) => text.includes(exam.toUpperCase()));
 }
 
-const LOOKS: Record<Exam | "other", { Icon: LucideIcon; color: string }> = {
+/** Icon and colour of each exam, the same as on the app's Home. */
+export const LOOKS: Record<Exam | "other", { Icon: LucideIcon; color: string }> = {
   nursing: { Icon: BriefcaseMedical, color: "#7A2E4D" },
   neet: { Icon: Stethoscope, color: "#12407A" },
-  jee: { Icon: Atom, color: "#005C42" },
-  other: { Icon: GraduationCap, color: "#005C42" },
+  jee: { Icon: Atom, color: "#0A7A55" },
+  other: { Icon: GraduationCap, color: "#0A7A55" },
 };
 
 /**
@@ -57,7 +58,7 @@ function lookOf(course: Course): { Icon: LucideIcon; color: string } {
   return picked.toUpperCase() === DEFAULT_COLOR.toUpperCase() ? look : { ...look, color: picked };
 }
 
-/** White text needs a dark ground, also when an admin picked a light colour. */
+/** The course colour made dark enough to read, also when an admin picked a light one. */
 function groundFor(color: string): string {
   const hex = /^#([0-9a-f]{6})$/i.exec(color)?.[1];
   // Relative luminance as WCAG defines it; other colour formats count as light.
@@ -89,33 +90,39 @@ export function CourseCard({ course, wide = false }: { course: Course; wide?: bo
   const facts = [courseClassLabel(course), course.duration, course.medium].filter((fact) => fact && fact !== "ALL");
   const features = course.features || [];
 
+  // The course's own colour, dark enough to read, on a light tint of itself.
+  const dark = groundFor(color);
+  const tint = `color-mix(in srgb, ${color}, white 88%)`;
+
   return (
-    <article className={`group relative flex flex-col overflow-hidden rounded-2xl border border-[#005c42]/15 bg-white transition-shadow duration-300 hover:shadow-[0_18px_40px_rgba(0,73,51,.14)] ${wide ? "lg:grid lg:grid-cols-[22rem_1fr]" : "w-[85%] shrink-0 snap-center sm:w-[calc(50%-.625rem)] lg:w-auto"}`}>
-      <div className="relative flex min-h-52 flex-col justify-end overflow-hidden p-6 pt-20 text-white" style={{ background: groundFor(color) }}>
-        <Icon aria-hidden="true" className="absolute -right-6 -top-6 h-40 w-40 text-white/[.14] transition-transform duration-500 ease-out motion-safe:group-hover:-translate-y-1.5" strokeWidth={1.25} />
-        <div className="absolute left-6 top-6 flex flex-wrap gap-2 font-semibold">
-          {off > 0 && <span className="rounded-lg bg-[#ffc53d] px-3 py-1 text-[#2b1d00]">{t("home.courses.off", { percent: off })}</span>}
-          {wide && course.badge && <span className="rounded-lg bg-white px-3 py-1 text-[#0c3a2b]">{course.badge}</span>}
-        </div>
+    <article className={`group relative flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-shadow duration-200 hover:shadow-lg ${wide ? "lg:grid lg:grid-cols-[21rem_1fr]" : "w-[86%] shrink-0 snap-center sm:w-[calc(50%-.625rem)] lg:w-auto"}`}>
+      <div className="relative flex min-h-40 flex-col justify-end overflow-hidden p-6" style={{ background: tint, color: dark }}>
+        <Icon aria-hidden="true" className="absolute -right-4 -top-4 h-32 w-32 opacity-[.14]" strokeWidth={1.5} />
+        {(off > 0 || (wide && course.badge)) && (
+          <div className="relative mb-auto flex flex-wrap gap-2 pb-5 text-sm font-semibold">
+            {off > 0 && <span className="rounded-md bg-accent px-2.5 py-1 text-ink">{t("home.courses.off", { percent: off })}</span>}
+            {wide && course.badge && <span className="rounded-md bg-white px-2.5 py-1">{course.badge}</span>}
+          </div>
+        )}
         {/* The exam is what a student looks for, so it is the biggest word. */}
-        {course.tag && <p className="relative font-display text-[2.75rem] font-bold leading-none tracking-[-.015em]">{course.tag}</p>}
-        <h3 className="relative mt-1.5 text-lg font-medium leading-snug">{course.name.trim()}</h3>
+        {course.tag && <p className="relative text-3xl font-semibold leading-tight tracking-tight sm:text-[2.125rem]">{course.tag}</p>}
+        <h3 className="relative mt-0.5 font-medium leading-snug">{course.name.trim()}</h3>
       </div>
-      <div className={`flex flex-1 flex-col p-6 ${wide ? "lg:p-8" : ""}`}>
-        {course.subtitle && <p className="mb-4 leading-7 text-[#365a4c]">{course.subtitle}</p>}
-        <ul className={`text-[#1d4a3a] ${wide ? "grid gap-x-8 gap-y-2.5 sm:grid-cols-2" : "space-y-2.5"}`}>
+      <div className={`flex flex-1 flex-col p-6 ${wide ? "lg:p-7" : ""}`}>
+        {course.subtitle && <p className="mb-4 leading-7 text-gray-600">{course.subtitle}</p>}
+        <ul className={`text-gray-700 ${wide ? "grid gap-x-8 gap-y-2.5 sm:grid-cols-2" : "space-y-2.5"}`}>
           {(wide ? features : features.slice(0, 3)).map((feature) => (
-            <li key={feature} className="flex gap-2.5"><Check aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-[#005c42]" />{feature}</li>
+            <li key={feature} className="flex gap-2.5"><Check aria-hidden="true" size={18} className="mt-1 shrink-0 text-primary" />{feature}</li>
           ))}
         </ul>
-        {wide && facts.length > 0 && <p className="mt-5 text-[#365a4c]">{facts.join(" · ")}</p>}
-        <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-7">
+        {wide && facts.length > 0 && <p className="mt-5 text-gray-600">{facts.join(" · ")}</p>}
+        <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-6">
           <p className="tabular-nums">
-            {off > 0 && <s className="block text-sm text-[#5b7d6f]"><span className="sr-only">{t("home.courses.was")} </span>{rupees(was)}</s>}
-            {priced && <span className="font-display text-4xl font-bold leading-none text-[#0c3a2b]">{fee ? rupees(fee) : t("home.courses.free")}</span>}
+            {off > 0 && <s className="block text-sm text-gray-500"><span className="sr-only">{t("home.courses.was")} </span>{rupees(was)}</s>}
+            {priced && <span className="text-3xl font-semibold leading-none tracking-tight text-ink">{fee ? rupees(fee) : t("home.courses.free")}</span>}
           </p>
           {/* The link covers the card, so the whole card can be tapped. */}
-          <Link href={href} aria-label={t("home.courses.viewNamed", { name: course.name.trim() })} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#005c42] px-5 font-semibold text-white transition-colors after:absolute after:inset-0 after:rounded-2xl hover:bg-[#004933] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:-outline-offset-[3px] focus-visible:after:outline-[#e8a400]">
+          <Link href={href} aria-label={t("home.courses.viewNamed", { name: course.name.trim() })} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 font-semibold text-white transition-colors after:absolute after:inset-0 after:rounded-2xl group-hover:bg-primary-700 focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:-outline-offset-[3px] focus-visible:after:outline-primary">
             {t("home.courses.view")} <ArrowRight aria-hidden="true" size={17} />
           </Link>
         </div>

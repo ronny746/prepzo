@@ -515,7 +515,7 @@ export default function StudentsPage() {
         return (
           <div className="flex flex-wrap gap-1">
             {courses.length > 0 ? courses.map((courseName, idx) => (
-              <span key={idx} className="text-[10px] font-bold text-indigo-700 bg-indigo-50 dark:bg-indigo-950/40 dark:text-indigo-300 px-2 py-0.5 rounded-md border border-indigo-100 dark:border-indigo-900/50">
+              <span key={idx} className="text-xs font-bold text-indigo-700 bg-indigo-50 dark:bg-indigo-950/40 dark:text-indigo-300 px-2 py-0.5 rounded-md border border-indigo-100 dark:border-indigo-900/50">
                 {courseName}
               </span>
             )) : <span className="text-xs text-surface-400">—</span>}
@@ -538,7 +538,7 @@ export default function StudentsPage() {
                     setSelectedBatchId(String(c._id || c.id));
                     setViewMode('all');
                   }}
-                  className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 dark:text-emerald-300 hover:bg-emerald-100 px-2 py-0.5 rounded-md border border-emerald-200 dark:border-emerald-800 transition-colors"
+                  className="text-xs font-semibold text-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 dark:text-emerald-300 hover:bg-emerald-100 px-2 py-0.5 rounded-md border border-emerald-200 dark:border-emerald-800 transition-colors"
                 >
                   {c.name} {c.section ? `(${c.section})` : ''}
                 </button>
@@ -617,7 +617,7 @@ export default function StudentsPage() {
                 <Button 
                   variant="primary" 
                   icon={Plus} 
-                  className="bg-[#1a7a35] hover:bg-[#14632a] text-white font-bold shadow-sm"
+                  className="bg-primary hover:bg-[#14632a] text-white font-bold shadow-sm"
                   onClick={() => {
                     setForm(f => ({
                       ...f,
@@ -636,8 +636,8 @@ export default function StudentsPage() {
 
       {/* Top Metrics Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
-        <Card className="p-4 text-center cursor-pointer hover:border-[#1a7a35]/40 transition-colors" onClick={() => { setViewMode('batches'); setSelectedBatchId(null); }}>
-          <p className="text-2xl font-black text-[#1a7a35]">{classes.length}</p>
+        <Card className="p-4 text-center cursor-pointer hover:border-primary/40 transition-colors" onClick={() => { setViewMode('batches'); setSelectedBatchId(null); }}>
+          <p className="text-2xl font-black text-primary">{classes.length}</p>
           <p className="text-xs font-bold text-surface-500 mt-1 flex items-center justify-center gap-1">
             <Layers size={13} /> Total Batches
           </p>
@@ -672,7 +672,7 @@ export default function StudentsPage() {
             }}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
               viewMode === 'batches' && !selectedBatchId
-                ? 'bg-[#1a7a35] text-white shadow-sm'
+                ? 'bg-primary text-white shadow-sm'
                 : 'bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-200'
             }`}
           >
@@ -685,7 +685,7 @@ export default function StudentsPage() {
             }}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
               viewMode === 'all' && selectedBatchId === 'ALL'
-                ? 'bg-[#1a7a35] text-white shadow-sm'
+                ? 'bg-primary text-white shadow-sm'
                 : 'bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-200'
             }`}
           >
@@ -697,7 +697,7 @@ export default function StudentsPage() {
             }}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
               viewMode === 'analysis'
-                ? 'bg-[#1a7a35] text-white shadow-sm'
+                ? 'bg-primary text-white shadow-sm'
                 : 'bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-200'
             }`}
           >
@@ -730,14 +730,14 @@ export default function StudentsPage() {
                 placeholder="Search batch by name, section, or course..."
                 value={batchSearch}
                 onChange={e => setBatchSearch(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 focus:outline-none focus:ring-2 focus:ring-[#1a7a35]"
+                className="w-full pl-9 pr-3 py-2 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
             <div>
               <select
                 value={batchFilterCourse}
                 onChange={e => setBatchFilterCourse(e.target.value)}
-                className="w-full py-2 px-3 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 focus:outline-none focus:ring-2 focus:ring-[#1a7a35]"
+                className="w-full py-2 px-3 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 focus:outline-none focus:ring-2 focus:ring-primary"
               >
                 <option value="">All Courses</option>
                 {uniqueCourses.map(c => (
@@ -749,7 +749,7 @@ export default function StudentsPage() {
               <select
                 value={batchFilterType}
                 onChange={e => setBatchFilterType(e.target.value)}
-                className="w-full py-2 px-3 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 focus:outline-none focus:ring-2 focus:ring-[#1a7a35]"
+                className="w-full py-2 px-3 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 focus:outline-none focus:ring-2 focus:ring-primary"
               >
                 <option value="all">All Delivery Types</option>
                 <option value="offline">Offline</option>
@@ -779,7 +779,7 @@ export default function StudentsPage() {
                 return (
                   <Card 
                     key={batch._id} 
-                    className="p-5 hover:shadow-lg hover:border-[#1a7a35]/40 transition-all duration-200 cursor-pointer flex flex-col justify-between group rounded-2xl border-surface-200 dark:border-surface-800"
+                    className="p-5 hover:shadow-lg hover:border-primary/40 transition-all duration-200 cursor-pointer flex flex-col justify-between group rounded-2xl border-surface-200 dark:border-surface-800"
                     onClick={() => {
                       setSelectedBatchId(String(batch._id));
                       setViewMode('all');
@@ -788,16 +788,16 @@ export default function StudentsPage() {
                     <div>
                       {/* Top Badges */}
                       <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900/50 truncate max-w-[170px]">
+                        <span className="text-xs font-extrabold uppercase px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900/50 truncate max-w-[170px]">
                           {courseName}
                         </span>
-                        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-lg bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300">
+                        <span className="text-xs font-bold uppercase px-2 py-0.5 rounded-lg bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300">
                           {batch.type || 'offline'}
                         </span>
                       </div>
 
                       {/* Title */}
-                      <h3 className="text-base font-bold text-surface-900 dark:text-white group-hover:text-[#1a7a35] transition-colors flex items-center justify-between">
+                      <h3 className="text-base font-bold text-surface-900 dark:text-white group-hover:text-primary transition-colors flex items-center justify-between">
                         <span>{batch.name}</span>
                         {batch.section && (
                           <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300">
@@ -813,13 +813,13 @@ export default function StudentsPage() {
                       {/* Stats */}
                       <div className="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-surface-100 dark:border-surface-800/80">
                         <div className="p-2.5 rounded-xl bg-surface-50 dark:bg-surface-800/50 text-left">
-                          <p className="text-[10px] uppercase font-bold text-surface-400">Total Enrolled</p>
+                          <p className="text-xs uppercase font-bold text-surface-400">Total Enrolled</p>
                           <p className="text-sm font-black text-surface-800 dark:text-white mt-0.5 flex items-center gap-1.5">
-                            <Users size={14} className="text-[#1a7a35]" /> {studentList.length} Students
+                            <Users size={14} className="text-primary" /> {studentList.length} Students
                           </p>
                         </div>
                         <div className="p-2.5 rounded-xl bg-surface-50 dark:bg-surface-800/50 text-left">
-                          <p className="text-[10px] uppercase font-bold text-surface-400">Active</p>
+                          <p className="text-xs uppercase font-bold text-surface-400">Active</p>
                           <p className="text-sm font-black text-emerald-600 mt-0.5 flex items-center gap-1.5">
                             <CheckCircle2 size={14} /> {activeCount} Active
                           </p>
@@ -828,7 +828,7 @@ export default function StudentsPage() {
                     </div>
 
                     {/* Footer Action */}
-                    <div className="mt-4 pt-3 flex items-center justify-between text-xs font-bold text-[#1a7a35] group-hover:translate-x-0.5 transition-transform">
+                    <div className="mt-4 pt-3 flex items-center justify-between text-xs font-bold text-primary group-hover:translate-x-0.5 transition-transform">
                       <span>Click to view student list</span>
                       <ArrowRight size={15} />
                     </div>
@@ -847,7 +847,7 @@ export default function StudentsPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200">
+                      <span className="text-xs font-extrabold uppercase px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200">
                         Needs Attention
                       </span>
                     </div>
@@ -859,7 +859,7 @@ export default function StudentsPage() {
                     </p>
 
                     <div className="p-2.5 rounded-xl bg-amber-100/50 dark:bg-amber-900/30 text-left mt-4">
-                      <p className="text-[10px] uppercase font-bold text-amber-700 dark:text-amber-300">Pending Assignment</p>
+                      <p className="text-xs uppercase font-bold text-amber-700 dark:text-amber-300">Pending Assignment</p>
                       <p className="text-base font-black text-amber-800 dark:text-amber-200 mt-0.5">
                         {unassignedStudents.length} Students
                       </p>
@@ -882,7 +882,7 @@ export default function StudentsPage() {
         <div className="space-y-4 animate-fade-in">
           {/* Active Batch Header Banner (if a specific batch is drilled into) */}
           {currentBatchObj && (
-            <div className="p-4 md:p-5 rounded-2xl bg-gradient-to-r from-emerald-50 via-white to-emerald-50/40 dark:from-surface-900 dark:to-surface-800 border border-emerald-200 dark:border-emerald-800 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+            <div className="p-4 md:p-5 rounded-2xl bg-emerald-50 dark:from-surface-900 dark:to-surface-800 border border-emerald-200 dark:border-emerald-800 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
               <div className="flex items-start gap-3">
                 <Button 
                   variant="ghost" 
@@ -898,11 +898,11 @@ export default function StudentsPage() {
                       {currentBatchObj.name} {currentBatchObj.section ? `· Section ${currentBatchObj.section}` : ''}
                     </h2>
                     {currentBatchObj.courseId?.name && (
-                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-100">
+                      <span className="text-xs font-bold px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-100">
                         {currentBatchObj.courseId.name}
                       </span>
                     )}
-                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-surface-100 dark:bg-surface-800 text-surface-600">
+                    <span className="text-xs font-semibold px-2 py-0.5 rounded-lg bg-surface-100 dark:bg-surface-800 text-surface-600">
                       {currentBatchObj.type || 'offline'}
                     </span>
                   </div>
@@ -918,7 +918,7 @@ export default function StudentsPage() {
                   variant="outline"
                   size="sm"
                   onClick={() => setViewMode('analysis')}
-                  className="border-[#1a7a35] text-[#1a7a35] hover:bg-emerald-50 text-xs font-bold shrink-0"
+                  className="border-primary text-primary hover:bg-emerald-50 text-xs font-bold shrink-0"
                 >
                   <BarChart3 size={14} className="mr-1.5" /> Cohort Analysis
                 </Button>
@@ -926,7 +926,7 @@ export default function StudentsPage() {
                 <select
                   value={selectedBatchId || 'ALL'}
                   onChange={e => setSelectedBatchId(e.target.value)}
-                  className="py-1.5 px-3 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 text-xs font-bold focus:ring-2 focus:ring-[#1a7a35] outline-none"
+                  className="py-1.5 px-3 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 text-xs font-bold focus:ring-2 focus:ring-primary outline-none"
                 >
                   <option value="ALL">All Batches (Global)</option>
                   <option value="UNASSIGNED">Unassigned Students</option>
@@ -940,24 +940,24 @@ export default function StudentsPage() {
 
           {/* Batch & Subject Cohort Analysis Card */}
           {currentBatchObj && batchAnalysis && (
-            <div className="bg-gradient-to-r from-emerald-50/80 via-white to-teal-50/30 dark:from-surface-900 dark:to-surface-800 p-4 md:p-5 rounded-2xl border border-emerald-200 dark:border-surface-700 shadow-xs space-y-3">
+            <div className="bg-emerald-50 dark:from-surface-900 dark:to-surface-800 p-4 md:p-5 rounded-2xl border border-emerald-200 dark:border-surface-700 shadow-xs space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#1a7a35] text-white flex items-center justify-center font-bold">
+                  <div className="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center font-bold">
                     <BarChart3 size={16} />
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-2">
                       Batch & Subject Analysis: {currentBatchObj.name}
-                      {filterSubject && <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Subject: {filterSubject}</span>}
+                      {filterSubject && <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Subject: {filterSubject}</span>}
                     </h3>
-                    <p className="text-[11px] text-gray-500">Cohort performance breakdown, evaluated subjects and critical weak topics</p>
+                    <p className="text-xs text-gray-500">Cohort performance breakdown, evaluated subjects and critical weak topics</p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2 text-xs">
                   <span className="text-gray-500 font-semibold">Evaluated:</span>
-                  <span className="font-bold text-[#1a7a35]">{batchAnalysis.totalEvaluatedStudents || 0} students</span>
+                  <span className="font-bold text-primary">{batchAnalysis.totalEvaluatedStudents || 0} students</span>
                   <button
                     onClick={() => setShowCohortAnalysis(!showCohortAnalysis)}
                     className="ml-2 text-xs font-bold text-gray-600 hover:text-gray-900 underline"
@@ -975,14 +975,14 @@ export default function StudentsPage() {
                       onClick={() => setFilterSubject(filterSubject === subj.subject ? '' : subj.subject)}
                       className={cn(
                         "p-3 rounded-xl border transition-all bg-white dark:bg-surface-800 cursor-pointer shadow-xs",
-                        filterSubject === subj.subject ? "border-[#1a7a35] ring-2 ring-emerald-100" : "border-surface-200 hover:border-emerald-300"
+                        filterSubject === subj.subject ? "border-primary ring-2 ring-emerald-100" : "border-surface-200 hover:border-emerald-300"
                       )}
                     >
                       <div className="flex items-center justify-between mb-1.5">
                         <span className="font-bold text-xs text-gray-900 dark:text-white flex items-center gap-1.5">
-                          <BookOpen size={13} className="text-[#1a7a35]" /> {subj.subject}
+                          <BookOpen size={13} className="text-primary" /> {subj.subject}
                         </span>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800">
+                        <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800">
                           {subj.evaluatedStudentsCount} evaluated
                         </span>
                       </div>
@@ -995,7 +995,7 @@ export default function StudentsPage() {
                       {subj.topWeakTopics && subj.topWeakTopics.length > 0 && (
                         <div className="flex flex-wrap gap-1 mt-2">
                           {subj.topWeakTopics.slice(0, 2).map((wt: any) => (
-                            <span key={wt.topic} className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#881337] text-white">
+                            <span key={wt.topic} className="text-xs font-bold px-1.5 py-0.5 rounded bg-[#881337] text-white">
                               {wt.topic} ({wt.affectedStudentsCount})
                             </span>
                           ))}
@@ -1040,10 +1040,10 @@ export default function StudentsPage() {
           <Card className="p-4 md:p-5 shadow-sm space-y-4">
             <div className="flex items-center justify-between border-b border-surface-100 dark:border-surface-800 pb-3">
               <div className="flex items-center gap-2 text-xs font-bold text-surface-800 dark:text-white">
-                <Filter size={15} className="text-[#1a7a35]" />
+                <Filter size={15} className="text-primary" />
                 <span>Filters & Search</span>
                 {activeFiltersCount > 0 && (
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-[#1a7a35] text-[10px] font-black">
+                  <span className="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-primary text-xs font-black">
                     {activeFiltersCount} active
                   </span>
                 )}
@@ -1063,7 +1063,7 @@ export default function StudentsPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
               {/* 1. Keyword Search */}
               <div className="lg:col-span-2 relative">
-                <label className="text-[11px] font-bold text-surface-500 block mb-1">Search Student</label>
+                <label className="text-xs font-bold text-surface-500 block mb-1">Search Student</label>
                 <div className="relative">
                   <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-surface-400" />
                   <input
@@ -1071,7 +1071,7 @@ export default function StudentsPage() {
                     placeholder="Name, roll no, email, phone..."
                     value={filterSearch}
                     onChange={e => setFilterSearch(e.target.value)}
-                    className="w-full pl-8 pr-3 py-1.5 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-900 focus:outline-none focus:ring-2 focus:ring-[#1a7a35]"
+                    className="w-full pl-8 pr-3 py-1.5 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-900 focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                   {filterSearch && (
                     <button onClick={() => setFilterSearch('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-surface-400 hover:text-surface-600">
@@ -1084,11 +1084,11 @@ export default function StudentsPage() {
               {/* 2. Batch Selector (if global view) */}
               {!currentBatchObj && selectedBatchId !== 'UNASSIGNED' && (
                 <div>
-                  <label className="text-[11px] font-bold text-surface-500 block mb-1">Filter Batch</label>
+                  <label className="text-xs font-bold text-surface-500 block mb-1">Filter Batch</label>
                   <select
                     value={selectedBatchId || 'ALL'}
                     onChange={e => setSelectedBatchId(e.target.value)}
-                    className="w-full py-1.5 px-2.5 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-900 focus:outline-none focus:ring-2 focus:ring-[#1a7a35]"
+                    className="w-full py-1.5 px-2.5 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-900 focus:outline-none focus:ring-2 focus:ring-primary"
                   >
                     <option value="ALL">All Batches</option>
                     <option value="UNASSIGNED">Unassigned Only</option>
@@ -1101,11 +1101,11 @@ export default function StudentsPage() {
 
               {/* 3. Status Filter */}
               <div>
-                <label className="text-[11px] font-bold text-surface-500 block mb-1">Account Status</label>
+                <label className="text-xs font-bold text-surface-500 block mb-1">Account Status</label>
                 <select
                   value={filterStatus}
                   onChange={e => setFilterStatus(e.target.value)}
-                  className="w-full py-1.5 px-2.5 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-900 focus:outline-none focus:ring-2 focus:ring-[#1a7a35]"
+                  className="w-full py-1.5 px-2.5 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-900 focus:outline-none focus:ring-2 focus:ring-primary"
                 >
                   <option value="all">All Status</option>
                   <option value="active">Active Only</option>
@@ -1115,11 +1115,11 @@ export default function StudentsPage() {
 
               {/* 4. Course Filter */}
               <div>
-                <label className="text-[11px] font-bold text-surface-500 block mb-1">Course</label>
+                <label className="text-xs font-bold text-surface-500 block mb-1">Course</label>
                 <select
                   value={filterCourse}
                   onChange={e => setFilterCourse(e.target.value)}
-                  className="w-full py-1.5 px-2.5 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-900 focus:outline-none focus:ring-2 focus:ring-[#1a7a35]"
+                  className="w-full py-1.5 px-2.5 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-900 focus:outline-none focus:ring-2 focus:ring-primary"
                 >
                   <option value="">All Courses</option>
                   {uniqueCourses.map(c => (
@@ -1130,11 +1130,11 @@ export default function StudentsPage() {
 
               {/* Subject Filter */}
               <div>
-                <label className="text-[11px] font-bold text-surface-500 block mb-1">Subject</label>
+                <label className="text-xs font-bold text-surface-500 block mb-1">Subject</label>
                 <select
                   value={filterSubject}
                   onChange={e => setFilterSubject(e.target.value)}
-                  className="w-full py-1.5 px-2.5 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-900 focus:outline-none focus:ring-2 focus:ring-[#1a7a35]"
+                  className="w-full py-1.5 px-2.5 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-900 focus:outline-none focus:ring-2 focus:ring-primary"
                 >
                   <option value="">All Subjects</option>
                   {subjects.map(s => (
@@ -1145,11 +1145,11 @@ export default function StudentsPage() {
 
               {/* 5. Class / Standard Filter */}
               <div>
-                <label className="text-[11px] font-bold text-surface-500 block mb-1">Class / Grade</label>
+                <label className="text-xs font-bold text-surface-500 block mb-1">Class / Grade</label>
                 <select
                   value={filterClass}
                   onChange={e => setFilterClass(e.target.value)}
-                  className="w-full py-1.5 px-2.5 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-900 focus:outline-none focus:ring-2 focus:ring-[#1a7a35]"
+                  className="w-full py-1.5 px-2.5 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-900 focus:outline-none focus:ring-2 focus:ring-primary"
                 >
                   <option value="">All Classes</option>
                   {uniqueClassNames.map(c => (
@@ -1160,11 +1160,11 @@ export default function StudentsPage() {
 
               {/* 6. Section Filter */}
               <div>
-                <label className="text-[11px] font-bold text-surface-500 block mb-1">Section</label>
+                <label className="text-xs font-bold text-surface-500 block mb-1">Section</label>
                 <select
                   value={filterSection}
                   onChange={e => setFilterSection(e.target.value)}
-                  className="w-full py-1.5 px-2.5 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-900 focus:outline-none focus:ring-2 focus:ring-[#1a7a35]"
+                  className="w-full py-1.5 px-2.5 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-900 focus:outline-none focus:ring-2 focus:ring-primary"
                 >
                   <option value="">All Sections</option>
                   {uniqueSections.map(s => (
@@ -1175,11 +1175,11 @@ export default function StudentsPage() {
 
               {/* 7. Sort By */}
               <div>
-                <label className="text-[11px] font-bold text-surface-500 block mb-1">Sort Order</label>
+                <label className="text-xs font-bold text-surface-500 block mb-1">Sort Order</label>
                 <select
                   value={sortBy}
                   onChange={e => setSortBy(e.target.value as any)}
-                  className="w-full py-1.5 px-2.5 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-900 focus:outline-none focus:ring-2 focus:ring-[#1a7a35]"
+                  className="w-full py-1.5 px-2.5 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-900 focus:outline-none focus:ring-2 focus:ring-primary"
                 >
                   <option value="name_asc">Name (A → Z)</option>
                   <option value="name_desc">Name (Z → A)</option>
@@ -1314,7 +1314,7 @@ export default function StudentsPage() {
                     <label key={bId} className={`flex items-center gap-2 p-2 rounded-lg cursor-pointer transition-colors ${isChecked ? 'bg-emerald-50 border-emerald-300 dark:bg-emerald-950/40' : 'hover:bg-surface-100 dark:hover:bg-surface-700 border-transparent'} border`}>
                       <input 
                         type="checkbox" 
-                        className="form-checkbox text-[#1a7a35] rounded"
+                        className="form-checkbox text-primary rounded"
                         checked={isChecked}
                         onChange={(e) => {
                           if (e.target.checked) {
@@ -1325,7 +1325,7 @@ export default function StudentsPage() {
                         }}
                       />
                       <div className="flex flex-col truncate">
-                        <span className="text-[10px] font-bold text-indigo-700 dark:text-indigo-300 leading-none truncate">{c.courseId?.name || 'Academic Course'}</span>
+                        <span className="text-xs font-bold text-indigo-700 dark:text-indigo-300 leading-none truncate">{c.courseId?.name || 'Academic Course'}</span>
                         <span className="text-xs font-semibold text-surface-700 dark:text-surface-300 truncate">{c.name} {c.section ? `(${c.section})` : ''}</span>
                       </div>
                     </label>
@@ -1343,7 +1343,7 @@ export default function StudentsPage() {
         </ModalBody>
         <ModalFooter>
           <Button variant="outline" onClick={() => setShowAdd(false)}>Cancel</Button>
-          <Button variant="primary" loading={loading} className="bg-[#1a7a35] text-white font-bold" onClick={handleAdd}>Add Student</Button>
+          <Button variant="primary" loading={loading} className="bg-primary text-white font-bold" onClick={handleAdd}>Add Student</Button>
         </ModalFooter>
       </Modal>
 
@@ -1352,7 +1352,7 @@ export default function StudentsPage() {
         <Modal isOpen={!!showView} onClose={() => setShowView(null)} size="lg">
           <ModalHeader title="Student Profile" onClose={() => setShowView(null)} />
           <ModalBody className="space-y-4">
-            <div className="flex items-center gap-5 p-5 bg-gradient-to-r from-emerald-50 to-indigo-50 dark:from-emerald-950/20 dark:to-indigo-950/20 rounded-2xl border border-surface-200 dark:border-surface-800">
+            <div className="flex items-center gap-5 p-5 bg-emerald-50 dark:from-emerald-950/20 dark:to-indigo-950/20 rounded-2xl border border-surface-200 dark:border-surface-800">
               <Avatar name={`${showView.firstName} ${showView.lastName}`} size="xl" />
               <div>
                 <h3 className="text-xl font-bold text-surface-800 dark:text-white">{showView.firstName} {showView.lastName}</h3>
@@ -1400,7 +1400,7 @@ export default function StudentsPage() {
               <Button 
                 variant="primary" 
                 icon={Edit} 
-                className="bg-[#1a7a35] text-white"
+                className="bg-primary text-white"
                 onClick={() => { 
                   const studentBatches = studentBatchMap.get(String(showView._id || showView.id)) || [];
                   setShowEdit({ ...showView, batchIds: studentBatches.map(b => b._id || b.id) }); 
@@ -1458,7 +1458,7 @@ export default function StudentsPage() {
                       <label key={bId} className={`flex items-center gap-2 p-2 rounded-lg cursor-pointer transition-colors ${isChecked ? 'bg-emerald-50 border-emerald-300 dark:bg-emerald-950/40' : 'hover:bg-surface-100 dark:hover:bg-surface-700 border-transparent'} border`}>
                         <input 
                           type="checkbox" 
-                          className="form-checkbox text-[#1a7a35] rounded"
+                          className="form-checkbox text-primary rounded"
                           checked={isChecked}
                           onChange={(e) => {
                             if (e.target.checked) {
@@ -1469,7 +1469,7 @@ export default function StudentsPage() {
                           }}
                         />
                         <div className="flex flex-col truncate">
-                          <span className="text-[10px] font-bold text-indigo-700 dark:text-indigo-300 leading-none truncate">{c.courseId?.name || 'Academic Course'}</span>
+                          <span className="text-xs font-bold text-indigo-700 dark:text-indigo-300 leading-none truncate">{c.courseId?.name || 'Academic Course'}</span>
                           <span className="text-xs font-semibold text-surface-700 dark:text-surface-300 truncate">{c.name} {c.section ? `(${c.section})` : ''}</span>
                         </div>
                       </label>
@@ -1487,7 +1487,7 @@ export default function StudentsPage() {
           </ModalBody>
           <ModalFooter>
             <Button variant="outline" onClick={() => setShowEdit(null)}>Cancel</Button>
-            <Button variant="primary" loading={loading} className="bg-[#1a7a35] text-white font-bold" onClick={async () => {
+            <Button variant="primary" loading={loading} className="bg-primary text-white font-bold" onClick={async () => {
               setLoading(true); 
               try {
                 const payloadToUpdate = { ...showEdit };
@@ -1528,7 +1528,7 @@ export default function StudentsPage() {
           </ModalBody>
           <ModalFooter>
             <Button variant="outline" onClick={() => setShowPromote(null)}>Cancel</Button>
-            <Button variant="primary" loading={loading} className="bg-[#1a7a35] text-white font-bold" onClick={async () => {
+            <Button variant="primary" loading={loading} className="bg-primary text-white font-bold" onClick={async () => {
               setLoading(true); 
               await new Promise(r => setTimeout(r, 600));
               setShowPromote(null); 
@@ -1549,18 +1549,18 @@ export default function StudentsPage() {
             </FormField>
             {uploadProgress > 0 && uploadProgress < 100 && (
               <div className="w-full bg-gray-200 rounded-full h-2.5 mt-2 overflow-hidden">
-                <div className="bg-[#1a7a35] h-2.5 rounded-full transition-all duration-300" style={{ width: `${uploadProgress}%` }}></div>
+                <div className="bg-primary h-2.5 rounded-full transition-all duration-300" style={{ width: `${uploadProgress}%` }}></div>
                 <p className="text-xs text-center text-gray-500 mt-1">Uploading... {uploadProgress}%</p>
               </div>
             )}
             {uploadProgress === 100 && (
-              <p className="text-xs text-center text-[#1a7a35] mt-2 font-medium">Processing records, please wait...</p>
+              <p className="text-xs text-center text-primary mt-2 font-medium">Processing records, please wait...</p>
             )}
             <p className="text-xs text-surface-400">Ensure spreadsheet includes columns: Roll Number, First Name, Last Name, Email, Phone, Class, Section.</p>
           </ModalBody>
           <ModalFooter>
             <Button variant="outline" onClick={() => { setShowImport(false); setUploadProgress(0); setImportFile(null); }}>Cancel</Button>
-            <Button variant="primary" loading={loading} className="bg-[#1a7a35] text-white font-bold" onClick={async () => {
+            <Button variant="primary" loading={loading} className="bg-primary text-white font-bold" onClick={async () => {
               if (!importFile) return toast.error('Please select a file to import');
               setLoading(true); 
               setUploadProgress(0);

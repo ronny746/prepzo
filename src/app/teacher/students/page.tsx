@@ -93,7 +93,7 @@ export default function TeacherStudentsPage() {
           <div className="flex flex-wrap gap-1">
             {studentBatches.length > 0 ? (
               studentBatches.map(b => (
-                <span key={b._id} className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">
+                <span key={b._id} className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">
                   {b.name} {b.section ? `(${b.section})` : ''}
                 </span>
               ))
@@ -154,7 +154,7 @@ export default function TeacherStudentsPage() {
             className={cn(
               "px-4 py-2 text-xs font-bold rounded-xl transition-all flex items-center gap-2",
               viewMode === 'analysis'
-                ? "bg-[#1a7a35] text-white shadow-xs"
+                ? "bg-primary text-white shadow-xs"
                 : "bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-200"
             )}
           >
@@ -165,7 +165,7 @@ export default function TeacherStudentsPage() {
             className={cn(
               "px-4 py-2 text-xs font-bold rounded-xl transition-all flex items-center gap-2",
               viewMode === 'directory'
-                ? "bg-[#1a7a35] text-white shadow-xs"
+                ? "bg-primary text-white shadow-xs"
                 : "bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-200"
             )}
           >

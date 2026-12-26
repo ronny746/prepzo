@@ -128,7 +128,7 @@ export default function TeacherAnnouncementsPage() {
       {/* Form Card */}
       <Card className="p-5 md:p-7 shadow-sm">
         <div className="flex items-start gap-3.5 border-b border-surface-100 dark:border-surface-800 pb-4">
-          <div className="rounded-xl bg-[#ecfdf5] dark:bg-emerald-950/40 p-3 text-[#1a7a35] shrink-0">
+          <div className="rounded-xl bg-[#ecfdf5] dark:bg-emerald-950/40 p-3 text-primary shrink-0">
             <BellRing size={22} />
           </div>
           <div>
@@ -148,7 +148,7 @@ export default function TeacherAnnouncementsPage() {
               Recipient Audience
             </label>
             <select
-              className="w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#1a7a35]"
+              className="w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary"
               value={audience}
               onChange={(e) => {
                 setAudience(e.target.value as Audience);
@@ -167,7 +167,7 @@ export default function TeacherAnnouncementsPage() {
               Notification Style
             </label>
             <select
-              className="w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#1a7a35]"
+              className="w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary"
               value={type}
               onChange={(e) => setType(e.target.value)}
             >
@@ -184,7 +184,7 @@ export default function TeacherAnnouncementsPage() {
                 Target Assigned Batch
               </label>
               <select
-                className="w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#1a7a35]"
+                className="w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary"
                 value={batchId}
                 onChange={(e) => setBatchId(e.target.value)}
                 disabled={loading}
@@ -206,7 +206,7 @@ export default function TeacherAnnouncementsPage() {
                 Select Student
               </label>
               <select
-                className="w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#1a7a35]"
+                className="w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary"
                 value={userId}
                 onChange={(e) => setUserId(e.target.value)}
                 disabled={loading}
@@ -227,10 +227,10 @@ export default function TeacherAnnouncementsPage() {
               <label className="block text-xs font-bold text-surface-700 dark:text-surface-300">
                 Announcement Title
               </label>
-              <span className="text-[10px] text-surface-400">{title.length} / 100</span>
+              <span className="text-xs text-surface-400">{title.length} / 100</span>
             </div>
             <input
-              className="w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#1a7a35]"
+              className="w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary"
               maxLength={100}
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -245,10 +245,10 @@ export default function TeacherAnnouncementsPage() {
               <label className="block text-xs font-bold text-surface-700 dark:text-surface-300">
                 Announcement Message
               </label>
-              <span className="text-[10px] text-surface-400">{message.length} / 1000</span>
+              <span className="text-xs text-surface-400">{message.length} / 1000</span>
             </div>
             <textarea
-              className="w-full p-3 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 text-xs font-normal focus:outline-none focus:ring-2 focus:ring-[#1a7a35] min-h-32 resize-none"
+              className="w-full p-3 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 text-xs font-normal focus:outline-none focus:ring-2 focus:ring-primary min-h-32 resize-none"
               maxLength={1000}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
@@ -266,7 +266,7 @@ export default function TeacherAnnouncementsPage() {
 
           <div className="md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-surface-100 dark:border-surface-800">
             <p className="text-xs text-surface-500 flex items-center gap-1.5">
-              <Users size={14} className="text-[#1a7a35]" />
+              <Users size={14} className="text-primary" />
               Targeting: <span className="font-bold text-surface-700 dark:text-surface-200">{audienceLabels[audience]}</span>
             </p>
             <Button type="submit" variant="primary" loading={sending} className="font-bold shadow-sm">

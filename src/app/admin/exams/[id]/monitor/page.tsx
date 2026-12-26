@@ -105,7 +105,7 @@ export default function LiveMonitor() {
                 {data.latestSnapshot ? (
                   <img src={data.latestSnapshot} alt="Proctoring Snapshot" className="w-full h-full object-cover" />
                 ) : (
-                  <div className="text-center text-gray-500">
+                  <div className="text-center text-white/85">
                     <CameraOff className="w-8 h-8 mx-auto mb-2 opacity-50" />
                     <p className="text-sm">No Snapshot Available</p>
                   </div>

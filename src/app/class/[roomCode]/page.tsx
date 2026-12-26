@@ -104,7 +104,7 @@ export default function ClassRoomPage() {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ type: "spring", stiffness: 200, delay: 0.2 }}
-              className="w-20 h-20 rounded-[2rem] bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center mx-auto mb-6 shadow-glow-primary"
+              className="w-20 h-20 rounded-[2rem] bg-primary flex items-center justify-center mx-auto mb-6 shadow-glow-primary"
             >
               <Video className="w-10 h-10 text-white" />
             </motion.div>
@@ -116,10 +116,10 @@ export default function ClassRoomPage() {
             </p>
           </div>
           
-          <div className="card p-8 border border-white/40 dark:border-surface-800/50 shadow-2xl backdrop-blur-xl bg-white/60 dark:bg-surface-900/60">
+          <div className="card p-8 border border-white/40 dark:border-surface-800/50 shadow-2xl bg-white/60 dark:bg-surface-900/60">
             <form onSubmit={handleGuestSubmit} className="space-y-5">
               <div>
-                <label className="form-label text-xs font-bold uppercase tracking-wider text-surface-500 mb-2">Full Name</label>
+                <label className="form-label text-xs font-bold uppercase text-surface-500 mb-2">Full Name</label>
                 <div className="relative group">
                   <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400 group-focus-within:text-primary-500 transition-colors" />
                   <input
@@ -134,7 +134,7 @@ export default function ClassRoomPage() {
               </div>
 
               <div>
-                <label className="form-label text-xs font-bold uppercase tracking-wider text-surface-500 mb-2">Phone Number</label>
+                <label className="form-label text-xs font-bold uppercase text-surface-500 mb-2">Phone Number</label>
                 <div className="relative group">
                   <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400 group-focus-within:text-primary-500 transition-colors" />
                   <input
@@ -149,7 +149,7 @@ export default function ClassRoomPage() {
               </div>
 
               <div>
-                <label className="form-label text-xs font-bold uppercase tracking-wider text-surface-500 mb-2">Class / Standard</label>
+                <label className="form-label text-xs font-bold uppercase text-surface-500 mb-2">Class / Standard</label>
                 <div className="relative group">
                   <BookOpen className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400 group-focus-within:text-primary-500 transition-colors" />
                   <input

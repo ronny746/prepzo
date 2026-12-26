@@ -90,7 +90,7 @@ export default function ImageZoomModal({ imageUrl, onClose, altText = "Zoomed im
 
   return (
     <div
-      className="fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-black/80 backdrop-blur-sm select-none p-4"
+      className="fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-black/80 select-none p-4"
       onClick={onClose}
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
@@ -98,7 +98,7 @@ export default function ImageZoomModal({ imageUrl, onClose, altText = "Zoomed im
     >
       {/* Top Toolbar */}
       <div
-        className="absolute top-4 right-4 z-50 flex items-center gap-2 bg-gray-900/80 border border-white/20 rounded-xl px-3 py-1.5 shadow-2xl backdrop-blur-md"
+        className="absolute top-4 right-4 z-50 flex items-center gap-2 bg-gray-900/80 border border-white/20 rounded-xl px-3 py-1.5 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button

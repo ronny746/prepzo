@@ -3,19 +3,20 @@ version: alpha
 name: "Prepzo Portal"
 description: "A high-trust, information-dense learning platform for students, parents, teachers, and administrators."
 colors:
-  green: "#005C42"
-  gold: "#E8A400"
-  background: "#F6FAF7"
+  green: "#0A7A55"
+  gold: "#FFC53D"
+  blue: "#12407A"
+  background: "#F4F8F6"
   surface: "#FFFFFF"
-  text: "#004933"
+  text: "#14231D"
   danger: "#EF4444"
   warning: "#F59E0B"
   success: "#10B981"
 typography:
   sans:
-    fontFamily: "Onest, system-ui, sans-serif"
+    fontFamily: "Poppins, system-ui, sans-serif"
   display:
-    fontFamily: "Anek Latin, system-ui, sans-serif"
+    fontFamily: "Poppins, system-ui, sans-serif"
   mono:
     fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace"
 rounded:
@@ -54,15 +55,23 @@ Prepzo should feel like a well-run learning institute's academic register: deep 
 
 ## Colors
 
-Deep green (`#005C42`) carries institutional hierarchy. Saffron gold (`#E8A400`) is the brand accent, not a replacement for semantic state. Red, amber, and green always pair with a written flag label and a numeric percentage.
+Green (`primary`, `#0A7A55`) is for actions, the active item and the one main panel of a page. Text is `ink` (`#14231D`) and the green-tinted `gray` scale. Gold (`accent`, `#FFC53D`) is only a ground for offers and highlights, always with `ink` text; gold text on white uses `accent-700`. Blue (`secondary`, `#12407A`) is the second colour; `indigo`, `violet`, `purple` and `sky` lead to the same blue. Red, amber, and green always pair with a written flag label and a numeric percentage.
 
 ## Typography
 
-Use Anek Latin for page hierarchy and Onest for operational body text. Preserve readable labels in tables; do not rely on all-caps to distinguish critical status.
+Poppins is the only family. Page titles are 600 at 28px (portals) or 40 to 58px (public pages); section titles 600 at 18 to 24px; text 14 to 16px; nothing under 12px. Preserve readable labels in tables; do not rely on all-caps to distinguish critical status.
 
 ## Layout
 
 Desktop uses a fixed sidebar and document-scrolling main content. Tables own horizontal overflow rather than forcing global fixed-height layouts. Parent and student cards collapse to a single column on small screens.
+
+## Page patterns (chosen by the owner, December 2026)
+
+- **Public pages:** white `SiteHeader`, a light green (`primary-100`) opening band with dark text, white and `gray-50` sections, `SiteFooter`. Courses always use `CourseCard`.
+- **Portal pages:** open with a plain title and one line of text on the page ground, actions on the right. No coloured hero band with badges.
+- **One main panel:** at most one solid green panel on a page, for the thing to do next. Everything else is a white card with a `gray-200` border or a light tint.
+- **Tints for groups:** subjects and shortcuts may use `primary-100`, `secondary-100` and `accent-100` grounds with dark text of the same colour.
+- **Not used:** gradients, glass and blur, glow, coloured strips on cards, small capital labels above titles, emoji in titles, pill-shaped buttons, cards that lift or grow on hover.
 
 ## Elevation & Depth
 

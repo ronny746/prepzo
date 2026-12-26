@@ -67,14 +67,14 @@ export function ProfileCompletionModal({ user, onComplete }) {
   };
 
   return (
-    <div className="fixed inset-0 z-[999] flex items-center justify-center p-4 bg-gray-900/80 backdrop-blur-md">
+    <div className="fixed inset-0 z-[999] flex items-center justify-center p-4 bg-gray-900/80">
       <motion.div
         initial={{ opacity: 0, scale: 0.9, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         className="bg-white rounded-3xl shadow-2xl w-full max-w-xl overflow-hidden relative"
       >
-        <div className="bg-gradient-to-r from-indigo-600 to-purple-600 p-8 text-center text-white">
-          <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4 backdrop-blur-sm border border-white/30">
+        <div className="bg-primary p-8 text-center text-white">
+          <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-white/30">
             <User size={32} className="text-white" />
           </div>
           <h2 className="text-3xl font-black mb-2">Complete Your Profile</h2>

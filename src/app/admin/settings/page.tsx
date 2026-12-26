@@ -360,7 +360,7 @@ export default function AdminSettingsPage() {
 
                   {/* Status Tag Overlay */}
                   <div className="absolute top-3 left-3">
-                    <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full backdrop-blur shadow-sm border ${banner.isActive ? 'bg-emerald-500/90 text-white border-emerald-400/50' : 'bg-gray-800/90 text-gray-300 border-gray-700'}`}>
+                    <span className={`text-xs font-bold px-2.5 py-1 rounded-full shadow-sm border ${banner.isActive ? 'bg-emerald-500/90 text-white border-emerald-400/50' : 'bg-gray-800/90 text-gray-300 border-gray-700'}`}>
                       {banner.isActive ? 'Active' : 'Inactive'}
                     </span>
                   </div>
@@ -370,21 +370,21 @@ export default function AdminSettingsPage() {
                     <button
                       onClick={() => handleToggleBannerActive(banner)}
                       title={banner.isActive ? 'Deactivate' : 'Activate'}
-                      className="p-1.5 rounded-lg bg-black/60 hover:bg-black/80 text-white backdrop-blur transition-all"
+                      className="p-1.5 rounded-lg bg-black/60 hover:bg-black/80 text-white transition-all"
                     >
                       {banner.isActive ? <Eye size={14} /> : <EyeOff size={14} className="text-gray-400" />}
                     </button>
                     <button
                       onClick={() => handleOpenEditModal(banner)}
                       title="Edit Banner"
-                      className="p-1.5 rounded-lg bg-black/60 hover:bg-black/80 text-white backdrop-blur transition-all"
+                      className="p-1.5 rounded-lg bg-black/60 hover:bg-black/80 text-white transition-all"
                     >
                       <Edit2 size={14} />
                     </button>
                     <button
                       onClick={() => handleDeleteBanner(banner._id)}
                       title="Delete Banner"
-                      className="p-1.5 rounded-lg bg-red-600/80 hover:bg-red-600 text-white backdrop-blur transition-all"
+                      className="p-1.5 rounded-lg bg-red-600/80 hover:bg-red-600 text-white transition-all"
                     >
                       <Trash2 size={14} />
                     </button>
@@ -398,11 +398,11 @@ export default function AdminSettingsPage() {
                       {banner.title || <span className="text-gray-400 italic">Untitled Banner</span>}
                     </h4>
                     {banner.linkUrl ? (
-                      <p className="text-[11px] text-indigo-600 font-medium truncate flex items-center gap-1">
+                      <p className="text-xs text-indigo-600 font-medium truncate flex items-center gap-1">
                         <LinkIcon size={12} className="shrink-0" /> {banner.linkUrl}
                       </p>
                     ) : (
-                      <p className="text-[11px] text-gray-400 italic">No click link attached</p>
+                      <p className="text-xs text-gray-400 italic">No click link attached</p>
                     )}
                   </div>
                 </div>
@@ -415,7 +415,7 @@ export default function AdminSettingsPage() {
       {/* ── Add / Edit Banner Modal ────────────────────────────────────────────── */}
       <AnimatePresence>
         {showBannerModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
             <motion.div 
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -437,7 +437,7 @@ export default function AdminSettingsPage() {
               <form onSubmit={handleSaveBanner} className="p-6 space-y-4">
                 {/* 16:9 Image Preview Box */}
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+                  <label className="block text-xs font-bold text-gray-700 uppercase mb-2">
                     Banner Image (16:9 Aspect Ratio) *
                   </label>
                   <div className="w-full aspect-[16/9] max-h-56 rounded-2xl bg-gray-50 border-2 border-dashed border-gray-200 overflow-hidden relative flex flex-col items-center justify-center group">
@@ -456,7 +456,7 @@ export default function AdminSettingsPage() {
                       <div className="p-4 text-center">
                         <ImageIcon className="mx-auto text-gray-300 mb-2" size={32} />
                         <p className="text-xs font-bold text-gray-600">Upload 16:9 Banner Image</p>
-                        <p className="text-[10px] text-gray-400 mt-0.5">Recommended: 1920×1080 or 1280×720 px</p>
+                        <p className="text-xs text-gray-400 mt-0.5">Recommended: 1920×1080 or 1280×720 px</p>
                         <label className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-indigo-50 text-indigo-600 hover:bg-indigo-100 rounded-xl text-xs font-bold cursor-pointer transition-colors">
                           <Upload size={14} />
                           {uploadingImage ? 'Uploading...' : 'Choose File'}
@@ -469,7 +469,7 @@ export default function AdminSettingsPage() {
 
                 {/* Direct Image URL input option */}
                 <div>
-                  <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-gray-600 uppercase mb-1">
                     Or Enter Image URL
                   </label>
                   <input
@@ -482,7 +482,7 @@ export default function AdminSettingsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-gray-600 uppercase mb-1">
                     Banner Title (Optional)
                   </label>
                   <input
@@ -495,7 +495,7 @@ export default function AdminSettingsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-gray-600 uppercase mb-1">
                     Click Link / Destination URL (Optional)
                   </label>
                   <input
@@ -505,11 +505,11 @@ export default function AdminSettingsPage() {
                     onChange={(e) => setBannerForm({ ...bannerForm, linkUrl: e.target.value })}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm font-medium focus:ring-2 focus:ring-indigo-500 focus:outline-none"
                   />
-                  <p className="text-[10px] text-gray-400 mt-1">When clicked in app or website, user will be redirected to this link.</p>
+                  <p className="text-xs text-gray-400 mt-1">When clicked in app or website, user will be redirected to this link.</p>
                 </div>
 
                 <div className="flex items-center justify-between pt-2">
-                  <span className="text-xs font-bold text-gray-700 uppercase tracking-wider">Publish Banner Immediately</span>
+                  <span className="text-xs font-bold text-gray-700 uppercase ">Publish Banner Immediately</span>
                   <label className="relative inline-flex items-center cursor-pointer">
                     <input 
                       type="checkbox" 

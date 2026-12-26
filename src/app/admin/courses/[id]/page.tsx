@@ -100,7 +100,7 @@ function AssignFacultiesModal({
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={onClose}>
+    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onClick={onClose}>
       <motion.div
         initial={{ opacity: 0, scale: 0.94, y: 15 }} 
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -108,11 +108,11 @@ function AssignFacultiesModal({
         onClick={e => e.stopPropagation()}
         className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]"
       >
-        <div className="h-1.5" style={{ background: 'linear-gradient(90deg, #025036, #E5A00D)' }} />
+        <div className="h-1.5" style={{ background: '#0A7A55' }} />
         
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: '#025036', color: '#E5A00D' }}>
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: '#0A7A55', color: '#E5A00D' }}>
               <GraduationCap size={20} />
             </div>
             <div>
@@ -134,7 +134,7 @@ function AssignFacultiesModal({
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder="Search faculty by name, email, or subject..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#E5A00D] focus:bg-white text-sm transition-all"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-accent focus:bg-white text-sm transition-all"
             />
           </div>
 
@@ -153,7 +153,7 @@ function AssignFacultiesModal({
 
           {fetching ? (
             <div className="py-12 flex flex-col items-center justify-center gap-3">
-              <div className="w-6 h-6 border-2 border-[#025036] border-t-[#E5A00D] rounded-full animate-spin" />
+              <div className="w-6 h-6 border-2 border-primary border-t-accent rounded-full animate-spin" />
               <p className="text-xs text-gray-400">Loading institute faculties...</p>
             </div>
           ) : filteredTeachers.length === 0 ? (
@@ -175,12 +175,12 @@ function AssignFacultiesModal({
                     onClick={() => toggleTeacher(teacher._id)}
                     className={`flex items-center justify-between p-3 rounded-xl border cursor-pointer transition-all ${
                       isSelected 
-                        ? 'bg-[#025036]/5 border-[#E5A00D] shadow-sm' 
+                        ? 'bg-primary-50 border-accent shadow-sm' 
                         : 'bg-white border-gray-200 hover:border-gray-300 hover:bg-gray-50/50'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#025036] to-[#1E293B] text-[#E5A00D] font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden shadow-inner">
+                      <div className="w-9 h-9 rounded-full bg-primary text-white font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden shadow-inner">
                         {teacher.profilePictureUrl ? (
                           <img src={teacher.profilePictureUrl} alt="" className="w-full h-full object-cover" />
                         ) : (
@@ -192,7 +192,7 @@ function AssignFacultiesModal({
                           <p className="font-bold text-gray-900 text-sm truncate">
                             {teacher.firstName} {teacher.lastName}
                           </p>
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200/60 shrink-0">
+                          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200/60 shrink-0">
                             {subject}
                           </span>
                         </div>
@@ -202,7 +202,7 @@ function AssignFacultiesModal({
 
                     <div className={`w-5 h-5 rounded-md flex items-center justify-center border transition-all ${
                       isSelected 
-                        ? 'bg-[#025036] border-[#025036] text-[#E5A00D]' 
+                        ? 'bg-primary border-primary text-white' 
                         : 'border-gray-300 bg-white'
                     }`}>
                       {isSelected && <Check size={13} strokeWidth={3} />}
@@ -227,12 +227,12 @@ function AssignFacultiesModal({
             onClick={handleSave}
             disabled={loading}
             className="px-5 py-2.5 rounded-xl text-white text-sm font-bold flex items-center gap-2 transition-all shadow-md hover:opacity-95 disabled:opacity-50"
-            style={{ background: 'linear-gradient(135deg, #025036, #1E293B)' }}
+            style={{ background: '#0A7A55' }}
           >
             {loading ? (
               <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
             ) : (
-              <UserCheck size={16} className="text-[#E5A00D]" />
+              <UserCheck size={16} className="text-white" />
             )}
             Save Faculties ({selectedIds.length})
           </button>
@@ -292,14 +292,14 @@ function BatchModal({ batch, courseId, onClose, onSaved, token }: { batch?: any;
   };
 
   return (
-    <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={onClose}>
+    <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4" onClick={onClose}>
       <motion.div
         initial={{ opacity: 0, scale: 0.93, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.93, y: 20 }} transition={{ type: 'spring', stiffness: 380, damping: 28 }}
         onClick={e => e.stopPropagation()}
         className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden"
       >
-        <div className="h-1" style={{ background: 'linear-gradient(90deg, #059669, #0033a0)' }} />
+        <div className="h-1" style={{ background: '#0A7A55' }} />
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: '#ecfdf5' }}>
@@ -307,25 +307,25 @@ function BatchModal({ batch, courseId, onClose, onSaved, token }: { batch?: any;
             </div>
             <div>
               <h2 className="font-bold text-gray-800 text-sm">{isEdit ? 'Edit Batch' : 'Create New Batch'}</h2>
-              <p className="text-[11px] text-gray-400">Manage batch for this course</p>
+              <p className="text-xs text-gray-400">Manage batch for this course</p>
             </div>
           </div>
           <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400 transition-colors"><X size={16} /></button>
         </div>
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           <div>
-            <label className="block text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">Batch Name *</label>
+            <label className="block text-xs font-bold text-gray-500 uppercase mb-1.5">Batch Name *</label>
             <input value={form.name} onChange={e => set('name', e.target.value)} placeholder="e.g., Morning Batch"
               className="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-100 bg-gray-50 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-green-500 focus:bg-white transition-all text-sm" />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">Section</label>
+              <label className="block text-xs font-bold text-gray-500 uppercase mb-1.5">Section</label>
               <input value={form.section} onChange={e => set('section', e.target.value)} placeholder="A, B, D..."
                 className="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-100 bg-gray-50 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-green-500 focus:bg-white transition-all text-sm" />
             </div>
             <div>
-              <label className="block text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">Type</label>
+              <label className="block text-xs font-bold text-gray-500 uppercase mb-1.5">Type</label>
               <select value={form.type} onChange={e => set('type', e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-100 bg-gray-50 text-gray-800 focus:outline-none focus:border-green-500 focus:bg-white transition-all text-sm">
                 <option value="offline">Offline</option>
@@ -335,13 +335,13 @@ function BatchModal({ batch, courseId, onClose, onSaved, token }: { batch?: any;
             </div>
           </div>
           <div>
-            <label className="block text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">Description (Optional)</label>
+            <label className="block text-xs font-bold text-gray-500 uppercase mb-1.5">Description (Optional)</label>
             <textarea value={form.description} onChange={e => set('description', e.target.value)} rows={2}
               placeholder="Brief info about this batch..."
               className="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-100 bg-gray-50 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-green-500 focus:bg-white transition-all text-sm resize-none" />
           </div>
           <div>
-            <label className="block text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">Assign Teachers</label>
+            <label className="block text-xs font-bold text-gray-500 uppercase mb-1.5">Assign Teachers</label>
             <div className="flex flex-wrap gap-2 max-h-32 overflow-y-auto p-2 border-2 border-gray-100 rounded-xl bg-gray-50">
               {allTeachers.map(teacher => {
                 const isSelected = form.teachers.includes(teacher._id);
@@ -350,7 +350,7 @@ function BatchModal({ batch, courseId, onClose, onSaved, token }: { batch?: any;
                     key={teacher._id}
                     type="button"
                     onClick={() => toggleTeacher(teacher._id)}
-                    className={`px-3 py-1.5 rounded-lg text-[12px] font-medium transition-all ${
+                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
                       isSelected 
                         ? 'bg-blue-100 text-blue-700 border border-blue-200 shadow-sm' 
                         : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-100'
@@ -570,7 +570,7 @@ function ManageSubjectsModal({
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={onClose}>
+    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onClick={onClose}>
       <motion.div
         initial={{ opacity: 0, scale: 0.94, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -578,12 +578,12 @@ function ManageSubjectsModal({
         onClick={e => e.stopPropagation()}
         className="bg-white rounded-3xl shadow-2xl w-full max-w-4xl overflow-hidden flex flex-col max-h-[90vh]"
       >
-        <div className="h-1.5" style={{ background: 'linear-gradient(90deg, #025036, #059669)' }} />
+        <div className="h-1.5" style={{ background: '#0A7A55' }} />
 
         {/* Modal Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gray-50/50">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#025036] text-[#E5A00D] shadow-sm">
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-primary text-white shadow-sm">
               <Layers size={20} />
             </div>
             <div>
@@ -604,13 +604,13 @@ function ManageSubjectsModal({
               <span className="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
                 <Sparkles size={14} className="text-amber-500" /> Subject Library
               </span>
-              <span className="text-[10px] text-emerald-700 font-semibold">{dbSubjects.length} subjects in DB</span>
+              <span className="text-xs text-emerald-700 font-semibold">{dbSubjects.length} subjects in DB</span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={loadDbSubjects}
-                className="px-3 py-1.5 rounded-xl bg-[#025036] text-[#E5A00D] text-xs font-bold hover:bg-[#014430] transition-all shadow-xs"
+                className="px-3 py-1.5 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary-700 transition-all shadow-xs"
               >
                 Load Subject Library ({dbSubjects.length})
               </button>
@@ -644,14 +644,14 @@ function ManageSubjectsModal({
                       <select
                         value={sub.icon}
                         onChange={e => updateSubject(idx, 'icon', e.target.value)}
-                        className="p-2 rounded-xl border border-gray-200 bg-white text-lg cursor-pointer focus:outline-none focus:border-[#059669]"
+                        className="p-2 rounded-xl border border-gray-200 bg-white text-lg cursor-pointer focus:outline-none focus:border-primary"
                       >
                         {SUBJECT_ICONS.map(ic => <option key={ic} value={ic}>{ic}</option>)}
                       </select>
                       <select
                         value={sub.librarySubjectId}
                         onChange={e => pickLibrarySubject(idx, e.target.value)}
-                        className="flex-1 px-4 py-2 rounded-xl border border-gray-200 bg-white font-bold text-sm text-gray-900 focus:outline-none focus:border-[#059669]"
+                        className="flex-1 px-4 py-2 rounded-xl border border-gray-200 bg-white font-bold text-sm text-gray-900 focus:outline-none focus:border-primary"
                       >
                         <option value="">Select from Subject Library</option>
                         {dbSubjects.map((librarySubject: any) => (
@@ -672,61 +672,61 @@ function ManageSubjectsModal({
                   {/* Row 2: Metrics and subject teacher */}
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                     <div>
-                      <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-wider mb-1">Chapters Count</label>
+                      <label className="block text-xs font-bold text-gray-600 uppercase mb-1">Chapters Count</label>
                       <input
                         type="number"
                         value={sub.chaptersCount}
                         onChange={e => updateSubject(idx, 'chaptersCount', e.target.value)}
                         placeholder="e.g. 28"
-                        className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-bold text-gray-800 focus:outline-none focus:border-[#059669]"
+                        className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-bold text-gray-800 focus:outline-none focus:border-primary"
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-wider mb-1">Subject Teacher</label>
-                      <select value={sub.teacherId} onChange={e => updateSubject(idx, 'teacherId', e.target.value)} className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-bold text-gray-800 focus:outline-none focus:border-[#059669]">
+                      <label className="block text-xs font-bold text-gray-600 uppercase mb-1">Subject Teacher</label>
+                      <select value={sub.teacherId} onChange={e => updateSubject(idx, 'teacherId', e.target.value)} className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-bold text-gray-800 focus:outline-none focus:border-primary">
                         <option value="">Assign later</option>
                         {allTeachers.map((teacher: any) => <option key={teacher._id} value={teacher._id}>{teacher.firstName} {teacher.lastName}</option>)}
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-wider mb-1">DPP Sets</label>
+                      <label className="block text-xs font-bold text-gray-600 uppercase mb-1">DPP Sets</label>
                       <input
                         type="number"
                         value={sub.dppsCount}
                         onChange={e => updateSubject(idx, 'dppsCount', e.target.value)}
                         placeholder="e.g. 140"
-                        className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-bold text-gray-800 focus:outline-none focus:border-[#059669]"
+                        className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-bold text-gray-800 focus:outline-none focus:border-primary"
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-wider mb-1">Mock Tests</label>
+                      <label className="block text-xs font-bold text-gray-600 uppercase mb-1">Mock Tests</label>
                       <input
                         type="number"
                         value={sub.testsCount}
                         onChange={e => updateSubject(idx, 'testsCount', e.target.value)}
                         placeholder="e.g. 24"
-                        className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-bold text-gray-800 focus:outline-none focus:border-[#059669]"
+                        className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-bold text-gray-800 focus:outline-none focus:border-primary"
                       />
                     </div>
                   </div>
 
                   {/* Row 3: Syllabus Description */}
                   <div>
-                    <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-wider mb-1">Syllabus Overview / Description</label>
+                    <label className="block text-xs font-bold text-gray-600 uppercase mb-1">Syllabus Overview / Description</label>
                     <input
                       type="text"
                       value={sub.description}
                       onChange={e => updateSubject(idx, 'description', e.target.value)}
                       placeholder="Brief overview of course modules covered in this subject..."
-                      className="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-xs text-gray-800 focus:outline-none focus:border-[#059669]"
+                      className="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-xs text-gray-800 focus:outline-none focus:border-primary"
                     />
                   </div>
 
                   {/* Row 4: Key Syllabus Topics */}
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label className="text-[10px] font-bold text-gray-600 uppercase tracking-wider">Key Syllabus Topics / Units</label>
-                      <span className="text-[10px] text-gray-400 font-semibold">{sub.topics?.length || 0} topics added</span>
+                      <label className="text-xs font-bold text-gray-600 uppercase ">Key Syllabus Topics / Units</label>
+                      <span className="text-xs text-gray-400 font-semibold">{sub.topics?.length || 0} topics added</span>
                     </div>
 
                     <div className="flex flex-wrap gap-1.5 mb-2">
@@ -755,7 +755,7 @@ function ManageSubjectsModal({
                             }
                           }
                         }}
-                        className="flex-1 px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-xs text-gray-800 focus:outline-none focus:border-[#059669]"
+                        className="flex-1 px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-xs text-gray-800 focus:outline-none focus:border-primary"
                       />
                       <button
                         type="button"
@@ -781,7 +781,7 @@ function ManageSubjectsModal({
           <button
             type="button"
             onClick={() => addSubject()}
-            className="w-full py-3 rounded-2xl border-2 border-dashed border-gray-300 text-gray-600 hover:border-[#059669] hover:text-[#059669] hover:bg-emerald-50/30 text-xs font-bold flex items-center justify-center gap-2 transition-all"
+            className="w-full py-3 rounded-2xl border-2 border-dashed border-gray-300 text-gray-600 hover:border-primary hover:text-primary hover:bg-emerald-50/30 text-xs font-bold flex items-center justify-center gap-2 transition-all"
           >
             <Plus size={16} /> Add Another Subject
           </button>
@@ -889,7 +889,7 @@ export default function CourseDetailsPage() {
   if (loading) {
     return (
       <div className="p-6 max-w-7xl mx-auto flex items-center justify-center min-h-[50vh]">
-        <div className="w-8 h-8 border-4 border-gray-200 border-t-[#E5A00D] rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-gray-200 border-t-accent rounded-full animate-spin" />
       </div>
     );
   }
@@ -916,62 +916,62 @@ export default function CourseDetailsPage() {
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => router.push(`/admin/courses/${course._id}/schedule`)}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-[#025036] bg-white border border-[#025036]/25 hover:bg-emerald-50 shadow-sm transition-all active:scale-95"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-ink bg-white border border-primary/25 hover:bg-emerald-50 shadow-sm transition-all active:scale-95"
             >
               <CalendarDays size={14} /> {t('admin.testSchedule.open')}
             </button>
           <button 
               onClick={() => router.push(`/admin/courses/builder?id=${course._id}`)}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-[#059669] hover:bg-[#047857] shadow-md transition-all active:scale-95"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-primary hover:bg-[#047857] shadow-md transition-all active:scale-95"
             >
               <Pencil size={14} /> Edit Course Details
             </button>
           </div>
         </div>
         
-        <div className="relative overflow-hidden bg-gradient-to-br from-[#025036] via-[#014430] to-[#025036] p-6 md:p-8 rounded-3xl text-white shadow-xl border border-slate-800">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#059669]/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-[#E5A00D]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="relative overflow-hidden bg-primary p-6 md:p-8 rounded-3xl text-white shadow-xl border border-slate-800">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-primary-100 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-accent-100 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-start justify-between gap-6">
             <div className="flex-1">
               <div className="flex flex-wrap items-center gap-2 mb-3">
                 {course.tag && (
-                  <span className="text-[11px] font-black px-3 py-1 rounded-full bg-[#E5A00D] text-[#025036]">
+                  <span className="text-xs font-black px-3 py-1 rounded-full bg-accent text-ink">
                     {course.tag}
                   </span>
                 )}
                 {course.targetExam && course.targetExam !== 'ALL' && (
-                  <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                     {course.targetExam}
                   </span>
                 )}
                 {course.targetClass && course.targetClass !== 'ALL' && (
-                  <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">
                     {course.targetClass}
                   </span>
                 )}
                 {course.medium && course.medium !== 'ALL' && (
-                  <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
                     {course.medium} Medium
                   </span>
                 )}
               </div>
               <h1 className="text-2xl md:text-3xl font-black text-white leading-tight font-display">{course.name}</h1>
-              {course.subtitle && <p className="text-sm font-medium text-slate-300 mt-1">{course.subtitle}</p>}
-              <p className="text-sm text-slate-300/90 mt-3 max-w-3xl leading-relaxed">{course.description || 'No description provided.'}</p>
+              {course.subtitle && <p className="text-sm font-medium text-white/85 mt-1">{course.subtitle}</p>}
+              <p className="text-sm text-white/85/90 mt-3 max-w-3xl leading-relaxed">{course.description || 'No description provided.'}</p>
             </div>
             
             <div className="flex md:flex-col gap-4 min-w-[200px] border-t md:border-t-0 md:border-l border-white/10 pt-4 md:pt-0 md:pl-6">
               <div>
-                <p className="text-[10px] text-slate-400 font-black uppercase tracking-wider">Duration</p>
+                <p className="text-xs text-white/85 font-black uppercase ">Duration</p>
                 <p className="text-base font-bold text-white">{calculateDuration(course.startDate, course.endDate, course.duration)}</p>
               </div>
               <div>
-                <p className="text-[10px] text-slate-400 font-black uppercase tracking-wider">Course Fee</p>
+                <p className="text-xs text-white/85 font-black uppercase ">Course Fee</p>
                 <p className="text-2xl font-black text-[#10B981]">₹{course.fee?.toLocaleString() || '0'}</p>
                 {course.actualFee && course.actualFee > course.fee && (
-                  <p className="text-xs text-slate-400 line-through">₹{course.actualFee?.toLocaleString()}</p>
+                  <p className="text-xs text-white/85 line-through">₹{course.actualFee?.toLocaleString()}</p>
                 )}
               </div>
             </div>
@@ -984,7 +984,7 @@ export default function CourseDetailsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#025036] text-[#E5A00D] flex items-center justify-center font-bold">
+              <div className="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center font-bold">
                 <GraduationCap size={18} />
               </div>
               <h2 className="text-xl font-black text-gray-900">Course Faculties & Mentors</h2>
@@ -996,9 +996,9 @@ export default function CourseDetailsPage() {
           <button 
             onClick={() => setShowAssignFaculties(true)}
             className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-white text-xs shadow-md transition-all hover:opacity-95 active:scale-95"
-            style={{ background: 'linear-gradient(135deg, #025036, #1E293B)' }}
+            style={{ background: '#0A7A55' }}
           >
-            <UserPlus size={15} className="text-[#E5A00D]" />
+            <UserPlus size={15} className="text-white" />
             Assign / Manage Faculties
           </button>
         </div>
@@ -1015,7 +1015,7 @@ export default function CourseDetailsPage() {
             <button 
               onClick={() => setShowAssignFaculties(true)}
               className="mt-4 px-4 py-2 rounded-xl text-xs font-bold text-white shadow-sm hover:opacity-95 transition-all"
-              style={{ background: '#025036' }}
+              style={{ background: '#0A7A55' }}
             >
               + Assign First Faculty
             </button>
@@ -1034,7 +1034,7 @@ export default function CourseDetailsPage() {
                   <div>
                     <div className="flex items-start justify-between gap-3 mb-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#025036] to-[#1E293B] text-[#E5A00D] font-black text-sm flex items-center justify-center shadow-md overflow-hidden shrink-0">
+                        <div className="w-12 h-12 rounded-2xl bg-primary text-white font-black text-sm flex items-center justify-center shadow-md overflow-hidden shrink-0">
                           {f.profilePictureUrl ? (
                             <img src={f.profilePictureUrl} alt={name} className="w-full h-full object-cover" />
                           ) : (
@@ -1043,7 +1043,7 @@ export default function CourseDetailsPage() {
                         </div>
                         <div>
                           <h4 className="font-bold text-gray-900 text-sm">{name}</h4>
-                          <span className="inline-block mt-0.5 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/60">
+                          <span className="inline-block mt-0.5 text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/60">
                             {subject}
                           </span>
                         </div>
@@ -1065,7 +1065,7 @@ export default function CourseDetailsPage() {
                     )}
                   </div>
 
-                  <div className="pt-3 mt-3 border-t border-gray-100 flex flex-col gap-1 text-[11px] text-gray-500">
+                  <div className="pt-3 mt-3 border-t border-gray-100 flex flex-col gap-1 text-xs text-gray-500">
                     {f.email && (
                       <div className="flex items-center gap-1.5 truncate">
                         <Mail size={12} className="text-gray-400 shrink-0" />
@@ -1091,7 +1091,7 @@ export default function CourseDetailsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#025036] text-[#E5A00D] flex items-center justify-center font-bold shadow-xs">
+              <div className="w-9 h-9 rounded-xl bg-primary text-white flex items-center justify-center font-bold shadow-xs">
                 <Layers size={20} />
               </div>
               <h2 className="text-xl font-black text-gray-900">Course Subjects & Curriculum</h2>
@@ -1127,30 +1127,30 @@ export default function CourseDetailsPage() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {course.subjects.map((sub: any, sIdx: number) => (
-              <div key={sIdx} className="p-5 rounded-2xl border border-gray-200/80 bg-white hover:border-[#059669]/40 hover:shadow-lg transition-all flex flex-col justify-between group">
+              <div key={sIdx} className="p-5 rounded-2xl border border-gray-200/80 bg-white hover:border-primary/40 hover:shadow-lg transition-all flex flex-col justify-between group">
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#025036] border border-[#E5A00D]/40 flex items-center justify-center text-xl shadow-xs shrink-0">
+                      <div className="w-10 h-10 rounded-xl bg-primary border border-accent/40 flex items-center justify-center text-xl shadow-xs shrink-0">
                         {sub.icon || '📖'}
                       </div>
                       <div>
-                        <h4 className="font-black text-gray-900 text-base group-hover:text-[#059669] transition-colors">{sub.name}</h4>
+                        <h4 className="font-black text-gray-900 text-base group-hover:text-primary transition-colors">{sub.name}</h4>
                         {sub.teacherId && typeof sub.teacherId === 'object' ? (
-                          <p className="mt-0.5 text-[11px] font-semibold text-indigo-700">
+                          <p className="mt-0.5 text-xs font-semibold text-indigo-700">
                             Teacher: {[sub.teacherId.firstName, sub.teacherId.lastName].filter(Boolean).join(' ')}
                           </p>
                         ) : (
-                          <p className="mt-0.5 text-[11px] text-gray-400">Teacher not assigned</p>
+                          <p className="mt-0.5 text-xs text-gray-400">Teacher not assigned</p>
                         )}
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/60">
+                        <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/60">
                           Syllabus Configured
                         </span>
                       </div>
                     </div>
                     <button
                       onClick={() => setShowManageSubjects(true)}
-                      className="p-1.5 rounded-lg text-gray-400 hover:text-[#059669] hover:bg-emerald-50 transition-colors"
+                      className="p-1.5 rounded-lg text-gray-400 hover:text-primary hover:bg-emerald-50 transition-colors"
                       title="Edit Subject"
                     >
                       <Pencil size={15} />
@@ -1163,30 +1163,30 @@ export default function CourseDetailsPage() {
 
                   <div className="grid grid-cols-3 gap-2 text-center mb-3">
                     <div className="p-2 rounded-xl bg-emerald-50/70 border border-emerald-100">
-                      <p className="text-[10px] font-bold text-emerald-700 uppercase">Chapters</p>
+                      <p className="text-xs font-bold text-emerald-700 uppercase">Chapters</p>
                       <p className="text-sm font-black text-emerald-950 mt-0.5">{sub.chaptersCount || 0}</p>
                     </div>
                     <div className="p-2 rounded-xl bg-blue-50/70 border border-blue-100">
-                      <p className="text-[10px] font-bold text-blue-700 uppercase">DPP Sets</p>
+                      <p className="text-xs font-bold text-blue-700 uppercase">DPP Sets</p>
                       <p className="text-sm font-black text-blue-950 mt-0.5">{sub.dppsCount || 0}</p>
                     </div>
                     <div className="p-2 rounded-xl bg-amber-50/70 border border-amber-100">
-                      <p className="text-[10px] font-bold text-amber-700 uppercase">Tests</p>
+                      <p className="text-xs font-bold text-amber-700 uppercase">Tests</p>
                       <p className="text-sm font-black text-amber-950 mt-0.5">{sub.testsCount || 0}</p>
                     </div>
                   </div>
 
                   {sub.topics?.length > 0 && (
                     <div className="pt-3 border-t border-gray-100">
-                      <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Key Topics & Modules</p>
+                      <p className="text-xs font-bold text-gray-400 uppercase mb-1.5">Key Topics & Modules</p>
                       <div className="flex flex-wrap gap-1">
                         {sub.topics.slice(0, 5).map((top: string, tIdx: number) => (
-                          <span key={tIdx} className="text-[11px] px-2.5 py-0.5 rounded-md bg-gray-50 border border-gray-200/80 text-gray-700 font-medium">
+                          <span key={tIdx} className="text-xs px-2.5 py-0.5 rounded-md bg-gray-50 border border-gray-200/80 text-gray-700 font-medium">
                             {top}
                           </span>
                         ))}
                         {sub.topics.length > 5 && (
-                          <span className="text-[10px] px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-bold border border-emerald-200/60">
+                          <span className="text-xs px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-bold border border-emerald-200/60">
                             +{sub.topics.length - 5} more
                           </span>
                         )}
@@ -1205,7 +1205,7 @@ export default function CourseDetailsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#025036] text-[#E5A00D] flex items-center justify-center font-bold">
+              <div className="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center font-bold">
                 <FileCheck size={18} />
               </div>
               <h2 className="text-xl font-black text-gray-900">Linked Online Exams / Test Series</h2>
@@ -1217,9 +1217,9 @@ export default function CourseDetailsPage() {
           <button 
             onClick={() => router.push('/admin/exams/create')}
             className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white shadow-sm transition-all hover:opacity-95 self-start sm:self-auto"
-            style={{ background: '#025036' }}
+            style={{ background: '#0A7A55' }}
           >
-            <Plus size={14} className="text-[#E5A00D]" /> Create New Exam
+            <Plus size={14} className="text-white" /> Create New Exam
           </button>
         </div>
 
@@ -1233,7 +1233,7 @@ export default function CourseDetailsPage() {
             <button 
               onClick={() => router.push('/admin/exams/create')}
               className="mt-3 px-4 py-2 rounded-xl text-xs font-bold text-white shadow-sm hover:opacity-95 transition-all"
-              style={{ background: '#025036' }}
+              style={{ background: '#0A7A55' }}
             >
               + Create Exam in Exam Module
             </button>
@@ -1244,10 +1244,10 @@ export default function CourseDetailsPage() {
               <div key={exam._id} className="p-5 rounded-2xl border border-gray-100 bg-gray-50/50 hover:bg-white hover:border-gray-200 hover:shadow-md transition-all flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#025036] text-[#E5A00D]">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-black uppercase bg-primary text-white">
                       {exam.status || 'PUBLISHED'}
                     </span>
-                    <span className="text-[11px] font-semibold text-gray-500">
+                    <span className="text-xs font-semibold text-gray-500">
                       {exam.settings?.durationMinutes || 180} mins
                     </span>
                   </div>
@@ -1257,7 +1257,7 @@ export default function CourseDetailsPage() {
                     <p>📊 Total Marks: <strong className="text-gray-900">{exam.totalMarks || 300}</strong></p>
                     <p>❓ Questions: <strong className="text-gray-900">{exam.totalQuestions || 0}</strong></p>
                     {exam.settings?.startTime && (
-                      <p className="text-[11px] text-gray-400 pt-1">
+                      <p className="text-xs text-gray-400 pt-1">
                         Starts: {new Date(exam.settings.startTime).toLocaleDateString()}
                       </p>
                     )}
@@ -1265,7 +1265,7 @@ export default function CourseDetailsPage() {
                 </div>
 
                 <div className="pt-3 mt-3 border-t border-gray-100 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-gray-500">
+                  <span className="text-xs font-semibold text-gray-500">
                     {exam.assignedBatches?.length || 0} batch{(exam.assignedBatches?.length || 0) !== 1 ? 'es' : ''} assigned
                   </span>
                   <button
@@ -1286,7 +1286,7 @@ export default function CourseDetailsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#025036] text-[#E5A00D] flex items-center justify-center font-bold">
+              <div className="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center font-bold">
                 <HelpCircle size={18} />
               </div>
               <h2 className="text-xl font-black text-gray-900">Course FAQs</h2>
@@ -1316,7 +1316,7 @@ export default function CourseDetailsPage() {
             {course.faqs.map((faq: any, fIdx: number) => (
               <div key={fIdx} className="p-4 rounded-2xl bg-gray-50 border border-gray-100 space-y-1.5">
                 <h4 className="font-bold text-gray-900 text-sm flex items-start gap-2">
-                  <span className="text-[#E5A00D] font-black">Q.</span>
+                  <span className="text-accent-700 font-black">Q.</span>
                   <span>{faq.question}</span>
                 </h4>
                 <p className="text-xs text-gray-600 pl-4 font-medium leading-relaxed">
@@ -1367,8 +1367,8 @@ export default function CourseDetailsPage() {
                       ]} />
                     </div>
                     <div className="flex flex-wrap gap-1.5 mb-3 pr-8">
-                      <span className="text-[10px] font-bold px-2.5 py-1 rounded-full" style={{ background: ts.bg, color: ts.color }}>{ts.label}</span>
-                      {b.section && <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-gray-100 text-gray-500">Sec {b.section}</span>}
+                      <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: ts.bg, color: ts.color }}>{ts.label}</span>
+                      {b.section && <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-gray-100 text-gray-500">Sec {b.section}</span>}
                     </div>
                     <h3 className="font-bold text-gray-800 text-base mb-1 leading-snug group-hover:text-blue-700 transition-colors pr-6">{b.name}</h3>
                     {b.description && <p className="text-xs text-gray-500 leading-relaxed mb-4 line-clamp-2">{b.description}</p>}
@@ -1468,7 +1468,7 @@ function BulkAssignModal({ batch, token, onClose, onAssigned }: { batch: any, to
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
       <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
         className="bg-white rounded-2xl shadow-xl w-full max-w-sm overflow-hidden flex flex-col">
         <div className="flex items-center justify-between p-4 border-b border-gray-100">
@@ -1491,7 +1491,7 @@ function BulkAssignModal({ batch, token, onClose, onAssigned }: { batch: any, to
           ) : (
             <div className="space-y-4">
               <div>
-                <label className="block text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2">Select Class</label>
+                <label className="block text-xs font-bold text-gray-500 uppercase mb-2">Select Class</label>
                 <select value={selectedClass} onChange={e => { setSelectedClass(e.target.value); setSelectedSection(''); }}
                   className="w-full px-3 py-2.5 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-blue-500 transition-all text-sm font-semibold text-gray-700">
                   <option value="">-- Select Class --</option>
@@ -1503,7 +1503,7 @@ function BulkAssignModal({ batch, token, onClose, onAssigned }: { batch: any, to
 
               {selectedClass && sections.length > 0 && (
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2">Select Section (Optional)</label>
+                  <label className="block text-xs font-bold text-gray-500 uppercase mb-2">Select Section (Optional)</label>
                   <select value={selectedSection} onChange={e => setSelectedSection(e.target.value)}
                     className="w-full px-3 py-2.5 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-blue-500 transition-all text-sm font-semibold text-gray-700">
                     <option value="">-- All Sections --</option>
@@ -1514,7 +1514,7 @@ function BulkAssignModal({ batch, token, onClose, onAssigned }: { batch: any, to
                 </div>
               )}
 
-              <p className="text-[10px] text-gray-400 font-medium mt-1.5 leading-relaxed">
+              <p className="text-xs text-gray-400 font-medium mt-1.5 leading-relaxed">
                 Students matching this selection will be automatically added to the batch. You can also assign individual students from the Students page.
               </p>
             </div>

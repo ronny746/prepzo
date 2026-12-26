@@ -141,9 +141,9 @@ export default function OneOnOnePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FDFDFD] dark:bg-[#23346B] text-slate-900 dark:text-slate-100 font-sans selection:bg-[#0C8044]/20 selection:text-emerald-600">
+    <div className="min-h-screen bg-[#FDFDFD] dark:bg-primary text-slate-900 dark:text-slate-100 font-sans selection:bg-primary-100 selection:text-emerald-600">
       {/* ─── Navigation Bar ────────────────────────────────────────── */}
-      <header className="sticky top-0 z-50 bg-[#23346B]/95 backdrop-blur-md border-b border-white/10 text-white shadow-lg">
+      <header className="sticky top-0 z-50 bg-ink/60 border-b border-white/10 text-white shadow-lg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3 py-1 group">
             <PrepzoLogo variant="light" size="md" badge="1:1 TUTORING" />
@@ -166,7 +166,7 @@ export default function OneOnOnePage() {
             </Link>
             <a
               href="#book-consultation"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0C8044] to-[#0A6C38] px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md shadow-emerald-900/30 hover:shadow-emerald-500/25 hover:scale-[1.02] transition-all"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md shadow-emerald-900/30 hover:shadow-emerald-500/25 hover:scale-[1.02] transition-all"
             >
               <Calendar className="w-4 h-4" />
               Book Free Trial
@@ -178,12 +178,12 @@ export default function OneOnOnePage() {
       {/* ─── Hero Section ─────────────────────────────────────────── */}
       <section className="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-28 border-b border-slate-200/80 dark:border-slate-800">
         {/* Ambient Glows */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-b from-emerald-500/10 via-blue-500/5 to-transparent blur-3xl pointer-events-none" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-emerald-500 blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-4xl mx-auto">
             {/* Top Pill */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-[#0C8044]/10 dark:bg-emerald-950/40 px-4 py-1.5 text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-400 mb-6 shadow-sm">
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-primary-100 dark:bg-emerald-950/40 px-4 py-1.5 text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-400 mb-6 shadow-sm">
               <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <span>Premium 1:1 Online Tutoring for Classes 6–12 | India · Dubai · Kuwait</span>
             </div>
@@ -191,7 +191,7 @@ export default function OneOnOnePage() {
             {/* Main Headline */}
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.1]">
               1 Student.{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#23346B] via-[#1E40AF] to-[#0C8044] dark:from-blue-400 dark:via-indigo-300 dark:to-emerald-400">
+              <span className="text-transparent bg-clip-text bg-primary dark:from-blue-400 dark:via-indigo-300 dark:to-emerald-400">
                 1 Expert Teacher.
               </span>
               <br />
@@ -207,7 +207,7 @@ export default function OneOnOnePage() {
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <a
                 href="#book-consultation"
-                className="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#23346B] via-[#1D3557] to-[#0C8044] px-8 py-4 text-base font-bold text-white shadow-xl shadow-blue-950/20 hover:shadow-2xl hover:scale-[1.02] transition-all"
+                className="inline-flex items-center gap-2.5 rounded-full bg-primary px-8 py-4 text-base font-bold text-white shadow-xl shadow-blue-950/20 hover:shadow-2xl hover:scale-[1.02] transition-all"
               >
                 <span>Book 1:1 Diagnostic & Free Trial</span>
                 <ArrowRight className="w-5 h-5" />
@@ -260,7 +260,7 @@ export default function OneOnOnePage() {
       <section id="system" className="py-20 bg-slate-50/80 dark:bg-[#1E2D5C] border-b border-slate-200/80 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+            <span className="text-xs font-extrabold uppercase text-emerald-600 dark:text-emerald-400">
               Proven Methodology
             </span>
             <h2 className="mt-2 text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
@@ -312,10 +312,10 @@ export default function OneOnOnePage() {
       </section>
 
       {/* ─── Academic Coverage Section ─────────────────────────────── */}
-      <section id="coverage" className="py-20 bg-white dark:bg-[#23346B] border-b border-slate-200/80 dark:border-slate-800">
+      <section id="coverage" className="py-20 bg-white dark:bg-primary border-b border-slate-200/80 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+            <span className="text-xs font-extrabold uppercase text-emerald-600 dark:text-emerald-400">
               Complete Spectrum
             </span>
             <h2 className="mt-2 text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
@@ -328,8 +328,8 @@ export default function OneOnOnePage() {
 
           <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {/* Foundation Stage */}
-            <div className="p-8 rounded-3xl bg-gradient-to-br from-emerald-50/50 via-white to-teal-50/30 dark:from-slate-900 dark:via-slate-900 dark:to-emerald-950/20 border border-emerald-200/70 dark:border-emerald-900/40 shadow-sm relative overflow-hidden">
-              <div className="inline-block px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider mb-4">
+            <div className="p-8 rounded-3xl bg-emerald-50 dark:from-slate-900 dark:via-slate-900 dark:to-emerald-950/20 border border-emerald-200/70 dark:border-emerald-900/40 shadow-sm relative overflow-hidden">
+              <div className="inline-block px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 text-xs font-bold uppercase mb-4">
                 Foundation Years
               </div>
               <h3 className="text-2xl font-black text-slate-900 dark:text-white">
@@ -354,8 +354,8 @@ export default function OneOnOnePage() {
             </div>
 
             {/* Senior Stage */}
-            <div className="p-8 rounded-3xl bg-gradient-to-br from-blue-50/50 via-white to-indigo-50/30 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/20 border border-blue-200/70 dark:border-blue-900/40 shadow-sm relative overflow-hidden">
-              <div className="inline-block px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-300 text-xs font-bold uppercase tracking-wider mb-4">
+            <div className="p-8 rounded-3xl bg-blue-50 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/20 border border-blue-200/70 dark:border-blue-900/40 shadow-sm relative overflow-hidden">
+              <div className="inline-block px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-300 text-xs font-bold uppercase mb-4">
                 Senior & Competitive
               </div>
               <h3 className="text-2xl font-black text-slate-900 dark:text-white">
@@ -381,21 +381,21 @@ export default function OneOnOnePage() {
           </div>
 
           {/* Continuous Journey banner */}
-          <div className="mt-8 max-w-5xl mx-auto p-6 rounded-2xl bg-[#23346B] text-white flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="mt-8 max-w-5xl mx-auto p-6 rounded-2xl bg-primary text-white flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-4">
-              <div className="p-3 rounded-xl bg-[#0C8044]/20 text-emerald-400 border border-emerald-500/30 shrink-0">
+              <div className="p-3 rounded-xl bg-primary-100 text-emerald-400 border border-emerald-500/30 shrink-0">
                 <GraduationCap className="w-6 h-6" />
               </div>
               <div>
                 <h4 className="font-extrabold text-base">One Continuous Journey</h4>
-                <p className="text-xs sm:text-sm text-slate-300">
+                <p className="text-xs sm:text-sm text-white/85">
                   The same personalized approach carries through seamlessly from foundation years all the way to board and competitive ranks.
                 </p>
               </div>
             </div>
             <a
               href="#book-consultation"
-              className="shrink-0 px-5 py-2.5 rounded-full bg-[#0C8044] hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors"
+              className="shrink-0 px-5 py-2.5 rounded-full bg-primary hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors"
             >
               Get Personalized Roadmap
             </a>
@@ -407,7 +407,7 @@ export default function OneOnOnePage() {
       <section id="benefits" className="py-20 bg-slate-50/80 dark:bg-[#1E2D5C] border-b border-slate-200/80 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+            <span className="text-xs font-extrabold uppercase text-emerald-600 dark:text-emerald-400">
               Designed for Convenience & Results
             </span>
             <h2 className="mt-2 text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
@@ -443,10 +443,10 @@ export default function OneOnOnePage() {
       </section>
 
       {/* ─── Global Classroom: India · Dubai · Kuwait ──────────────── */}
-      <section id="global" className="py-20 bg-white dark:bg-[#23346B] border-b border-slate-200/80 dark:border-slate-800">
+      <section id="global" className="py-20 bg-white dark:bg-primary border-b border-slate-200/80 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+            <span className="text-xs font-extrabold uppercase text-emerald-600 dark:text-emerald-400">
               Cross-Border Academic Excellence
             </span>
             <h2 className="mt-2 text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
@@ -490,10 +490,10 @@ export default function OneOnOnePage() {
       </section>
 
       {/* ─── Why Families Choose Prepzo ───────────────────────────── */}
-      <section className="py-20 bg-gradient-to-b from-slate-50 to-emerald-50/30 dark:from-[#060B1A] dark:to-[#0A1628] border-b border-slate-200/80 dark:border-slate-800">
+      <section className="py-20 bg-slate-50 dark:from-[#060B1A] dark:to-[#0A1628] border-b border-slate-200/80 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+            <span className="text-xs font-extrabold uppercase text-emerald-600 dark:text-emerald-400">
               The Prepzo Difference
             </span>
             <h2 className="mt-2 text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
@@ -513,7 +513,7 @@ export default function OneOnOnePage() {
             </div>
 
             <div className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm">
-              <div className="w-12 h-12 rounded-2xl bg-[#0C8044]/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-6">
+              <div className="w-12 h-12 rounded-2xl bg-primary-100 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-6">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-bold text-slate-900 dark:text-white">Real Academic Accountability</h3>
@@ -536,31 +536,31 @@ export default function OneOnOnePage() {
       </section>
 
       {/* ─── Interactive Consultation Booking Form ─────────────────── */}
-      <section id="book-consultation" className="py-20 bg-white dark:bg-[#23346B]">
+      <section id="book-consultation" className="py-20 bg-white dark:bg-primary">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="p-8 sm:p-12 rounded-3xl bg-[#23346B] text-white shadow-2xl border border-white/10 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-[#0C8044]/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="p-8 sm:p-12 rounded-3xl bg-primary text-white shadow-2xl border border-white/10 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-primary-100 rounded-full blur-3xl pointer-events-none" />
 
             <div className="relative z-10 text-center max-w-2xl mx-auto mb-10">
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#0C8044]/20 text-emerald-300 border border-emerald-500/30 px-3.5 py-1 text-xs font-bold mb-4">
+              <div className="inline-flex items-center gap-2 rounded-full bg-primary-100 text-emerald-300 border border-emerald-500/30 px-3.5 py-1 text-xs font-bold mb-4">
                 <Sparkles className="w-3.5 h-3.5" />
                 Book Your 1:1 Diagnostic & Consultation
               </div>
               <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
                 Take the First Step Today
               </h2>
-              <p className="mt-2 text-sm sm:text-base text-slate-300">
+              <p className="mt-2 text-sm sm:text-base text-white/85">
                 Experience the power of dedicated 1:1 guidance with a complimentary academic diagnostic session.
               </p>
             </div>
 
             {formSubmitted ? (
               <div className="p-8 rounded-2xl bg-white/5 border border-emerald-500/40 text-center max-w-lg mx-auto">
-                <div className="w-14 h-14 rounded-full bg-[#0C8044]/20 text-emerald-400 flex items-center justify-center mx-auto mb-4 border border-emerald-500/30">
+                <div className="w-14 h-14 rounded-full bg-primary-100 text-emerald-400 flex items-center justify-center mx-auto mb-4 border border-emerald-500/30">
                   <Check className="w-8 h-8" />
                 </div>
                 <h3 className="text-xl font-bold text-white">Consultation Request Received!</h3>
-                <p className="text-sm text-slate-300 mt-2">
+                <p className="text-sm text-white/85 mt-2">
                   Our academic counselor will contact you within 24 hours to schedule the 1:1 diagnostic session.
                 </p>
                 <button
@@ -574,7 +574,7 @@ export default function OneOnOnePage() {
               <form onSubmit={handleSubmit} className="space-y-6 max-w-2xl mx-auto relative z-10">
                 {/* Location Selector */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                  <label className="block text-xs font-bold uppercase text-white/85 mb-2">
                     Select Your Country / Region
                   </label>
                   <div className="grid grid-cols-3 gap-3">
@@ -585,8 +585,8 @@ export default function OneOnOnePage() {
                         onClick={() => setSelectedLocation(loc)}
                         className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border transition-all ${
                           selectedLocation === loc
-                            ? 'bg-[#0C8044] text-slate-950 border-emerald-400 shadow-md'
-                            : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10'
+                            ? 'bg-primary text-slate-950 border-emerald-400 shadow-md'
+                            : 'bg-white/5 text-white/85 border-white/10 hover:bg-white/10'
                         }`}
                       >
                         {loc}
@@ -598,7 +598,7 @@ export default function OneOnOnePage() {
                 {/* Grade & Curriculum Selector */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                    <label className="block text-xs font-bold uppercase text-white/85 mb-2">
                       Student Grade / Class
                     </label>
                     <select
@@ -618,7 +618,7 @@ export default function OneOnOnePage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                    <label className="block text-xs font-bold uppercase text-white/85 mb-2">
                       Target Curriculum / Goal
                     </label>
                     <select
@@ -637,11 +637,11 @@ export default function OneOnOnePage() {
                 {/* Names */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                    <label className="block text-xs font-bold uppercase text-white/85 mb-2">
                       Parent's Name
                     </label>
                     <div className="relative">
-                      <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+                      <User className="w-4 h-4 text-white/85 absolute left-3.5 top-3.5" />
                       <input
                         type="text"
                         required
@@ -654,11 +654,11 @@ export default function OneOnOnePage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                    <label className="block text-xs font-bold uppercase text-white/85 mb-2">
                       Student's Name
                     </label>
                     <div className="relative">
-                      <School className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+                      <School className="w-4 h-4 text-white/85 absolute left-3.5 top-3.5" />
                       <input
                         type="text"
                         required
@@ -674,11 +674,11 @@ export default function OneOnOnePage() {
                 {/* Contact */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                    <label className="block text-xs font-bold uppercase text-white/85 mb-2">
                       WhatsApp / Phone Number
                     </label>
                     <div className="relative">
-                      <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+                      <Phone className="w-4 h-4 text-white/85 absolute left-3.5 top-3.5" />
                       <input
                         type="tel"
                         required
@@ -691,11 +691,11 @@ export default function OneOnOnePage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                    <label className="block text-xs font-bold uppercase text-white/85 mb-2">
                       Email Address
                     </label>
                     <div className="relative">
-                      <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+                      <Mail className="w-4 h-4 text-white/85 absolute left-3.5 top-3.5" />
                       <input
                         type="email"
                         required
@@ -710,7 +710,7 @@ export default function OneOnOnePage() {
 
                 <button
                   type="submit"
-                  className="w-full py-4 rounded-xl bg-gradient-to-r from-[#0C8044] to-[#0A6C38] text-white font-bold text-base shadow-lg shadow-emerald-950/40 hover:scale-[1.01] transition-all flex items-center justify-center gap-2"
+                  className="w-full py-4 rounded-xl bg-primary text-white font-bold text-base shadow-lg shadow-emerald-950/40 hover:scale-[1.01] transition-all flex items-center justify-center gap-2"
                 >
                   <Send className="w-4 h-4" />
                   Request Free 1:1 Diagnostic Session

@@ -107,10 +107,10 @@ export default function TeacherTimetablePage() {
           <div>
             <div className="flex items-center gap-2">
               <h2 className="flex items-center gap-2 text-lg font-bold text-surface-900 dark:text-white">
-                <CalendarDays className="text-[#1a7a35]" size={20} /> Weekly Class Plan
+                <CalendarDays className="text-primary" size={20} /> Weekly Class Plan
               </h2>
               {selectedBatchObj && (
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#ecfdf5] text-[#1a7a35] border border-[#1a7a35]/20">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#ecfdf5] text-primary border border-primary/20">
                   {selectedBatchObj.name}{selectedBatchObj.section ? ` · Sec ${selectedBatchObj.section}` : ''}
                 </span>
               )}
@@ -124,7 +124,7 @@ export default function TeacherTimetablePage() {
             {/* Batch Filter Dropdown */}
             {batches.length > 0 && (
               <div className="flex items-center gap-1.5 bg-surface-50 dark:bg-surface-800 border border-surface-200 dark:border-surface-700 rounded-xl px-3 py-1.5">
-                <Filter size={14} className="text-[#1a7a35]" />
+                <Filter size={14} className="text-primary" />
                 <span className="text-xs font-bold text-surface-600 dark:text-surface-300 mr-1">Batch:</span>
                 <select
                   value={selectedBatchFilter}
@@ -160,7 +160,7 @@ export default function TeacherTimetablePage() {
               onClick={() => setSelectedBatchFilter('ALL')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
                 selectedBatchFilter === 'ALL'
-                  ? 'bg-[#1a7a35] text-white shadow-sm'
+                  ? 'bg-primary text-white shadow-sm'
                   : 'bg-surface-100 dark:bg-surface-800 text-surface-700 dark:text-surface-300 hover:bg-surface-200'
               }`}
             >
@@ -173,7 +173,7 @@ export default function TeacherTimetablePage() {
                 onClick={() => setSelectedBatchFilter(batch._id)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
                   selectedBatchFilter === batch._id
-                    ? 'bg-[#1a7a35] text-white shadow-sm'
+                    ? 'bg-primary text-white shadow-sm'
                     : 'bg-surface-100 dark:bg-surface-800 text-surface-700 dark:text-surface-300 hover:bg-surface-200'
                 }`}
               >
@@ -192,7 +192,7 @@ export default function TeacherTimetablePage() {
                 key={key} 
                 className={`rounded-2xl border p-4 transition-all ${
                   isToday 
-                    ? 'border-[#1a7a35]/40 bg-[#f7fdf9] dark:bg-surface-900 shadow-sm' 
+                    ? 'border-primary/40 bg-[#f7fdf9] dark:bg-surface-900 shadow-sm' 
                     : 'border-surface-200 bg-white dark:border-surface-700 dark:bg-surface-900'
                 }`}
               >
@@ -201,7 +201,7 @@ export default function TeacherTimetablePage() {
                     <h3 className="font-bold text-surface-900 dark:text-white flex items-center gap-1.5">
                       {label}
                       {isToday && (
-                        <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-[#1a7a35] text-white">
+                        <span className="text-xs font-bold px-1.5 py-0.2 rounded bg-primary text-white">
                           Today
                         </span>
                       )}
@@ -229,7 +229,7 @@ export default function TeacherTimetablePage() {
                             {item.subjectId?.name || 'Subject not set'}
                           </p>
                           {item.isRescheduled && (
-                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">
+                            <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">
                               Rescheduled
                             </span>
                           )}
@@ -238,12 +238,12 @@ export default function TeacherTimetablePage() {
                           {item.batchId?.name || 'Batch'}{item.batchId?.section ? ` · ${item.batchId.section}` : ''}
                         </p>
                         <div className="flex items-center justify-between mt-2 pt-1 border-t border-primary-100/60 dark:border-primary-900/40">
-                          <p className="text-xs font-semibold text-[#1a7a35] dark:text-primary-300">
+                          <p className="text-xs font-semibold text-primary dark:text-primary-300">
                             {readableTime(item.startTime)} – {readableTime(item.endTime)}
                           </p>
                           <button
                             onClick={() => router.push(`/teacher/live-classes?batchId=${item.batchId?._id || item.batchId}`)}
-                            className="text-[11px] font-bold text-[#1a7a35] hover:underline"
+                            className="text-xs font-bold text-primary hover:underline"
                           >
                             Live Class →
                           </button>

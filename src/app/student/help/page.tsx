@@ -79,7 +79,7 @@ export default function StudentHelpPage() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      <div className="rounded-2xl bg-gradient-to-br from-[#005C42] to-[#025036] text-white p-6 sm:p-8">
+      <div className="rounded-2xl bg-primary text-white p-6 sm:p-8">
         <div className="flex items-center gap-3 mb-2">
           <LifeBuoy size={26} />
           <h1 className="text-xl sm:text-2xl font-bold">{t('student.help.title')}</h1>
@@ -88,7 +88,7 @@ export default function StudentHelpPage() {
         {contact.phone && (
           <a
             href={`tel:${dial}`}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white text-[#005C42] px-5 py-3 font-bold text-base sm:text-lg hover:bg-emerald-50 transition-colors"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white text-primary px-5 py-3 font-bold text-base sm:text-lg hover:bg-emerald-50 transition-colors"
           >
             <Phone size={18} /> {contact.phone}
           </a>
@@ -96,7 +96,7 @@ export default function StudentHelpPage() {
       </div>
 
       {loading ? (
-        <div className="flex justify-center py-8 text-gray-400">
+        <div className="flex justify-center py-8 text-white/85">
           <Loader2 className="animate-spin" size={24} aria-label={t('student.help.loading')} />
         </div>
       ) : channels.length === 0 ? (

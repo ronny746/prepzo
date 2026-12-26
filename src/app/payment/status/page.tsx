@@ -131,23 +131,23 @@ function PaymentStatusContent() {
           <div
             className={`p-8 text-center text-white ${
               isSuccess
-                ? 'bg-gradient-to-br from-emerald-600 to-teal-700'
+                ? 'bg-primary'
                 : isFailed
-                ? 'bg-gradient-to-br from-red-600 to-rose-700'
-                : 'bg-gradient-to-br from-amber-500 to-orange-600'
+                ? 'bg-red-600'
+                : 'bg-amber-500'
             }`}
           >
             <div className="flex justify-center mb-4">
               {isSuccess ? (
-                <div className="w-20 h-20 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center ring-8 ring-white/10">
+                <div className="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center ring-8 ring-white/10">
                   <CheckCircle2 size={44} className="text-white" />
                 </div>
               ) : isFailed ? (
-                <div className="w-20 h-20 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center ring-8 ring-white/10">
+                <div className="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center ring-8 ring-white/10">
                   <XCircle size={44} className="text-white" />
                 </div>
               ) : (
-                <div className="w-20 h-20 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center ring-8 ring-white/10 animate-spin">
+                <div className="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center ring-8 ring-white/10 animate-spin">
                   <Clock size={44} className="text-white" />
                 </div>
               )}
@@ -213,7 +213,7 @@ function PaymentStatusContent() {
                   {courseId ? (
                     <Link
                       href={`/student/course/${courseId}${tabQuery}`}
-                      className="w-full py-3.5 px-4 rounded-xl text-white font-bold text-sm bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 transition-all shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2"
+                      className="w-full py-3.5 px-4 rounded-xl text-white font-bold text-sm bg-primary hover:from-emerald-700 hover:to-teal-700 transition-all shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2"
                     >
                       <BookOpen size={18} />
                       Go to Course
@@ -232,7 +232,7 @@ function PaymentStatusContent() {
                   {courseId ? (
                     <Link
                       href={`/course/${courseId}`}
-                      className="w-full py-3.5 px-4 rounded-xl text-white font-bold text-sm bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 transition-all shadow-lg shadow-red-600/20 flex items-center justify-center gap-2"
+                      className="w-full py-3.5 px-4 rounded-xl text-white font-bold text-sm bg-red-600 hover:from-red-700 hover:to-rose-700 transition-all shadow-lg shadow-red-600/20 flex items-center justify-center gap-2"
                     >
                       <RefreshCw size={18} />
                       Retry Payment

@@ -154,7 +154,7 @@ export function FileExplorer({
                   <div className="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1.5 pointer-events-none">
                     {isTeacherView && selectedBatchId && selectedBatchId !== 'all' && (
                       <span className={cn(
-                        "px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shadow-sm backdrop-blur-md",
+                        "px-2.5 py-1 rounded-lg text-xs font-black uppercase flex items-center gap-1 shadow-sm",
                         isUnlocked
                           ? "bg-emerald-500/90 text-white"
                           : "bg-amber-500/90 text-white"
@@ -171,7 +171,7 @@ export function FileExplorer({
                         <button 
                           onClick={(e) => { e.stopPropagation(); onToggleUnlock(folder, !isUnlocked); }}
                           className={cn(
-                            "flex items-center gap-1 px-3 py-1.5 rounded-lg shadow-md text-xs font-black transition-all backdrop-blur-md",
+                            "flex items-center gap-1 px-3 py-1.5 rounded-lg shadow-md text-xs font-black transition-all",
                             isUnlocked 
                               ? "bg-amber-100 text-amber-900 hover:bg-amber-200 border border-amber-300" 
                               : "bg-emerald-600 text-white hover:bg-emerald-700 shadow-emerald-600/30"
@@ -186,7 +186,7 @@ export function FileExplorer({
                       {!isTeacherView && onAssignCourses && (
                         <button 
                           onClick={(e) => { e.stopPropagation(); onAssignCourses(folder); }}
-                          className="flex items-center gap-1 px-2 py-1 bg-white/95 hover:bg-amber-50 text-gray-700 hover:text-amber-600 rounded-md shadow-sm text-[11px] font-bold transition-colors backdrop-blur-sm"
+                          className="flex items-center gap-1 px-2 py-1 bg-white/95 hover:bg-amber-50 text-gray-700 hover:text-amber-600 rounded-md shadow-sm text-xs font-bold transition-colors"
                           title="Assign to Courses"
                         >
                           <Layers className="w-3 h-3 text-amber-500" /> Assign Courses
@@ -196,7 +196,7 @@ export function FileExplorer({
                       {!isTeacherView && onEdit && (
                         <button 
                           onClick={(e) => { e.stopPropagation(); onEdit(folder); }}
-                          className="flex items-center gap-1 px-2 py-1 bg-white/95 hover:bg-blue-50 text-gray-700 hover:text-blue-600 rounded-md shadow-sm text-[11px] font-bold transition-colors backdrop-blur-sm"
+                          className="flex items-center gap-1 px-2 py-1 bg-white/95 hover:bg-blue-50 text-gray-700 hover:text-blue-600 rounded-md shadow-sm text-xs font-bold transition-colors"
                         >
                           <Edit2 className="w-3 h-3" /> Edit
                         </button>
@@ -205,7 +205,7 @@ export function FileExplorer({
                       {!isTeacherView && onMove && (
                         <button 
                           onClick={(e) => { e.stopPropagation(); onMove(folder); }}
-                          className="flex items-center gap-1 px-2 py-1 bg-white/95 hover:bg-indigo-50 text-gray-700 hover:text-indigo-600 rounded-md shadow-sm text-[11px] font-bold transition-colors backdrop-blur-sm"
+                          className="flex items-center gap-1 px-2 py-1 bg-white/95 hover:bg-indigo-50 text-gray-700 hover:text-indigo-600 rounded-md shadow-sm text-xs font-bold transition-colors"
                         >
                           <MoveRight className="w-3 h-3" /> Move
                         </button>
@@ -215,7 +215,7 @@ export function FileExplorer({
                         <button 
                           onClick={(e) => { e.stopPropagation(); onToggleActive(folder); }}
                           className={cn(
-                            "flex items-center gap-1 px-2 py-1 bg-white/95 rounded-md shadow-sm text-[11px] font-bold transition-colors backdrop-blur-sm",
+                            "flex items-center gap-1 px-2 py-1 bg-white/95 rounded-md shadow-sm text-xs font-bold transition-colors",
                             folder.isActive !== false 
                               ? "hover:bg-yellow-50 text-gray-700 hover:text-yellow-600" 
                               : "hover:bg-green-50 text-gray-700 hover:text-green-600"
@@ -229,7 +229,7 @@ export function FileExplorer({
                       {!isTeacherView && onDelete && (
                         <button 
                           onClick={(e) => { e.stopPropagation(); onDelete(folder._id); }}
-                          className="flex items-center gap-1 px-2 py-1 bg-white/95 hover:bg-red-50 text-gray-700 hover:text-red-600 rounded-md shadow-sm text-[11px] font-bold transition-colors backdrop-blur-sm"
+                          className="flex items-center gap-1 px-2 py-1 bg-white/95 hover:bg-red-50 text-gray-700 hover:text-red-600 rounded-md shadow-sm text-xs font-bold transition-colors"
                         >
                           <Trash className="w-3 h-3" /> Delete
                         </button>
@@ -237,8 +237,8 @@ export function FileExplorer({
                     </div>
                   )}
 
-                  <div className="h-32 bg-gradient-to-br from-blue-50/80 to-indigo-50/80 dark:from-surface-700 dark:to-surface-800 flex items-center justify-center relative overflow-hidden group-hover:from-blue-100/80 group-hover:to-indigo-100/80 transition-colors">
-                    <div className="p-3.5 bg-white/70 dark:bg-black/20 rounded-2xl backdrop-blur-md shadow-sm group-hover:scale-110 transition-transform duration-300 group-hover:shadow-md">
+                  <div className="h-32 bg-blue-50 dark:from-surface-700 dark:to-surface-800 flex items-center justify-center relative overflow-hidden group-hover:from-blue-100/80 group-hover:to-indigo-100/80 transition-colors">
+                    <div className="p-3.5 bg-white/70 dark:bg-black/20 rounded-2xl shadow-sm group-hover:scale-110 transition-transform duration-300 group-hover:shadow-md">
                       <Folder className="w-10 h-10 text-indigo-500 fill-indigo-100/50" strokeWidth={1.5} />
                     </div>
                   </div>
@@ -252,12 +252,12 @@ export function FileExplorer({
                     {assignedCourses.length > 0 && (
                       <div className="flex flex-wrap items-center justify-center gap-1 mt-0.5">
                         {assignedCourses.slice(0, 2).map((c, i) => (
-                          <span key={i} className="text-[10px] bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full font-bold">
+                          <span key={i} className="text-xs bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full font-bold">
                             {c.name || c}
                           </span>
                         ))}
                         {assignedCourses.length > 2 && (
-                          <span className="text-[10px] bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded-full font-bold">
+                          <span className="text-xs bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded-full font-bold">
                             +{assignedCourses.length - 2}
                           </span>
                         )}
@@ -265,7 +265,7 @@ export function FileExplorer({
                     )}
 
                     {!readOnly && !isTeacherView && !folder.batchId && (!folder.batchIds || folder.batchIds.length === 0) && assignedCourses.length === 0 && (
-                      <span className="text-[10px] text-primary-600 bg-primary-50 px-2 py-0.5 rounded-full font-semibold mt-0.5">
+                      <span className="text-xs text-primary-600 bg-primary-50 px-2 py-0.5 rounded-full font-semibold mt-0.5">
                         Material Bank
                       </span>
                     )}
@@ -310,7 +310,7 @@ export function FileExplorer({
                   <div className="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1.5 pointer-events-none">
                     {isTeacherView && selectedBatchId && selectedBatchId !== 'all' && (
                       <span className={cn(
-                        "px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shadow-sm backdrop-blur-md",
+                        "px-2.5 py-1 rounded-lg text-xs font-black uppercase flex items-center gap-1 shadow-sm",
                         isUnlocked
                           ? "bg-emerald-500/90 text-white"
                           : "bg-amber-500/90 text-white"
@@ -328,7 +328,7 @@ export function FileExplorer({
                         <button 
                           onClick={(e) => { e.stopPropagation(); onToggleUnlock(file, !isUnlocked); }}
                           className={cn(
-                            "flex items-center gap-1 px-3 py-1.5 rounded-lg shadow-md text-xs font-black transition-all backdrop-blur-md",
+                            "flex items-center gap-1 px-3 py-1.5 rounded-lg shadow-md text-xs font-black transition-all",
                             isUnlocked 
                               ? "bg-amber-100 text-amber-900 hover:bg-amber-200 border border-amber-300" 
                               : "bg-emerald-600 text-white hover:bg-emerald-700 shadow-emerald-600/30"
@@ -343,7 +343,7 @@ export function FileExplorer({
                       {!isTeacherView && onAssignCourses && (
                         <button 
                           onClick={(e) => { e.stopPropagation(); onAssignCourses(file); }}
-                          className="flex items-center gap-1 px-2 py-1 bg-white/95 hover:bg-amber-50 text-gray-700 hover:text-amber-600 rounded-md shadow-sm text-[11px] font-bold transition-colors backdrop-blur-sm"
+                          className="flex items-center gap-1 px-2 py-1 bg-white/95 hover:bg-amber-50 text-gray-700 hover:text-amber-600 rounded-md shadow-sm text-xs font-bold transition-colors"
                           title="Assign to Courses"
                         >
                           <Layers className="w-3 h-3 text-amber-500" /> Assign Courses
@@ -353,7 +353,7 @@ export function FileExplorer({
                       {!isTeacherView && onEdit && (
                         <button 
                           onClick={(e) => { e.stopPropagation(); onEdit(file); }}
-                          className="flex items-center gap-1 px-2 py-1 bg-white/95 hover:bg-blue-50 text-gray-700 hover:text-blue-600 rounded-md shadow-sm text-[11px] font-bold transition-colors backdrop-blur-sm"
+                          className="flex items-center gap-1 px-2 py-1 bg-white/95 hover:bg-blue-50 text-gray-700 hover:text-blue-600 rounded-md shadow-sm text-xs font-bold transition-colors"
                         >
                           <Edit2 className="w-3 h-3" /> Edit
                         </button>
@@ -362,7 +362,7 @@ export function FileExplorer({
                       {!isTeacherView && onMove && (
                         <button 
                           onClick={(e) => { e.stopPropagation(); onMove(file); }}
-                          className="flex items-center gap-1 px-2 py-1 bg-white/95 hover:bg-indigo-50 text-gray-700 hover:text-indigo-600 rounded-md shadow-sm text-[11px] font-bold transition-colors backdrop-blur-sm"
+                          className="flex items-center gap-1 px-2 py-1 bg-white/95 hover:bg-indigo-50 text-gray-700 hover:text-indigo-600 rounded-md shadow-sm text-xs font-bold transition-colors"
                         >
                           <MoveRight className="w-3 h-3" /> Move
                         </button>
@@ -372,7 +372,7 @@ export function FileExplorer({
                         <button 
                           onClick={(e) => { e.stopPropagation(); onToggleActive(file); }}
                           className={cn(
-                            "flex items-center gap-1 px-2 py-1 bg-white/95 rounded-md shadow-sm text-[11px] font-bold transition-colors backdrop-blur-sm",
+                            "flex items-center gap-1 px-2 py-1 bg-white/95 rounded-md shadow-sm text-xs font-bold transition-colors",
                             file.isActive !== false 
                               ? "hover:bg-yellow-50 text-gray-700 hover:text-yellow-600" 
                               : "hover:bg-green-50 text-gray-700 hover:text-green-600"
@@ -386,7 +386,7 @@ export function FileExplorer({
                       {!isTeacherView && onDelete && (
                         <button 
                           onClick={(e) => { e.stopPropagation(); onDelete(file._id); }}
-                          className="flex items-center gap-1 px-2 py-1 bg-white/95 hover:bg-red-50 text-gray-700 hover:text-red-600 rounded-md shadow-sm text-[11px] font-bold transition-colors backdrop-blur-sm"
+                          className="flex items-center gap-1 px-2 py-1 bg-white/95 hover:bg-red-50 text-gray-700 hover:text-red-600 rounded-md shadow-sm text-xs font-bold transition-colors"
                         >
                           <Trash className="w-3 h-3" /> Delete
                         </button>
@@ -422,7 +422,7 @@ export function FileExplorer({
                         </span>
                      </div>
                      <div className="flex items-center justify-between mt-1.5 pl-11">
-                       <span className="text-[11px] text-primary-100/80 line-clamp-1 font-medium">
+                       <span className="text-xs text-primary-100/80 line-clamp-1 font-medium">
                          {chapter?.series || file.kindLabel || file.type} • {
                            file.note ? (chapter?.series ? `${file.kindLabel} • ${file.note}` : file.note) : chapter ? file.type : assignedCourses.length > 0 
                              ? `${assignedCourses.length} Course${assignedCourses.length > 1 ? 's' : ''}` 

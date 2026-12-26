@@ -44,7 +44,7 @@ export default function FreeTrialPage() {
       {/* Main Content */}
       <main className="flex-1 flex items-center justify-center p-6 relative overflow-hidden">
         {/* Decorative background */}
-        <div className="absolute top-0 left-0 w-full h-[300px]" style={{ background: "linear-gradient(135deg, #0033a0 0%, #7b3fa0 100%)" }} />
+        <div className="absolute top-0 left-0 w-full h-[300px]" style={{ background: "#0A7A55" }} />
 
         <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-5 bg-white rounded-3xl shadow-2xl overflow-hidden z-10 relative">
           
@@ -83,7 +83,7 @@ export default function FreeTrialPage() {
               <form onSubmit={handleSubmit} className="space-y-5">
                 {/* Name */}
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Full Name</label>
+                  <label className="block text-xs font-bold text-gray-700 uppercase mb-2">Full Name</label>
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                       <User className="w-5 h-5 text-gray-400" />
@@ -93,7 +93,7 @@ export default function FreeTrialPage() {
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({...formData, name: e.target.value})}
-                      className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl bg-gray-50 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#0033a0] focus:border-transparent transition-all font-medium"
+                      className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl bg-gray-50 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-medium"
                       placeholder="e.g. Anjali Singh"
                     />
                   </div>
@@ -102,7 +102,7 @@ export default function FreeTrialPage() {
                 {/* Phone & Target Year */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Phone Number</label>
+                    <label className="block text-xs font-bold text-gray-700 uppercase mb-2">Phone Number</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                         <Phone className="w-5 h-5 text-gray-400" />
@@ -112,13 +112,13 @@ export default function FreeTrialPage() {
                         required
                         value={formData.phone}
                         onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                        className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl bg-gray-50 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#0033a0] focus:border-transparent transition-all font-medium"
+                        className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl bg-gray-50 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-medium"
                         placeholder="+91"
                       />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Target Year</label>
+                    <label className="block text-xs font-bold text-gray-700 uppercase mb-2">Target Year</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                         <GraduationCap className="w-5 h-5 text-gray-400" />
@@ -126,7 +126,7 @@ export default function FreeTrialPage() {
                       <select
                         value={formData.targetYear}
                         onChange={(e) => setFormData({...formData, targetYear: e.target.value})}
-                        className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl bg-gray-50 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#0033a0] focus:border-transparent transition-all font-medium appearance-none"
+                        className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl bg-gray-50 text-gray-900 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-medium appearance-none"
                       >
                         <option value="2024">NEET 2024</option>
                         <option value="2025">NEET 2025</option>
@@ -138,7 +138,7 @@ export default function FreeTrialPage() {
 
                 {/* Email */}
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Email Address</label>
+                  <label className="block text-xs font-bold text-gray-700 uppercase mb-2">Email Address</label>
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                       <Mail className="w-5 h-5 text-gray-400" />
@@ -148,7 +148,7 @@ export default function FreeTrialPage() {
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({...formData, email: e.target.value})}
-                      className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl bg-gray-50 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#0033a0] focus:border-transparent transition-all font-medium"
+                      className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl bg-gray-50 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-medium"
                       placeholder="you@example.com"
                     />
                   </div>
@@ -161,7 +161,7 @@ export default function FreeTrialPage() {
                   type="submit"
                   disabled={isSubmitting}
                   className="w-full mt-4 flex items-center justify-center gap-2 py-4 rounded-xl font-bold text-white transition-all disabled:opacity-70 disabled:cursor-not-allowed"
-                  style={{ background: "linear-gradient(135deg, #0033a0, #7b3fa0)", boxShadow: "0 8px 25px rgba(0,51,160,0.25)" }}
+                  style={{ background: "#0A7A55", boxShadow: "0 8px 25px rgba(0,51,160,0.25)" }}
                 >
                   {isSubmitting ? (
                     <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />

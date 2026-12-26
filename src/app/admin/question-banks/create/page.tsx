@@ -444,7 +444,7 @@ function QuestionBankBuilderContent() {
                           
                           <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-4 p-3 bg-white border rounded-lg shadow-sm">
                             <div>
-                              <label className="text-[10px] font-semibold text-gray-500 block mb-1 uppercase tracking-wider">Type</label>
+                              <label className="text-xs font-semibold text-gray-500 block mb-1 uppercase ">Type</label>
                               <select 
                                 className="w-full border rounded p-1.5 text-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500 font-semibold"
                                 value={editQuestionState.type || 'MCQ'} 
@@ -464,19 +464,19 @@ function QuestionBankBuilderContent() {
                               </select>
                             </div>
                             <div>
-                              <label className="text-[10px] font-semibold text-gray-500 block mb-1 uppercase tracking-wider">Subject</label>
+                              <label className="text-xs font-semibold text-gray-500 block mb-1 uppercase ">Subject</label>
                               <input type="text" className="w-full border rounded p-1.5 text-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500" value={editQuestionState.subjectName || (typeof editQuestionState.subject === 'string' ? editQuestionState.subject : editQuestionState.subject?.name) || ''} onChange={(e) => setEditQuestionState({...editQuestionState, subjectName: e.target.value})} placeholder="Subject name" />
                             </div>
                             <div>
-                              <label className="text-[10px] font-semibold text-gray-500 block mb-1 uppercase tracking-wider">Chapter</label>
+                              <label className="text-xs font-semibold text-gray-500 block mb-1 uppercase ">Chapter</label>
                               <input type="text" className="w-full border rounded p-1.5 text-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500" value={editQuestionState.chapterName || (typeof editQuestionState.chapter === 'string' ? editQuestionState.chapter : editQuestionState.chapter?.name) || ''} onChange={(e) => setEditQuestionState({...editQuestionState, chapterName: e.target.value})} placeholder="e.g. Kinematics" />
                             </div>
                             <div>
-                              <label className="text-[10px] font-semibold text-gray-500 block mb-1 uppercase tracking-wider">Topic</label>
+                              <label className="text-xs font-semibold text-gray-500 block mb-1 uppercase ">Topic</label>
                               <input type="text" className="w-full border rounded p-1.5 text-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500" value={editQuestionState.topicName || (typeof editQuestionState.topic === 'string' ? editQuestionState.topic : editQuestionState.topic?.name) || ''} onChange={(e) => setEditQuestionState({...editQuestionState, topicName: e.target.value})} placeholder="e.g. Motion in 1D" />
                             </div>
                             <div>
-                              <label className="text-[10px] font-semibold text-gray-500 block mb-1 uppercase tracking-wider">Difficulty</label>
+                              <label className="text-xs font-semibold text-gray-500 block mb-1 uppercase ">Difficulty</label>
                               <select className="w-full border rounded p-1.5 text-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500" value={editQuestionState.difficulty || 'Medium'} onChange={(e) => setEditQuestionState({...editQuestionState, difficulty: e.target.value})}>
                                 <option value="Easy">Easy</option>
                                 <option value="Medium">Medium</option>
@@ -511,7 +511,7 @@ function QuestionBankBuilderContent() {
                                 onChange={(e) => setEditQuestionState({...editQuestionState, correctAnswerText: e.target.value})} 
                                 placeholder="e.g. 1 or 45 or True" 
                               />
-                              <p className="text-[11px] text-blue-600 mt-1">Numerical or text answer evaluated automatically.</p>
+                              <p className="text-xs text-blue-600 mt-1">Numerical or text answer evaluated automatically.</p>
                             </div>
                           )}
 
@@ -580,7 +580,7 @@ function QuestionBankBuilderContent() {
                                       }
                                     }}
                                   />
-                                  <span className="text-[10px] text-gray-500">Correct</span>
+                                  <span className="text-xs text-gray-500">Correct</span>
                                 </div>
                               </div>
                             ))}

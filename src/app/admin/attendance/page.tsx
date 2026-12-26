@@ -363,10 +363,10 @@ export default function AdminAttendancePage() {
       {/* Overview Metric Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
         <Card 
-          className="p-4 text-center cursor-pointer hover:border-[#1a7a35]/40 transition-colors"
+          className="p-4 text-center cursor-pointer hover:border-primary/40 transition-colors"
           onClick={() => { setActiveTab('batches'); setSelectedBatchId(null); }}
         >
-          <p className="text-2xl font-black text-[#1a7a35]">{batches.length}</p>
+          <p className="text-2xl font-black text-primary">{batches.length}</p>
           <p className="text-xs font-bold text-surface-500 mt-1 flex items-center justify-center gap-1.5">
             <Layers size={13} /> Total Batches
           </p>
@@ -416,7 +416,7 @@ export default function AdminAttendancePage() {
             onClick={() => { setActiveTab('batches'); setSelectedBatchId(null); }}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
               activeTab === 'batches' && !selectedBatchId
-                ? 'bg-[#1a7a35] text-white shadow-sm'
+                ? 'bg-primary text-white shadow-sm'
                 : 'bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-200'
             }`}
           >
@@ -426,13 +426,13 @@ export default function AdminAttendancePage() {
             onClick={() => { setActiveTab('leaves'); setSelectedBatchId(null); }}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 relative ${
               activeTab === 'leaves'
-                ? 'bg-[#1a7a35] text-white shadow-sm'
+                ? 'bg-primary text-white shadow-sm'
                 : 'bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-200'
             }`}
           >
             <CalendarX size={15} /> Teacher Leave Applications
             {pendingLeavesCount > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full bg-amber-500 text-white text-[10px] font-black">
+              <span className="px-1.5 py-0.2 rounded-full bg-amber-500 text-white text-xs font-black">
                 {pendingLeavesCount}
               </span>
             )}
@@ -441,7 +441,7 @@ export default function AdminAttendancePage() {
             onClick={() => { setActiveTab('logs'); setSelectedBatchId(null); }}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
               activeTab === 'logs'
-                ? 'bg-[#1a7a35] text-white shadow-sm'
+                ? 'bg-primary text-white shadow-sm'
                 : 'bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-200'
             }`}
           >
@@ -477,14 +477,14 @@ export default function AdminAttendancePage() {
                     placeholder="Search batch by name, section, or course..."
                     value={batchSearch}
                     onChange={e => setBatchSearch(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 focus:outline-none focus:ring-2 focus:ring-[#1a7a35]"
+                    className="w-full pl-9 pr-3 py-2 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>
                 <div>
                   <select
                     value={batchCourseFilter}
                     onChange={e => setBatchCourseFilter(e.target.value)}
-                    className="w-full py-2 px-3 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 focus:outline-none focus:ring-2 focus:ring-[#1a7a35]"
+                    className="w-full py-2 px-3 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 focus:outline-none focus:ring-2 focus:ring-primary"
                   >
                     <option value="">All Courses</option>
                     {uniqueCourses.map(c => (
@@ -519,22 +519,22 @@ export default function AdminAttendancePage() {
                     return (
                       <Card
                         key={batch._id}
-                        className="p-5 hover:shadow-lg hover:border-[#1a7a35]/40 transition-all duration-200 cursor-pointer flex flex-col justify-between group rounded-2xl border-surface-200 dark:border-surface-800"
+                        className="p-5 hover:shadow-lg hover:border-primary/40 transition-all duration-200 cursor-pointer flex flex-col justify-between group rounded-2xl border-surface-200 dark:border-surface-800"
                         onClick={() => setSelectedBatchId(String(batch._id))}
                       >
                         <div>
                           {/* Badges */}
                           <div className="flex items-center justify-between gap-2 mb-3">
-                            <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900/50 truncate max-w-[170px]">
+                            <span className="text-xs font-extrabold uppercase px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900/50 truncate max-w-[170px]">
                               {courseName}
                             </span>
-                            <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-lg bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300">
+                            <span className="text-xs font-bold uppercase px-2 py-0.5 rounded-lg bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300">
                               {batch.type || 'offline'}
                             </span>
                           </div>
 
                           {/* Batch Title */}
-                          <h3 className="text-base font-bold text-surface-900 dark:text-white group-hover:text-[#1a7a35] transition-colors flex items-center justify-between">
+                          <h3 className="text-base font-bold text-surface-900 dark:text-white group-hover:text-primary transition-colors flex items-center justify-between">
                             <span>{batch.name}</span>
                             {batch.section && (
                               <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300">
@@ -562,13 +562,13 @@ export default function AdminAttendancePage() {
                           {/* Key Statistics Grid */}
                           <div className="grid grid-cols-2 gap-2 mt-3">
                             <div className="p-2.5 rounded-xl bg-surface-50 dark:bg-surface-800/40 text-left">
-                              <p className="text-[10px] uppercase font-bold text-surface-400">Students</p>
+                              <p className="text-xs uppercase font-bold text-surface-400">Students</p>
                               <p className="text-xs font-bold text-surface-800 dark:text-white mt-0.5 flex items-center gap-1">
-                                <Users size={12} className="text-[#1a7a35]" /> {enrolledCount} Enrolled
+                                <Users size={12} className="text-primary" /> {enrolledCount} Enrolled
                               </p>
                             </div>
                             <div className="p-2.5 rounded-xl bg-surface-50 dark:bg-surface-800/40 text-left">
-                              <p className="text-[10px] uppercase font-bold text-surface-400">Sessions</p>
+                              <p className="text-xs uppercase font-bold text-surface-400">Sessions</p>
                               <p className="text-xs font-bold text-surface-800 dark:text-white mt-0.5 flex items-center gap-1">
                                 <CalendarCheck size={12} className="text-blue-600" /> {stats.totalRegisters} Recorded
                               </p>
@@ -577,7 +577,7 @@ export default function AdminAttendancePage() {
                         </div>
 
                         {/* Footer Action */}
-                        <div className="mt-4 pt-3 border-t border-surface-100 dark:border-surface-800 flex items-center justify-between text-xs font-bold text-[#1a7a35] group-hover:translate-x-0.5 transition-transform">
+                        <div className="mt-4 pt-3 border-t border-surface-100 dark:border-surface-800 flex items-center justify-between text-xs font-bold text-primary group-hover:translate-x-0.5 transition-transform">
                           <span>View Student Attendance</span>
                           <ArrowRight size={15} />
                         </div>
@@ -591,7 +591,7 @@ export default function AdminAttendancePage() {
             /* When a Batch IS Selected: Full Student Roster & Registers Drilldown */
             <div className="space-y-5 animate-fade-in">
               {/* Batch Banner */}
-              <div className="p-5 rounded-2xl bg-gradient-to-r from-emerald-50 via-white to-emerald-50/40 dark:from-surface-900 dark:to-surface-800 border border-emerald-200 dark:border-emerald-800 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+              <div className="p-5 rounded-2xl bg-emerald-50 dark:from-surface-900 dark:to-surface-800 border border-emerald-200 dark:border-emerald-800 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
                 <div className="flex items-start gap-3.5">
                   <Button 
                     variant="ghost" 
@@ -626,7 +626,7 @@ export default function AdminAttendancePage() {
                   <select
                     value={selectedBatchId || ''}
                     onChange={e => setSelectedBatchId(e.target.value)}
-                    className="py-1.5 px-3 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 text-xs font-bold focus:ring-2 focus:ring-[#1a7a35] outline-none"
+                    className="py-1.5 px-3 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 text-xs font-bold focus:ring-2 focus:ring-primary outline-none"
                   >
                     {batches.map(b => (
                       <option key={b._id} value={b._id}>{b.name}{b.section ? ` (${b.section})` : ''}</option>
@@ -636,7 +636,7 @@ export default function AdminAttendancePage() {
                   <Button 
                     variant="primary" 
                     size="sm"
-                    className="bg-[#1a7a35] text-white font-bold"
+                    className="bg-primary text-white font-bold"
                     icon={Plus}
                     onClick={openManualMark}
                   >
@@ -651,7 +651,7 @@ export default function AdminAttendancePage() {
                   onClick={() => setBatchTab('students')}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
                     batchTab === 'students'
-                      ? 'bg-[#1a7a35] text-white shadow-sm'
+                      ? 'bg-primary text-white shadow-sm'
                       : 'bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-200'
                   }`}
                 >
@@ -661,7 +661,7 @@ export default function AdminAttendancePage() {
                   onClick={() => setBatchTab('registers')}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
                     batchTab === 'registers'
-                      ? 'bg-[#1a7a35] text-white shadow-sm'
+                      ? 'bg-primary text-white shadow-sm'
                       : 'bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-200'
                   }`}
                 >
@@ -681,7 +681,7 @@ export default function AdminAttendancePage() {
                         placeholder="Search student name, roll no, email..."
                         value={studentSearch}
                         onChange={e => setStudentSearch(e.target.value)}
-                        className="w-full pl-8 pr-3 py-1.5 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-900 focus:outline-none focus:ring-2 focus:ring-[#1a7a35]"
+                        className="w-full pl-8 pr-3 py-1.5 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-900 focus:outline-none focus:ring-2 focus:ring-primary"
                       />
                     </div>
                     <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -689,7 +689,7 @@ export default function AdminAttendancePage() {
                       <select
                         value={studentHealthFilter}
                         onChange={e => setStudentHealthFilter(e.target.value as any)}
-                        className="py-1.5 px-3 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-900 focus:outline-none focus:ring-2 focus:ring-[#1a7a35]"
+                        className="py-1.5 px-3 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-900 focus:outline-none focus:ring-2 focus:ring-primary"
                       >
                         <option value="all">All Students</option>
                         <option value="low">Critical &lt; 75% Attendance</option>
@@ -724,7 +724,7 @@ export default function AdminAttendancePage() {
                                   <Avatar name={s.studentName} size="sm" />
                                   <div>
                                     <p className="font-bold text-surface-900 dark:text-white">{s.studentName}</p>
-                                    <p className="text-[11px] text-surface-400">{s.email || s.phone || 'No contact'}</p>
+                                    <p className="text-xs text-surface-400">{s.email || s.phone || 'No contact'}</p>
                                   </div>
                                 </div>
                               </td>
@@ -746,13 +746,13 @@ export default function AdminAttendancePage() {
                               </td>
                               <td className="p-3 text-center">
                                 {s.totalSessions === 0 ? (
-                                  <span className="text-[10px] text-surface-400 font-semibold">No Data</span>
+                                  <span className="text-xs text-surface-400 font-semibold">No Data</span>
                                 ) : isLow ? (
-                                  <span className="inline-flex items-center gap-1 text-[10px] font-bold text-red-700 bg-red-50 dark:bg-red-950/40 px-2 py-0.5 rounded-md border border-red-200">
+                                  <span className="inline-flex items-center gap-1 text-xs font-bold text-red-700 bg-red-50 dark:bg-red-950/40 px-2 py-0.5 rounded-md border border-red-200">
                                     <AlertTriangle size={11} /> Short Attendance
                                   </span>
                                 ) : (
-                                  <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-md border border-emerald-200">
+                                  <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-md border border-emerald-200">
                                     <CheckCircle2 size={11} /> Regular
                                   </span>
                                 )}
@@ -761,7 +761,7 @@ export default function AdminAttendancePage() {
                                 <Button
                                   variant="ghost"
                                   size="sm"
-                                  className="text-xs font-bold text-[#1a7a35] hover:bg-emerald-50"
+                                  className="text-xs font-bold text-primary hover:bg-emerald-50"
                                   onClick={() => setSelectedStudentHistory(s)}
                                 >
                                   <Eye size={13} className="mr-1" /> View Logs
@@ -869,7 +869,7 @@ export default function AdminAttendancePage() {
                 placeholder="Search by teacher name or reason..."
                 value={leaveSearch}
                 onChange={e => setLeaveSearch(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 focus:outline-none focus:ring-2 focus:ring-[#1a7a35]"
+                className="w-full pl-9 pr-3 py-1.5 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
             <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -877,7 +877,7 @@ export default function AdminAttendancePage() {
               <select
                 value={leaveStatusFilter}
                 onChange={e => setLeaveStatusFilter(e.target.value as any)}
-                className="py-1.5 px-3 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 focus:outline-none focus:ring-2 focus:ring-[#1a7a35]"
+                className="py-1.5 px-3 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 focus:outline-none focus:ring-2 focus:ring-primary"
               >
                 <option value="all">All Leave Requests</option>
                 <option value="PENDING">Pending Approval ({pendingLeavesCount})</option>
@@ -920,12 +920,12 @@ export default function AdminAttendancePage() {
                           <Avatar name={teacherName} size="md" />
                           <div>
                             <h3 className="font-bold text-sm text-surface-900 dark:text-white">{teacherName}</h3>
-                            <p className="text-[11px] text-surface-400">Applied on {formatDate(leave.createdAt)}</p>
+                            <p className="text-xs text-surface-400">Applied on {formatDate(leave.createdAt)}</p>
                           </div>
                         </div>
 
                         {/* Status Badge */}
-                        <span className={`text-[11px] font-extrabold uppercase px-2.5 py-1 rounded-xl border ${
+                        <span className={`text-xs font-extrabold uppercase px-2.5 py-1 rounded-xl border ${
                           isPending 
                             ? 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300'
                             : isApproved
@@ -989,7 +989,7 @@ export default function AdminAttendancePage() {
                         </Button>
                       </div>
                     ) : (
-                      <div className="text-[11px] text-surface-400 text-right pt-2 border-t border-surface-100 dark:border-surface-800">
+                      <div className="text-xs text-surface-400 text-right pt-2 border-t border-surface-100 dark:border-surface-800">
                         Decision completed
                       </div>
                     )}
@@ -1050,7 +1050,7 @@ export default function AdminAttendancePage() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="text-xs font-bold text-[#1a7a35]"
+                          className="text-xs font-bold text-primary"
                           onClick={() => setSelectedRegister(item)}
                         >
                           View Register
@@ -1083,15 +1083,15 @@ export default function AdminAttendancePage() {
           <ModalBody className="space-y-4">
             <div className="grid grid-cols-3 gap-2 text-center p-3 rounded-xl bg-surface-50 dark:bg-surface-800">
               <div>
-                <p className="text-[10px] uppercase font-bold text-surface-400">Subject</p>
+                <p className="text-xs uppercase font-bold text-surface-400">Subject</p>
                 <p className="text-xs font-bold text-surface-900 dark:text-white mt-0.5">{selectedRegister.subjectId?.name || 'General'}</p>
               </div>
               <div>
-                <p className="text-[10px] uppercase font-bold text-surface-400">Total Enrolled</p>
+                <p className="text-xs uppercase font-bold text-surface-400">Total Enrolled</p>
                 <p className="text-xs font-bold text-surface-900 dark:text-white mt-0.5">{(selectedRegister.records || []).length} Students</p>
               </div>
               <div>
-                <p className="text-[10px] uppercase font-bold text-surface-400">Teacher</p>
+                <p className="text-xs uppercase font-bold text-surface-400">Teacher</p>
                 <p className="text-xs font-bold text-surface-900 dark:text-white mt-0.5">
                   {selectedRegister.teacherId ? `${selectedRegister.teacherId.firstName} ${selectedRegister.teacherId.lastName || ''}`.trim() : 'Faculty'}
                 </p>
@@ -1110,7 +1110,7 @@ export default function AdminAttendancePage() {
                       <Avatar name={sName} size="xs" />
                       <div>
                         <p className="font-bold text-surface-900 dark:text-white">{sName}</p>
-                        <p className="text-[10px] text-surface-400">Roll No: {rollNo}</p>
+                        <p className="text-xs text-surface-400">Roll No: {rollNo}</p>
                       </div>
                     </div>
                     <div>
@@ -1146,20 +1146,20 @@ export default function AdminAttendancePage() {
           <ModalBody className="space-y-4">
             <div className="grid grid-cols-4 gap-2 text-center p-3 rounded-xl bg-surface-50 dark:bg-surface-800">
               <div>
-                <p className="text-[10px] uppercase font-bold text-surface-400">Total Sessions</p>
+                <p className="text-xs uppercase font-bold text-surface-400">Total Sessions</p>
                 <p className="text-xs font-bold text-surface-900 dark:text-white mt-0.5">{selectedStudentHistory.totalSessions}</p>
               </div>
               <div>
-                <p className="text-[10px] uppercase font-bold text-emerald-600">Present</p>
+                <p className="text-xs uppercase font-bold text-emerald-600">Present</p>
                 <p className="text-xs font-bold text-emerald-600 mt-0.5">{selectedStudentHistory.presentCount}</p>
               </div>
               <div>
-                <p className="text-[10px] uppercase font-bold text-red-600">Absent</p>
+                <p className="text-xs uppercase font-bold text-red-600">Absent</p>
                 <p className="text-xs font-bold text-red-600 mt-0.5">{selectedStudentHistory.absentCount}</p>
               </div>
               <div>
-                <p className="text-[10px] uppercase font-bold text-surface-400">Overall Rate</p>
-                <p className="text-xs font-black text-[#1a7a35] mt-0.5">{selectedStudentHistory.percentage}%</p>
+                <p className="text-xs uppercase font-bold text-surface-400">Overall Rate</p>
+                <p className="text-xs font-black text-primary mt-0.5">{selectedStudentHistory.percentage}%</p>
               </div>
             </div>
 
@@ -1170,7 +1170,7 @@ export default function AdminAttendancePage() {
                     <p className="font-bold text-surface-900 dark:text-white">
                       {new Date(sess.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                     </p>
-                    <p className="text-[11px] text-surface-400">{sess.subject} • Faculty: {sess.teacher}</p>
+                    <p className="text-xs text-surface-400">{sess.subject} • Faculty: {sess.teacher}</p>
                   </div>
                   <div>
                     <span className={`px-2.5 py-0.5 rounded-lg text-xs font-bold uppercase ${
@@ -1218,7 +1218,7 @@ export default function AdminAttendancePage() {
                 Review Note / Reason (Optional)
               </label>
               <textarea
-                className="w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 text-xs min-h-20 resize-none focus:outline-none focus:ring-2 focus:ring-[#1a7a35]"
+                className="w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 text-xs min-h-20 resize-none focus:outline-none focus:ring-2 focus:ring-primary"
                 placeholder={reviewModal.action === 'APPROVED' ? "e.g. Approved. Please ensure sub teacher covers Class 10." : "e.g. Cannot approve due to scheduled examination on this date."}
                 value={reviewModal.note}
                 onChange={e => setReviewModal({ ...reviewModal, note: e.target.value })}
@@ -1257,7 +1257,7 @@ export default function AdminAttendancePage() {
                   type="date"
                   value={markDate}
                   onChange={e => setMarkDate(e.target.value)}
-                  className="w-full p-2 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 focus:outline-none focus:ring-2 focus:ring-[#1a7a35]"
+                  className="w-full p-2 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
               <div>
@@ -1269,7 +1269,7 @@ export default function AdminAttendancePage() {
                   value={markSubject}
                   onChange={e => setMarkSubject(e.target.value)}
                   placeholder="e.g. Physics - Laws of Motion"
-                  className="w-full p-2 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 focus:outline-none focus:ring-2 focus:ring-[#1a7a35]"
+                  className="w-full p-2 text-xs font-semibold rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
             </div>
@@ -1366,7 +1366,7 @@ export default function AdminAttendancePage() {
             <Button 
               variant="primary" 
               loading={savingAttendance}
-              className="bg-[#1a7a35] text-white font-bold"
+              className="bg-primary text-white font-bold"
               onClick={handleSaveManualAttendance}
             >
               Save Register

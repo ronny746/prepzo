@@ -2,31 +2,43 @@ import Link from "next/link";
 import PrepzoLogo from "@/components/PrepzoLogo";
 import { t } from "@/lib/i18n";
 
+const PAGES = [
+  ["/explore-courses", "home.nav.courses"],
+  ["/contact", "home.footer.contact"],
+] as const;
+const POLICIES = [
+  ["/privacy-policy", "home.footer.privacy"],
+  ["/terms-conditions", "home.footer.terms"],
+  ["/refund-cancellation", "home.footer.refund"],
+] as const;
+const LINK = "inline-block py-1.5 text-gray-700 hover:text-primary hover:underline underline-offset-4";
+
 /** Contact details and policy links at the end of the public pages. */
 export function SiteFooter() {
   return (
-    <footer className="bg-white">
-      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-10 sm:px-8">
-        <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-          <div className="max-w-md">
+    <footer className="border-t border-gray-200 bg-gray-50">
+      <div className="mx-auto max-w-7xl px-5 pb-8 pt-12 sm:px-8">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+          <div>
             <PrepzoLogo variant="dark" size="md" />
-            <p className="mt-3 text-xs leading-5 text-[#477663]">
-              {t("home.footer.address")}
-            </p>
-            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-bold text-[#005c42]">
-              <a href="tel:+919311623522" className="hover:underline">{t("home.footer.phone1")}</a>
-              <a href="tel:+918796339455" className="hover:underline">{t("home.footer.phone2")}</a>
-              <a href="mailto:contact@prepzo.com" className="hover:underline">{t("home.footer.email")}</a>
-            </div>
+            <p className="mt-4 max-w-[34ch] leading-7 text-gray-600">{t("home.footer.address")}</p>
           </div>
-          <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold text-[#005c42]">
-            <Link href="/contact" className="hover:underline">{t("home.footer.contact")}</Link>
-            <Link href="/privacy-policy" className="hover:underline">{t("home.footer.privacy")}</Link>
-            <Link href="/terms-conditions" className="hover:underline">{t("home.footer.terms")}</Link>
-            <Link href="/refund-cancellation" className="hover:underline">{t("home.footer.refund")}</Link>
+          <nav aria-label={t("home.footer.explore")}>
+            <h2 className="mb-2 font-semibold">{t("home.footer.explore")}</h2>
+            <ul>{PAGES.map(([href, label]) => <li key={href}><Link href={href} className={LINK}>{t(label)}</Link></li>)}</ul>
           </nav>
+          <nav aria-label={t("home.footer.policies")}>
+            <h2 className="mb-2 font-semibold">{t("home.footer.policies")}</h2>
+            <ul>{POLICIES.map(([href, label]) => <li key={href}><Link href={href} className={LINK}>{t(label)}</Link></li>)}</ul>
+          </nav>
+          <div>
+            <h2 className="mb-2 font-semibold">{t("home.footer.talk")}</h2>
+            <a href="tel:+919311623522" className={`${LINK} block`}>{t("home.footer.phone1")}</a>
+            <a href="tel:+918796339455" className={`${LINK} block`}>{t("home.footer.phone2")}</a>
+            <a href="mailto:contact@prepzo.com" className={`${LINK} block`}>{t("home.footer.email")}</a>
+          </div>
         </div>
-        <div className="border-t border-[#005c42]/10 pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-[#477663]">
+        <div className="mt-10 flex flex-col gap-2 border-t border-gray-200 pt-6 text-sm text-gray-600 sm:flex-row sm:justify-between">
           <span>{t("home.footer.copyright")}</span>
           <span>{t("home.footer.city")}</span>
         </div>

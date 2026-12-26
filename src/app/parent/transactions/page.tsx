@@ -121,7 +121,7 @@ export default function ParentTransactionsPage() {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className={`text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                <span className={`text-xs font-black uppercase px-2 py-0.5 rounded-full ${
                   isUrgentOverdue ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'
                 }`}>
                   {isUrgentOverdue ? 'Payment Overdue' : 'Payment Reminder'}
@@ -156,7 +156,7 @@ export default function ParentTransactionsPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="bg-white border-2 border-gray-100 rounded-2xl p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">Total Transactions</span>
+            <span className="text-xs font-bold text-gray-400 uppercase ">Total Transactions</span>
             <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold">
               <Receipt size={20} />
             </div>
@@ -167,7 +167,7 @@ export default function ParentTransactionsPage() {
 
         <div className="bg-white border-2 border-gray-100 rounded-2xl p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">Total Tuition Paid</span>
+            <span className="text-xs font-bold text-gray-400 uppercase ">Total Tuition Paid</span>
             <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
               <CheckCircle2 size={20} />
             </div>
@@ -193,7 +193,7 @@ export default function ParentTransactionsPage() {
               <div key={plan._id} className="p-4 bg-gray-50 rounded-2xl border border-gray-200 space-y-3">
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div>
-                    <span className="text-[11px] font-bold text-blue-600 uppercase tracking-wider">
+                    <span className="text-xs font-bold text-blue-600 uppercase ">
                       {plan.studentId?.firstName ? `${plan.studentId.firstName} ${plan.studentId.lastName || ''}` : 'Child'}
                     </span>
                     <h3 className="font-bold text-gray-900 text-sm mt-0.5">
@@ -230,14 +230,14 @@ export default function ParentTransactionsPage() {
                       >
                         <div className="flex items-center justify-between font-bold">
                           <span>Inst #{inst.installmentNumber}</span>
-                          <span className={`px-1.5 py-0.5 rounded text-[10px] font-black uppercase ${
+                          <span className={`px-1.5 py-0.5 rounded text-xs font-black uppercase ${
                             isPaid ? 'bg-emerald-200 text-emerald-900' : isOverdue ? 'bg-rose-200 text-rose-900' : 'bg-gray-100 text-gray-700'
                           }`}>
                             {isPaid ? 'PAID' : isOverdue ? 'OVERDUE' : 'PENDING'}
                           </span>
                         </div>
                         <div className="text-sm font-black mt-1">₹{Number(inst.amount || 0).toLocaleString()}</div>
-                        <div className="text-[11px] opacity-75 mt-0.5">
+                        <div className="text-xs opacity-75 mt-0.5">
                           {isPaid ? `Paid: ${new Date(inst.paidAt || inst.dueDate).toLocaleDateString()}` : `Due: ${new Date(inst.dueDate).toLocaleDateString()}`}
                         </div>
                       </div>
@@ -272,12 +272,12 @@ export default function ParentTransactionsPage() {
             <table className="w-full text-left">
               <thead>
                 <tr className="bg-gray-50/80 border-b border-gray-100">
-                  <th className="px-6 py-4 text-[11px] font-black text-gray-400 uppercase tracking-widest">Child</th>
-                  <th className="px-6 py-4 text-[11px] font-black text-gray-400 uppercase tracking-widest">Enrolled Program</th>
-                  <th className="px-6 py-4 text-[11px] font-black text-gray-400 uppercase tracking-widest">Amount Paid</th>
-                  <th className="px-6 py-4 text-[11px] font-black text-gray-400 uppercase tracking-widest">Transaction Info</th>
-                  <th className="px-6 py-4 text-[11px] font-black text-gray-400 uppercase tracking-widest">Date</th>
-                  <th className="px-6 py-4 text-[11px] font-black text-gray-400 uppercase tracking-widest">Status</th>
+                  <th className="px-6 py-4 text-xs font-black text-gray-400 uppercase ">Child</th>
+                  <th className="px-6 py-4 text-xs font-black text-gray-400 uppercase ">Enrolled Program</th>
+                  <th className="px-6 py-4 text-xs font-black text-gray-400 uppercase ">Amount Paid</th>
+                  <th className="px-6 py-4 text-xs font-black text-gray-400 uppercase ">Transaction Info</th>
+                  <th className="px-6 py-4 text-xs font-black text-gray-400 uppercase ">Date</th>
+                  <th className="px-6 py-4 text-xs font-black text-gray-400 uppercase ">Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 text-sm font-medium">
@@ -294,7 +294,7 @@ export default function ParentTransactionsPage() {
                             {txn.studentId?.firstName ? `${txn.studentId.firstName} ${txn.studentId.lastName || ''}` : 'Child'}
                           </div>
                           {txn.studentId?.metadata?.rollNo && (
-                            <span className="text-[10px] font-bold text-purple-600 bg-purple-50 px-1.5 py-0.5 rounded">
+                            <span className="text-xs font-bold text-purple-600 bg-purple-50 px-1.5 py-0.5 rounded">
                               Roll #{txn.studentId.metadata.rollNo}
                             </span>
                           )}
@@ -314,7 +314,7 @@ export default function ParentTransactionsPage() {
                         ₹{Number(txn.amountPaid || 0).toLocaleString()}
                       </div>
                       {txn.installmentNumber && (
-                        <span className="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full mt-1 inline-block">
+                        <span className="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full mt-1 inline-block">
                           Installment #{txn.installmentNumber}
                         </span>
                       )}
@@ -325,7 +325,7 @@ export default function ParentTransactionsPage() {
                       <div className="font-mono text-xs font-bold text-gray-800">
                         {txn.transactionId}
                       </div>
-                      <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mt-0.5">
+                      <div className="text-xs font-bold text-gray-400 uppercase mt-0.5">
                         {txn.paymentMethod || 'ONLINE'}
                       </div>
                     </td>
@@ -337,7 +337,7 @@ export default function ParentTransactionsPage() {
 
                     {/* Status */}
                     <td className="px-6 py-4">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-black uppercase tracking-wider">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-black uppercase ">
                         <CheckCircle2 size={13} />
                         {txn.status || 'SUCCESS'}
                       </span>

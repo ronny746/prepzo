@@ -127,7 +127,7 @@ export function BannerCarousel({
               </h3>
             )}
             {currentBanner.linkUrl && (
-              <span className="text-xs font-bold bg-white/20 hover:bg-white/30 backdrop-blur px-3 py-1.5 rounded-full flex items-center gap-1.5 ml-auto border border-white/30 text-white transition-all shadow-md pointer-events-auto cursor-pointer">
+              <span className="text-xs font-bold bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-full flex items-center gap-1.5 ml-auto border border-white/30 text-white transition-all shadow-md pointer-events-auto cursor-pointer">
                 Learn More <ExternalLink size={12} />
               </span>
             )}
@@ -140,21 +140,21 @@ export function BannerCarousel({
         <>
           <button
             onClick={(e) => { e.stopPropagation(); handlePrev(); }}
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/40 hover:bg-black/70 text-white backdrop-blur flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 active:scale-95 shadow-lg z-10"
+            className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/40 hover:bg-black/70 text-white flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 active:scale-95 shadow-lg z-10"
             aria-label="Previous Banner"
           >
             <ChevronLeft size={22} />
           </button>
           <button
             onClick={(e) => { e.stopPropagation(); handleNext(); }}
-            className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/40 hover:bg-black/70 text-white backdrop-blur flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 active:scale-95 shadow-lg z-10"
+            className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/40 hover:bg-black/70 text-white flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 active:scale-95 shadow-lg z-10"
             aria-label="Next Banner"
           >
             <ChevronRight size={22} />
           </button>
 
           {/* Dot Pagination Indicators */}
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10 bg-black/30 backdrop-blur px-3 py-1.5 rounded-full border border-white/20">
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10 bg-black/30 px-3 py-1.5 rounded-full border border-white/20">
             {banners.map((_, idx) => (
               <button
                 key={idx}

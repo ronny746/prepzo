@@ -65,14 +65,14 @@ export default function ParentDashboard() {
       />
 
       {urgentPayment && (
-        <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center font-bold shrink-0">
               <BellRing size={20} className="animate-bounce" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-200 text-amber-900">
+                <span className="text-xs font-black uppercase px-2 py-0.5 rounded-full bg-amber-200 text-amber-900">
                   Fee Due Reminder
                 </span>
                 <span className="text-xs font-bold text-gray-800">
@@ -147,7 +147,7 @@ export default function ParentDashboard() {
             {childrenList.map((child: any, idx: number) => (
               <Card key={child._id || idx} className="overflow-hidden hover:shadow-xl transition-all duration-300 border border-gray-100 bg-white group">
                 <div className="p-6 border-b border-gray-50 flex items-center gap-4 relative">
-                  <div className="absolute inset-0 bg-gradient-to-r from-blue-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                  <div className="absolute inset-0 bg-blue-50 opacity-0 group-hover:opacity-100 transition-opacity"></div>
                   <Avatar src={child.profilePictureUrl} fallback={child.firstName?.charAt(0) || '?'} size="lg" className="border shadow-sm bg-blue-50 text-blue-600 relative z-10" />
                   <div className="relative z-10">
                     <h3 className="text-lg font-bold text-gray-900 leading-tight">{child.firstName} {child.lastName}</h3>

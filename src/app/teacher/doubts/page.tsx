@@ -261,7 +261,7 @@ export default function TeacherDoubtsPage() {
               <div key={doubt._id} className="bg-white border border-gray-200 rounded-xl p-3.5 shadow-sm hover:shadow-md hover:border-amber-200 transition-all">
                 <div className="flex justify-between items-center mb-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center text-xs font-black text-gray-600 shadow-sm border border-gray-300/50 shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-xs font-black text-gray-600 shadow-sm border border-gray-300/50 shrink-0">
                       {doubt.studentId?.firstName?.charAt(0) || 'S'}
                     </div>
                     <div>
@@ -284,7 +284,7 @@ export default function TeacherDoubtsPage() {
 
                 {/* Question Section */}
                 <div className="bg-gray-50/80 rounded-lg p-3 mb-3 border border-gray-100">
-                  <h5 className="text-[10px] font-black text-gray-400 uppercase tracking-wider mb-1.5">Student's Question</h5>
+                  <h5 className="text-xs font-black text-gray-400 uppercase mb-1.5">Student's Question</h5>
                   <div className="text-gray-800 text-sm prose prose-sm max-w-none prose-p:my-0.5 prose-ul:my-0.5" dangerouslySetInnerHTML={{ __html: doubt.question }} />
                   
                   {/* Student Attachments */}
@@ -325,8 +325,8 @@ export default function TeacherDoubtsPage() {
 
                 {/* Solution Section */}
                 {doubt.status === 'RESOLVED' ? (
-                  <div className="bg-gradient-to-br from-green-50/50 to-emerald-50/30 rounded-xl p-4 border border-green-100 shadow-sm">
-                    <h5 className="text-[10px] font-black text-green-700 uppercase tracking-wider mb-2">Your Solution</h5>
+                  <div className="bg-green-50 rounded-xl p-4 border border-green-100 shadow-sm">
+                    <h5 className="text-xs font-black text-green-700 uppercase mb-2">Your Solution</h5>
                     <div className="text-green-900 text-sm prose prose-sm prose-green max-w-none prose-p:my-0.5 prose-ul:my-0.5" dangerouslySetInnerHTML={{ __html: doubt.solution }} />
                     
                     {/* Solution Attachments */}
@@ -488,7 +488,7 @@ export default function TeacherDoubtsPage() {
                           <button 
                             onClick={() => handleResolve(doubt._id)}
                             disabled={submitting || isUploading}
-                            className="px-6 py-2.5 text-sm font-bold bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white rounded-xl transition-all shadow-md shadow-amber-500/20 flex items-center gap-2 disabled:opacity-50"
+                            className="px-6 py-2.5 text-sm font-bold bg-amber-500 hover:from-amber-600 hover:to-amber-700 text-white rounded-xl transition-all shadow-md shadow-amber-500/20 flex items-center gap-2 disabled:opacity-50"
                           >
                             {submitting ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
                             {submitting ? 'Sending...' : 'Submit Solution'}

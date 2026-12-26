@@ -73,10 +73,10 @@ export function CouponField({ courseId, applied, onChange }: { courseId: string;
           autoComplete="off"
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `coupon-err-${courseId}` : undefined}
-          className="min-w-0 flex-1 rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm font-semibold uppercase tracking-wide text-gray-900 placeholder:normal-case placeholder:font-normal placeholder:tracking-normal focus:border-[#025036] focus:outline-none focus:ring-2 focus:ring-[#025036]/20"
+          className="min-w-0 flex-1 rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm font-semibold uppercase text-gray-900 placeholder:normal-case placeholder:font-normal placeholder:tracking-normal focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
         />
         <button type="button" onClick={apply} disabled={!code.trim() || busy}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-[#025036] px-4 text-sm font-bold text-[#025036] hover:bg-emerald-50 disabled:opacity-50">
+          className="inline-flex items-center gap-1.5 rounded-xl border border-primary px-4 text-sm font-bold text-ink hover:bg-emerald-50 disabled:opacity-50">
           {busy && <Loader2 size={14} className="animate-spin" aria-hidden />} {t('checkout.coupon.apply')}
         </button>
       </div>

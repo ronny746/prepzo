@@ -65,7 +65,7 @@ export default function AdminExamAnalysis() {
       />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card className="p-6 bg-gradient-to-br from-primary-600 to-primary-800 text-white col-span-1 md:col-span-3 lg:col-span-1 flex flex-col justify-center items-center text-center">
+        <Card className="p-6 bg-primary text-white col-span-1 md:col-span-3 lg:col-span-1 flex flex-col justify-center items-center text-center">
           <Award className="w-16 h-16 opacity-80 mb-2" />
           <h2 className="text-xl font-medium opacity-90">Total Score</h2>
           <div className="text-5xl font-bold mt-2">{score} <span className="text-2xl opacity-75">/ {totalMarks}</span></div>
@@ -194,7 +194,7 @@ export default function AdminExamAnalysis() {
                     <div className="flex flex-col gap-1 shrink-0">
                       <span className="bg-gray-100 text-gray-700 font-bold px-3 py-1 rounded text-sm">Q {index + 1}</span>
                       {q.type && (
-                        <span className="text-[10px] font-semibold text-center text-indigo-700 bg-indigo-50 border border-indigo-200 px-1 py-0.5 rounded uppercase">
+                        <span className="text-xs font-semibold text-center text-indigo-700 bg-indigo-50 border border-indigo-200 px-1 py-0.5 rounded uppercase">
                           {q.type.replace(/_/g, ' ')}
                         </span>
                       )}

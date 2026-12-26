@@ -1853,19 +1853,19 @@ export default function QuestionBanks() {
               
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-2 p-3 bg-gray-50 border border-gray-200 rounded-lg shadow-inner">
                 <div>
-                  <label className="text-[10px] font-semibold text-gray-500 block mb-1 uppercase tracking-wider">Subject</label>
+                  <label className="text-xs font-semibold text-gray-500 block mb-1 uppercase ">Subject</label>
                   <input type="text" className="w-full border border-gray-300 rounded p-1.5 text-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500 bg-white" value={editingQuestion.subjectName || (typeof editingQuestion.subject === 'string' ? editingQuestion.subject : editingQuestion.subject?.name) || ''} onChange={(e) => setEditingQuestion({...editingQuestion, subjectName: e.target.value})} placeholder="Subject name" />
                 </div>
                 <div>
-                  <label className="text-[10px] font-semibold text-gray-500 block mb-1 uppercase tracking-wider">Chapter</label>
+                  <label className="text-xs font-semibold text-gray-500 block mb-1 uppercase ">Chapter</label>
                   <input type="text" className="w-full border border-gray-300 rounded p-1.5 text-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500 bg-white" value={editingQuestion.chapterName || (typeof editingQuestion.chapter === 'string' ? editingQuestion.chapter : editingQuestion.chapter?.name) || ''} onChange={(e) => setEditingQuestion({...editingQuestion, chapterName: e.target.value})} placeholder="e.g. Kinematics" />
                 </div>
                 <div>
-                  <label className="text-[10px] font-semibold text-gray-500 block mb-1 uppercase tracking-wider">Topic</label>
+                  <label className="text-xs font-semibold text-gray-500 block mb-1 uppercase ">Topic</label>
                   <input type="text" className="w-full border border-gray-300 rounded p-1.5 text-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500 bg-white" value={editingQuestion.topicName || (typeof editingQuestion.topic === 'string' ? editingQuestion.topic : editingQuestion.topic?.name) || ''} onChange={(e) => setEditingQuestion({...editingQuestion, topicName: e.target.value})} placeholder="e.g. Motion in 1D" />
                 </div>
                 <div>
-                  <label className="text-[10px] font-semibold text-gray-500 block mb-1 uppercase tracking-wider">Difficulty</label>
+                  <label className="text-xs font-semibold text-gray-500 block mb-1 uppercase ">Difficulty</label>
                   <select className="w-full border border-gray-300 rounded p-1.5 text-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500 bg-white" value={editingQuestion.difficulty || 'Medium'} onChange={(e) => setEditingQuestion({...editingQuestion, difficulty: e.target.value})}>
                     <option value="Easy">Easy</option>
                     <option value="Medium">Medium</option>
@@ -1932,7 +1932,7 @@ export default function QuestionBanks() {
                           setEditingQuestion({...editingQuestion, options: newOpts});
                         }}
                       />
-                      <span className="text-[10px] text-gray-500">Correct</span>
+                      <span className="text-xs text-gray-500">Correct</span>
                     </div>
                   </div>
                 ))}

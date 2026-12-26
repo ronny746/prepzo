@@ -157,13 +157,13 @@ export default function StudentLiveClassesPage() {
       <section className="space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-emerald-100 dark:bg-emerald-950/50 text-[#1a7a35]">
+            <div className="p-2 rounded-xl bg-emerald-100 dark:bg-emerald-950/50 text-primary">
               <Clock size={18} />
             </div>
             <div>
               <h2 className="text-lg font-bold text-surface-900 dark:text-white flex items-center gap-2">
                 Today's Timetable
-                <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-[#1a7a35]">
+                <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-primary">
                   {DAYS[todayIndex]}
                 </span>
               </h2>
@@ -174,7 +174,7 @@ export default function StudentLiveClassesPage() {
 
         {todayClasses.length === 0 ? (
           <div className="p-4 rounded-2xl bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-800 flex items-center gap-3 text-xs text-surface-500">
-            <Sparkles size={16} className="text-[#1a7a35]" />
+            <Sparkles size={16} className="text-primary" />
             <span>No live classes scheduled for today ({DAYS[todayIndex]}). Browse batches below to see your weekly timetable.</span>
           </div>
         ) : (
@@ -194,17 +194,17 @@ export default function StudentLiveClassesPage() {
                   key={item._id}
                   className={`p-4 rounded-2xl border flex flex-col justify-between transition-all ${
                     isOngoing
-                      ? 'bg-gradient-to-br from-emerald-50 via-white to-emerald-50/40 dark:from-emerald-950/40 dark:to-surface-900 border-emerald-400 ring-2 ring-emerald-400/20 shadow-sm'
+                      ? 'bg-emerald-50 dark:from-emerald-950/40 dark:to-surface-900 border-emerald-400 ring-2 ring-emerald-400/20 shadow-sm'
                       : 'bg-white dark:bg-surface-900 border-surface-200 dark:border-surface-800'
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-xs font-bold px-2 py-0.5 rounded-lg bg-surface-100 dark:bg-surface-800 text-surface-800 dark:text-surface-200 flex items-center gap-1">
-                        <Clock size={12} className="text-[#1a7a35]" /> {item.startTime} - {item.endTime}
+                        <Clock size={12} className="text-primary" /> {item.startTime} - {item.endTime}
                       </span>
                       {isOngoing && (
-                        <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-emerald-500 text-white flex items-center gap-1 animate-pulse">
+                        <span className="text-xs font-extrabold px-2 py-0.5 rounded-lg bg-emerald-500 text-white flex items-center gap-1 animate-pulse">
                           <Radio size={10} /> LIVE NOW
                         </span>
                       )}
@@ -223,7 +223,7 @@ export default function StudentLiveClassesPage() {
                         <PlayCircle size={14} className="mr-1.5" /> Join Live Now
                       </Button>
                     ) : (
-                      <div className="text-[11px] text-surface-400 text-center font-medium py-1">
+                      <div className="text-xs text-surface-400 text-center font-medium py-1">
                         Scheduled
                       </div>
                     )}
@@ -431,7 +431,7 @@ export default function StudentLiveClassesPage() {
                       <span className="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20">
                         ROOM: {rec.roomCode}
                       </span>
-                      <span className="text-[11px] text-surface-400 font-medium">
+                      <span className="text-xs text-surface-400 font-medium">
                         {formattedDate}
                       </span>
                     </div>
@@ -468,7 +468,7 @@ export default function StudentLiveClassesPage() {
 
       {/* VIDEO PLAYER MODAL */}
       {selectedRecording && (
-        <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 backdrop-blur-sm animate-fade-in">
+        <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 animate-fade-in">
           <div className="bg-surface-900 rounded-3xl w-full max-w-3xl overflow-hidden shadow-2xl border border-surface-700 flex flex-col">
             <div className="p-4 border-b border-surface-800 flex items-center justify-between bg-surface-950">
               <div className="flex items-center gap-2">

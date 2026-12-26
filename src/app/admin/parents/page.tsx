@@ -186,13 +186,13 @@ export default function Parents() {
               }
               return (
                 <div key={child._id || idx} className="flex items-center gap-2 bg-surface-50 dark:bg-surface-800/50 p-1.5 rounded-lg border border-surface-100 dark:border-surface-800 w-fit">
-                  <Avatar src={child.profilePictureUrl} name={`${child.firstName} ${child.lastName}`} size="xs" className="w-6 h-6 text-[10px]" />
+                  <Avatar src={child.profilePictureUrl} name={`${child.firstName} ${child.lastName}`} size="xs" className="w-6 h-6 text-xs" />
                   <div className="flex flex-col">
                     <span className="text-xs font-semibold text-surface-800 dark:text-white leading-none">
                       {child.firstName} {child.lastName}
                     </span>
                     {(child.metadata?.class || child.metadata?.rollNo) && (
-                      <span className="text-[10px] text-surface-500 mt-0.5">
+                      <span className="text-xs text-surface-500 mt-0.5">
                         {child.metadata?.class ? `Class ${child.metadata.class}` : ''}
                         {child.metadata?.section ? ` ${child.metadata.section}` : ''}
                         {child.metadata?.rollNo ? ` • Roll: ${child.metadata.rollNo}` : ''}

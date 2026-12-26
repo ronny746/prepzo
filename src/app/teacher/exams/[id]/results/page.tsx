@@ -167,7 +167,7 @@ export default function ExamResults() {
 
       {/* Snapshots Modal */}
       {snapshotsOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60">
           <Card className="w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col bg-surface-900 border-surface-800">
             <div className="flex items-center justify-between p-4 border-b border-surface-800">
               <h3 className="text-lg font-semibold text-white">
@@ -223,7 +223,7 @@ export default function ExamResults() {
                     </button>
 
                     <div className="absolute bottom-4 left-0 right-0 flex justify-center">
-                      <span className="px-3 py-1 bg-black/70 backdrop-blur text-white text-sm rounded-full">
+                      <span className="px-3 py-1 bg-black/70 text-white text-sm rounded-full">
                         {new Date(snapshots[currentSnapshotIdx].timestamp).toLocaleTimeString()} ({currentSnapshotIdx + 1} / {snapshots.length})
                       </span>
                     </div>
@@ -241,7 +241,7 @@ export default function ExamResults() {
                         )}
                       >
                         <img src={snap.snapshotUrl} alt="thumbnail" className="w-full h-full object-cover" />
-                        <div className="absolute bottom-0 left-0 right-0 bg-black/60 text-[10px] text-white py-0.5 text-center">
+                        <div className="absolute bottom-0 left-0 right-0 bg-black/60 text-xs text-white py-0.5 text-center">
                           {new Date(snap.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </div>
                       </button>

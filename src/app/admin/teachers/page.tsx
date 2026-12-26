@@ -397,14 +397,14 @@ export default function TeachersPage() {
         const initials = `${row.firstName?.[0] || ''}${row.lastName?.[0] || ''}`.toUpperCase() || 'T';
         return (
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-600 to-indigo-700 text-white font-bold flex items-center justify-center text-sm shadow-sm flex-shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-primary text-white font-bold flex items-center justify-center text-sm shadow-sm flex-shrink-0">
               {initials}
             </div>
             <div>
               <div className="font-semibold text-gray-900 dark:text-surface-100 flex items-center gap-1.5">
                 <span>{row.firstName} {row.lastName}</span>
                 {row.metadata?.subject && (
-                  <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                  <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                     {row.metadata.subject}
                   </span>
                 )}
@@ -463,7 +463,7 @@ export default function TeachersPage() {
             {assigned.length > 2 && (
               <button
                 onClick={() => handleOpenEdit(row)}
-                className="px-2 py-1 rounded-lg text-[11px] font-bold bg-gray-100 dark:bg-surface-800 text-gray-700 dark:text-surface-300 hover:bg-gray-200 transition-colors"
+                className="px-2 py-1 rounded-lg text-xs font-bold bg-gray-100 dark:bg-surface-800 text-gray-700 dark:text-surface-300 hover:bg-gray-200 transition-colors"
                 title={assigned.slice(2).map((c: any) => c.name).join(', ')}
               >
                 +{assigned.length - 2} more
@@ -533,7 +533,7 @@ export default function TeachersPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-white dark:bg-surface-800 p-4 rounded-2xl border border-gray-100 dark:border-surface-700 shadow-sm flex items-center justify-between">
           <div>
-            <p className="text-xs text-gray-400 font-medium uppercase tracking-wider">Total Teachers</p>
+            <p className="text-xs text-gray-400 font-medium uppercase ">Total Teachers</p>
             <p className="text-2xl font-black text-gray-900 dark:text-white mt-1">{totalTeachers}</p>
           </div>
           <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center">
@@ -543,7 +543,7 @@ export default function TeachersPage() {
 
         <div className="bg-white dark:bg-surface-800 p-4 rounded-2xl border border-gray-100 dark:border-surface-700 shadow-sm flex items-center justify-between">
           <div>
-            <p className="text-xs text-gray-400 font-medium uppercase tracking-wider">Assigned to Courses</p>
+            <p className="text-xs text-gray-400 font-medium uppercase ">Assigned to Courses</p>
             <p className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1">{assignedTeachersCount}</p>
           </div>
           <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
@@ -553,7 +553,7 @@ export default function TeachersPage() {
 
         <div className="bg-white dark:bg-surface-800 p-4 rounded-2xl border border-gray-100 dark:border-surface-700 shadow-sm flex items-center justify-between">
           <div>
-            <p className="text-xs text-gray-400 font-medium uppercase tracking-wider">Total Courses</p>
+            <p className="text-xs text-gray-400 font-medium uppercase ">Total Courses</p>
             <p className="text-2xl font-black text-indigo-600 dark:text-indigo-400 mt-1">{courses.length}</p>
           </div>
           <div className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
@@ -642,7 +642,7 @@ export default function TeachersPage() {
 
       {/* DELETE CONFIRMATION MODAL */}
       {showDeleteModal && teacherToDelete && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
           <div className="bg-white dark:bg-surface-800 rounded-3xl w-full max-w-sm p-6 shadow-2xl border border-gray-100 dark:border-surface-700 text-center animate-scale-in">
             <div className="w-14 h-14 rounded-2xl bg-red-50 dark:bg-red-950/50 text-red-500 flex items-center justify-center mx-auto mb-4 border border-red-100 dark:border-red-900/50">
               <AlertTriangle size={26} />
@@ -681,7 +681,7 @@ export default function TeachersPage() {
 
       {/* CREATE TEACHER MODAL */}
       {showCreateModal && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
+        <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white dark:bg-surface-800 rounded-3xl w-full max-w-xl shadow-2xl border border-gray-100 dark:border-surface-700 overflow-hidden my-8">
             <div className="px-6 py-5 border-b border-gray-100 dark:border-surface-700 flex items-center justify-between">
               <div>
@@ -699,7 +699,7 @@ export default function TeachersPage() {
             <form onSubmit={handleCreateSubmit} className="p-6 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-gray-600 dark:text-surface-300 uppercase tracking-wider mb-1.5">First Name *</label>
+                  <label className="block text-xs font-bold text-gray-600 dark:text-surface-300 uppercase mb-1.5">First Name *</label>
                   <input
                     required
                     type="text"
@@ -710,7 +710,7 @@ export default function TeachersPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-gray-600 dark:text-surface-300 uppercase tracking-wider mb-1.5">Last Name *</label>
+                  <label className="block text-xs font-bold text-gray-600 dark:text-surface-300 uppercase mb-1.5">Last Name *</label>
                   <input
                     required
                     type="text"
@@ -724,7 +724,7 @@ export default function TeachersPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-gray-600 dark:text-surface-300 uppercase tracking-wider mb-1.5">Email Address *</label>
+                  <label className="block text-xs font-bold text-gray-600 dark:text-surface-300 uppercase mb-1.5">Email Address *</label>
                   <div className="relative">
                     <Mail size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
                     <input
@@ -739,7 +739,7 @@ export default function TeachersPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-gray-600 dark:text-surface-300 uppercase tracking-wider mb-1.5">Mobile / Phone No *</label>
+                  <label className="block text-xs font-bold text-gray-600 dark:text-surface-300 uppercase mb-1.5">Mobile / Phone No *</label>
                   <div className="relative">
                     <Phone size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
                     <input
@@ -756,7 +756,7 @@ export default function TeachersPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-gray-600 dark:text-surface-300 uppercase tracking-wider mb-1.5">Password *</label>
+                  <label className="block text-xs font-bold text-gray-600 dark:text-surface-300 uppercase mb-1.5">Password *</label>
                   <div className="relative">
                     <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
                     <input
@@ -771,7 +771,7 @@ export default function TeachersPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-gray-600 dark:text-surface-300 uppercase tracking-wider mb-1.5">Subject / Specialization</label>
+                  <label className="block text-xs font-bold text-gray-600 dark:text-surface-300 uppercase mb-1.5">Subject / Specialization</label>
                   <select
                     value={formData.subject}
                     onChange={e => setFormData({ ...formData, subject: e.target.value })}
@@ -787,16 +787,16 @@ export default function TeachersPage() {
               <div className="pt-2 border-t border-gray-100 dark:border-surface-700">
                 <div className="flex items-center justify-between mb-2">
                   <div>
-                    <label className="text-xs font-bold text-gray-800 dark:text-surface-200 uppercase tracking-wider flex items-center gap-1.5">
+                    <label className="text-xs font-bold text-gray-800 dark:text-surface-200 uppercase flex items-center gap-1.5">
                       <BookOpen size={14} className="text-primary-600" /> Assign Courses ({formData.selectedCourses.length})
                     </label>
-                    <p className="text-[11px] text-gray-400">Select the courses this teacher will conduct</p>
+                    <p className="text-xs text-gray-400">Select the courses this teacher will conduct</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={selectAllCourses}
-                      className="text-[11px] text-primary-600 hover:underline font-semibold"
+                      className="text-xs text-primary-600 hover:underline font-semibold"
                     >
                       Select All
                     </button>
@@ -804,7 +804,7 @@ export default function TeachersPage() {
                     <button
                       type="button"
                       onClick={clearAllCourses}
-                      className="text-[11px] text-gray-500 hover:underline"
+                      className="text-xs text-gray-500 hover:underline"
                     >
                       Clear
                     </button>
@@ -852,7 +852,7 @@ export default function TeachersPage() {
                             <span className="truncate">{course.name}</span>
                           </div>
                           {course.targetExam && (
-                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-gray-100 dark:bg-surface-700 text-gray-600 dark:text-surface-300 uppercase font-bold flex-shrink-0">
+                            <span className="text-xs px-2 py-0.5 rounded-full bg-gray-100 dark:bg-surface-700 text-gray-600 dark:text-surface-300 uppercase font-bold flex-shrink-0">
                               {course.targetExam}
                             </span>
                           )}
@@ -879,7 +879,7 @@ export default function TeachersPage() {
 
       {/* EDIT TEACHER MODAL */}
       {showEditModal && selectedTeacher && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
+        <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white dark:bg-surface-800 rounded-3xl w-full max-w-xl shadow-2xl border border-gray-100 dark:border-surface-700 overflow-hidden my-8">
             <div className="px-6 py-5 border-b border-gray-100 dark:border-surface-700 flex items-center justify-between">
               <div>
@@ -899,7 +899,7 @@ export default function TeachersPage() {
             <form onSubmit={handleEditSubmit} className="p-6 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-gray-600 dark:text-surface-300 uppercase tracking-wider mb-1.5">First Name *</label>
+                  <label className="block text-xs font-bold text-gray-600 dark:text-surface-300 uppercase mb-1.5">First Name *</label>
                   <input
                     required
                     type="text"
@@ -909,7 +909,7 @@ export default function TeachersPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-gray-600 dark:text-surface-300 uppercase tracking-wider mb-1.5">Last Name *</label>
+                  <label className="block text-xs font-bold text-gray-600 dark:text-surface-300 uppercase mb-1.5">Last Name *</label>
                   <input
                     required
                     type="text"
@@ -922,7 +922,7 @@ export default function TeachersPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-gray-600 dark:text-surface-300 uppercase tracking-wider mb-1.5">Email Address *</label>
+                  <label className="block text-xs font-bold text-gray-600 dark:text-surface-300 uppercase mb-1.5">Email Address *</label>
                   <div className="relative">
                     <Mail size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
                     <input
@@ -936,7 +936,7 @@ export default function TeachersPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-gray-600 dark:text-surface-300 uppercase tracking-wider mb-1.5">Mobile / Phone No *</label>
+                  <label className="block text-xs font-bold text-gray-600 dark:text-surface-300 uppercase mb-1.5">Mobile / Phone No *</label>
                   <div className="relative">
                     <Phone size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
                     <input
@@ -952,8 +952,8 @@ export default function TeachersPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-gray-600 dark:text-surface-300 uppercase tracking-wider mb-1.5">
-                    New Password <span className="text-[10px] lowercase font-normal text-gray-400">(leave blank to keep current)</span>
+                  <label className="block text-xs font-bold text-gray-600 dark:text-surface-300 uppercase mb-1.5">
+                    New Password <span className="text-xs lowercase font-normal text-gray-400">(leave blank to keep current)</span>
                   </label>
                   <div className="relative">
                     <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
@@ -968,7 +968,7 @@ export default function TeachersPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-gray-600 dark:text-surface-300 uppercase tracking-wider mb-1.5">Subject / Specialization</label>
+                  <label className="block text-xs font-bold text-gray-600 dark:text-surface-300 uppercase mb-1.5">Subject / Specialization</label>
                   <select
                     value={formData.subject}
                     onChange={e => setFormData({ ...formData, subject: e.target.value })}
@@ -984,16 +984,16 @@ export default function TeachersPage() {
               <div className="pt-2 border-t border-gray-100 dark:border-surface-700">
                 <div className="flex items-center justify-between mb-2">
                   <div>
-                    <label className="text-xs font-bold text-gray-800 dark:text-surface-200 uppercase tracking-wider flex items-center gap-1.5">
+                    <label className="text-xs font-bold text-gray-800 dark:text-surface-200 uppercase flex items-center gap-1.5">
                       <BookOpen size={14} className="text-primary-600" /> Assigned Courses ({formData.selectedCourses.length})
                     </label>
-                    <p className="text-[11px] text-gray-400">Select which courses are assigned to this teacher</p>
+                    <p className="text-xs text-gray-400">Select which courses are assigned to this teacher</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={selectAllCourses}
-                      className="text-[11px] text-primary-600 hover:underline font-semibold"
+                      className="text-xs text-primary-600 hover:underline font-semibold"
                     >
                       Select All
                     </button>
@@ -1001,7 +1001,7 @@ export default function TeachersPage() {
                     <button
                       type="button"
                       onClick={clearAllCourses}
-                      className="text-[11px] text-gray-500 hover:underline"
+                      className="text-xs text-gray-500 hover:underline"
                     >
                       Clear
                     </button>
@@ -1049,7 +1049,7 @@ export default function TeachersPage() {
                             <span className="truncate">{course.name}</span>
                           </div>
                           {course.targetExam && (
-                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-gray-100 dark:bg-surface-700 text-gray-600 dark:text-surface-300 uppercase font-bold flex-shrink-0">
+                            <span className="text-xs px-2 py-0.5 rounded-full bg-gray-100 dark:bg-surface-700 text-gray-600 dark:text-surface-300 uppercase font-bold flex-shrink-0">
                               {course.targetExam}
                             </span>
                           )}

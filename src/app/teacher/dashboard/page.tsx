@@ -47,7 +47,7 @@ export default function TeacherDashboard() {
   if (loading) {
     return (
       <div className="p-8 flex justify-center items-center min-h-[400px]">
-        <div className="animate-spin w-8 h-8 border-3 border-[#1a7a35] border-t-transparent rounded-full" />
+        <div className="animate-spin w-8 h-8 border-3 border-primary border-t-transparent rounded-full" />
       </div>
     );
   }
@@ -69,7 +69,7 @@ export default function TeacherDashboard() {
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => router.push('/teacher/live-classes')}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1a7a35] text-white text-xs font-bold shadow-sm hover:bg-[#15632b] transition-all"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-white text-xs font-bold shadow-sm hover:bg-[#15632b] transition-all"
           >
             <Video size={15} /> Live Classes & Timetable
           </button>
@@ -82,14 +82,14 @@ export default function TeacherDashboard() {
         const schedule = liveClass.classScheduleId || {};
         const joinUrl = liveClass.startUrl || liveClass.meetingLink;
         return (
-          <section className="animate-pulse rounded-2xl border-2 border-emerald-300 bg-gradient-to-r from-emerald-700 via-teal-700 to-emerald-700 p-1 shadow-lg shadow-emerald-800/20 motion-reduce:animate-none">
+          <section className="animate-pulse rounded-2xl border-2 border-emerald-300 bg-primary p-1 shadow-lg shadow-emerald-800/20 motion-reduce:animate-none">
             <div className="flex flex-col gap-3 rounded-[0.9rem] bg-[#063d35]/95 p-4 text-white sm:flex-row sm:items-center sm:justify-between">
               <div className="flex gap-3">
                 <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-300 text-[#063d35]">
                   <Radio size={19} />
                 </span>
                 <div>
-                  <p className="text-[10px] font-black tracking-[0.12em] text-emerald-200">YOUR CLASS IS LIVE</p>
+                  <p className="text-xs font-black text-emerald-200">YOUR CLASS IS LIVE</p>
                   <h2 className="mt-0.5 font-black">{schedule.subjectId?.name || 'Live class'} · {schedule.batchId?.name || 'Batch'}</h2>
                   <p className="mt-0.5 text-xs text-emerald-50/80">Students can join now. Reopen Zoom or end the session from Live Classes.</p>
                 </div>
@@ -97,7 +97,7 @@ export default function TeacherDashboard() {
               <button 
                 type="button" 
                 onClick={() => joinUrl && window.open(joinUrl, '_blank', 'noopener,noreferrer')} 
-                className="rounded-xl bg-amber-300 px-4 py-2.5 text-xs font-black text-[#025036] shadow-sm transition-transform hover:scale-[1.02]"
+                className="rounded-xl bg-amber-300 px-4 py-2.5 text-xs font-black text-ink shadow-sm transition-transform hover:scale-[1.02]"
               >
                 Rejoin live class
               </button>
@@ -122,7 +122,7 @@ export default function TeacherDashboard() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.08 }}
-            className="bg-white rounded-2xl p-5 border border-gray-100 hover:shadow-lg transition-all group text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1a7a35] focus-visible:ring-offset-2"
+            className="bg-white rounded-2xl p-5 border border-gray-100 hover:shadow-lg transition-all group text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.04)' }}
           >
             <div className="flex items-start justify-between mb-4">
@@ -133,7 +133,7 @@ export default function TeacherDashboard() {
             </div>
             <p className="text-2xl font-black text-gray-800">{stat.value}</p>
             <p className="text-xs font-semibold text-gray-500 mt-0.5">{stat.label}</p>
-            <p className="text-[11px] mt-2 font-medium" style={{ color: stat.color }}>{stat.change}</p>
+            <p className="text-xs mt-2 font-medium" style={{ color: stat.color }}>{stat.change}</p>
           </motion.button>
         ))}
       </div>
@@ -143,11 +143,11 @@ export default function TeacherDashboard() {
         <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
           <div>
             <h2 className="font-bold text-gray-800 text-sm">My Courses & Batches</h2>
-            <p className="text-[11px] text-gray-500 mt-0.5">Courses and learners assigned to you by the admin.</p>
+            <p className="text-xs text-gray-500 mt-0.5">Courses and learners assigned to you by the admin.</p>
           </div>
           <button 
             onClick={() => router.push('/teacher/live-classes')} 
-            className="text-xs font-bold text-[#1a7a35] hover:underline"
+            className="text-xs font-bold text-primary hover:underline"
           >
             Open Live Classes & Timetable →
           </button>
@@ -158,20 +158,20 @@ export default function TeacherDashboard() {
               <button 
                 key={batch._id} 
                 onClick={() => router.push(`/teacher/live-classes?batchId=${batch._id}`)} 
-                className="text-left rounded-xl border border-gray-100 bg-[#f8fafc] p-4 hover:border-[#1a7a35]/40 hover:bg-[#ecfdf5] transition-colors group"
+                className="text-left rounded-xl border border-gray-100 bg-[#f8fafc] p-4 hover:border-primary/40 hover:bg-[#ecfdf5] transition-colors group"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="text-sm font-bold text-gray-800 truncate group-hover:text-[#1a7a35] transition-colors">{batch.courseName}</p>
+                    <p className="text-sm font-bold text-gray-800 truncate group-hover:text-primary transition-colors">{batch.courseName}</p>
                     <p className="text-xs text-gray-500 mt-1">{batch.name}{batch.section ? ` · ${batch.section}` : ''}</p>
                   </div>
-                  <GraduationCap size={18} className="text-[#1a7a35] shrink-0" />
+                  <GraduationCap size={18} className="text-primary shrink-0" />
                 </div>
                 <div className="mt-3 flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#1a7a35]">
+                  <span className="text-xs font-semibold text-primary">
                     {batch.studentCount} assigned {batch.studentCount === 1 ? 'student' : 'students'}
                   </span>
-                  <span className="text-[11px] font-bold text-gray-400 group-hover:text-[#1a7a35]">
+                  <span className="text-xs font-bold text-gray-400 group-hover:text-primary">
                     View Classes →
                   </span>
                 </div>
@@ -192,11 +192,11 @@ export default function TeacherDashboard() {
           <div className="flex items-center justify-between mb-4">
             <div>
               <h2 className="font-bold text-gray-800 text-sm">Today's Schedule</h2>
-              <p className="text-[11px] text-gray-400 mt-0.5">{new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+              <p className="text-xs text-gray-400 mt-0.5">{new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
             </div>
             <button
               onClick={() => router.push('/teacher/live-classes')}
-              className="text-xs font-bold text-[#1a7a35] hover:underline flex items-center gap-1"
+              className="text-xs font-bold text-primary hover:underline flex items-center gap-1"
             >
               <Clock size={13} /> View Live Classes →
             </button>
@@ -212,11 +212,11 @@ export default function TeacherDashboard() {
                   <p className="text-sm font-bold text-gray-700">{cls.time}</p>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-bold text-gray-800 group-hover:text-[#1a7a35] transition-colors truncate">{cls.subject}</p>
+                  <p className="text-sm font-bold text-gray-800 group-hover:text-primary transition-colors truncate">{cls.subject}</p>
                   <p className="text-xs text-gray-500 font-medium mt-0.5 truncate">{cls.batch}</p>
                 </div>
                 <div>
-                  <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-gray-100 text-gray-600">
+                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-gray-100 text-gray-600">
                     {cls.status}
                   </span>
                 </div>
@@ -235,11 +235,11 @@ export default function TeacherDashboard() {
           <div className="flex items-center justify-between mb-4">
             <div>
               <h2 className="font-bold text-gray-800 text-sm">Assigned Students</h2>
-              <p className="text-[11px] text-gray-400 mt-0.5">Learners under your purview</p>
+              <p className="text-xs text-gray-400 mt-0.5">Learners under your purview</p>
             </div>
             <button
               onClick={() => router.push('/teacher/students')}
-              className="text-xs font-bold text-[#1a7a35] hover:underline"
+              className="text-xs font-bold text-primary hover:underline"
             >
               View all →
             </button>
@@ -247,14 +247,14 @@ export default function TeacherDashboard() {
           <div className="space-y-3">
             {(dashboardData?.assignedStudents || []).map((student: any, i: number) => (
               <div key={i} className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-[#ecfdf5] flex items-center justify-center text-xs font-bold text-[#1a7a35]">
+                <div className="w-8 h-8 rounded-full bg-[#ecfdf5] flex items-center justify-center text-xs font-bold text-primary">
                   {(student.firstName || '?').charAt(0)}
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold text-gray-800 truncate">{student.firstName} {student.lastName || ''}</p>
                   <p className="text-xs text-gray-500 truncate">{student.rollNo || 'Roll number pending'}</p>
                 </div>
-                <span className={`text-[10px] font-bold px-2 py-1 rounded-full ${student.isActive ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-500'}`}>
+                <span className={`text-xs font-bold px-2 py-1 rounded-full ${student.isActive ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-500'}`}>
                   {student.isActive ? 'Active' : 'Inactive'}
                 </span>
               </div>

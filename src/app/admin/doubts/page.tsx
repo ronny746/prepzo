@@ -196,7 +196,7 @@ export default function AdminDoubtsPage() {
                       <tr key={d._id} className="hover:bg-gray-50/60 transition-colors">
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-2">
-                            <div className="w-7 h-7 rounded-full bg-gradient-to-br from-blue-100 to-purple-100 flex items-center justify-center text-xs font-black text-blue-700 flex-shrink-0">
+                            <div className="w-7 h-7 rounded-full bg-blue-100 flex items-center justify-center text-xs font-black text-blue-700 flex-shrink-0">
                               {d.studentId?.firstName?.charAt(0) || 'S'}
                             </div>
                             <span className="font-medium text-gray-800 text-xs">{d.studentId?.firstName} {d.studentId?.lastName}</span>
@@ -241,7 +241,7 @@ export default function AdminDoubtsPage() {
       {/* Doubt Detail Modal */}
       {selectedDoubt && (
         <div
-          className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4"
           onClick={() => setSelectedDoubt(null)}
         >
           <div
@@ -251,7 +251,7 @@ export default function AdminDoubtsPage() {
             {/* Modal Header */}
             <div className="flex items-start justify-between p-6 border-b border-gray-100">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-100 to-purple-100 flex items-center justify-center text-sm font-black text-blue-700">
+                <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-sm font-black text-blue-700">
                   {selectedDoubt.studentId?.firstName?.charAt(0) || 'S'}
                 </div>
                 <div>
@@ -281,7 +281,7 @@ export default function AdminDoubtsPage() {
             {/* Question */}
             <div className="p-6">
               <div className="mb-5">
-                <h4 className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Student's Question</h4>
+                <h4 className="text-xs font-black text-gray-400 uppercase mb-2">Student's Question</h4>
                 <div
                   className="text-gray-800 text-sm prose prose-sm max-w-none prose-p:my-1"
                   dangerouslySetInnerHTML={{ __html: selectedDoubt.question }}
@@ -295,12 +295,12 @@ export default function AdminDoubtsPage() {
 
               {/* Solution */}
               {selectedDoubt.status === 'RESOLVED' && (
-                <div className="bg-gradient-to-br from-green-50/60 to-emerald-50/30 rounded-2xl p-5 border border-green-100">
+                <div className="bg-green-50 rounded-2xl p-5 border border-green-100">
                   <div className="flex items-center gap-2 mb-3">
                     <div className="w-6 h-6 rounded-full bg-green-200 flex items-center justify-center text-xs font-black text-green-800">
                       {selectedDoubt.teacherId?.firstName?.charAt(0) || 'T'}
                     </div>
-                    <span className="text-xs font-black text-green-800 uppercase tracking-wider">Solution by {selectedDoubt.teacherId?.firstName} {selectedDoubt.teacherId?.lastName}</span>
+                    <span className="text-xs font-black text-green-800 uppercase ">Solution by {selectedDoubt.teacherId?.firstName} {selectedDoubt.teacherId?.lastName}</span>
                   </div>
                   <div
                     className="text-green-900 text-sm prose prose-sm prose-green max-w-none prose-p:my-1"

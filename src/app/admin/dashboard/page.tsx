@@ -102,9 +102,9 @@ export default function AdminDashboard() {
             </div>
             <p className="text-2xl font-black text-gray-800 group-hover:text-blue-600 transition-colors">{stat.value}</p>
             <p className="text-xs font-semibold text-gray-500 mt-0.5">{stat.label}</p>
-            <p className="text-[11px] mt-2 font-medium flex items-center gap-1" style={{ color: stat.color }}>
+            <p className="text-xs mt-2 font-medium flex items-center gap-1" style={{ color: stat.color }}>
               <span>{stat.change}</span>
-              <span className="opacity-0 group-hover:opacity-100 transition-opacity text-[10px] underline">View →</span>
+              <span className="opacity-0 group-hover:opacity-100 transition-opacity text-xs underline">View →</span>
             </p>
           </motion.div>
         ))}
@@ -133,7 +133,7 @@ export default function AdminDashboard() {
                 <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ background: action.color + '20' }}>
                   <action.icon size={16} style={{ color: action.color }} />
                 </div>
-                <span className="text-[11px] font-bold text-gray-600 text-center leading-tight">{action.label}</span>
+                <span className="text-xs font-bold text-gray-600 text-center leading-tight">{action.label}</span>
               </motion.button>
             ))}
           </div>
@@ -164,7 +164,7 @@ export default function AdminDashboard() {
                   />
                   <div className="flex-1 min-w-0">
                     <p className="text-xs text-gray-700 leading-relaxed group-hover:text-blue-600 transition-colors">{item.text}</p>
-                    <p className="text-[10px] text-gray-400 mt-0.5 font-medium">{item.time}</p>
+                    <p className="text-xs text-gray-400 mt-0.5 font-medium">{item.time}</p>
                   </div>
                   <ArrowUpRight size={13} className="text-gray-300 opacity-0 group-hover:opacity-100 group-hover:text-blue-500 transition-all" />
                 </motion.div>
@@ -201,7 +201,7 @@ export default function AdminDashboard() {
               >
                 <div className="w-40 flex-shrink-0">
                   <p className="text-xs font-semibold text-gray-700 truncate group-hover:text-blue-600 transition-colors">{b.batch}</p>
-                  <p className="text-[10px] text-gray-400">{b.students} students</p>
+                  <p className="text-xs text-gray-400">{b.students} students</p>
                 </div>
                 <div className="flex-1 h-2.5 bg-gray-100 rounded-full overflow-hidden">
                   <motion.div

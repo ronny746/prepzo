@@ -97,7 +97,7 @@ export default function StudentPerformanceCard() {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
               {/* Overall Accuracy */}
               <div className="md:col-span-5 flex flex-col justify-center space-y-2">
-                <span className="text-xs font-bold text-surface-400 uppercase tracking-wider">
+                <span className="text-xs font-bold text-surface-400 uppercase ">
                   OVERALL ACCURACY
                 </span>
                 <span className="text-4xl md:text-5xl font-black text-surface-900 dark:text-white tracking-tight">
@@ -118,7 +118,7 @@ export default function StudentPerformanceCard() {
 
               {/* Subject Accuracy Progress Bars */}
               <div className="md:col-span-6 space-y-3">
-                <span className="text-xs font-bold text-surface-400 uppercase tracking-wider block mb-1">
+                <span className="text-xs font-bold text-surface-400 uppercase block mb-1">
                   SUBJECT ACCURACY
                 </span>
 

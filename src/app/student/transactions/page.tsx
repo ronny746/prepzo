@@ -152,7 +152,7 @@ export default function StudentTransactionsPage() {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className={`text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                <span className={`text-xs font-black uppercase px-2 py-0.5 rounded-full ${
                   isUrgentOverdue ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'
                 }`}>
                   {isUrgentOverdue ? 'Payment Overdue' : 'Payment Reminder'}
@@ -187,7 +187,7 @@ export default function StudentTransactionsPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-800 rounded-2xl p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-surface-400 uppercase tracking-wider">Total Transactions</span>
+            <span className="text-xs font-bold text-surface-400 uppercase ">Total Transactions</span>
             <div className="w-10 h-10 rounded-xl bg-accent-50 dark:bg-accent-950/40 text-accent-600 dark:text-accent-400 flex items-center justify-center font-bold">
               <Receipt size={20} />
             </div>
@@ -198,7 +198,7 @@ export default function StudentTransactionsPage() {
 
         <div className="bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-800 rounded-2xl p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-surface-400 uppercase tracking-wider">Total Amount Paid</span>
+            <span className="text-xs font-bold text-surface-400 uppercase ">Total Amount Paid</span>
             <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
               <CheckCircle2 size={20} />
             </div>
@@ -261,14 +261,14 @@ export default function StudentTransactionsPage() {
                       >
                         <div className="flex items-center justify-between font-bold">
                           <span>Inst #{inst.installmentNumber}</span>
-                          <span className={`px-1.5 py-0.5 rounded text-[10px] font-black uppercase ${
+                          <span className={`px-1.5 py-0.5 rounded text-xs font-black uppercase ${
                             isPaid ? 'bg-emerald-200 text-emerald-900' : isOverdue ? 'bg-rose-200 text-rose-900' : 'bg-gray-100 text-gray-700'
                           }`}>
                             {isPaid ? 'PAID' : isOverdue ? 'OVERDUE' : 'PENDING'}
                           </span>
                         </div>
                         <div className="text-sm font-black mt-1">₹{Number(inst.amount || 0).toLocaleString()}</div>
-                        <div className="text-[11px] opacity-75 mt-0.5">
+                        <div className="text-xs opacity-75 mt-0.5">
                           {isPaid ? `Paid: ${new Date(inst.paidAt || inst.dueDate).toLocaleDateString()}` : `Due: ${new Date(inst.dueDate).toLocaleDateString()}`}
                         </div>
                       </div>
@@ -303,12 +303,12 @@ export default function StudentTransactionsPage() {
             <table className="w-full text-left">
               <thead>
                 <tr className="bg-surface-50/80 dark:bg-surface-800/50 border-b border-surface-100 dark:border-surface-800">
-                  <th className="px-6 py-4 text-[11px] font-black text-surface-400 uppercase tracking-widest">Enrolled Batch & Course</th>
-                  <th className="px-6 py-4 text-[11px] font-black text-surface-400 uppercase tracking-widest">Price / Amount Paid</th>
-                  <th className="px-6 py-4 text-[11px] font-black text-surface-400 uppercase tracking-widest">Transaction ID & Method</th>
-                  <th className="px-6 py-4 text-[11px] font-black text-surface-400 uppercase tracking-widest">Date</th>
-                  <th className="px-6 py-4 text-[11px] font-black text-surface-400 uppercase tracking-widest">Status</th>
-                  <th className="px-6 py-4 text-[11px] font-black text-surface-400 uppercase tracking-widest text-right">{t('student.transactions.receipt.column')}</th>
+                  <th className="px-6 py-4 text-xs font-black text-surface-400 uppercase ">Enrolled Batch & Course</th>
+                  <th className="px-6 py-4 text-xs font-black text-surface-400 uppercase ">Price / Amount Paid</th>
+                  <th className="px-6 py-4 text-xs font-black text-surface-400 uppercase ">Transaction ID & Method</th>
+                  <th className="px-6 py-4 text-xs font-black text-surface-400 uppercase ">Date</th>
+                  <th className="px-6 py-4 text-xs font-black text-surface-400 uppercase ">Status</th>
+                  <th className="px-6 py-4 text-xs font-black text-surface-400 uppercase text-right">{t('student.transactions.receipt.column')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-surface-100 dark:divide-surface-800">
@@ -334,7 +334,7 @@ export default function StudentTransactionsPage() {
                         ₹{Number(txn.amountPaid || 0).toLocaleString()}
                       </div>
                       {txn.installmentNumber && (
-                        <span className="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full mt-1 inline-block">
+                        <span className="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full mt-1 inline-block">
                           Installment #{txn.installmentNumber}
                         </span>
                       )}
@@ -345,7 +345,7 @@ export default function StudentTransactionsPage() {
                       <div className="font-mono text-xs font-bold text-surface-800 dark:text-surface-200">
                         {txn.transactionId}
                       </div>
-                      <div className="text-[10px] font-bold text-surface-400 uppercase tracking-wider mt-0.5">
+                      <div className="text-xs font-bold text-surface-400 uppercase mt-0.5">
                         Payment via {txn.paymentMethod || 'ONLINE'}
                       </div>
                     </td>
@@ -355,7 +355,7 @@ export default function StudentTransactionsPage() {
                       <div className="text-xs font-semibold text-surface-700 dark:text-surface-300">
                         {new Date(txn.createdAt).toLocaleDateString()}
                       </div>
-                      <div className="text-[10px] font-medium text-surface-400">
+                      <div className="text-xs font-medium text-surface-400">
                         {new Date(txn.createdAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })}
                       </div>
                     </td>
@@ -365,17 +365,17 @@ export default function StudentTransactionsPage() {
                       {txn.status === 'SUCCESS' || txn.status === 'PAID' ? (
                         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/50">
                           <CheckCircle2 size={14} className="text-emerald-600 dark:text-emerald-400" />
-                          <span className="text-[10px] font-black text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">SUCCESS</span>
+                          <span className="text-xs font-black text-emerald-700 dark:text-emerald-300 uppercase ">SUCCESS</span>
                         </div>
                       ) : txn.status === 'FAILED' ? (
                         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/50">
                           <XCircle size={14} className="text-red-600 dark:text-red-400" />
-                          <span className="text-[10px] font-black text-red-700 dark:text-red-300 uppercase tracking-wider">FAILED</span>
+                          <span className="text-xs font-black text-red-700 dark:text-red-300 uppercase ">FAILED</span>
                         </div>
                       ) : (
                         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/50">
                           <Clock size={14} className="text-amber-600 dark:text-amber-400" />
-                          <span className="text-[10px] font-black text-amber-700 dark:text-amber-300 uppercase tracking-wider">PENDING</span>
+                          <span className="text-xs font-black text-amber-700 dark:text-amber-300 uppercase ">PENDING</span>
                         </div>
                       )}
                     </td>
@@ -388,17 +388,17 @@ export default function StudentTransactionsPage() {
                           onClick={() => downloadReceipt(txn)}
                           disabled={downloadingId === txn._id}
                           title={t('student.transactions.receipt.tooltip')}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#025036] hover:bg-[#03643f] dark:bg-white dark:hover:bg-surface-100 text-white dark:text-[#025036] text-xs font-bold shadow-sm ring-1 ring-[#E5A00D]/40 transition-all disabled:opacity-60 disabled:cursor-wait whitespace-nowrap"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary hover:bg-[#03643f] dark:bg-white dark:hover:bg-surface-100 text-white dark:text-primary text-xs font-bold shadow-sm ring-1 ring-accent/40 transition-all disabled:opacity-60 disabled:cursor-wait whitespace-nowrap"
                         >
                           {downloadingId === txn._id ? (
                             <Loader2 size={14} className="animate-spin" />
                           ) : (
-                            <Download size={14} className="text-[#E5A00D]" />
+                            <Download size={14} className="text-white" />
                           )}
                           <span>{downloadingId === txn._id ? t('student.transactions.receipt.preparing') : t('student.transactions.receipt.button')}</span>
                         </button>
                       ) : (
-                        <span className="text-[11px] font-semibold text-surface-300 dark:text-surface-600">—</span>
+                        <span className="text-xs font-semibold text-surface-300 dark:text-surface-600">—</span>
                       )}
                     </td>
                   </tr>

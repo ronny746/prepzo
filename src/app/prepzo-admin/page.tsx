@@ -86,7 +86,7 @@ export default function AdminLogin() {
       {/* Left Panel */}
       <div
         className="hidden lg:flex lg:w-[52%] relative overflow-hidden flex-col justify-between p-12"
-        style={{ background: 'linear-gradient(145deg, #003b2a 0%, #005c42 45%, #0b6b55 100%)' }}
+        style={{ background: '#0A7A55' }}
       >
         {/* Decorative blobs */}
         <div className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden">
@@ -99,7 +99,7 @@ export default function AdminLogin() {
         {/* Logo */}
         <div className="relative z-10">
           <PrepzoLogo size="xl" variant="light" />
-          <p className="text-emerald-300/90 text-xs font-bold tracking-widest uppercase mt-2">
+          <p className="text-emerald-300/90 text-xs font-bold uppercase mt-2">
             Admin Management Portal
           </p>
         </div>
@@ -163,7 +163,7 @@ export default function AdminLogin() {
           <form noValidate onSubmit={showOtpInput ? handleVerifyOtp : handleSendOtp} className="space-y-5">
             {!showOtpInput ? (
               <div>
-                <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">Email Address</label>
+                <label className="block text-xs font-bold text-gray-600 uppercase mb-2">Email Address</label>
                 <div className="relative">
                   <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
                   <input
@@ -179,7 +179,7 @@ export default function AdminLogin() {
             ) : (
               <div>
                 <div className="flex items-center justify-between gap-3 mb-2">
-                  <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider">Email OTP</label>
+                  <label className="block text-xs font-bold text-gray-600 uppercase ">Email OTP</label>
                   <button type="button" onClick={() => { setShowOtpInput(false); setOtp(''); }} className="text-xs font-semibold text-primary-700 hover:underline">Change email</button>
                 </div>
                 <div className="relative">
@@ -192,7 +192,7 @@ export default function AdminLogin() {
                     value={otp}
                     onChange={e => setOtp(e.target.value.replace(/\D/g, ''))}
                     placeholder="Enter 6-digit OTP"
-                    className="w-full pl-10 pr-4 py-3 rounded-xl border-2 border-gray-100 bg-white text-gray-800 placeholder-gray-400 focus:outline-none focus:border-primary-500 transition-all text-sm font-medium tracking-[0.3em]"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border-2 border-gray-100 bg-white text-gray-800 placeholder-gray-400 focus:outline-none focus:border-primary-500 transition-all text-sm font-medium "
                     required
                   />
                 </div>
@@ -205,7 +205,7 @@ export default function AdminLogin() {
               type="submit"
               disabled={loading}
               className="w-full py-3.5 rounded-xl font-bold text-white text-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-60 flex items-center justify-center gap-2 mt-2"
-              style={{ background: 'linear-gradient(135deg, #005c42, #0b6b55)' }}
+              style={{ background: '#0A7A55' }}
             >
               {loading ? (
                 <>

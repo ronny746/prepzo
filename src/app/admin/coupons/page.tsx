@@ -55,12 +55,12 @@ export default function AdminCouponsPage() {
     }
   };
 
-  const input = 'rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:border-[#025036] focus:outline-none focus:ring-2 focus:ring-[#025036]/20';
+  const input = 'rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20';
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-4 md:p-6">
       <div>
-        <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900"><TicketPercent className="text-[#025036]" aria-hidden /> {t('admin.coupons.heading')}</h1>
+        <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900"><TicketPercent className="text-ink" aria-hidden /> {t('admin.coupons.heading')}</h1>
         <p className="mt-1 text-sm text-slate-500">{t('admin.coupons.description')}</p>
       </div>
 
@@ -80,22 +80,22 @@ export default function AdminCouponsPage() {
             onChange={(e) => setForm((f) => ({ ...f, value: e.target.value }))} />
         </label>
         <button onClick={create} disabled={saving || !form.code.trim() || !Number(form.value)}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#025036] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#03643f] disabled:opacity-50">
+          className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-white hover:bg-[#03643f] disabled:opacity-50">
           {saving ? <Loader2 size={15} className="animate-spin" aria-hidden /> : <Plus size={15} aria-hidden />} {t('admin.coupons.create')}
         </button>
       </div>
 
       <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
         <table className="w-full text-left text-sm">
-          <thead className="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500">
+          <thead className="bg-slate-50 text-xs uppercase text-slate-500">
             <tr><th className="px-4 py-3">{t('admin.coupons.code')}</th><th className="px-4 py-3">{t('admin.coupons.type')}</th><th className="px-4 py-3">{t('admin.coupons.uses')}</th><th className="px-4 py-3">{t('admin.coupons.status')}</th><th className="px-4 py-3" /></tr>
           </thead>
           <tbody>
-            {loading && <tr><td colSpan={5} className="px-4 py-8 text-center"><Loader2 className="mx-auto animate-spin text-[#025036]" aria-hidden /></td></tr>}
+            {loading && <tr><td colSpan={5} className="px-4 py-8 text-center"><Loader2 className="mx-auto animate-spin text-ink" aria-hidden /></td></tr>}
             {!loading && coupons.length === 0 && <tr><td colSpan={5} className="px-4 py-8 text-center text-slate-500">{t('admin.coupons.empty')}</td></tr>}
             {coupons.map((c) => (
               <tr key={c._id} className="border-t border-slate-100">
-                <td className="px-4 py-3"><span className="font-mono font-bold text-slate-900">{c.code}</span><span className="block text-[11px] text-slate-400">{t('admin.coupons.allCourses')}</span></td>
+                <td className="px-4 py-3"><span className="font-mono font-bold text-slate-900">{c.code}</span><span className="block text-xs text-slate-400">{t('admin.coupons.allCourses')}</span></td>
                 <td className="px-4 py-3 font-semibold text-slate-700">{c.discountType === 'PERCENT' ? `${c.value}${t('admin.coupons.percent')}` : `₹${c.value}${t('admin.coupons.flat').replace('₹', '')}`}</td>
                 <td className="px-4 py-3 tabular-nums text-slate-700">{c.usedCount}{c.maxUses ? ` / ${c.maxUses}` : ''}</td>
                 <td className="px-4 py-3">

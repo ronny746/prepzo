@@ -7,7 +7,7 @@ export default function TermsAndConditions() {
   return (
     <div className="min-h-screen bg-white font-inter">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-primary-700 to-primary-900 py-16 px-4 md:px-8 relative text-white">
+      <div className="bg-primary py-16 px-4 md:px-8 relative text-white">
         <div className="max-w-4xl mx-auto">
           <Link href="/">
             <Button variant="ghost" size="sm" className="text-white hover:bg-white/20 mb-8 -ml-2" icon={ArrowLeft}>

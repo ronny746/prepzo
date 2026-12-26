@@ -105,10 +105,10 @@ export default function CourseTestSchedulePage() {
   };
 
   if (loading) {
-    return <div className="flex justify-center p-16"><Loader2 className="animate-spin text-[#025036]" aria-label={t('admin.testSchedule.loading')} /></div>;
+    return <div className="flex justify-center p-16"><Loader2 className="animate-spin text-ink" aria-label={t('admin.testSchedule.loading')} /></div>;
   }
 
-  const input = 'w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-800 focus:border-[#025036] focus:outline-none focus:ring-2 focus:ring-[#025036]/20';
+  const input = 'w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-800 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20';
 
   return (
     <div className="p-4 md:p-6 max-w-7xl mx-auto space-y-6">
@@ -118,7 +118,7 @@ export default function CourseTestSchedulePage() {
         </button>
         <div className="flex flex-wrap gap-2">
           <select aria-label={t('admin.testSchedule.loadTemplate')} defaultValue="" onChange={(e) => { loadTemplate(e.target.value); e.target.value = ''; }}
-            className="rounded-xl border border-[#E5A00D]/50 bg-[#FFF8E6] px-3 py-2.5 text-xs font-bold text-[#7a5200]">
+            className="rounded-xl border border-accent/50 bg-[#FFF8E6] px-3 py-2.5 text-xs font-bold text-[#7a5200]">
             <option value="" disabled>{t('admin.testSchedule.loadTemplate')}</option>
             {TEST_SCHEDULE_TEMPLATES.map((tpl) => <option key={tpl.id} value={tpl.id}>{tpl.schedule.title}</option>)}
           </select>
@@ -128,7 +128,7 @@ export default function CourseTestSchedulePage() {
             </button>
           )}
           <button onClick={() => save(false)} disabled={saving || schedule.rows.length === 0}
-            className="flex items-center gap-2 rounded-xl bg-[#025036] px-4 py-2.5 text-xs font-bold text-white shadow-md hover:bg-[#03643f] disabled:opacity-60">
+            className="flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-white shadow-md hover:bg-[#03643f] disabled:opacity-60">
             {saving ? <Loader2 size={14} className="animate-spin" aria-hidden /> : <Save size={14} aria-hidden />} {t('admin.testSchedule.save')}
           </button>
         </div>
@@ -159,7 +159,7 @@ export default function CourseTestSchedulePage() {
 
       <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
         <table className="w-full min-w-[980px] text-left text-xs">
-          <thead className="bg-slate-50 text-[10px] uppercase tracking-wider text-slate-500">
+          <thead className="bg-slate-50 text-xs uppercase text-slate-500">
             <tr>
               <th className="px-2 py-3 w-8">#</th>
               <th className="px-2 py-3 w-[140px]">{t('course.testSchedule.columns.date')}</th>
@@ -186,7 +186,7 @@ export default function CourseTestSchedulePage() {
                     </select>
                   </td>
                   <td className="px-2 py-2">
-                    <label className="mb-1.5 flex items-center gap-2 text-[11px] font-semibold text-slate-500">
+                    <label className="mb-1.5 flex items-center gap-2 text-xs font-semibold text-slate-500">
                       <input type="checkbox" checked={merged} onChange={(e) => setRow(i, { syllabus: e.target.checked ? [row.syllabus.find(Boolean) || ''] : schedule.subjects.map((_, k) => row.syllabus[k] || '') })} />
                       {t('admin.testSchedule.sameForAll')}
                     </label>
@@ -209,7 +209,7 @@ export default function CourseTestSchedulePage() {
           </tbody>
         </table>
         <div className="flex flex-wrap gap-2 border-t border-slate-100 p-3">
-          <button onClick={addRow} className="flex items-center gap-2 rounded-xl border border-[#025036]/30 px-3 py-2 text-xs font-bold text-[#025036] hover:bg-emerald-50">
+          <button onClick={addRow} className="flex items-center gap-2 rounded-xl border border-primary/30 px-3 py-2 text-xs font-bold text-ink hover:bg-emerald-50">
             <Plus size={14} aria-hidden /> {t('admin.testSchedule.addRow')}
           </button>
           {schedule.rows.length === 0 && (
@@ -222,7 +222,7 @@ export default function CourseTestSchedulePage() {
 
       {schedule.rows.some((r) => r.date) && (
         <div>
-          <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500"><CalendarPlus size={14} aria-hidden /> {t('admin.testSchedule.preview')}</p>
+          <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase text-slate-500"><CalendarPlus size={14} aria-hidden /> {t('admin.testSchedule.preview')}</p>
           <TestSchedulePlanner schedule={{ ...schedule, rows: schedule.rows.filter((r) => r.date) }} />
         </div>
       )}

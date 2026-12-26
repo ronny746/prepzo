@@ -535,21 +535,21 @@ function CourseBuilderContent() {
   if (fetching) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 gap-3">
-        <div className="w-10 h-10 border-4 border-[#025036] border-t-[#E5A00D] rounded-full animate-spin" />
-        <p className="text-xs font-bold text-gray-500 uppercase tracking-widest">Loading Course Configuration...</p>
+        <div className="w-10 h-10 border-4 border-primary border-t-accent rounded-full animate-spin" />
+        <p className="text-xs font-bold text-gray-500 uppercase ">Loading Course Configuration...</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex flex-col selection:bg-[#E5A00D]/20">
+    <div className="min-h-screen bg-[#F8FAFC] flex flex-col selection:bg-accent-100">
       
       {/* Create Batch Modal */}
       {showBatchModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60">
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
             className="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden border border-gray-100">
-            <div className="flex items-center justify-between p-4 border-b border-gray-100 bg-[#025036] text-white">
+            <div className="flex items-center justify-between p-4 border-b border-gray-100 bg-primary text-white">
               <h3 className="font-bold text-sm">Create New Batch</h3>
               <button onClick={() => setShowBatchModal(false)} className="text-white/70 hover:text-white transition-colors">
                 <X size={18} />
@@ -557,13 +557,13 @@ function CourseBuilderContent() {
             </div>
             <form onSubmit={handleCreateBatch} className="p-5 space-y-4">
               <div>
-                <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-wider mb-2">Batch Name</label>
+                <label className="block text-xs font-bold text-gray-600 uppercase mb-2">Batch Name</label>
                 <input autoFocus value={newBatchName} onChange={e => setNewBatchName(e.target.value)} placeholder="e.g. Target NEET 2027 Morning"
-                  className="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50 focus:bg-white focus:border-[#025036] transition-all text-sm font-semibold" />
+                  className="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50 focus:bg-white focus:border-primary transition-all text-sm font-semibold" />
               </div>
               <button type="submit" disabled={savingBatch || !newBatchName.trim()}
                 className="w-full py-2.5 rounded-xl text-white font-bold text-sm flex justify-center items-center gap-2 disabled:opacity-50"
-                style={{ background: 'linear-gradient(135deg, #025036 0%, #E5A00D 100%)' }}>
+                style={{ background: '#0A7A55' }}>
                 {savingBatch ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <Plus size={16} />}
                 Create Batch
               </button>
@@ -573,7 +573,7 @@ function CourseBuilderContent() {
       )}
 
       {/* ── STICKY TOP HEADER (ALWAYS VISIBLE ON SCROLL) ──────────────────────── */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm transition-all">
+      <header className="sticky top-0 z-40 bg-white/95 border-b border-gray-200 shadow-sm transition-all">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
           
           {/* Left: Back & Title */}
@@ -587,22 +587,22 @@ function CourseBuilderContent() {
             </button>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="font-black text-[#025036] text-base sm:text-lg truncate">
+                <h1 className="font-black text-ink text-base sm:text-lg truncate">
                   {editId ? (form.name || 'Edit Course') : 'Create New Course'}
                 </h1>
                 {editId && (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#025036] text-[#E5A00D] hidden sm:inline-block">
+                  <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-primary text-white hidden sm:inline-block">
                     Editing ID: {editId.slice(-6)}
                   </span>
                 )}
-                <span className={`text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider ${
+                <span className={`text-xs font-black px-2 py-0.5 rounded-full uppercase ${
                   form.isPublished ? 'bg-emerald-500/15 text-emerald-700 border border-emerald-500/30' : 'bg-red-500/15 text-red-700 border border-red-500/30'
                 }`}>
                   {form.isPublished ? 'Published' : 'Draft'}
                 </span>
               </div>
-              <p className="text-[11px] text-gray-500 font-medium truncate hidden md:block">
-                Press <kbd className="px-1.5 py-0.5 rounded bg-gray-100 border border-gray-300 font-mono text-[10px] text-gray-700">⌘S</kbd> to save anytime
+              <p className="text-xs text-gray-500 font-medium truncate hidden md:block">
+                Press <kbd className="px-1.5 py-0.5 rounded bg-gray-100 border border-gray-300 font-mono text-xs text-gray-700">⌘S</kbd> to save anytime
               </p>
             </div>
           </div>
@@ -629,7 +629,7 @@ function CourseBuilderContent() {
               onClick={handleSubmit} 
               disabled={loading}
               className="px-5 py-2.5 rounded-xl text-white font-black text-xs sm:text-sm flex items-center gap-2 transition-all shadow-md hover:shadow-lg active:scale-95 disabled:opacity-70"
-              style={{ background: 'linear-gradient(135deg, #025036 0%, #1A2752 50%, #E5A00D 100%)' }}
+              style={{ background: '#0A7A55' }}
             >
               {loading ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <Save size={16} />}
               <span>{editId ? 'Save Changes' : 'Publish Course'}</span>
@@ -650,15 +650,15 @@ function CourseBuilderContent() {
                 onClick={() => setActiveTab(t.id as any)}
                 className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all border ${
                   isSelected
-                    ? 'bg-[#025036] text-white border-[#E5A00D] shadow-sm'
+                    ? 'bg-primary text-white border-accent shadow-sm'
                     : 'bg-white hover:bg-gray-100 text-gray-700 border-gray-200'
                 }`}
               >
-                <Icon size={14} className={isSelected ? 'text-[#E5A00D]' : 'text-gray-500'} />
+                <Icon size={14} className={isSelected ? 'text-accent-700' : 'text-gray-500'} />
                 <span>{t.label}</span>
                 {t.badge && (
-                  <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-extrabold ${
-                    isSelected ? 'bg-[#E5A00D] text-[#025036]' : 'bg-gray-100 text-gray-600'
+                  <span className={`text-xs px-1.5 py-0.2 rounded-full font-extrabold ${
+                    isSelected ? 'bg-accent text-ink' : 'bg-gray-100 text-gray-600'
                   }`}>
                     {t.badge}
                   </span>
@@ -680,11 +680,11 @@ function CourseBuilderContent() {
             <div className="bg-white rounded-3xl p-5 sm:p-7 border border-gray-200/80 shadow-sm space-y-6">
               <div className="flex items-center justify-between pb-3 border-b border-gray-100">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#025036] text-[#E5A00D] flex items-center justify-center font-bold">
+                  <div className="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center font-bold">
                     <BookOpen size={16} />
                   </div>
                   <div>
-                    <h2 className="text-sm font-black text-[#025036] uppercase tracking-wider">Basic Info & Pricing</h2>
+                    <h2 className="text-sm font-black text-ink uppercase ">Basic Info & Pricing</h2>
                     <p className="text-xs text-gray-500">Core titles, pricing structure, dates, and category targeting</p>
                   </div>
                 </div>
@@ -692,44 +692,44 @@ function CourseBuilderContent() {
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-gray-700 uppercase mb-1.5">
                     Course Name <span className="text-red-500">*</span>
                   </label>
                   <input 
                     value={form.name} 
                     onChange={e => set('name', e.target.value)} 
                     placeholder="e.g., Prepzo NEET Super Prime"
-                    className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#025036] transition-all text-sm font-bold text-gray-900 outline-none" 
+                    className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-primary transition-all text-sm font-bold text-gray-900 outline-none" 
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1.5">Subtitle</label>
+                  <label className="block text-xs font-bold text-gray-700 uppercase mb-1.5">Subtitle</label>
                   <input 
                     value={form.subtitle} 
                     onChange={e => set('subtitle', e.target.value)} 
                     placeholder="e.g., Complete 1-Year Comprehensive NEET Preparation with Daily DPPs"
-                    className="w-full px-4 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#025036] transition-all text-sm font-semibold text-gray-800 outline-none" 
+                    className="w-full px-4 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-primary transition-all text-sm font-semibold text-gray-800 outline-none" 
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1.5">Course Tag</label>
+                    <label className="block text-xs font-bold text-gray-700 uppercase mb-1.5">Course Tag</label>
                     <input 
                       value={form.tag} 
                       onChange={e => set('tag', e.target.value)} 
                       placeholder="e.g., NEET 2027"
-                      className="w-full px-4 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#025036] transition-all text-sm font-semibold text-gray-800 outline-none" 
+                      className="w-full px-4 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-primary transition-all text-sm font-semibold text-gray-800 outline-none" 
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1.5">Badge Text</label>
+                    <label className="block text-xs font-bold text-gray-700 uppercase mb-1.5">Badge Text</label>
                     <input 
                       value={form.badge} 
                       onChange={e => set('badge', e.target.value)} 
                       placeholder="e.g., BEST SELLER / POPULAR"
-                      className="w-full px-4 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#025036] transition-all text-sm font-bold text-gray-800 uppercase outline-none" 
+                      className="w-full px-4 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-primary transition-all text-sm font-bold text-gray-800 uppercase outline-none" 
                     />
                   </div>
                 </div>
@@ -737,7 +737,7 @@ function CourseBuilderContent() {
                 {/* Pricing & Dates */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 p-4 rounded-2xl bg-gray-50/80 border border-gray-200/80">
                   <div>
-                    <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-1.5">Offer Fee (₹)</label>
+                    <label className="block text-xs font-bold text-gray-700 uppercase mb-1.5">Offer Fee (₹)</label>
                     <div className="relative">
                       <IndianRupee size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                       <input 
@@ -745,12 +745,12 @@ function CourseBuilderContent() {
                         value={form.fee} 
                         onChange={e => set('fee', e.target.value)} 
                         placeholder="9999"
-                        className="w-full pl-8 pr-3 py-2 rounded-xl border border-gray-200 bg-white text-sm font-bold text-gray-900 tabular-nums focus:border-[#025036] outline-none" 
+                        className="w-full pl-8 pr-3 py-2 rounded-xl border border-gray-200 bg-white text-sm font-bold text-gray-900 tabular-nums focus:border-primary outline-none" 
                       />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-1.5">Actual Fee (₹)</label>
+                    <label className="block text-xs font-bold text-gray-700 uppercase mb-1.5">Actual Fee (₹)</label>
                     <div className="relative">
                       <IndianRupee size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                       <input 
@@ -758,26 +758,26 @@ function CourseBuilderContent() {
                         value={form.actualFee} 
                         onChange={e => set('actualFee', e.target.value)} 
                         placeholder="18999"
-                        className="w-full pl-8 pr-3 py-2 rounded-xl border border-gray-200 bg-white text-sm font-bold text-gray-900 tabular-nums focus:border-[#025036] outline-none" 
+                        className="w-full pl-8 pr-3 py-2 rounded-xl border border-gray-200 bg-white text-sm font-bold text-gray-900 tabular-nums focus:border-primary outline-none" 
                       />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-1.5">Start Date</label>
+                    <label className="block text-xs font-bold text-gray-700 uppercase mb-1.5">Start Date</label>
                     <input 
                       type="date" 
                       value={form.startDate} 
                       onChange={e => set('startDate', e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-semibold text-gray-800 focus:border-[#025036] outline-none" 
+                      className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-semibold text-gray-800 focus:border-primary outline-none" 
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-1.5">End Date</label>
+                    <label className="block text-xs font-bold text-gray-700 uppercase mb-1.5">End Date</label>
                     <input 
                       type="date" 
                       value={form.endDate} 
                       onChange={e => set('endDate', e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-semibold text-gray-800 focus:border-[#025036] outline-none" 
+                      className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-semibold text-gray-800 focus:border-primary outline-none" 
                     />
                   </div>
                 </div>
@@ -785,8 +785,8 @@ function CourseBuilderContent() {
                 {/* Targeting: Goal / Class / Medium */}
                 <div className="space-y-4 pt-2">
                   <div>
-                    <label className="block text-[10px] font-bold text-[#025036] uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                      <Trophy size={14} className="text-[#E5A00D]" /> Target Exam / Goal
+                    <label className="block text-xs font-bold text-ink uppercase mb-2 flex items-center gap-1.5">
+                      <Trophy size={14} className="text-accent-700" /> Target Exam / Goal
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                       {EXAM_OPTIONS.map(exam => {
@@ -798,15 +798,15 @@ function CourseBuilderContent() {
                             onClick={() => set('targetExam', exam.id)}
                             className={`p-2.5 rounded-xl border-2 text-left transition-all ${
                               isSelected
-                                ? 'border-[#025036] bg-[#025036] text-white shadow-sm'
+                                ? 'border-primary bg-primary text-white shadow-sm'
                                 : 'border-gray-200 bg-white hover:border-gray-300 text-gray-700'
                             }`}
                           >
                             <div className="flex items-center justify-between">
                               <p className="font-bold text-xs">{exam.label}</p>
-                              {isSelected && <Check size={14} className="text-[#E5A00D]" />}
+                              {isSelected && <Check size={14} className="text-accent-700" />}
                             </div>
-                            <p className={`text-[10px] truncate ${isSelected ? 'text-white/70' : 'text-gray-400'}`}>{exam.tagline}</p>
+                            <p className={`text-xs truncate ${isSelected ? 'text-white/70' : 'text-gray-400'}`}>{exam.tagline}</p>
                           </button>
                         );
                       })}
@@ -815,8 +815,8 @@ function CourseBuilderContent() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-[10px] font-bold text-[#025036] uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                        <Layers size={14} className="text-[#E5A00D]" /> Target Class / Grade
+                      <label className="block text-xs font-bold text-ink uppercase mb-2 flex items-center gap-1.5">
+                        <Layers size={14} className="text-accent-700" /> Target Class / Grade
                       </label>
                       <div className="flex flex-wrap gap-1.5">
                         {CLASS_OPTIONS.map(cls => {
@@ -828,7 +828,7 @@ function CourseBuilderContent() {
                               onClick={() => set('targetClass', cls.id)}
                               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${
                                 isSelected
-                                  ? 'bg-[#025036] text-white border-[#E5A00D] shadow-sm'
+                                  ? 'bg-primary text-white border-accent shadow-sm'
                                   : 'bg-white hover:bg-gray-100 text-gray-700 border-gray-200'
                               }`}
                             >
@@ -840,8 +840,8 @@ function CourseBuilderContent() {
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-bold text-[#025036] uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                        <Globe size={14} className="text-[#E5A00D]" /> Medium / Language
+                      <label className="block text-xs font-bold text-ink uppercase mb-2 flex items-center gap-1.5">
+                        <Globe size={14} className="text-accent-700" /> Medium / Language
                       </label>
                       <div className="flex flex-wrap gap-1.5">
                         {MEDIUM_OPTIONS.map(med => {
@@ -853,7 +853,7 @@ function CourseBuilderContent() {
                               onClick={() => set('medium', med.id)}
                               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${
                                 isSelected
-                                  ? 'bg-[#025036] text-[#E5A00D] border-[#E5A00D] shadow-sm'
+                                  ? 'bg-primary text-white border-accent shadow-sm'
                                   : 'bg-white hover:bg-gray-100 text-gray-700 border-gray-200'
                               }`}
                             >
@@ -867,28 +867,28 @@ function CourseBuilderContent() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1.5">Description</label>
+                  <label className="block text-xs font-bold text-gray-700 uppercase mb-1.5">Description</label>
                   <textarea 
                     value={form.description} 
                     onChange={e => set('description', e.target.value)} 
                     rows={3} 
                     placeholder="Comprehensive description of the course, deliverables, and curriculum..."
-                    className="w-full px-4 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#025036] transition-all text-sm font-medium text-gray-800 resize-none outline-none" 
+                    className="w-full px-4 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-primary transition-all text-sm font-medium text-gray-800 resize-none outline-none" 
                   />
                 </div>
 
                 {/* Display & Badges */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                   <div 
-                    className="flex items-center gap-3 bg-[#025036]/5 border-2 border-[#025036]/15 p-3.5 rounded-xl cursor-pointer hover:bg-[#025036]/10 transition-colors"
+                    className="flex items-center gap-3 bg-primary-50 border-2 border-primary/15 p-3.5 rounded-xl cursor-pointer hover:bg-primary-100 transition-colors"
                     onClick={() => set('popular', !form.popular)}
                   >
-                    <div className={`w-5 h-5 rounded flex items-center justify-center transition-colors ${form.popular ? 'bg-[#025036]' : 'bg-white border-2 border-gray-300'}`}>
-                      {form.popular && <Check size={14} className="text-[#E5A00D]" />}
+                    <div className={`w-5 h-5 rounded flex items-center justify-center transition-colors ${form.popular ? 'bg-primary' : 'bg-white border-2 border-gray-300'}`}>
+                      {form.popular && <Check size={14} className="text-white" />}
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-[#025036]">Mark as Popular Course</p>
-                      <p className="text-[10px] text-gray-500 font-medium">Shows highlighted gold badge & glow</p>
+                      <p className="text-xs font-bold text-ink">Mark as Popular Course</p>
+                      <p className="text-xs text-gray-500 font-medium">Shows highlighted gold badge & glow</p>
                     </div>
                   </div>
                   
@@ -901,7 +901,7 @@ function CourseBuilderContent() {
                     </div>
                     <div>
                       <p className="text-xs font-bold text-emerald-900">Published Status</p>
-                      <p className="text-[10px] text-emerald-700 font-medium">Visible to students on web & app</p>
+                      <p className="text-xs text-emerald-700 font-medium">Visible to students on web & app</p>
                     </div>
                   </div>
                 </div>
@@ -912,7 +912,7 @@ function CourseBuilderContent() {
                   <button 
                     type="button" 
                     onClick={() => setActiveTab('curriculum')} 
-                    className="px-5 py-2.5 rounded-xl bg-[#025036] text-[#E5A00D] hover:bg-[#1A2752] text-xs font-bold flex items-center gap-2 transition-all shadow-sm"
+                    className="px-5 py-2.5 rounded-xl bg-primary text-white hover:bg-primary text-xs font-bold flex items-center gap-2 transition-all shadow-sm"
                   >
                     Next: Subjects & Syllabus <ArrowRight size={14} />
                   </button>
@@ -926,11 +926,11 @@ function CourseBuilderContent() {
             <div className="bg-white rounded-3xl p-5 sm:p-7 border border-gray-200/80 shadow-sm space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gray-100">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#025036] text-[#E5A00D] flex items-center justify-center font-bold">
+                  <div className="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center font-bold">
                     <Layers size={16} />
                   </div>
                   <div>
-                    <h2 className="text-sm font-black text-[#025036] uppercase tracking-wider">Course Subjects & Curriculum</h2>
+                    <h2 className="text-sm font-black text-ink uppercase ">Course Subjects & Curriculum</h2>
                     <p className="text-xs text-gray-500">Define subjects, chapter counts, DPPs, mock tests, and key syllabus topics</p>
                   </div>
                 </div>
@@ -938,16 +938,16 @@ function CourseBuilderContent() {
                   <button
                     type="button"
                     onClick={loadLibrarySubjects}
-                    className="px-3 py-1.5 rounded-xl text-xs font-bold text-[#025036] bg-amber-50 hover:bg-amber-100 border border-amber-200 transition-colors flex items-center gap-1.5"
+                    className="px-3 py-1.5 rounded-xl text-xs font-bold text-ink bg-amber-50 hover:bg-amber-100 border border-amber-200 transition-colors flex items-center gap-1.5"
                   >
                     <Sparkles size={13} className="text-amber-600" /> Load Subject Library
                   </button>
                   <button
                     type="button"
                     onClick={() => addSubject()}
-                    className="px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-[#025036] hover:bg-[#1E293B] transition-colors flex items-center gap-1.5 shadow-sm"
+                    className="px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-primary hover:bg-[#1E293B] transition-colors flex items-center gap-1.5 shadow-sm"
                   >
-                    <Plus size={14} className="text-[#E5A00D]" /> Add Subject
+                    <Plus size={14} className="text-white" /> Add Subject
                   </button>
                 </div>
               </div>
@@ -962,7 +962,7 @@ function CourseBuilderContent() {
                   <button
                     type="button"
                     onClick={loadLibrarySubjects}
-                    className="mt-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#025036] text-[#E5A00D] hover:bg-[#014430] transition-all shadow-sm"
+                    className="mt-2 px-4 py-2 rounded-xl text-xs font-bold bg-primary text-white hover:bg-primary-700 transition-all shadow-sm"
                   >
                     Load subjects from Subject Library
                   </button>
@@ -970,7 +970,7 @@ function CourseBuilderContent() {
               ) : (
                 <div className="space-y-4">
                   {form.subjects.map((sub, idx) => (
-                    <div key={idx} className="p-4 sm:p-5 rounded-2xl bg-gray-50/80 border-2 border-gray-200/80 space-y-4 transition-all hover:border-[#025036]/30">
+                    <div key={idx} className="p-4 sm:p-5 rounded-2xl bg-gray-50/80 border-2 border-gray-200/80 space-y-4 transition-all hover:border-primary/30">
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex items-center gap-2 flex-1">
                           <select
@@ -983,7 +983,7 @@ function CourseBuilderContent() {
                           <select
                             value={sub.librarySubjectId}
                             onChange={e => pickLibrarySubject(idx, e.target.value)}
-                            className="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 bg-white font-bold text-sm text-gray-900 focus:outline-none focus:border-[#025036]"
+                            className="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 bg-white font-bold text-sm text-gray-900 focus:outline-none focus:border-primary"
                           >
                             <option value="">Select from Subject Library</option>
                             {dbSubjects.map((dbs: any) => <option key={dbs._id} value={dbs._id}>{dbs.name}</option>)}
@@ -1001,7 +1001,7 @@ function CourseBuilderContent() {
 
                       <div className="grid grid-cols-3 gap-2 sm:gap-4">
                         <div>
-                          <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-wider mb-1">Chapters Count</label>
+                          <label className="block text-xs font-bold text-gray-600 uppercase mb-1">Chapters Count</label>
                           <input
                             type="number"
                             value={sub.chaptersCount}
@@ -1011,7 +1011,7 @@ function CourseBuilderContent() {
                           />
                         </div>
                         <div>
-                          <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-wider mb-1">DPP Sets</label>
+                          <label className="block text-xs font-bold text-gray-600 uppercase mb-1">DPP Sets</label>
                           <input
                             type="number"
                             value={sub.dppsCount}
@@ -1021,7 +1021,7 @@ function CourseBuilderContent() {
                           />
                         </div>
                         <div>
-                          <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-wider mb-1">Mock Tests</label>
+                          <label className="block text-xs font-bold text-gray-600 uppercase mb-1">Mock Tests</label>
                           <input
                             type="number"
                             value={sub.testsCount}
@@ -1033,11 +1033,11 @@ function CourseBuilderContent() {
                       </div>
 
                       <div>
-                        <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-wider mb-1">Assigned Subject Teacher</label>
+                        <label className="block text-xs font-bold text-gray-600 uppercase mb-1">Assigned Subject Teacher</label>
                         <select
                           value={sub.teacherId}
                           onChange={e => assignSubjectTeacher(idx, e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-semibold text-gray-800 focus:outline-none focus:border-[#025036]"
+                          className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-semibold text-gray-800 focus:outline-none focus:border-primary"
                         >
                           <option value="">Select teacher or assign later</option>
                           {allTeachers.map((teacher: any) => (
@@ -1049,8 +1049,8 @@ function CourseBuilderContent() {
                       {/* Topics / Syllabus List */}
                       <div>
                         <div className="flex items-center justify-between mb-1.5">
-                          <label className="text-[10px] font-bold text-gray-600 uppercase tracking-wider">Key Syllabus Topics</label>
-                          <span className="text-[10px] text-gray-400 font-bold">{sub.topics?.length || 0} topics added</span>
+                          <label className="text-xs font-bold text-gray-600 uppercase ">Key Syllabus Topics</label>
+                          <span className="text-xs text-gray-400 font-bold">{sub.topics?.length || 0} topics added</span>
                         </div>
                         
                         <div className="flex flex-wrap gap-1.5 mb-2">
@@ -1079,7 +1079,7 @@ function CourseBuilderContent() {
                                 }
                               }
                             }}
-                            className="flex-1 px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-xs text-gray-800 outline-none focus:border-[#025036]"
+                            className="flex-1 px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-xs text-gray-800 outline-none focus:border-primary"
                           />
                           <button
                             type="button"
@@ -1114,7 +1114,7 @@ function CourseBuilderContent() {
                   <button 
                     type="button" 
                     onClick={() => setActiveTab('access')} 
-                    className="px-5 py-2.5 rounded-xl bg-[#025036] text-[#E5A00D] hover:bg-[#1A2752] text-xs font-bold flex items-center gap-2 transition-all shadow-sm"
+                    className="px-5 py-2.5 rounded-xl bg-primary text-white hover:bg-primary text-xs font-bold flex items-center gap-2 transition-all shadow-sm"
                   >
                     Next: Features & Access <ArrowRight size={14} />
                   </button>
@@ -1128,11 +1128,11 @@ function CourseBuilderContent() {
             <div className="bg-white rounded-3xl p-5 sm:p-7 border border-gray-200/80 shadow-sm space-y-6">
               <div className="flex items-center justify-between pb-3 border-b border-gray-100">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#025036] text-[#E5A00D] flex items-center justify-center font-bold">
+                  <div className="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center font-bold">
                     <KeyRound size={16} />
                   </div>
                   <div>
-                    <h2 className="text-sm font-black text-[#025036] uppercase tracking-wider">Content Access & Key Highlights</h2>
+                    <h2 className="text-sm font-black text-ink uppercase ">Content Access & Key Highlights</h2>
                     <p className="text-xs text-gray-500">Toggle student module permissions, bullet points, and target audience</p>
                   </div>
                 </div>
@@ -1140,21 +1140,21 @@ function CourseBuilderContent() {
 
               {/* Module Access Checkboxes */}
               <div>
-                <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-2.5">Included Content Modules</label>
+                <label className="block text-xs font-bold text-gray-700 uppercase mb-2.5">Included Content Modules</label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {Object.entries(form.access).map(([key, val]) => (
                     <label 
                       key={key} 
                       className={`flex items-center gap-2.5 p-3 rounded-2xl border-2 cursor-pointer transition-all ${
-                        val ? 'border-[#025036] bg-[#025036]/5 shadow-xs' : 'border-gray-200 bg-gray-50 hover:bg-gray-100'
+                        val ? 'border-primary bg-primary-50 shadow-xs' : 'border-gray-200 bg-gray-50 hover:bg-gray-100'
                       }`}
                     >
                       <div className={`w-5 h-5 rounded-lg flex items-center justify-center transition-colors ${
-                        val ? 'bg-[#025036]' : 'bg-white border-2 border-gray-300'
+                        val ? 'bg-primary' : 'bg-white border-2 border-gray-300'
                       }`}>
-                        {val && <Check size={13} className="text-[#E5A00D]" />}
+                        {val && <Check size={13} className="text-white" />}
                       </div>
-                      <span className={`text-xs font-bold ${val ? 'text-[#025036]' : 'text-gray-500'}`}>
+                      <span className={`text-xs font-bold ${val ? 'text-ink' : 'text-gray-500'}`}>
                         {key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}
                       </span>
                       <input 
@@ -1171,8 +1171,8 @@ function CourseBuilderContent() {
               {/* Key Highlights */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-black uppercase tracking-widest text-[#025036] flex items-center gap-2">
-                    <CheckCircle2 size={16} className="text-[#E5A00D]" /> Key Features & Inclusions
+                  <h3 className="text-xs font-black uppercase text-ink flex items-center gap-2">
+                    <CheckCircle2 size={16} className="text-accent-700" /> Key Features & Inclusions
                   </h3>
                   <span className="text-xs text-gray-400 font-medium">Shown on course card & checkout</span>
                 </div>
@@ -1184,7 +1184,7 @@ function CourseBuilderContent() {
                         value={feat} 
                         onChange={e => handleListChange('features', idx, e.target.value)} 
                         placeholder="e.g., Daily LIVE Interactive Classes + Video Recordings"
-                        className="flex-1 px-4 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#025036] transition-all font-medium text-xs outline-none" 
+                        className="flex-1 px-4 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-primary transition-all font-medium text-xs outline-none" 
                       />
                       <button 
                         onClick={() => removeListItem('features', idx)} 
@@ -1197,7 +1197,7 @@ function CourseBuilderContent() {
                   <button 
                     type="button"
                     onClick={() => addListItem('features')} 
-                    className="text-xs font-bold text-[#025036] hover:text-[#E5A00D] flex items-center gap-1.5 pt-1"
+                    className="text-xs font-bold text-ink hover:text-accent-700 flex items-center gap-1.5 pt-1"
                   >
                     <Plus size={14} /> Add Another Feature
                   </button>
@@ -1207,8 +1207,8 @@ function CourseBuilderContent() {
               {/* Best For */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-black uppercase tracking-widest text-[#025036] flex items-center gap-2">
-                    <Trophy size={16} className="text-[#E5A00D]" /> Who is this Course for?
+                  <h3 className="text-xs font-black uppercase text-ink flex items-center gap-2">
+                    <Trophy size={16} className="text-accent-700" /> Who is this Course for?
                   </h3>
                   <span className="text-xs text-gray-400 font-medium">Target audience tags</span>
                 </div>
@@ -1219,7 +1219,7 @@ function CourseBuilderContent() {
                         value={bf} 
                         onChange={e => handleListChange('bestFor', idx, e.target.value)} 
                         placeholder="e.g., Class 11 & 12 Medical Aspirants aiming for AIR Top 1000"
-                        className="flex-1 px-4 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#025036] transition-all font-medium text-xs outline-none" 
+                        className="flex-1 px-4 py-2.5 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-primary transition-all font-medium text-xs outline-none" 
                       />
                       <button 
                         onClick={() => removeListItem('bestFor', idx)} 
@@ -1232,7 +1232,7 @@ function CourseBuilderContent() {
                   <button 
                     type="button"
                     onClick={() => addListItem('bestFor')} 
-                    className="text-xs font-bold text-[#025036] hover:text-[#E5A00D] flex items-center gap-1.5 pt-1"
+                    className="text-xs font-bold text-ink hover:text-accent-700 flex items-center gap-1.5 pt-1"
                   >
                     <Plus size={14} /> Add Target Audience
                   </button>
@@ -1251,7 +1251,7 @@ function CourseBuilderContent() {
                   <button 
                     type="button" 
                     onClick={() => setActiveTab('batches')} 
-                    className="px-5 py-2.5 rounded-xl bg-[#025036] text-[#E5A00D] hover:bg-[#1A2752] text-xs font-bold flex items-center gap-2 transition-all shadow-sm"
+                    className="px-5 py-2.5 rounded-xl bg-primary text-white hover:bg-primary text-xs font-bold flex items-center gap-2 transition-all shadow-sm"
                   >
                     Next: Batches & Faculty <ArrowRight size={14} />
                   </button>
@@ -1265,11 +1265,11 @@ function CourseBuilderContent() {
             <div className="bg-white rounded-3xl p-5 sm:p-7 border border-gray-200/80 shadow-sm space-y-6">
               <div className="flex items-center justify-between pb-3 border-b border-gray-100">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#025036] text-[#E5A00D] flex items-center justify-center font-bold">
+                  <div className="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center font-bold">
                     <GraduationCap size={16} />
                   </div>
                   <div>
-                    <h2 className="text-sm font-black text-[#025036] uppercase tracking-wider">Batches & Faculty Mentors</h2>
+                    <h2 className="text-sm font-black text-ink uppercase ">Batches & Faculty Mentors</h2>
                     <p className="text-xs text-gray-500">Auto-enrollment batch assignments and assigned teacher mentors</p>
                   </div>
                 </div>
@@ -1278,14 +1278,14 @@ function CourseBuilderContent() {
               {/* Default Batch Selection */}
               <div className="p-5 rounded-2xl bg-gray-50/80 border border-gray-200 space-y-3">
                 <div className="flex items-center justify-between">
-                  <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wider">
+                  <label className="block text-xs font-bold text-gray-700 uppercase ">
                     Default Auto-Enrollment Batch
                   </label>
                   <button 
                     type="button" 
                     onClick={() => setShowBatchModal(true)} 
                     disabled={savingBatch} 
-                    className="text-xs font-bold text-[#025036] bg-[#E5A00D]/20 hover:bg-[#E5A00D]/30 px-3 py-1.5 rounded-xl transition-colors flex items-center gap-1.5"
+                    className="text-xs font-bold text-ink bg-accent-100 hover:bg-accent-100 px-3 py-1.5 rounded-xl transition-colors flex items-center gap-1.5"
                   >
                     <Plus size={14} /> Create New Batch
                   </button>
@@ -1293,14 +1293,14 @@ function CourseBuilderContent() {
                 <select 
                   value={form.defaultBatchId} 
                   onChange={e => set('defaultBatchId', e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 bg-white focus:border-[#025036] transition-all text-sm font-semibold text-gray-800 outline-none"
+                  className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 bg-white focus:border-primary transition-all text-sm font-semibold text-gray-800 outline-none"
                 >
                   <option value="">Select a default batch (Optional)</option>
                   {courseBatches.map(b => (
                     <option key={b._id} value={b._id}>{b.name} {b.section ? `(${b.section})` : ''}</option>
                   ))}
                 </select>
-                <p className="text-[11px] text-gray-500">
+                <p className="text-xs text-gray-500">
                   When students purchase or enroll in this course, they will be automatically added to this batch.
                 </p>
               </div>
@@ -1309,12 +1309,12 @@ function CourseBuilderContent() {
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-xs font-black uppercase tracking-widest text-[#025036]">
+                    <h3 className="text-xs font-black uppercase text-ink">
                       Course Faculties & Mentors
                     </h3>
                     <p className="text-xs text-gray-500">Select educators highlighted for this course</p>
                   </div>
-                  <span className="text-xs font-bold text-[#025036] bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">
+                  <span className="text-xs font-bold text-ink bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">
                     {form.faculties?.length || 0} selected
                   </span>
                 </div>
@@ -1335,12 +1335,12 @@ function CourseBuilderContent() {
                           onClick={() => toggleFaculty(teacher._id)}
                           className={`flex items-center justify-between p-3 rounded-2xl border-2 cursor-pointer transition-all ${
                             isSelected 
-                              ? 'bg-[#025036]/5 border-[#E5A00D] shadow-sm' 
+                              ? 'bg-primary-50 border-accent shadow-sm' 
                               : 'bg-white border-gray-200 hover:border-gray-300'
                           }`}
                         >
                           <div className="flex items-center gap-3 min-w-0">
-                            <div className="w-9 h-9 rounded-xl bg-[#025036] text-[#E5A00D] font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden">
+                            <div className="w-9 h-9 rounded-xl bg-primary text-white font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden">
                               {teacher.profilePictureUrl ? (
                                 <img src={teacher.profilePictureUrl} alt="" className="w-full h-full object-cover" />
                               ) : (
@@ -1351,11 +1351,11 @@ function CourseBuilderContent() {
                               <p className="text-xs font-bold text-gray-900 truncate">
                                 {teacher.firstName} {teacher.lastName}
                               </p>
-                              <p className="text-[10px] text-[#E5A00D] font-bold truncate">{subject}</p>
+                              <p className="text-xs text-accent-700 font-bold truncate">{subject}</p>
                             </div>
                           </div>
                           <div className={`w-5 h-5 rounded-lg flex items-center justify-center border transition-all shrink-0 ${
-                            isSelected ? 'bg-[#025036] border-[#025036] text-[#E5A00D]' : 'border-gray-300 bg-white'
+                            isSelected ? 'bg-primary border-primary text-white' : 'border-gray-300 bg-white'
                           }`}>
                             {isSelected && <Check size={13} strokeWidth={3} />}
                           </div>
@@ -1378,7 +1378,7 @@ function CourseBuilderContent() {
                   <button 
                     type="button" 
                     onClick={() => setActiveTab('faqs')} 
-                    className="px-5 py-2.5 rounded-xl bg-[#025036] text-[#E5A00D] hover:bg-[#1A2752] text-xs font-bold flex items-center gap-2 transition-all shadow-sm"
+                    className="px-5 py-2.5 rounded-xl bg-primary text-white hover:bg-primary text-xs font-bold flex items-center gap-2 transition-all shadow-sm"
                   >
                     Next: Exams & FAQs <ArrowRight size={14} />
                   </button>
@@ -1392,11 +1392,11 @@ function CourseBuilderContent() {
             <div className="bg-white rounded-3xl p-5 sm:p-7 border border-gray-200/80 shadow-sm space-y-6">
               <div className="flex items-center justify-between pb-3 border-b border-gray-100">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#025036] text-[#E5A00D] flex items-center justify-center font-bold">
+                  <div className="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center font-bold">
                     <HelpCircle size={16} />
                   </div>
                   <div>
-                    <h2 className="text-sm font-black text-[#025036] uppercase tracking-wider">Exams & Frequently Asked Questions</h2>
+                    <h2 className="text-sm font-black text-ink uppercase ">Exams & Frequently Asked Questions</h2>
                     <p className="text-xs text-gray-500">Linked real mock test series and course student FAQs</p>
                   </div>
                 </div>
@@ -1406,8 +1406,8 @@ function CourseBuilderContent() {
               <div className="space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <h3 className="text-xs font-black uppercase tracking-widest text-[#025036] flex items-center gap-2">
-                      <FileCheck size={16} className="text-[#E5A00D]" /> Real Linked Exams & Test Series
+                    <h3 className="text-xs font-black uppercase text-ink flex items-center gap-2">
+                      <FileCheck size={16} className="text-accent-700" /> Real Linked Exams & Test Series
                     </h3>
                     <p className="text-xs text-gray-500">
                       Real online exams created in the Exams module for this course are automatically linked.
@@ -1416,21 +1416,21 @@ function CourseBuilderContent() {
                   <button
                     type="button"
                     onClick={() => router.push('/admin/exams/create')}
-                    className="px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-[#025036] hover:bg-[#1E293B] transition-colors flex items-center gap-1.5 shadow-sm"
+                    className="px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-primary hover:bg-[#1E293B] transition-colors flex items-center gap-1.5 shadow-sm"
                   >
-                    <Plus size={13} className="text-[#E5A00D]" /> Create New Exam
+                    <Plus size={13} className="text-white" /> Create New Exam
                   </button>
                 </div>
 
                 {loadingExams ? (
                   <div className="py-6 flex justify-center">
-                    <div className="w-6 h-6 border-2 border-[#025036] border-t-[#E5A00D] rounded-full animate-spin" />
+                    <div className="w-6 h-6 border-2 border-primary border-t-accent rounded-full animate-spin" />
                   </div>
                 ) : linkedExams.length === 0 ? (
                   <div className="p-5 rounded-2xl bg-gray-50 border border-gray-200 text-center space-y-2">
                     <FileCheck size={24} className="mx-auto text-gray-400" />
                     <p className="text-xs font-bold text-gray-700">No online exams assigned to this course yet</p>
-                    <p className="text-[11px] text-gray-400">
+                    <p className="text-xs text-gray-400">
                       Create an exam in the Online Exams module and assign it to this course.
                     </p>
                   </div>
@@ -1440,12 +1440,12 @@ function CourseBuilderContent() {
                       <div key={exam._id || exIdx} className="p-3.5 rounded-2xl bg-gray-50 border border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-[#025036] text-[#E5A00D]">
+                            <span className="px-2 py-0.5 rounded text-xs font-black uppercase bg-primary text-white">
                               {exam.status || 'PUBLISHED'}
                             </span>
                             <span className="text-xs font-bold text-gray-900">{exam.title}</span>
                           </div>
-                          <p className="text-[11px] text-gray-500 mt-1">
+                          <p className="text-xs text-gray-500 mt-1">
                             ⏱ {exam.settings?.durationMinutes || 180} Mins • 📊 {exam.totalMarks || 300} Marks • ❓ {exam.totalQuestions || 0} Questions
                           </p>
                         </div>
@@ -1466,8 +1466,8 @@ function CourseBuilderContent() {
               <div className="space-y-4 pt-4 border-t border-gray-100">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <h3 className="text-xs font-black uppercase tracking-widest text-[#025036] flex items-center gap-2">
-                      <HelpCircle size={16} className="text-[#E5A00D]" /> Course FAQs
+                    <h3 className="text-xs font-black uppercase text-ink flex items-center gap-2">
+                      <HelpCircle size={16} className="text-accent-700" /> Course FAQs
                     </h3>
                     <p className="text-xs text-gray-500">Provide clear answers to questions before students enroll</p>
                   </div>
@@ -1475,16 +1475,16 @@ function CourseBuilderContent() {
                     <button
                       type="button"
                       onClick={loadStandardFaqs}
-                      className="px-3 py-1.5 rounded-xl text-xs font-bold text-[#025036] bg-amber-50 hover:bg-amber-100 border border-amber-200 transition-colors flex items-center gap-1.5"
+                      className="px-3 py-1.5 rounded-xl text-xs font-bold text-ink bg-amber-50 hover:bg-amber-100 border border-amber-200 transition-colors flex items-center gap-1.5"
                     >
                       <Sparkles size={13} className="text-amber-600" /> Standard FAQs
                     </button>
                     <button
                       type="button"
                       onClick={() => addFaq()}
-                      className="px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-[#025036] hover:bg-[#1E293B] transition-colors flex items-center gap-1.5 shadow-sm"
+                      className="px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-primary hover:bg-[#1E293B] transition-colors flex items-center gap-1.5 shadow-sm"
                     >
-                      <Plus size={14} className="text-[#E5A00D]" /> Add FAQ
+                      <Plus size={14} className="text-white" /> Add FAQ
                     </button>
                   </div>
                 </div>
@@ -1496,7 +1496,7 @@ function CourseBuilderContent() {
                     <button
                       type="button"
                       onClick={loadStandardFaqs}
-                      className="mt-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#025036] text-[#E5A00D] hover:bg-[#014430] transition-all"
+                      className="mt-2 px-4 py-2 rounded-xl text-xs font-bold bg-primary text-white hover:bg-primary-700 transition-all"
                     >
                       + Load Standard Batch FAQs
                     </button>
@@ -1506,7 +1506,7 @@ function CourseBuilderContent() {
                     {form.faqs.map((faq, fIdx) => (
                       <div key={fIdx} className="p-4 rounded-2xl bg-gray-50/80 border-2 border-gray-200/80 space-y-3">
                         <div className="flex items-start justify-between gap-3">
-                          <span className="w-6 h-6 rounded-full bg-[#025036] text-[#E5A00D] text-xs font-black flex items-center justify-center shrink-0 mt-1">
+                          <span className="w-6 h-6 rounded-full bg-primary text-white text-xs font-black flex items-center justify-center shrink-0 mt-1">
                             Q{fIdx + 1}
                           </span>
                           <div className="flex-1 space-y-2.5">
@@ -1515,14 +1515,14 @@ function CourseBuilderContent() {
                               value={faq.question}
                               onChange={e => updateFaq(fIdx, 'question', e.target.value)}
                               placeholder="Question (e.g. How can I access class recordings?)"
-                              className="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-white font-bold text-sm text-gray-900 focus:outline-none focus:border-[#025036]"
+                              className="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-white font-bold text-sm text-gray-900 focus:outline-none focus:border-primary"
                             />
                             <textarea
                               rows={2}
                               value={faq.answer}
                               onChange={e => updateFaq(fIdx, 'answer', e.target.value)}
                               placeholder="Answer details..."
-                              className="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-xs font-medium text-gray-700 focus:outline-none focus:border-[#025036] resize-none"
+                              className="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-xs font-medium text-gray-700 focus:outline-none focus:border-primary resize-none"
                             />
                           </div>
                           <button
@@ -1569,9 +1569,9 @@ function CourseBuilderContent() {
           <div className="flex items-center justify-between px-3 py-1.5 bg-white rounded-2xl shadow-xs border border-gray-200">
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-[10px] font-black uppercase tracking-widest text-gray-700">Live Course Card</span>
+              <span className="text-xs font-black uppercase text-gray-700">Live Course Card</span>
             </div>
-            <span className="text-[10px] font-bold text-gray-400">Real-time Preview</span>
+            <span className="text-xs font-bold text-gray-400">Real-time Preview</span>
           </div>
 
           <motion.div
@@ -1584,23 +1584,23 @@ function CourseBuilderContent() {
             className="flex flex-col rounded-3xl overflow-hidden border-2 bg-white transition-all duration-300 w-full shadow-lg"
           >
             {/* Card Header */}
-            <div className="px-6 pt-6 pb-5 text-white transition-colors duration-300" style={{ background: `linear-gradient(145deg, ${form.color} 0%, ${form.color}dd 100%)` }}>
+            <div className="px-6 pt-6 pb-5 text-white transition-colors duration-300" style={{ background: form.color }}>
               <div className="flex items-center gap-2 mb-3 flex-wrap">
-                <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-white/20 border border-white/30 uppercase tracking-wider">
+                <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-white/20 border border-white/30 uppercase ">
                   {form.targetExam}
                 </span>
                 {form.targetClass !== 'ALL' && (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/15 border border-white/25">
+                  <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-white/15 border border-white/25">
                     {form.targetClass}
                   </span>
                 )}
                 {form.medium !== 'ALL' && (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E5A00D] text-[#025036]">
+                  <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-accent text-ink">
                     {form.medium}
                   </span>
                 )}
                 {form.badge && (
-                  <span className="ml-auto text-[10px] font-black px-2.5 py-0.5 rounded-full bg-[#E5A00D] text-[#025036]">
+                  <span className="ml-auto text-xs font-black px-2.5 py-0.5 rounded-full bg-accent text-ink">
                     {form.badge}
                   </span>
                 )}
@@ -1614,12 +1614,12 @@ function CourseBuilderContent() {
               {/* Subjects Preview */}
               {form.subjects.length > 0 && (
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-widest mb-2 text-gray-500">
+                  <p className="text-xs font-black uppercase mb-2 text-gray-500">
                     Curriculum Subjects ({form.subjects.length})
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {form.subjects.map((sub, sIdx) => (
-                      <span key={sIdx} className="px-2 py-1 rounded-lg bg-gray-50 border border-gray-200 text-[11px] font-bold text-gray-800 flex items-center gap-1">
+                      <span key={sIdx} className="px-2 py-1 rounded-lg bg-gray-50 border border-gray-200 text-xs font-bold text-gray-800 flex items-center gap-1">
                         <span>{sub.icon}</span>
                         <span>{sub.name || 'Subject'}</span>
                       </span>
@@ -1630,7 +1630,7 @@ function CourseBuilderContent() {
 
               {/* Features Preview */}
               <div>
-                <p className="text-[10px] font-black uppercase tracking-widest mb-2 text-gray-500">
+                <p className="text-xs font-black uppercase mb-2 text-gray-500">
                   Included Features
                 </p>
                 <ul className="space-y-1.5">
@@ -1645,7 +1645,7 @@ function CourseBuilderContent() {
 
               <div className="mt-auto pt-2">
                 <button className="w-full py-2.5 rounded-xl font-bold text-xs text-white flex items-center justify-center gap-1.5 shadow-md"
-                  style={{ background: `linear-gradient(135deg, ${form.color} 0%, #E5A00D 100%)` }}>
+                  style={{ background: form.color }}>
                   Enroll Now <ArrowRight size={14} />
                 </button>
               </div>
@@ -1653,12 +1653,12 @@ function CourseBuilderContent() {
 
             {/* Fee Footer */}
             <div className="px-5 py-3 flex items-center justify-between border-t border-gray-100 bg-gray-50/80">
-              <span className="text-[10px] font-bold text-gray-500 uppercase">Course Fee</span>
+              <span className="text-xs font-bold text-gray-500 uppercase">Course Fee</span>
               <div className="flex items-center gap-2">
                 {form.actualFee && (
                   <span className="text-xs text-gray-400 line-through font-bold">₹{Number(form.actualFee).toLocaleString()}</span>
                 )}
-                <span className="text-base font-black text-[#025036]">₹{form.fee ? Number(form.fee).toLocaleString() : '0'}</span>
+                <span className="text-base font-black text-ink">₹{form.fee ? Number(form.fee).toLocaleString() : '0'}</span>
               </div>
             </div>
           </motion.div>

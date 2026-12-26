@@ -35,7 +35,7 @@ export function Sidebar({ title, subtitle, navGroups, user, portalInitial = 'S' 
       {/* Mobile overlay */}
       {open && (
         <div
-          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-30 md:hidden"
+          className="fixed inset-0 bg-black/50 z-30 md:hidden"
           onClick={() => setOpen(false)}
         />
       )}
@@ -79,14 +79,13 @@ export function Sidebar({ title, subtitle, navGroups, user, portalInitial = 'S' 
                     href={item.to}
                     className={cn('nav-item group', isActive && 'active')}
                   >
-                    <div className={cn('nav-icon', isActive && 'active-icon')}>
-                      <item.icon size={15} className="flex-shrink-0" />
+                    <div className={cn('nav-icon')}>
+                      <item.icon size={18} className="flex-shrink-0" />
                     </div>
-                    <span className="truncate flex-1 text-[13px]">{item.label}</span>
+                    <span className="truncate flex-1">{item.label}</span>
                     {item.badge && (
-                      <span className="ml-auto text-[10px] px-1.5 py-0.5 rounded-full bg-orange-100 text-orange-600 font-semibold">{item.badge}</span>
+                      <span className="ml-auto text-xs px-1.5 py-0.5 rounded-full bg-orange-100 text-orange-600 font-semibold">{item.badge}</span>
                     )}
-                    {isActive && <div className="nav-active-bar" />}
                   </Link>
                 );
               })}
@@ -104,11 +103,10 @@ export function Sidebar({ title, subtitle, navGroups, user, portalInitial = 'S' 
                   ? '/admin/profile'
                   : `/${user.role}/profile`
               } 
-              className="flex items-center gap-2.5 px-2 py-2 mb-2 rounded-xl bg-gray-50 hover:bg-primary-50 transition-colors group block"
+              className="flex items-center gap-2.5 px-2 py-2 mb-2 rounded-lg hover:bg-gray-50 transition-colors group"
             >
               <div
-                className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0 overflow-hidden"
-                style={{ background: 'linear-gradient(135deg, #005C42, #E8A400)' }}
+                className="w-9 h-9 rounded-full flex items-center justify-center bg-primary-100 text-primary-700 text-sm font-semibold flex-shrink-0 overflow-hidden"
               >
                 {user.profilePictureUrl ? (
                   <img src={user.profilePictureUrl} alt="Avatar" className="w-full h-full object-cover" />
@@ -120,18 +118,16 @@ export function Sidebar({ title, subtitle, navGroups, user, portalInitial = 'S' 
                 <p className="text-xs font-semibold text-gray-800 truncate group-hover:text-primary-700 transition-colors">
                   {user.firstName ? `${user.firstName} ${user.lastName || ''}`.trim() : user.name}
                 </p>
-                <p className="text-[10px] text-gray-400 capitalize">{user.role || 'Student'}</p>
+                <p className="text-xs text-gray-400 capitalize">{user.role || 'Student'}</p>
               </div>
             </Link>
 
             {/* Logout button with text */}
             <button
               onClick={() => setShowLogout(true)}
-              className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-red-500 hover:bg-red-50 transition-all group"
+              className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-red-700 hover:bg-red-50 transition-colors group"
             >
-              <div className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 bg-red-50 group-hover:bg-red-100 transition-colors">
-                <LogOut size={14} className="text-red-500" />
-              </div>
+              <LogOut size={18} aria-hidden="true" />
               Log Out
             </button>
           </div>
@@ -199,7 +195,7 @@ export function Topbar({ title, actions, breadcrumbs, user, onProfileClick }) {
                 <p className="text-xs font-semibold text-gray-800 leading-tight">
                   {user.firstName ? `${user.firstName} ${user.lastName || ''}`.trim() : user.name}
                 </p>
-                <p className="text-[10px] text-gray-400 capitalize">{user.role}</p>
+                <p className="text-xs text-gray-400 capitalize">{user.role}</p>
               </div>
             </button>
 
@@ -256,7 +252,7 @@ export function PageHeader({ title, subtitle = null, breadcrumbs = null, actions
               ))}
             </nav>
           )}
-          <h1 className="text-lg font-bold text-gray-800 leading-tight">{title}</h1>
+          <h1 className="text-2xl md:text-[1.75rem] font-semibold text-ink leading-tight">{title}</h1>
           {subtitle && <p className="text-sm text-gray-500 mt-0.5">{subtitle}</p>}
         </div>
       </div>
@@ -271,7 +267,7 @@ export function PageHeader({ title, subtitle = null, breadcrumbs = null, actions
 export function DashboardLayout({ sidebar, children }) {
   const { open } = useSidebarStore();
   return (
-    <div className="flex min-h-screen" style={{ background: '#f6faf7' }}>
+    <div className="flex min-h-screen" style={{ background: '#F4F8F6' }}>
       {sidebar}
       <div className={cn(
         'flex-1 flex flex-col min-w-0 transition-all duration-300',

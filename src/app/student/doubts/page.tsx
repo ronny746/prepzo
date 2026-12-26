@@ -276,9 +276,9 @@ export default function StudentDoubtsPage() {
 
       {/* Ask a Doubt Modal */}
       {showForm && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto flex flex-col">
-            <div className="flex items-center justify-between p-5 border-b border-gray-100 sticky top-0 bg-white/90 backdrop-blur-sm z-10">
+            <div className="flex items-center justify-between p-5 border-b border-gray-100 sticky top-0 bg-white/90 z-10">
               <h2 className="text-lg font-bold text-gray-900">Ask a New Doubt</h2>
               <button onClick={() => setShowForm(false)} className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 transition-colors">
                 <X size={16} />
@@ -446,7 +446,7 @@ export default function StudentDoubtsPage() {
                 <button 
                   type="submit" 
                   disabled={submitting}
-                  className="w-full mt-4 py-3 px-4 bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 text-white font-bold rounded-xl shadow-lg shadow-primary-500/30 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="w-full mt-4 py-3 px-4 bg-primary hover:from-primary-700 hover:to-primary-800 text-white font-bold rounded-xl shadow-lg shadow-primary-500/30 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {submitting ? <Loader2 size={18} className="animate-spin" /> : <UploadCloud size={18} />}
                   {submitting ? 'Submitting...' : 'Post Doubt'}
@@ -531,7 +531,7 @@ export default function StudentDoubtsPage() {
                 })
                 .filter((d: any) => activeTab === 'MY_DOUBTS' && myDoubtsFilter !== 'ALL' ? d.status === myDoubtsFilter : true)
                 .filter((d: any) => !searchFeed || d.question?.toLowerCase().includes(searchFeed.toLowerCase()) || (d.studentId?.firstName + ' ' + d.studentId?.lastName).toLowerCase().includes(searchFeed.toLowerCase())).length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-16 bg-white/50 backdrop-blur-sm rounded-2xl border border-dashed border-gray-300">
+            <div className="flex flex-col items-center justify-center py-16 bg-white/50 rounded-2xl border border-dashed border-gray-300">
               <MessageSquare className="w-8 h-8 text-gray-400 mb-3" />
               <h3 className="text-base font-bold text-gray-900 mb-1">It's quiet here</h3>
               <p className="text-gray-500 text-sm">
@@ -562,7 +562,7 @@ export default function StudentDoubtsPage() {
                 <div key={doubt._id} className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
                   <div className="flex justify-between items-center mb-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary-100 to-accent-100 flex items-center justify-center text-xs font-black text-primary-700 shadow-sm border border-primary-200/50">
+                      <div className="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center text-xs font-black text-primary-700 shadow-sm border border-primary-200/50">
                         {doubt.studentId?.firstName?.charAt(0) || doubt.studentId?.name?.charAt(0) || 'S'}
                       </div>
                       <div>
@@ -585,7 +585,7 @@ export default function StudentDoubtsPage() {
                   
                   {/* Question Area */}
                   <div className="mb-3">
-                    <h3 className="text-[10px] font-black text-surface-400 uppercase tracking-wider mb-1.5">Question</h3>
+                    <h3 className="text-xs font-black text-surface-400 uppercase mb-1.5">Question</h3>
                     <div className="text-surface-800 text-sm prose prose-sm max-w-none prose-p:my-0.5 prose-ul:my-0.5" dangerouslySetInnerHTML={{ __html: doubt.question }} />
                     
                     {doubt.attachments && doubt.attachments.length > 0 && (
@@ -604,12 +604,12 @@ export default function StudentDoubtsPage() {
 
                   {/* Solution Area */}
                   {doubt.status === 'RESOLVED' && (
-                    <div className="bg-gradient-to-br from-green-50/50 to-emerald-50/30 rounded-xl p-3.5 border border-green-100">
+                    <div className="bg-green-50 rounded-xl p-3.5 border border-green-100">
                       <div className="flex items-center gap-2 mb-2">
-                        <div className="w-5 h-5 rounded-full bg-green-200 flex items-center justify-center text-[10px] font-black text-green-800">
+                        <div className="w-5 h-5 rounded-full bg-green-200 flex items-center justify-center text-xs font-black text-green-800">
                           {doubt.teacherId?.firstName?.charAt(0) || 'T'}
                         </div>
-                        <span className="text-[10px] font-black text-green-800 tracking-wide uppercase">Solution by {doubt.teacherId?.firstName} {doubt.teacherId?.lastName}</span>
+                        <span className="text-xs font-black text-green-800 uppercase">Solution by {doubt.teacherId?.firstName} {doubt.teacherId?.lastName}</span>
                       </div>
                       <div className="text-green-900 text-sm prose prose-sm prose-green max-w-none prose-p:my-0.5 prose-ul:my-0.5" dangerouslySetInnerHTML={{ __html: doubt.solution }} />
                       {doubt.solutionAttachments && doubt.solutionAttachments.length > 0 && (

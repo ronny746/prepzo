@@ -76,7 +76,7 @@ export default function DPPAnalysisReport() {
       />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Card className="p-6 bg-gradient-to-br from-primary-600 to-primary-800 text-white flex flex-col justify-center items-center text-center">
+        <Card className="p-6 bg-primary text-white flex flex-col justify-center items-center text-center">
           <Award className="w-12 h-12 opacity-80 mb-2" />
           <h2 className="text-xl font-medium opacity-90">Total Score</h2>
           <div className="text-5xl font-bold mt-2">{session.score || 0} <span className="text-2xl opacity-75">/ {session.totalMarks || 0}</span></div>

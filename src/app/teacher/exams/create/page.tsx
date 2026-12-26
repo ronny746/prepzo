@@ -209,10 +209,10 @@ export default function ExamBuilder() {
         <div className="flex-1 mb-2 md:mb-0">
           <h4 className="font-bold text-gray-800 text-sm">{topic.name}</h4>
           <div className="flex flex-wrap gap-2 mt-1">
-            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 border">Total: {topic.count}</span>
-            {topic.difficulties?.Easy > 0 && <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-success-50 text-success-600 border border-success-200">Easy: {topic.difficulties.Easy}</span>}
-            {topic.difficulties?.Medium > 0 && <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-warning-50 text-warning-600 border border-warning-200">Medium: {topic.difficulties.Medium}</span>}
-            {topic.difficulties?.Hard > 0 && <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-error-50 text-error-600 border border-error-200">Hard: {topic.difficulties.Hard}</span>}
+            <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 border">Total: {topic.count}</span>
+            {topic.difficulties?.Easy > 0 && <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-success-50 text-success-600 border border-success-200">Easy: {topic.difficulties.Easy}</span>}
+            {topic.difficulties?.Medium > 0 && <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-warning-50 text-warning-600 border border-warning-200">Medium: {topic.difficulties.Medium}</span>}
+            {topic.difficulties?.Hard > 0 && <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-error-50 text-error-600 border border-error-200">Hard: {topic.difficulties.Hard}</span>}
           </div>
         </div>
         
@@ -629,7 +629,7 @@ export default function ExamBuilder() {
                       <div className="font-semibold text-primary-700 text-xs mb-1">{subj}</div>
                       <ul className="space-y-1">
                         {Object.entries(topics).map(([topic, count]) => (
-                          <li key={topic} className="flex justify-between items-center text-[11px] text-gray-600 bg-gray-50 p-1.5 rounded border border-gray-100">
+                          <li key={topic} className="flex justify-between items-center text-xs text-gray-600 bg-gray-50 p-1.5 rounded border border-gray-100">
                             <span className="truncate pr-2">{topic}</span>
                             <span className="font-bold text-gray-800 bg-white px-1.5 py-0.5 rounded shadow-sm">{count}</span>
                           </li>

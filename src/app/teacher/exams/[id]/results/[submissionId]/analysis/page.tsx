@@ -65,7 +65,7 @@ export default function AdminExamAnalysis() {
       />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card className="p-6 bg-gradient-to-br from-primary-600 to-primary-800 text-white col-span-1 md:col-span-3 lg:col-span-1 flex flex-col justify-center items-center text-center">
+        <Card className="p-6 bg-primary text-white col-span-1 md:col-span-3 lg:col-span-1 flex flex-col justify-center items-center text-center">
           <Award className="w-16 h-16 opacity-80 mb-2" />
           <h2 className="text-xl font-medium opacity-90">Total Score</h2>
           <div className="text-5xl font-bold mt-2">{score} <span className="text-2xl opacity-75">/ {totalMarks}</span></div>

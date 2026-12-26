@@ -226,7 +226,7 @@ export default function AdminFeesPage() {
       <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-bold tracking-wide uppercase">
+            <span className="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-xs font-bold uppercase">
               Financial Operations
             </span>
           </div>
@@ -278,7 +278,7 @@ export default function AdminFeesPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white border border-gray-200/80 rounded-2xl p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">Active Installment Plans</span>
+            <span className="text-xs font-bold text-gray-400 uppercase ">Active Installment Plans</span>
             <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
               <Layers size={18} />
             </div>
@@ -289,7 +289,7 @@ export default function AdminFeesPage() {
 
         <div className="bg-white border border-gray-200/80 rounded-2xl p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">Total Committed Fees</span>
+            <span className="text-xs font-bold text-gray-400 uppercase ">Total Committed Fees</span>
             <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold">
               <Wallet size={18} />
             </div>
@@ -300,7 +300,7 @@ export default function AdminFeesPage() {
 
         <div className="bg-white border border-gray-200/80 rounded-2xl p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">Collected (Paid)</span>
+            <span className="text-xs font-bold text-gray-400 uppercase ">Collected (Paid)</span>
             <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
               <CheckCircle2 size={18} />
             </div>
@@ -313,7 +313,7 @@ export default function AdminFeesPage() {
 
         <div className="bg-white border border-gray-200/80 rounded-2xl p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">Outstanding Balance Due</span>
+            <span className="text-xs font-bold text-gray-400 uppercase ">Outstanding Balance Due</span>
             <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
               <Clock size={18} />
             </div>
@@ -419,12 +419,12 @@ export default function AdminFeesPage() {
               <table className="w-full text-left">
                 <thead>
                   <tr className="bg-gray-50/80 border-b border-gray-100">
-                    <th className="px-6 py-4 text-[11px] font-black text-gray-400 uppercase tracking-widest">Student</th>
-                    <th className="px-6 py-4 text-[11px] font-black text-gray-400 uppercase tracking-widest">Course & Batch</th>
-                    <th className="px-6 py-4 text-[11px] font-black text-gray-400 uppercase tracking-widest">Price & Paid</th>
-                    <th className="px-6 py-4 text-[11px] font-black text-gray-400 uppercase tracking-widest">Installments Schedule</th>
-                    <th className="px-6 py-4 text-[11px] font-black text-gray-400 uppercase tracking-widest">Status</th>
-                    <th className="px-6 py-4 text-[11px] font-black text-gray-400 uppercase tracking-widest text-right">Actions</th>
+                    <th className="px-6 py-4 text-xs font-black text-gray-400 uppercase ">Student</th>
+                    <th className="px-6 py-4 text-xs font-black text-gray-400 uppercase ">Course & Batch</th>
+                    <th className="px-6 py-4 text-xs font-black text-gray-400 uppercase ">Price & Paid</th>
+                    <th className="px-6 py-4 text-xs font-black text-gray-400 uppercase ">Installments Schedule</th>
+                    <th className="px-6 py-4 text-xs font-black text-gray-400 uppercase ">Status</th>
+                    <th className="px-6 py-4 text-xs font-black text-gray-400 uppercase text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100 text-sm font-medium">
@@ -450,7 +450,7 @@ export default function AdminFeesPage() {
                                 {plan.studentId?.phone || plan.studentId?.email || 'N/A'}
                               </div>
                               {plan.studentId?.metadata?.rollNo && (
-                                <span className="inline-block mt-0.5 text-[10px] font-black text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded">
+                                <span className="inline-block mt-0.5 text-xs font-black text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded">
                                   Roll #{plan.studentId.metadata.rollNo}
                                 </span>
                               )}
@@ -625,12 +625,12 @@ export default function AdminFeesPage() {
               <table className="w-full text-left">
                 <thead>
                   <tr className="bg-gray-50/80 border-b border-gray-100">
-                    <th className="px-6 py-4 text-[11px] font-black text-gray-400 uppercase tracking-widest">Student</th>
-                    <th className="px-6 py-4 text-[11px] font-black text-gray-400 uppercase tracking-widest">Course & Batch</th>
-                    <th className="px-6 py-4 text-[11px] font-black text-gray-400 uppercase tracking-widest">Amount Paid</th>
-                    <th className="px-6 py-4 text-[11px] font-black text-gray-400 uppercase tracking-widest">Transaction Info</th>
-                    <th className="px-6 py-4 text-[11px] font-black text-gray-400 uppercase tracking-widest">Date</th>
-                    <th className="px-6 py-4 text-[11px] font-black text-gray-400 uppercase tracking-widest">Status</th>
+                    <th className="px-6 py-4 text-xs font-black text-gray-400 uppercase ">Student</th>
+                    <th className="px-6 py-4 text-xs font-black text-gray-400 uppercase ">Course & Batch</th>
+                    <th className="px-6 py-4 text-xs font-black text-gray-400 uppercase ">Amount Paid</th>
+                    <th className="px-6 py-4 text-xs font-black text-gray-400 uppercase ">Transaction Info</th>
+                    <th className="px-6 py-4 text-xs font-black text-gray-400 uppercase ">Date</th>
+                    <th className="px-6 py-4 text-xs font-black text-gray-400 uppercase ">Status</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100 text-sm font-medium">
@@ -650,7 +650,7 @@ export default function AdminFeesPage() {
                               {txn.studentId?.email || txn.studentId?.phone || 'N/A'}
                             </div>
                             {txn.studentId?.metadata?.rollNo && (
-                              <span className="inline-block mt-0.5 text-[10px] font-bold text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">
+                              <span className="inline-block mt-0.5 text-xs font-bold text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">
                                 {txn.studentId.metadata.rollNo}
                               </span>
                             )}
@@ -670,7 +670,7 @@ export default function AdminFeesPage() {
                           ₹{Number(txn.amountPaid || 0).toLocaleString()}
                         </div>
                         {txn.installmentNumber && (
-                          <span className="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full mt-1 inline-block">
+                          <span className="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full mt-1 inline-block">
                             Installment #{txn.installmentNumber}
                           </span>
                         )}
@@ -681,7 +681,7 @@ export default function AdminFeesPage() {
                         <div className="font-mono text-xs font-bold text-gray-800">
                           {txn.transactionId}
                         </div>
-                        <span className="inline-block mt-1 text-[10px] font-bold uppercase tracking-wider text-gray-500 bg-gray-100 px-2 py-0.5 rounded">
+                        <span className="inline-block mt-1 text-xs font-bold uppercase text-gray-500 bg-gray-100 px-2 py-0.5 rounded">
                           {txn.paymentMethod}
                         </span>
                       </td>
@@ -996,10 +996,10 @@ function ConfigurePlanModal({ plan, onClose, onSuccess }: { plan?: any; onClose:
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fade-in">
       <div className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden border border-gray-100">
         {/* Header */}
-        <div className="p-5 border-b border-gray-100 flex items-center justify-between bg-gradient-to-r from-blue-50 to-indigo-50/30">
+        <div className="p-5 border-b border-gray-100 flex items-center justify-between bg-blue-50">
           <div>
             <h2 className="text-lg font-black text-gray-900 tracking-tight">
               {plan ? 'Edit Student Installment Plan' : 'Configure Custom Student Fee & Installments'}
@@ -1019,7 +1019,7 @@ function ConfigurePlanModal({ plan, onClose, onSuccess }: { plan?: any; onClose:
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-[11px] font-black text-gray-500 uppercase tracking-wider">
+                <label className="block text-xs font-black text-gray-500 uppercase ">
                   Target Student * {loadingStudents ? '(Loading...)' : `(${students.length} found)`}
                 </label>
               </div>
@@ -1073,7 +1073,7 @@ function ConfigurePlanModal({ plan, onClose, onSuccess }: { plan?: any; onClose:
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-[11px] font-black text-gray-500 uppercase tracking-wider">
+                <label className="block text-xs font-black text-gray-500 uppercase ">
                   Target Course * {loadingCourses ? '(Loading...)' : `(${courses.length} available)`}
                 </label>
               </div>
@@ -1106,7 +1106,7 @@ function ConfigurePlanModal({ plan, onClose, onSuccess }: { plan?: any; onClose:
           {/* Agreed Price & Installment Count */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-gray-50 rounded-2xl border border-gray-100">
             <div>
-              <label className="block text-[11px] font-black text-gray-500 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-black text-gray-500 uppercase mb-1.5">
                 Agreed Course Price for Student (₹) *
               </label>
               <div className="relative">
@@ -1124,18 +1124,18 @@ function ConfigurePlanModal({ plan, onClose, onSuccess }: { plan?: any; onClose:
                   className="w-full pl-8 pr-4 py-2.5 bg-white border border-gray-200 rounded-xl text-base font-black text-gray-900 focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20"
                 />
               </div>
-              <p className="text-[11px] text-gray-500 mt-1">Overrides default course catalog fee for this student.</p>
+              <p className="text-xs text-gray-500 mt-1">Overrides default course catalog fee for this student.</p>
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-[11px] font-black text-gray-500 uppercase tracking-wider">
+                <label className="block text-xs font-black text-gray-500 uppercase ">
                   Number of Installments
                 </label>
                 <button
                   type="button"
                   onClick={() => splitEvenly(totalCoursePrice, installments.length)}
-                  className="text-[11px] font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1"
+                  className="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1"
                 >
                   <Divide size={12} /> Auto-Split Evenly
                 </button>
@@ -1157,14 +1157,14 @@ function ConfigurePlanModal({ plan, onClose, onSuccess }: { plan?: any; onClose:
                   </button>
                 ))}
               </div>
-              <p className="text-[11px] text-gray-500 mt-1">Manual partial installments breakdown below.</p>
+              <p className="text-xs text-gray-500 mt-1">Manual partial installments breakdown below.</p>
             </div>
           </div>
 
           {/* Installment Breakdown Rows */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-black text-gray-700 uppercase tracking-wider">
+              <h3 className="text-xs font-black text-gray-700 uppercase ">
                 Installment Breakdown Schedule ({installments.length} Parts)
               </h3>
               <div className="flex items-center gap-2">
@@ -1242,7 +1242,7 @@ function ConfigurePlanModal({ plan, onClose, onSuccess }: { plan?: any; onClose:
                   </div>
 
                   {inst.status === 'PAID' && (
-                    <span className="text-[10px] font-black text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full shrink-0">
+                    <span className="text-xs font-black text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full shrink-0">
                       PAID
                     </span>
                   )}
@@ -1253,7 +1253,7 @@ function ConfigurePlanModal({ plan, onClose, onSuccess }: { plan?: any; onClose:
 
           {/* Notes / Special Instructions */}
           <div>
-            <label className="block text-[11px] font-black text-gray-500 uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-black text-gray-500 uppercase mb-1.5">
               Internal Admin Remarks (Optional)
             </label>
             <textarea
@@ -1344,7 +1344,7 @@ function RecordOfflineModal({ plan, onClose, onSuccess }: { plan: any; onClose: 
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fade-in">
       <div className="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden border border-gray-100 flex flex-col">
         {/* Header */}
         <div className="p-5 border-b border-gray-100 flex items-center justify-between bg-emerald-50/50">
@@ -1370,13 +1370,13 @@ function RecordOfflineModal({ plan, onClose, onSuccess }: { plan: any; onClose: 
               <div className="text-xs font-bold text-gray-900">
                 {plan.studentId?.firstName} {plan.studentId?.lastName || ''}
               </div>
-              <div className="text-[11px] text-gray-500">{plan.courseId?.name || 'Course'}</div>
+              <div className="text-xs text-gray-500">{plan.courseId?.name || 'Course'}</div>
             </div>
             <div className="text-right">
               <div className="text-xs font-black text-gray-900">
                 Total Due: ₹{plan.amountDue.toLocaleString()}
               </div>
-              <div className="text-[11px] text-emerald-600 font-bold">
+              <div className="text-xs text-emerald-600 font-bold">
                 Paid So Far: ₹{plan.amountPaid.toLocaleString()}
               </div>
             </div>
@@ -1384,7 +1384,7 @@ function RecordOfflineModal({ plan, onClose, onSuccess }: { plan: any; onClose: 
 
           {/* Select Installment to pay */}
           <div>
-            <label className="block text-[11px] font-black text-gray-500 uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-black text-gray-500 uppercase mb-1.5">
               Select Installment to Settle *
             </label>
             <select
@@ -1404,7 +1404,7 @@ function RecordOfflineModal({ plan, onClose, onSuccess }: { plan: any; onClose: 
           {/* Amount Paid & Method */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] font-black text-gray-500 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-black text-gray-500 uppercase mb-1.5">
                 Amount Paid (₹) *
               </label>
               <div className="relative">
@@ -1421,7 +1421,7 @@ function RecordOfflineModal({ plan, onClose, onSuccess }: { plan: any; onClose: 
             </div>
 
             <div>
-              <label className="block text-[11px] font-black text-gray-500 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-black text-gray-500 uppercase mb-1.5">
                 Payment Mode *
               </label>
               <select
@@ -1442,7 +1442,7 @@ function RecordOfflineModal({ plan, onClose, onSuccess }: { plan: any; onClose: 
           {/* Receipt / Ref No & Date */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] font-black text-gray-500 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-black text-gray-500 uppercase mb-1.5">
                 Receipt / Cheque / UTR Ref
               </label>
               <input
@@ -1455,7 +1455,7 @@ function RecordOfflineModal({ plan, onClose, onSuccess }: { plan: any; onClose: 
             </div>
 
             <div>
-              <label className="block text-[11px] font-black text-gray-500 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-black text-gray-500 uppercase mb-1.5">
                 Payment Date
               </label>
               <input
@@ -1470,7 +1470,7 @@ function RecordOfflineModal({ plan, onClose, onSuccess }: { plan: any; onClose: 
 
           {/* Remarks */}
           <div>
-            <label className="block text-[11px] font-black text-gray-500 uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-black text-gray-500 uppercase mb-1.5">
               Remarks / Acknowledgment Note
             </label>
             <input
@@ -1521,7 +1521,7 @@ function ViewInstallmentsModal({
   onSendReminder: (plan: any, instNum: number) => void;
 }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fade-in">
       <div className="bg-white rounded-3xl shadow-2xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden border border-gray-100">
         {/* Header */}
         <div className="p-5 border-b border-gray-100 flex items-center justify-between bg-gray-50">
@@ -1544,19 +1544,19 @@ function ViewInstallmentsModal({
           {/* Summary Box */}
           <div className="grid grid-cols-3 gap-3 p-4 bg-blue-50/50 rounded-2xl border border-blue-100 text-center">
             <div>
-              <span className="text-[10px] font-bold text-gray-500 uppercase">Total Plan</span>
+              <span className="text-xs font-bold text-gray-500 uppercase">Total Plan</span>
               <p className="text-base font-black text-gray-900 mt-0.5">
                 ₹{(plan.totalCoursePrice || plan.amountDue + plan.amountPaid).toLocaleString()}
               </p>
             </div>
             <div>
-              <span className="text-[10px] font-bold text-emerald-600 uppercase">Paid So Far</span>
+              <span className="text-xs font-bold text-emerald-600 uppercase">Paid So Far</span>
               <p className="text-base font-black text-emerald-600 mt-0.5">
                 ₹{plan.amountPaid.toLocaleString()}
               </p>
             </div>
             <div>
-              <span className="text-[10px] font-bold text-amber-600 uppercase">Remaining Due</span>
+              <span className="text-xs font-bold text-amber-600 uppercase">Remaining Due</span>
               <p className="text-base font-black text-amber-600 mt-0.5">
                 ₹{plan.amountDue.toLocaleString()}
               </p>
@@ -1565,7 +1565,7 @@ function ViewInstallmentsModal({
 
           {/* Timeline of Installments */}
           <div className="space-y-3">
-            <h4 className="text-xs font-black text-gray-500 uppercase tracking-wider">
+            <h4 className="text-xs font-black text-gray-500 uppercase ">
               Installments Breakdown ({plan.installments?.length || 0})
             </h4>
 
@@ -1602,13 +1602,13 @@ function ViewInstallmentsModal({
                             <span>• Paid on {new Date(inst.paidAt).toLocaleDateString()}</span>
                           )}
                           {inst.paymentMethod && (
-                            <span className="uppercase text-[10px] px-1.5 py-0.5 bg-gray-100 rounded text-gray-600">
+                            <span className="uppercase text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-600">
                               {inst.paymentMethod}
                             </span>
                           )}
                         </div>
                         {inst.transactionId && (
-                          <div className="text-[10px] font-mono text-gray-500 mt-0.5">
+                          <div className="text-xs font-mono text-gray-500 mt-0.5">
                             Ref: {inst.transactionId}
                           </div>
                         )}
@@ -1620,7 +1620,7 @@ function ViewInstallmentsModal({
                         <div className="text-sm font-black text-gray-900">
                           ₹{inst.amount.toLocaleString()}
                         </div>
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full inline-block mt-0.5 ${
+                        <span className={`text-xs font-bold px-2 py-0.5 rounded-full inline-block mt-0.5 ${
                           isPaid ? 'bg-emerald-100 text-emerald-800' : isOverdue ? 'bg-rose-100 text-rose-800' : 'bg-blue-100 text-blue-800'
                         }`}>
                           {isPaid ? 'PAID' : isOverdue ? 'OVERDUE' : 'PENDING'}

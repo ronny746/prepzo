@@ -93,7 +93,7 @@ export default function DeveloperModeListener() {
                 value={pin}
                 onChange={(e) => setPin(e.target.value)}
                 autoFocus
-                className="text-center tracking-[0.5em] text-lg font-bold"
+                className="text-center text-lg font-bold"
                 maxLength={4}
               />
             </div>

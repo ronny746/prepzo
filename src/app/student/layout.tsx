@@ -108,7 +108,7 @@ export default function StudentLayout({ children }) {
       <div className="min-h-screen bg-gray-900 flex flex-col items-center justify-center p-6 text-center text-white">
         <ShieldAlert className="w-24 h-24 text-red-500 mb-6" />
         <h1 className="text-4xl font-bold mb-4">Multiple Tabs Blocked</h1>
-        <p className="text-xl text-gray-300 max-w-2xl mb-8">
+        <p className="text-xl text-white/85 max-w-2xl mb-8">
           For security reasons, you can only have the LMS open in one tab at a time. 
           Please close this tab and return to your original session.
         </p>
@@ -187,7 +187,7 @@ export default function StudentLayout({ children }) {
       <main className="p-4 md:p-6 h-full">
         {isRestricted ? (
           <div className="flex flex-col items-center justify-center h-[70vh] text-center max-w-lg mx-auto animate-fade-in">
-            <div className="w-24 h-24 bg-gradient-to-br from-orange-400 to-red-500 rounded-3xl flex items-center justify-center mb-8 shadow-xl shadow-red-500/20 transform rotate-3">
+            <div className="w-24 h-24 bg-orange-400 rounded-3xl flex items-center justify-center mb-8 shadow-xl shadow-red-500/20 transform rotate-3">
               <BookOpen size={48} className="text-white transform -rotate-3" />
             </div>
             <h2 className="text-3xl font-display font-bold text-surface-900 dark:text-white mb-4">
@@ -196,7 +196,7 @@ export default function StudentLayout({ children }) {
             <p className="text-surface-600 dark:text-surface-400 text-lg mb-8 leading-relaxed">
               You currently do not have access to this feature. Upgrade your course package to unlock premium study materials, live classes, and daily practice problems.
             </p>
-            <button onClick={() => window.location.href = '/'} className="bg-gradient-to-r from-accent-600 to-accent-700 hover:from-accent-500 hover:to-accent-600 text-white font-bold py-4 px-8 rounded-2xl shadow-lg shadow-accent-500/30 transition-all transform hover:-translate-y-1">
+            <button onClick={() => window.location.href = '/'} className="bg-accent-600 hover:from-accent-500 hover:to-accent-600 text-white font-bold py-4 px-8 rounded-2xl shadow-lg shadow-accent-500/30 transition-all transform hover:-translate-y-1">
               View Available Courses
             </button>
           </div>
