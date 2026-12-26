@@ -169,6 +169,31 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets(
+    'opened from the nursing course with another goal: asks to switch',
+    (tester) async {
+      final repo = _NursingRepo()..studentClass = 'Class 10';
+      await tester.pumpWidget(
+        BlocProvider<AuthBloc>(
+          create: (_) => _Auth(),
+          child: MaterialApp(
+            theme: AppTheme.lightTheme,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: RevisionScreen(repository: repo, forNursing: true),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Chapter 1: Real Numbers'), findsNothing);
+      expect(repo.nursing, isFalse);
+      await tester.tap(find.text('Switch goal to Nursing'));
+      await tester.pumpAndSettle();
+      expect(find.text('Chapter 1: Hypertension'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets('pick a class, then see its content by subject', (tester) async {
     tester.view.physicalSize = const Size(720, 1440);
     tester.view.devicePixelRatio = 2;

@@ -236,6 +236,15 @@
     }
   },
   "course": {
+    "nursing": {
+      "tab": "Notes & Tests",
+      "heading": "Notes and tests, chapter by chapter",
+      "enrollToOpen": "Chapter-wise PDF notes and tests open here after you enroll.",
+      "otherGoal": "Your goal is set to another exam. Switch it to Nursing to see the notes and tests of this course.",
+      "switchGoal": "Switch goal to Nursing",
+      "switchFailed": "Could not change your goal. Please try again.",
+      "retry": "Try again"
+    },
     "faculty": {
       "emptyTitle": "Faculty",
       "emptyBody": "Faculty details for this course will be shared soon."

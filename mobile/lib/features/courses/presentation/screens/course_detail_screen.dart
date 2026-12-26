@@ -6,6 +6,8 @@ import 'package:lms/core/network/api_exception.dart';
 import 'package:lms/core/services/deep_link_service.dart';
 import 'package:lms/core/theme/app_theme.dart';
 import 'package:lms/l10n/app_localizations.dart';
+import 'package:lms/features/revision/data/revision_models.dart';
+import 'package:lms/routes/app_router.dart';
 import 'package:lms/features/authentication/presentation/bloc/auth_bloc.dart';
 import 'package:lms/features/courses/data/models/course_model.dart';
 import 'package:lms/features/courses/presentation/cubit/courses_cubit.dart';
@@ -215,9 +217,12 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
           }
 
           final isShakti = isShaktiCourse(course);
+          // Nursing notes and tests live in Revision, not on the course.
+          final isNursing = course.targetExam == RevisionData.nursing;
+          final opensRevision = isNursing && isEnrolled;
           final tabs = <Tab>[
             const Tab(text: 'Overview'),
-            const Tab(text: 'Tests'),
+            if (!isNursing) const Tab(text: 'Tests'),
             if (isShakti) const Tab(text: 'Schedule'),
           ];
           // Each tab scrolls on its own under a pinned tab bar, so no section
@@ -499,24 +504,27 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                                 ),
                               ),
                         ]),
-                        tabBody('tests', [
-                          if (course.testSchedule != null) ...[
-                            TestSchedulePlanner(schedule: course.testSchedule!),
-                            const SizedBox(height: 16),
-                          ],
-                          CourseTestsSection(
-                            key: ValueKey('tests-${course.id}-$isEnrolled'),
-                            courseId: course.id,
-                            isEnrolled: isEnrolled,
-                            accent: primaryColor,
-                            onUnlock: () {
-                              // Same guard as the Enroll button: never
-                              // offer payment while enrollment is unknown.
-                              if (isEnrolled || !enrollmentKnown) return;
-                              _showCheckoutModal(context, course);
-                            },
-                          ),
-                        ]),
+                        if (!isNursing)
+                          tabBody('tests', [
+                            if (course.testSchedule != null) ...[
+                              TestSchedulePlanner(
+                                schedule: course.testSchedule!,
+                              ),
+                              const SizedBox(height: 16),
+                            ],
+                            CourseTestsSection(
+                              key: ValueKey('tests-${course.id}-$isEnrolled'),
+                              courseId: course.id,
+                              isEnrolled: isEnrolled,
+                              accent: primaryColor,
+                              onUnlock: () {
+                                // Same guard as the Enroll button: never
+                                // offer payment while enrollment is unknown.
+                                if (isEnrolled || !enrollmentKnown) return;
+                                _showCheckoutModal(context, course);
+                              },
+                            ),
+                          ]),
                         if (isShakti)
                           tabBody('schedule', [const ShaktiPlanner()]),
                       ],
@@ -614,7 +622,13 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                           child: ElevatedButton(
                             // Disabled while enrollment is unknown (batches failed)
                             // so a possibly-enrolled student can't pay twice.
-                            onPressed: (isEnrolled || !enrollmentKnown)
+                            onPressed: opensRevision
+                                ? () => Navigator.pushNamed(
+                                    context,
+                                    AppRoutes.revision,
+                                    arguments: RevisionData.nursing,
+                                  )
+                                : (isEnrolled || !enrollmentKnown)
                                 ? null
                                 : () => _showCheckoutModal(context, course),
                             style: ElevatedButton.styleFrom(
@@ -634,7 +648,9 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 PhosphorIcon(
-                                  isEnrolled
+                                  opensRevision
+                                      ? PhosphorIcons.bookOpen
+                                      : isEnrolled
                                       ? PhosphorIcons.checkCircle
                                       : PhosphorIcons.lightning,
                                   color: Colors.white,
@@ -643,7 +659,13 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                                 const SizedBox(width: 8),
                                 Flexible(
                                   child: Text(
-                                    isEnrolled ? 'Enrolled' : 'Enroll Now',
+                                    opensRevision
+                                        ? AppLocalizations.of(
+                                            context,
+                                          )!.courseOpenNotesTests
+                                        : isEnrolled
+                                        ? 'Enrolled'
+                                        : 'Enroll Now',
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(

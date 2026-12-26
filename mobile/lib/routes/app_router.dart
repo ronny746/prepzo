@@ -30,6 +30,7 @@ import 'package:lms/features/student/presentation/screens/student_schedule_scree
 import 'package:lms/features/student/presentation/screens/student_results_screen.dart';
 import 'package:lms/features/student/presentation/screens/parent_setup_screen.dart';
 import 'package:lms/features/exams/presentation/screens/student_exams_screen.dart';
+import 'package:lms/features/revision/data/revision_models.dart';
 import 'package:lms/features/revision/presentation/revision_screen.dart';
 
 import 'package:lms/features/authentication/presentation/complete_profile_screen.dart';
@@ -153,7 +154,12 @@ class AppRouter {
           ),
         );
       case AppRoutes.revision:
-        return _buildRoute(const RevisionScreen(), settings);
+        return _buildRoute(
+          RevisionScreen(
+            forNursing: settings.arguments == RevisionData.nursing,
+          ),
+          settings,
+        );
       case AppRoutes.parentSetup:
         return _buildRoute(const ParentSetupScreen(), settings);
       case AppRoutes.courses:

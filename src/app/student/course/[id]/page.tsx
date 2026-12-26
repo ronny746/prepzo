@@ -30,6 +30,8 @@ import {
 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { t } from '@/lib/i18n';
+import { NURSING_GOAL } from '@/lib/examGoals';
+import NursingCourseContent from '@/components/course/NursingCourseContent';
 import { TestSchedulePlanner } from '@/components/course/TestSchedulePlanner';
 import { ShaktiPlanner, isJoshJeeCourse } from '@/components/course/ShaktiPlanner';
 import { CouponField, type AppliedCoupon } from '@/components/checkout/CouponField';
@@ -486,6 +488,11 @@ export default function StudentCourseDetailPage() {
   // Real configured subjects from DB
   const courseSubjects = Array.isArray(course.subjects) ? course.subjects : [];
 
+  // Nursing notes and tests are Revision items, not subjects or exams of the
+  // course, so an enrolled student gets them listed here.
+  const isNursing = course.targetExam === NURSING_GOAL;
+  const showNursing = isNursing && isEnrolled;
+
   // Real configured FAQs from DB
   const courseFaqs = Array.isArray(course.faqs) ? course.faqs : [];
 
@@ -714,9 +721,10 @@ export default function StudentCourseDetailPage() {
               }`}
             >
               <Layers size={16} className={activeTab === 'classroom' ? 'text-[#E5A00D]' : ''} />
-              <span>Subjects ({courseSubjects.length})</span>
+              <span>{isNursing ? t('course.nursing.tab') : `Subjects (${courseSubjects.length})`}</span>
             </button>
 
+            {!isNursing && (
             <button
               onClick={() => setActiveTab('test-series')}
               className={`py-3.5 px-3 text-xs sm:text-sm font-black border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
@@ -728,6 +736,7 @@ export default function StudentCourseDetailPage() {
               <FileCheck size={16} className={activeTab === 'test-series' ? 'text-[#E5A00D]' : ''} />
               <span>Test Series / Exams ({exams.length})</span>
             </button>
+            )}
 
             <button
               onClick={() => setActiveTab('faculties')}
@@ -842,7 +851,14 @@ export default function StudentCourseDetailPage() {
             )}
 
             {/* TAB 2: CLASSROOM / SUBJECTS */}
-            {activeTab === 'classroom' && (
+            {showNursing && (activeTab === 'classroom' || activeTab === 'test-series') && (
+              <div className="rounded-3xl border border-gray-200 bg-white p-4 sm:p-8">
+                <h2 className="mb-4 text-xl font-black text-[#025036]">{t('course.nursing.heading')}</h2>
+                <NursingCourseContent />
+              </div>
+            )}
+
+            {activeTab === 'classroom' && !showNursing && (
               <div className="space-y-6 animate-fadeIn">
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xs">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
@@ -857,7 +873,9 @@ export default function StudentCourseDetailPage() {
                     </div>
                   </div>
 
-                  {courseSubjects.length === 0 ? (
+                  {isNursing ? (
+                    <p className="text-sm text-gray-700">{t('course.nursing.enrollToOpen')}</p>
+                  ) : courseSubjects.length === 0 ? (
                     <div className="p-8 rounded-2xl bg-gray-50 border border-gray-200 text-center space-y-2">
                       <Layers size={36} className="mx-auto text-gray-400 mb-1" />
                       <h4 className="font-bold text-gray-800 text-base">Curriculum Details Coming Soon</h4>
@@ -1016,7 +1034,7 @@ export default function StudentCourseDetailPage() {
             )}
 
             {/* TAB 3: REAL TEST SERIES & ONLINE EXAMS */}
-            {activeTab === 'test-series' && (
+            {activeTab === 'test-series' && !isNursing && (
               <div className="space-y-6 animate-fadeIn">
                 <TestSchedulePlanner schedule={course.testSchedule} />
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xs">

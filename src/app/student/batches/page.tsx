@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { NURSING_GOAL } from '@/lib/examGoals';
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { 
@@ -275,6 +276,8 @@ export default function MyBatchesPage() {
               {batches.map((batch: any, idx: number) => {
                 const course = batch.courseId || {};
                 const access = course.access || { studyMaterials: true, liveClasses: true, dpps: true, testSeries: true };
+                // Nursing notes and tests are listed inside the course itself.
+                const isNursing = course.targetExam === NURSING_GOAL;
                 const isEnded = course.endDate && new Date(course.endDate) < new Date();
                 const courseId = course._id || batch.courseId?._id || batch.courseId || batch._id;
 
@@ -341,7 +344,7 @@ export default function MyBatchesPage() {
                           )}
 
                           {access.studyMaterials && (
-                            <button onClick={() => router.push('/student/study-materials')} className="flex items-center gap-2.5 p-2.5 rounded-xl bg-gray-50 hover:bg-purple-50 text-gray-700 hover:text-purple-700 transition-all border border-gray-200/70 font-semibold">
+                            <button onClick={() => router.push(isNursing ? `/student/course/${courseId}?tab=classroom` : '/student/study-materials')} className="flex items-center gap-2.5 p-2.5 rounded-xl bg-gray-50 hover:bg-purple-50 text-gray-700 hover:text-purple-700 transition-all border border-gray-200/70 font-semibold">
                               <BookOpen size={15} className="text-purple-600 shrink-0" />
                               <span className="text-xs font-bold">Materials</span>
                             </button>
@@ -355,7 +358,7 @@ export default function MyBatchesPage() {
                           )}
                           
                           {access.testSeries && (
-                            <button onClick={() => router.push('/student/exams')} className="flex items-center gap-2.5 p-2.5 rounded-xl bg-gray-50 hover:bg-blue-50 text-gray-700 hover:text-blue-700 transition-all border border-gray-200/70 font-semibold">
+                            <button onClick={() => router.push(isNursing ? `/student/course/${courseId}?tab=classroom` : '/student/exams')} className="flex items-center gap-2.5 p-2.5 rounded-xl bg-gray-50 hover:bg-blue-50 text-gray-700 hover:text-blue-700 transition-all border border-gray-200/70 font-semibold">
                               <FileCheck size={15} className="text-blue-600 shrink-0" />
                               <span className="text-xs font-bold">Mock Exams</span>
                             </button>

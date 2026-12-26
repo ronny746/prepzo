@@ -346,6 +346,12 @@ abstract class AppLocalizations {
   /// **'Coupon applied. You are enrolled!'**
   String get couponEnrolledFree;
 
+  /// No description provided for @courseOpenNotesTests.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes & Tests'**
+  String get courseOpenNotesTests;
+
   /// No description provided for @revisionTitle.
   ///
   /// In en, this message translates to:
@@ -417,6 +423,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get revisionRetry;
+
+  /// No description provided for @revisionOtherGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Your goal is set to another exam. Switch it to Nursing to see the notes and tests of this course.'**
+  String get revisionOtherGoal;
+
+  /// No description provided for @revisionSwitchToNursing.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch goal to Nursing'**
+  String get revisionSwitchToNursing;
 
   /// No description provided for @revisionStart.
   ///

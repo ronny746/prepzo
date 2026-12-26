@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -161,6 +160,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get couponEnrolledFree => 'Coupon applied. You are enrolled!';
 
   @override
+  String get courseOpenNotesTests => 'Notes & Tests';
+
+  @override
   String get revisionTitle => 'Revision';
 
   @override
@@ -199,6 +201,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get revisionRetry => 'Try again';
+
+  @override
+  String get revisionOtherGoal =>
+      'Your goal is set to another exam. Switch it to Nursing to see the notes and tests of this course.';
+
+  @override
+  String get revisionSwitchToNursing => 'Switch goal to Nursing';
 
   @override
   String get revisionStart => 'Start test';

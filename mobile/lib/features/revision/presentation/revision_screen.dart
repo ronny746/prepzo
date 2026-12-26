@@ -19,7 +19,11 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 /// subject, in it the units, and one card per chapter with its notes and tests. Normal tests and study
 /// material stay in their own screens.
 class RevisionScreen extends StatefulWidget {
-  const RevisionScreen({super.key, this.repository});
+  const RevisionScreen({super.key, this.repository, this.forNursing = false});
+
+  /// Opened from a bought nursing course: a student with another goal is asked
+  /// to switch, because nursing items are given to nursing students only.
+  final bool forNursing;
 
   /// Replaced in tests; the real one is used otherwise.
   final RevisionRepository? repository;
@@ -142,7 +146,8 @@ class _RevisionScreenState extends State<RevisionScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final data = _data;
-    final hasClass = data?.classKey != null;
+    final askNursing = widget.forNursing && data != null && !data.isNursing;
+    final hasClass = data?.classKey != null && !askNursing;
     final subjects = hasClass ? data!.subjectTabs : const <String>[];
     return DefaultTabController(
       // The controller's length is fixed, so a new class needs a new one.
@@ -207,6 +212,14 @@ class _RevisionScreenState extends State<RevisionScreen> {
               )
             : data == null
             ? const Center(child: CircularProgressIndicator())
+            : askNursing
+            ? _savingClass
+                  ? const Center(child: CircularProgressIndicator())
+                  : _Message(
+                      text: l.revisionOtherGoal,
+                      onRetry: () => _saveClass(RevisionData.nursing),
+                      retryLabel: l.revisionSwitchToNursing,
+                    )
             : !hasClass
             ? _classPicker(context, l, data)
             : subjects.isEmpty
