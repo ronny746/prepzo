@@ -105,117 +105,129 @@ class _StudentDashboardScreenState extends State<StudentDashboardScreen> {
         );
 
         return Scaffold(
-          body: RefreshIndicator(
-            onRefresh: () async {
-              final token =
-                  context.read<AuthBloc>().state.session?.accessToken ?? '';
-              await Future.wait([
-                context.read<StudentDashboardCubit>().loadDashboard(
-                  token,
-                  silent: true,
-                ),
-                context.read<CoursesCubit>().loadCoursesAndBatches(token),
-                context.read<LiveClassesCubit>().fetchLiveClasses(token),
-              ]);
-            },
-            child: SingleChildScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    child: _buildHeader(context, data),
-                  ),
-                  SizedBox(height: 12.h),
-                  _PromotionBanner(banners: state.banners),
-                  SizedBox(height: 18.h),
-                  HomeCoursesSlider(
-                    sidePadding: 16.w,
-                    header: _buildSectionHeader(
-                      context,
-                      l.homeToolCourses,
-                      actionLabel: l.homeViewAll,
-                      onActionTap: () =>
-                          Navigator.pushNamed(context, AppRoutes.courses),
-                    ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+          body: Column(
+            children: [
+              // Outside the scroll view, so it stays in place.
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: _buildHeader(context, data),
+              ),
+              SizedBox(height: 4.h),
+              Expanded(
+                child: RefreshIndicator(
+                  onRefresh: () async {
+                    final token =
+                        context.read<AuthBloc>().state.session?.accessToken ??
+                        '';
+                    await Future.wait([
+                      context.read<StudentDashboardCubit>().loadDashboard(
+                        token,
+                        silent: true,
+                      ),
+                      context.read<CoursesCubit>().loadCoursesAndBatches(token),
+                      context.read<LiveClassesCubit>().fetchLiveClasses(token),
+                    ]);
+                  },
+                  child: SingleChildScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        if (data.mentorSessions.isNotEmpty) ...[
-                          _MentorSessionCard(sessions: data.mentorSessions),
-                          SizedBox(height: 18.h),
-                        ],
-                        // What a student opens most comes first, so it is
-                        // on screen without scrolling; results follow.
-                        _buildSectionHeader(context, l.homeTools),
-                        const _QuickAccessGrid(),
+                        _PromotionBanner(banners: state.banners),
                         SizedBox(height: 18.h),
-
-                        if (activeExam != null) ...[
-                          _buildSectionHeader(context, l.homeActiveTest),
-                          _ActiveExamCard(exam: activeExam),
-                          SizedBox(height: 18.h),
-                        ],
-
-                        // Live Classes Section
-                        BlocBuilder<LiveClassesCubit, LiveClassesState>(
-                          builder: (context, liveState) {
-                            if (liveState is LiveClassesLoaded &&
-                                liveState.classes.isNotEmpty) {
-                              return Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  _buildSectionHeader(
-                                    context,
-                                    l.homeLiveNow,
-                                    actionLabel: l.homeViewAll,
-                                    onActionTap: () => Navigator.pushNamed(
-                                      context,
-                                      AppRoutes.liveClasses,
-                                    ),
-                                  ),
-                                  _DashboardLiveClassesList(
-                                    classes: liveState.classes,
-                                  ),
-                                  SizedBox(height: 18.h),
-                                ],
-                              );
-                            }
-                            return const SizedBox.shrink();
-                          },
-                        ),
-
-                        _buildSectionHeader(
-                          context,
-                          l.homePerformance,
-                          actionLabel: l.homeViewDetails,
-                          onActionTap: () => Navigator.pushNamed(
+                        HomeCoursesSlider(
+                          sidePadding: 16.w,
+                          header: _buildSectionHeader(
                             context,
-                            AppRoutes.studentResults,
+                            l.homeToolCourses,
+                            actionLabel: l.homeViewAll,
+                            onActionTap: () =>
+                                Navigator.pushNamed(context, AppRoutes.courses),
                           ),
                         ),
-                        _PerformanceDashboardCard(
-                          performanceData: data.performanceData,
-                        ),
-                        SizedBox(height: 18.h),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 16.w),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              if (data.mentorSessions.isNotEmpty) ...[
+                                _MentorSessionCard(
+                                  sessions: data.mentorSessions,
+                                ),
+                                SizedBox(height: 18.h),
+                              ],
+                              // What a student opens most comes first, so it is
+                              // on screen without scrolling; results follow.
+                              _buildSectionHeader(context, l.homeTools),
+                              const _QuickAccessGrid(),
+                              SizedBox(height: 18.h),
 
-                        // _buildSectionHeader(
-                        //   context,
-                        //   'Continue Learning',
-                        //   actionLabel: 'Resume All',
-                        //   onActionTap: () => Navigator.pushNamed(context, AppRoutes.resources),
-                        // ),
-                        SizedBox(height: 24.h),
+                              if (activeExam != null) ...[
+                                _buildSectionHeader(context, l.homeActiveTest),
+                                _ActiveExamCard(exam: activeExam),
+                                SizedBox(height: 18.h),
+                              ],
+
+                              // Live Classes Section
+                              BlocBuilder<LiveClassesCubit, LiveClassesState>(
+                                builder: (context, liveState) {
+                                  if (liveState is LiveClassesLoaded &&
+                                      liveState.classes.isNotEmpty) {
+                                    return Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        _buildSectionHeader(
+                                          context,
+                                          l.homeLiveNow,
+                                          actionLabel: l.homeViewAll,
+                                          onActionTap: () =>
+                                              Navigator.pushNamed(
+                                                context,
+                                                AppRoutes.liveClasses,
+                                              ),
+                                        ),
+                                        _DashboardLiveClassesList(
+                                          classes: liveState.classes,
+                                        ),
+                                        SizedBox(height: 18.h),
+                                      ],
+                                    );
+                                  }
+                                  return const SizedBox.shrink();
+                                },
+                              ),
+
+                              _buildSectionHeader(
+                                context,
+                                l.homePerformance,
+                                actionLabel: l.homeViewDetails,
+                                onActionTap: () => Navigator.pushNamed(
+                                  context,
+                                  AppRoutes.studentResults,
+                                ),
+                              ),
+                              _PerformanceDashboardCard(
+                                performanceData: data.performanceData,
+                              ),
+                              SizedBox(height: 18.h),
+
+                              // _buildSectionHeader(
+                              //   context,
+                              //   'Continue Learning',
+                              //   actionLabel: 'Resume All',
+                              //   onActionTap: () => Navigator.pushNamed(context, AppRoutes.resources),
+                              // ),
+                              SizedBox(height: 24.h),
+                            ],
+                          ),
+                        ),
                       ],
                     ),
                   ),
-                ],
+                ),
               ),
-            ),
+            ],
           ),
         );
       },
