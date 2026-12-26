@@ -139,7 +139,7 @@ export default function StudentsPage() {
   }, []);
 
   useEffect(() => {
-    if (selectedBatchId && selectedBatchId !== 'UNASSIGNED') {
+    if (selectedBatchId && selectedBatchId !== 'ALL' && selectedBatchId !== 'UNASSIGNED') {
       adminAPI.getBatchPerformance(selectedBatchId, filterSubject ? { subject: filterSubject } : undefined)
         .then(res => setBatchAnalysis(res.data?.data || null))
         .catch(() => setBatchAnalysis(null));
@@ -1239,9 +1239,11 @@ export default function StudentsPage() {
       {/* MODE 3: BATCH & SUBJECT COHORT ANALYSIS */}
       {viewMode === 'analysis' && (
         <BatchCohortAnalysisView
-          batchId={selectedBatchId || 'all'}
+          // This page writes "every batch" as 'ALL'; the analysis API only knows
+          // 'all' or a batch id, and has no "unassigned" group.
+          batchId={!selectedBatchId || selectedBatchId === 'ALL' || selectedBatchId === 'UNASSIGNED' ? 'all' : selectedBatchId}
           batches={classes}
-          onSelectBatch={setSelectedBatchId}
+          onSelectBatch={(id) => setSelectedBatchId(id === 'all' ? 'ALL' : id)}
           initialSubject={filterSubject}
           portal="admin"
         />
