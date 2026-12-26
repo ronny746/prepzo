@@ -81,3 +81,61 @@ export function splitTitle(title: string): { name: string; series: string } {
   if (i <= 0 || i >= title.length - 1) return { name: title, series: '' };
   return { name: title.slice(i + 1).trim(), series: title.slice(0, i).trim() };
 }
+
+export type RevisionItem = {
+  _id: string; title: string; revisionSubject?: string | null; revisionSection?: string; revisionChapter?: string; revisionOrder?: number | null;
+};
+export type RevisionChapter<E, M> = { key: string; number: number | null; name: string; section: string; materials: M[]; tests: E[] };
+export type RevisionSection<E, M> = { name: string; chapters: RevisionChapter<E, M>[] };
+
+// "Real Numbers (Notes)" and "Real Numbers" are the same chapter.
+const chapterName = (title: string) => splitTitle(title).name.replace(/\s*(\(notes\)|\bnotes)\s*$/i, '').trim() || title;
+const titleNumber = (title: string) => {
+  const match = /\bch(?:apter)?\.?\s*(\d+)/i.exec(splitTitle(title).series);
+  return match ? Number(match[1]) : null;
+};
+
+/**
+ * Put one subject's notes and tests into study order: sections, and in them
+ * chapters by number with their notes first and tests after. Items with the
+ * same saved position belong to one chapter; items without one are matched by
+ * the chapter name in the title and numbered by its "Chapter N". Chapters with
+ * no number stay last, in the order the server sent them.
+ */
+export function groupByChapter<E extends RevisionItem, M extends RevisionItem>(tests: E[], materials: M[]): RevisionSection<E, M>[] {
+  const chapters = new Map<string, RevisionChapter<E, M>>();
+  const chapterOf = (item: RevisionItem) => {
+    const name = item.revisionChapter || chapterName(item.title);
+    const section = item.revisionSection || '';
+    const key = `${section}|${item.revisionOrder != null ? `#${item.revisionOrder}` : name.toLowerCase()}`;
+    let chapter = chapters.get(key);
+    // An item added later without a position joins the placed chapter of the same name.
+    if (!chapter && item.revisionOrder == null) {
+      chapter = [...chapters.values()].find((c) => c.name.toLowerCase() === name.toLowerCase() && (!section || c.section === section));
+    }
+    if (!chapter) {
+      chapter = { key, number: null, name, section, materials: [], tests: [] };
+      chapters.set(key, chapter);
+    }
+    chapter.number ??= item.revisionOrder ?? titleNumber(item.title);
+    return chapter;
+  };
+  // Placed items first, so the others can join them; materials before tests,
+  // so a chapter takes its name from its notes.
+  [true, false].forEach((placed) => {
+    materials.filter((m) => (m.revisionOrder != null) === placed).forEach((m) => chapterOf(m).materials.push(m));
+    tests.filter((e) => (e.revisionOrder != null) === placed).forEach((e) => chapterOf(e).tests.push(e));
+  });
+
+  const byTitle = (a: RevisionItem, b: RevisionItem) => a.title.localeCompare(b.title, undefined, { numeric: true });
+  const sections = new Map<string, RevisionSection<E, M>>();
+  [...chapters.values()]
+    .sort((a, b) => (a.number ?? Number.MAX_SAFE_INTEGER) - (b.number ?? Number.MAX_SAFE_INTEGER))
+    .forEach((chapter) => {
+      chapter.materials.sort(byTitle);
+      chapter.tests.sort(byTitle);
+      if (!sections.has(chapter.section)) sections.set(chapter.section, { name: chapter.section, chapters: [] });
+      sections.get(chapter.section)!.chapters.push(chapter);
+    });
+  return [...sections.values()];
+}

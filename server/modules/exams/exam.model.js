@@ -60,6 +60,11 @@ const examSchema = new mongoose.Schema({
     enum: [...REVISION_SUBJECTS, null],
     default: null
   },
+  // Place inside the subject: the unit heading, the chapter name and its position.
+  // Notes and tests with the same position are shown together as one chapter.
+  revisionSection: { type: String, default: '' },
+  revisionChapter: { type: String, default: '' },
+  revisionOrder: { type: Number, default: null },
   accessPrice: {
     type: Number,
     min: 0,

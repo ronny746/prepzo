@@ -83,6 +83,10 @@
     "nursing": {
       "title": "Nursing",
       "subtitle": "Tests, study material and courses for Nursing Officer (NORCET) students.",
+      "chapters": {
+        "tab": "Chapters in order",
+        "editTest": "Edit"
+      },
       "tests": {
         "tab": "Tests",
         "create": "Create test",
@@ -199,10 +203,13 @@
       "title": "Revision",
       "subtitle": "Revision tests and materials for {className}",
       "noClass": "Choose your class to see its revision tests and notes.",
-      "tests": "Tests",
-      "materials": "Materials",
-      "noTests": "No revision tests yet.",
-      "noMaterials": "No revision materials yet.",
+      "chapters": "Chapters",
+      "chapterCount": "Chapters: {count}",
+      "chapterDone": "Tests done",
+      "notes": "Notes",
+      "video": "Video",
+      "test": "Test",
+      "open": "Open",
       "testMeta": "{questions} questions · {marks} marks · {minutes} min",
       "score": "Score: {score} / {total}",
       "viewResult": "View result",

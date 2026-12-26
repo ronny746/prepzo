@@ -3,28 +3,28 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
-import { BookOpen, ChevronRight, FileCheck, GraduationCap, Loader2, Plus, type LucideIcon } from 'lucide-react';
+import { BookOpen, ChevronRight, FileCheck, GraduationCap, ListOrdered, Loader2, Plus, type LucideIcon } from 'lucide-react';
 import { PageHeader } from '@/components/layout/index.jsx';
 import { Badge, Card, EmptyState } from '@/components/ui/index.jsx';
 import { Button } from '@/components/ui/Button.jsx';
+import RevisionChapters, { type ChapterMaterial, type ChapterTest } from '@/components/revision/RevisionChapters';
+import ResourceViewerModal from '@/components/ui/ResourceViewerModal.jsx';
 import { adminAPI } from '@/api/index.js';
 import { t } from '@/lib/i18n';
 import { NURSING_GOAL } from '@/lib/examGoals';
 import { REVISION_SUBJECT_OPTIONS } from '@/lib/revision';
 
-type NursingExam = {
-  _id: string; title: string; status?: string; accessMode?: string; totalQuestions?: number; totalMarks?: number;
-  revisionClass?: string | null; revisionSubject?: string | null;
-};
-type NursingMaterial = { _id: string; title: string; type: string; revisionClass?: string | null; revisionSubject?: string | null };
+type NursingExam = ChapterTest & { status?: string; accessMode?: string; revisionClass?: string | null };
+type NursingMaterial = ChapterMaterial & { isActive?: boolean; revisionClass?: string | null };
 type NursingCourse = { _id: string; name: string; isPublished?: boolean; targetExam?: string; targetExams?: string[] };
-type Tab = 'tests' | 'materials' | 'courses';
+type ListTab = 'tests' | 'materials' | 'courses';
+type Tab = 'chapters' | ListTab;
 type Row = { id: string; title: string; meta: string; live?: boolean; to: string };
 
 /** null while loading or when that list failed to load. */
 type Lists = { tests: NursingExam[] | null; materials: NursingMaterial[] | null; courses: NursingCourse[] | null };
 
-const TABS: { key: Tab; icon: LucideIcon; createTo: string }[] = [
+const TABS: { key: ListTab; icon: LucideIcon; createTo: string }[] = [
   { key: 'tests', icon: FileCheck, createTo: `/admin/exams/create?revisionClass=${NURSING_GOAL}` },
   { key: 'materials', icon: BookOpen, createTo: `/admin/study-materials?revisionClass=${NURSING_GOAL}` },
   { key: 'courses', icon: GraduationCap, createTo: `/admin/courses/builder?goal=${NURSING_GOAL}` },
@@ -38,7 +38,8 @@ const subjectLabel = (key?: string | null) => {
 /** Admin: every nursing test, study material and course in one place. */
 export default function AdminNursingPage() {
   const router = useRouter();
-  const [tab, setTab] = useState<Tab>('tests');
+  const [tab, setTab] = useState<Tab>('chapters');
+  const [viewing, setViewing] = useState<ChapterMaterial | null>(null);
   const [loading, setLoading] = useState(true);
   const [lists, setLists] = useState<Lists>({ tests: null, materials: null, courses: null });
 
@@ -59,7 +60,7 @@ export default function AdminNursingPage() {
     });
   }, []);
 
-  const rows: Record<Tab, Row[]> = {
+  const rows: Record<ListTab, Row[]> = {
     tests: (lists.tests || []).map((e) => ({
       id: e._id,
       title: e.title,
@@ -71,15 +72,21 @@ export default function AdminNursingPage() {
       to: `/admin/exams/${e._id}/edit`,
     })),
     materials: (lists.materials || []).map((m) => ({
-      id: m._id, title: m.title, meta: subjectLabel(m.revisionSubject), to: '/admin/study-materials',
+      id: m._id, title: m.title, meta: subjectLabel(m.revisionSubject), live: m.isActive !== false, to: '/admin/study-materials',
     })),
     courses: (lists.courses || []).map((c) => ({
       id: c._id, title: c.name, meta: t('common.goals.nursing.title'), live: c.isPublished !== false, to: `/admin/courses/${c._id}`,
     })),
   };
-  const active = TABS.find((x) => x.key === tab)!;
+  // The chapter view has no list of its own; new notes are the first step there.
+  const listTab: ListTab = tab === 'chapters' ? 'materials' : tab;
+  const active = TABS.find((x) => x.key === listTab)!;
+  const hasChapters = Boolean(lists.tests?.length || lists.materials?.length);
+  const statusBadge = (live: boolean) => (
+    <Badge variant={live ? 'success' : 'warning'} className="shrink-0">{t(live ? 'admin.nursing.published' : 'admin.nursing.draft')}</Badge>
+  );
   const createButton = (
-    <Button variant="gradient" icon={Plus} onClick={() => router.push(active.createTo)}>{t(`admin.nursing.${tab}.create`)}</Button>
+    <Button variant="gradient" icon={Plus} onClick={() => router.push(active.createTo)}>{t(`admin.nursing.${listTab}.create`)}</Button>
   );
 
   return (
@@ -87,6 +94,10 @@ export default function AdminNursingPage() {
       <PageHeader title={t('admin.nursing.title')} subtitle={t('admin.nursing.subtitle')} actions={createButton} />
 
       <div role="group" aria-label={t('admin.nursing.title')} className="flex w-fit max-w-full overflow-x-auto rounded-xl bg-gray-100 p-1">
+        <button type="button" aria-pressed={tab === 'chapters'} onClick={() => setTab('chapters')}
+          className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors ${tab === 'chapters' ? 'bg-white text-primary-700 shadow' : 'text-gray-600 hover:text-gray-800'}`}>
+          <ListOrdered size={16} aria-hidden />{t('admin.nursing.chapters.tab')}
+        </button>
         {TABS.map(({ key }) => (
           <button key={key} type="button" aria-pressed={tab === key} onClick={() => setTab(key)}
             className={`min-h-11 shrink-0 rounded-lg px-4 text-sm font-semibold transition-colors ${tab === key ? 'bg-white text-primary-700 shadow' : 'text-gray-600 hover:text-gray-800'}`}>
@@ -96,25 +107,37 @@ export default function AdminNursingPage() {
         ))}
       </div>
 
+      {tab === 'chapters' && !loading && hasChapters ? (
+        <RevisionChapters
+          tests={lists.tests || []}
+          materials={lists.materials || []}
+          onOpenMaterial={setViewing}
+          materialNote={(m: NursingMaterial) => statusBadge(m.isActive !== false)}
+          testAction={(e: NursingExam) => (
+            <>
+              {statusBadge(e.status === 'PUBLISHED')}
+              <Button variant="outline" size="sm" onClick={() => router.push(`/admin/exams/${e._id}/edit`)}>{t('admin.nursing.chapters.editTest')}</Button>
+            </>
+          )}
+        />
+      ) : (
       <Card className="overflow-hidden">
         {loading ? (
           <div className="flex justify-center py-14"><Loader2 className="animate-spin text-primary-600" aria-label={t('admin.nursing.loading')} /></div>
-        ) : !lists[tab] ? (
+        ) : !lists[listTab] ? (
           <p className="py-14 text-center text-gray-600">{t('admin.nursing.loadFailed')}</p>
-        ) : rows[tab].length === 0 ? (
-          <EmptyState icon={active.icon} title={t(`admin.nursing.${tab}.empty`)} description={t(`admin.nursing.${tab}.emptyHelp`)} action={createButton} />
+        ) : rows[listTab].length === 0 ? (
+          <EmptyState icon={active.icon} title={t(`admin.nursing.${listTab}.empty`)} description={t(`admin.nursing.${listTab}.emptyHelp`)} action={createButton} />
         ) : (
           <ul className="divide-y divide-gray-100">
-            {rows[tab].map((row) => (
+            {rows[listTab].map((row) => (
               <li key={row.id}>
                 <button type="button" onClick={() => router.push(row.to)} className="flex min-h-16 w-full items-center gap-4 px-5 py-3 text-left transition-colors hover:bg-gray-50">
                   <span className="min-w-0 flex-1">
                     <span className="block font-semibold text-gray-900">{row.title}</span>
                     <span className="block text-sm text-gray-500">{row.meta}</span>
                   </span>
-                  {row.live !== undefined && (
-                    <Badge variant={row.live ? 'success' : 'warning'} className="shrink-0">{t(row.live ? 'admin.nursing.published' : 'admin.nursing.draft')}</Badge>
-                  )}
+                  {row.live !== undefined && statusBadge(row.live)}
                   <ChevronRight size={18} className="shrink-0 text-gray-400" aria-hidden />
                 </button>
               </li>
@@ -122,6 +145,8 @@ export default function AdminNursingPage() {
           </ul>
         )}
       </Card>
+      )}
+      {viewing && <ResourceViewerModal resource={viewing} onClose={() => setViewing(null)} hideDownload={true} />}
     </div>
   );
 }

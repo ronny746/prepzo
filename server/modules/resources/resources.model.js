@@ -19,7 +19,12 @@ const resourceSchema = new mongoose.Schema({
   // Revision section of one class (see REVISION_CLASSES); null = normal material.
   revisionClass: { type: String, enum: [...REVISION_CLASSES, null], default: null },
   // Subject tab inside the Revision section.
-  revisionSubject: { type: String, enum: [...REVISION_SUBJECTS, null], default: null }
+  revisionSubject: { type: String, enum: [...REVISION_SUBJECTS, null], default: null },
+  // Place inside the subject: the unit heading, the chapter name and its position.
+  // Notes and tests with the same position are shown together as one chapter.
+  revisionSection: { type: String, default: '' },
+  revisionChapter: { type: String, default: '' },
+  revisionOrder: { type: Number, default: null }
 }, { timestamps: true });
 
 module.exports = mongoose.model('Resource', resourceSchema);

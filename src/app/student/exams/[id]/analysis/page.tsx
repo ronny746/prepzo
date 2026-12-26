@@ -864,8 +864,8 @@ export default function ExamAnalysis() {
                         }
 
                         return (
-                          <div key={optIdStr} className={`flex items-start sm:items-center justify-between gap-3 p-3.5 rounded-xl border transition-all ${containerStyle}`}>
-                            <div className="flex items-start sm:items-center gap-3 flex-1">
+                          <div key={optIdStr} className={`flex flex-wrap sm:flex-nowrap items-start sm:items-center justify-between gap-3 p-3.5 rounded-xl border transition-all ${containerStyle}`}>
+                            <div className="flex items-start sm:items-center gap-3 flex-1 min-w-0 basis-full sm:basis-0">
                               <div className={`w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs border shrink-0 ${labelStyle}`}>
                                 {optionLabel}
                               </div>
@@ -932,8 +932,8 @@ export default function ExamAnalysis() {
                             }
 
                             return (
-                              <div key={optIdStr} className={`flex items-start sm:items-center justify-between gap-3 p-3.5 rounded-xl border transition-all ${containerStyle}`}>
-                                <div className="flex items-start sm:items-center gap-3 flex-1">
+                              <div key={optIdStr} className={`flex flex-wrap sm:flex-nowrap items-start sm:items-center justify-between gap-3 p-3.5 rounded-xl border transition-all ${containerStyle}`}>
+                                <div className="flex items-start sm:items-center gap-3 flex-1 min-w-0 basis-full sm:basis-0">
                                   <div className={`w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs border shrink-0 ${labelStyle}`}>
                                     {optionLabel}
                                   </div>
@@ -996,8 +996,8 @@ export default function ExamAnalysis() {
                             }
 
                             return (
-                              <div key={optIdStr} className={`flex items-start sm:items-center justify-between gap-3 p-3.5 rounded-xl border transition-all ${containerStyle}`}>
-                                <div className="flex items-start sm:items-center gap-3 flex-1">
+                              <div key={optIdStr} className={`flex flex-wrap sm:flex-nowrap items-start sm:items-center justify-between gap-3 p-3.5 rounded-xl border transition-all ${containerStyle}`}>
+                                <div className="flex items-start sm:items-center gap-3 flex-1 min-w-0 basis-full sm:basis-0">
                                   <div className={`w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs border shrink-0 ${labelStyle}`}>
                                     {optionLabel}
                                   </div>

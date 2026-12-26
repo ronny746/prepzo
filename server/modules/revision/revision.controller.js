@@ -21,12 +21,12 @@ exports.getMyRevision = async (req, res) => {
     const [exams, materials, submissions] = await Promise.all([
       classKey
         ? Exam.find(revisionExamFilter(instituteId, classKey))
-            .select('title settings security status totalQuestions totalMarks examType accessMode revisionClass revisionSubject')
+            .select('title settings security status totalQuestions totalMarks examType accessMode revisionClass revisionSubject revisionSection revisionChapter revisionOrder')
             .sort({ createdAt: -1 })
         : [],
       classKey
         ? Resource.find({ instituteId, isActive: true, revisionClass: classKey, type: { $ne: 'FOLDER' } })
-            .select('title description type fileUrl folderPath createdAt revisionClass revisionSubject')
+            .select('title description type fileUrl folderPath createdAt revisionClass revisionSubject revisionSection revisionChapter revisionOrder')
             .sort({ createdAt: -1 })
         : [],
       ExamSubmission.find({ student: req.user.userId }).select('exam status score'),
