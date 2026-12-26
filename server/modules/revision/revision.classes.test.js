@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { classKeyFor, toRevisionClass, toRevisionSubject, revisionExamFilter } = require('./revision.classes');
+const { classKeyFor, contentKeyFor, REVISION_CLASSES, REVISION_SUBJECTS, toRevisionClass, toRevisionSubject, revisionExamFilter } = require('./revision.classes');
 
 test('student class text maps to a revision class', () => {
   assert.equal(classKeyFor('Class 11'), 'CLASS_11');
@@ -35,4 +35,33 @@ test('only known subject keys are stored', () => {
 
 test('a student sees only the revision tests of their own class', () => {
   assert.deepEqual(revisionExamFilter('inst', 'CLASS_10'), { institute: 'inst', status: 'PUBLISHED', revisionClass: 'CLASS_10' });
+});
+
+test('contentKeyFor: the nursing goal wins over the class; every other goal keeps the class rule', () => {
+  for (const studentClass of ['Class 10', 'Class 12', '12th pass', '', undefined]) {
+    assert.equal(contentKeyFor({ targetExam: 'NURSING', studentClass }), 'NURSING');
+  }
+  for (const targetExam of ['NEET', 'IIT-JEE', 'BOARDS-11-12', 'FOUNDATION-9-10', 'CUET-GOVT', '', undefined, 'nursing']) {
+    for (const studentClass of ['Class 10', '11th', 'Class 12', '12th pass', 'Class 9', '', undefined]) {
+      assert.equal(contentKeyFor({ targetExam, studentClass }), classKeyFor(studentClass));
+    }
+  }
+  assert.equal(contentKeyFor(null), null);
+  assert.equal(contentKeyFor(undefined), null);
+});
+
+test('nursing content can be tagged, and tests, materials and the API accept the same keys', () => {
+  const Exam = require('../exams/exam.model');
+  const Resource = require('../resources/resources.model');
+  const { createResourceSchema } = require('../resources/resources.validation');
+  for (const Model of [Exam, Resource]) {
+    assert.deepEqual(Model.schema.path('revisionClass').enumValues.filter(Boolean), REVISION_CLASSES);
+    assert.deepEqual(Model.schema.path('revisionSubject').enumValues.filter(Boolean), REVISION_SUBJECTS);
+  }
+  assert.equal(toRevisionClass('NURSING'), 'NURSING');
+  assert.equal(toRevisionSubject('NURSING_FUNDAMENTALS'), 'NURSING_FUNDAMENTALS');
+  const keyErrors = (body) => (createResourceSchema.validate(body, { abortEarly: false }).error?.details || [])
+    .map((d) => d.path[0]).filter((k) => String(k).startsWith('revision'));
+  assert.deepEqual(keyErrors({ revisionClass: 'NURSING', revisionSubject: 'PHARMACOLOGY' }), []);
+  assert.deepEqual(keyErrors({ revisionClass: 'NURSE', revisionSubject: 'X' }), ['revisionClass', 'revisionSubject']);
 });

@@ -3,6 +3,7 @@ const ExamQuestion = require('../exams/exam-question.model');
 const OnlineExam = require('../exams/exam.model');
 const mongoose = require('mongoose');
 const PracticeSession = require('../practice/practice-session.model');
+const { addMarks } = require('../exams/answer-grading');
 require('../exams/category.model');
 
 // One spelling per subject: the question bank mixes "PHYSICS" and "Physics",
@@ -94,7 +95,7 @@ exports.getStudentPerformance = async (studentId) => {
         } else {
           node.wrong += 1;
         }
-        node.marksObtained += (marksObtained || 0);
+        node.marksObtained = addMarks(node.marksObtained, marksObtained || 0);
       }
     };
 
@@ -125,7 +126,7 @@ exports.getStudentPerformance = async (studentId) => {
       subTotalMarks += possibleMarks;
     });
 
-    totalScoreObtained += (sub.score || 0);
+    totalScoreObtained = addMarks(totalScoreObtained, sub.score || 0);
     totalPossibleScore += subTotalMarks;
 
     return {
@@ -213,7 +214,7 @@ exports.getStudentPerformance = async (studentId) => {
       updateSubjectStats(dppSubjectStats, subjectName, topicName, diffName, possibleMarks, status, isCorrect, marksObtained);
     });
 
-    totalDppScoreObtained += (session.score || 0);
+    totalDppScoreObtained = addMarks(totalDppScoreObtained, session.score || 0);
     totalPossibleDppScore += subTotalMarks;
 
     return {
@@ -472,13 +473,13 @@ exports.getBatchPerformance = async ({ batchId, instituteId, subject }) => {
           stSub.wrong += 1;
           gSub.totalWrong += 1;
         }
-        stSub.marksObtained += marksObtained;
-        gSub.totalScore += marksObtained;
+        stSub.marksObtained = addMarks(stSub.marksObtained, marksObtained);
+        gSub.totalScore = addMarks(gSub.totalScore, marksObtained);
       }
     });
 
     sStat.totalExams += 1;
-    sStat.totalScore += (sub.score || 0);
+    sStat.totalScore = addMarks(sStat.totalScore, sub.score || 0);
     sStat.totalPossibleScore += subPossibleMarks;
     sStat.totalCorrect += (sub.totalCorrect ?? subCorrect);
     sStat.totalWrong += (sub.totalWrong ?? subWrong);
@@ -521,7 +522,7 @@ exports.getBatchPerformance = async ({ batchId, instituteId, subject }) => {
     }
     const eStat = examStatsMap.get(eid);
     eStat.submissionsCount += 1;
-    eStat.totalScoreSum += (sub.score || 0);
+    eStat.totalScoreSum = addMarks(eStat.totalScoreSum, sub.score || 0);
     eStat.highestScore = Math.max(eStat.highestScore, sub.score || 0);
     eStat.lowestScore = Math.min(eStat.lowestScore, sub.score || 0);
     eStat.accuraciesSum += examAccuracy;

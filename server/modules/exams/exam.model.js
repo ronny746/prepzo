@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const { REVISION_CLASSES, REVISION_SUBJECTS } = require('../revision/revision.classes');
 
 const examSchema = new mongoose.Schema({
   title: {
@@ -47,16 +48,16 @@ const examSchema = new mongoose.Schema({
     default: 'PAID'
   },
   // Set when this item belongs to the Revision section of one class
-  // (CLASS_10 / CLASS_11 / CLASS_12 / DROPPER); null for normal content.
+  // (see REVISION_CLASSES); null for normal content.
   revisionClass: {
     type: String,
-    enum: ['CLASS_10', 'CLASS_11', 'CLASS_12', 'DROPPER', null],
+    enum: [...REVISION_CLASSES, null],
     default: null
   },
   // Subject tab inside the Revision section.
   revisionSubject: {
     type: String,
-    enum: ['MATHS', 'SCIENCE', 'PHYSICS', 'CHEMISTRY', 'BIOLOGY', null],
+    enum: [...REVISION_SUBJECTS, null],
     default: null
   },
   accessPrice: {

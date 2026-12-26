@@ -3,7 +3,7 @@ const ExamQuestion = require('./exam-question.model');
 const ExamSubmission = require('./exam-submission.model');
 const jwt = require('jsonwebtoken');
 const env = require('../../config/env');
-const { coerceAnswerInput, gradeAnswer } = require('./answer-grading');
+const { coerceAnswerInput, gradeAnswer, addMarks } = require('./answer-grading');
 
 exports.getPublicExamDetails = async (req, res) => {
   try {
@@ -119,7 +119,7 @@ exports.submitPublicExam = async (req, res) => {
       } else if (verdict.gradable) {
         if (verdict.isCorrect) totalCorrect++;
         else totalWrong++;
-        score += verdict.marksObtained;
+        score = addMarks(score, verdict.marksObtained);
       }
       let status = raw?.status || 'NOT_ANSWERED';
       if (verdict.attempted && !String(status).startsWith('ANSWERED')) {

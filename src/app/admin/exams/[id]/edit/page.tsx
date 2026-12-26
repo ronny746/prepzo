@@ -1,7 +1,7 @@
 "use client";
 
 import { t } from '@/lib/i18n';
-import { REVISION_CLASS_OPTIONS, REVISION_SUBJECT_OPTIONS } from '@/lib/revision';
+import { REVISION_CLASS_OPTIONS, subjectOptionsFor, keepSubject } from '@/lib/revision';
 import { useState, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 
@@ -784,7 +784,7 @@ export default function ExamBuilder() {
             <select
               aria-label={t('admin.revision.heading')}
               value={examData.revisionClass || ''}
-              onChange={(e) => setExamData({ ...examData, revisionClass: e.target.value })}
+              onChange={(e) => setExamData({ ...examData, revisionClass: e.target.value, revisionSubject: keepSubject(e.target.value, examData.revisionSubject) })}
               className="w-full md:w-80 rounded-lg border border-gray-300 px-3 py-2.5 text-sm"
             >
               <option value="">{t('admin.revision.none')}</option>
@@ -798,7 +798,7 @@ export default function ExamBuilder() {
                 className="block w-full md:w-80 rounded-lg border border-gray-300 px-3 py-2.5 text-sm"
               >
                 <option value="">{t('admin.revision.subjectNone')}</option>
-                {REVISION_SUBJECT_OPTIONS.map((o) => <option key={o.key} value={o.key}>{t(o.label)}</option>)}
+                {subjectOptionsFor(examData.revisionClass).map((o) => <option key={o.key} value={o.key}>{t(o.label)}</option>)}
               </select>
             )}
           </div>

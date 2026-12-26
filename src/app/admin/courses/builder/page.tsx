@@ -34,14 +34,12 @@ import {
 } from 'lucide-react';
 import { adminAPI } from '@/api/index.js';
 import toast from 'react-hot-toast';
+import { EXAM_GOALS } from '@/lib/examGoals';
+import { t } from '@/lib/i18n';
 
 const EXAM_OPTIONS = [
   { id: 'ALL', label: 'All Exams (Global)', tagline: 'Visible to all students' },
-  { id: 'NEET', label: 'NEET UG', tagline: 'Medical Entrance' },
-  { id: 'IIT-JEE', label: 'IIT JEE', tagline: 'Mains & Advanced' },
-  { id: 'BOARDS-11-12', label: 'Class 11 & 12', tagline: 'Boards & Foundation' },
-  { id: 'FOUNDATION-9-10', label: 'Class 9 & 10', tagline: 'Foundation & Olympiads' },
-  { id: 'CUET-GOVT', label: 'CUET & Govt', tagline: 'Central Univ & Aptitude' }
+  ...EXAM_GOALS.map((g) => ({ id: g.id, label: t(g.title), tagline: t(g.tagline) }))
 ];
 
 const CLASS_OPTIONS = [

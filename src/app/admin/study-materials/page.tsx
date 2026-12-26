@@ -1,7 +1,7 @@
 "use client";
 
 import { t } from '@/lib/i18n';
-import { REVISION_CLASS_OPTIONS, REVISION_SUBJECT_OPTIONS } from '@/lib/revision';
+import { REVISION_CLASS_OPTIONS, subjectOptionsFor, keepSubject } from '@/lib/revision';
 import { useState, useEffect, useMemo } from 'react';
 import { 
   BookOpen, 
@@ -727,14 +727,14 @@ export default function AdminStudyMaterialsPage() {
             </FormField>
 
             <FormField label={t('admin.revision.heading')}>
-              <select className="form-input" value={newRevisionClass} onChange={(e) => setNewRevisionClass(e.target.value)}>
+              <select className="form-input" value={newRevisionClass} onChange={(e) => { setNewRevisionClass(e.target.value); setNewRevisionSubject(keepSubject(e.target.value, newRevisionSubject)); }}>
                 <option value="">{t('admin.revision.none')}</option>
                 {REVISION_CLASS_OPTIONS.map((o) => <option key={o.key} value={o.key}>{t(o.label)}</option>)}
               </select>
               {newRevisionClass && (
                 <select aria-label={t('admin.revision.subjectHeading')} className="form-input mt-2" value={newRevisionSubject} onChange={(e) => setNewRevisionSubject(e.target.value)}>
                   <option value="">{t('admin.revision.subjectNone')}</option>
-                  {REVISION_SUBJECT_OPTIONS.map((o) => <option key={o.key} value={o.key}>{t(o.label)}</option>)}
+                  {subjectOptionsFor(newRevisionClass).map((o) => <option key={o.key} value={o.key}>{t(o.label)}</option>)}
                 </select>
               )}
               <p className="mt-1 text-xs text-gray-500">{t('admin.revision.materialHelp')}</p>
@@ -842,14 +842,14 @@ export default function AdminStudyMaterialsPage() {
             </FormField>
 
             <FormField label={t('admin.revision.heading')}>
-              <select className="form-input" value={formData.revisionClass} onChange={(e) => setFormData({ ...formData, revisionClass: e.target.value })}>
+              <select className="form-input" value={formData.revisionClass} onChange={(e) => setFormData({ ...formData, revisionClass: e.target.value, revisionSubject: keepSubject(e.target.value, formData.revisionSubject) })}>
                 <option value="">{t('admin.revision.none')}</option>
                 {REVISION_CLASS_OPTIONS.map((o) => <option key={o.key} value={o.key}>{t(o.label)}</option>)}
               </select>
               {formData.revisionClass && (
                 <select aria-label={t('admin.revision.subjectHeading')} className="form-input mt-2" value={formData.revisionSubject} onChange={(e) => setFormData({ ...formData, revisionSubject: e.target.value })}>
                   <option value="">{t('admin.revision.subjectNone')}</option>
-                  {REVISION_SUBJECT_OPTIONS.map((o) => <option key={o.key} value={o.key}>{t(o.label)}</option>)}
+                  {subjectOptionsFor(formData.revisionClass).map((o) => <option key={o.key} value={o.key}>{t(o.label)}</option>)}
                 </select>
               )}
               <p className="mt-1 text-xs text-gray-500">{t('admin.revision.materialHelp')}</p>

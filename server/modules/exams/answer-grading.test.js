@@ -100,3 +100,13 @@ test('submit fills answers the server never got, but never overrides saved ones'
   assert.equal(sub.answers.find((a) => a.questionId === 'q3').numericAnswer, '7');
   assert.equal(sub.answers.some((a) => a.questionId === 'q4'), false);
 });
+
+test('addMarks keeps two decimals when 0.33 negative marks are added up', () => {
+  const { addMarks } = require('./answer-grading');
+  let total = 0;
+  for (let i = 0; i < 6; i += 1) total = addMarks(total, 1);
+  for (let i = 0; i < 3; i += 1) total = addMarks(total, -0.33);
+  assert.equal(total, 5.01);
+  assert.equal(addMarks(0, -0.33), -0.33);
+  assert.equal(addMarks(12, 4), 16);
+});

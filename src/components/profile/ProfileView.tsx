@@ -18,54 +18,13 @@ import {
   Layers, 
   Globe, 
   Check, 
-  Stethoscope, 
-  Zap, 
-  GraduationCap, 
-  Building2,
   SlidersHorizontal
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import toast from 'react-hot-toast';
 import { t } from '@/lib/i18n';
 import { STUDENT_CLASS_OPTIONS, toStudentClass } from '@/lib/revision';
-
-const EXAM_GOALS = [
-  {
-    id: "NEET",
-    title: "NEET UG",
-    tagline: "Medical Entrance (MBBS / BDS)",
-    icon: Stethoscope,
-    color: "#059669"
-  },
-  {
-    id: "IIT-JEE",
-    title: "IIT JEE",
-    tagline: "Engineering (Main & Advanced)",
-    icon: Zap,
-    color: "#2563EB"
-  },
-  {
-    id: "BOARDS-11-12",
-    title: "Class 11 & 12",
-    tagline: "CBSE & State Board Prep",
-    icon: GraduationCap,
-    color: "#7C3AED"
-  },
-  {
-    id: "FOUNDATION-9-10",
-    title: "Class 9 & 10",
-    tagline: "Foundation & Olympiads",
-    icon: BookOpen,
-    color: "#D97706"
-  },
-  {
-    id: "CUET-GOVT",
-    title: "CUET & Govt Exams",
-    tagline: "Central Univ & Aptitude",
-    icon: Building2,
-    color: "#DC2626"
-  }
-];
+import { EXAM_GOALS, NURSING_GOAL } from '@/lib/examGoals';
 
 const MEDIUMS = [
   { id: "Hinglish", label: "Hinglish (Hindi + English)" },
@@ -233,7 +192,8 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
 
   const handleSavePreferences = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!prefClass) {
+    // Nursing content does not depend on a class, so none is asked for.
+    if (!prefClass && prefGoal !== NURSING_GOAL) {
       toast.error(t('student.profile.classRequired'));
       return;
     }
@@ -385,8 +345,8 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
               </div>
               <div className="min-w-0">
                 <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Target Goal / Exam</p>
-                <h4 className="text-sm font-black text-gray-900 truncate mt-0.5">{currentGoalObj.title}</h4>
-                <p className="text-[11px] text-gray-500 truncate">{currentGoalObj.tagline}</p>
+                <h4 className="text-sm font-black text-gray-900 leading-tight mt-0.5">{t(currentGoalObj.title)}</h4>
+                <p className="text-[11px] text-gray-500 truncate">{t(currentGoalObj.tagline)}</p>
               </div>
             </div>
 
@@ -623,10 +583,10 @@ export function ProfileView({ user, onUpdate }: { user: any, onUpdate?: (user: a
                           </div>
                           <div className="flex-1 min-w-0">
                             <h4 className={`text-xs font-black ${isSelected ? "text-white" : "text-gray-900"}`}>
-                              {goal.title}
+                              {t(goal.title)}
                             </h4>
                             <p className={`text-[11px] leading-tight mt-0.5 line-clamp-1 ${isSelected ? "text-gray-300" : "text-gray-500"}`}>
-                              {goal.tagline}
+                              {t(goal.tagline)}
                             </p>
                           </div>
                           {isSelected && (

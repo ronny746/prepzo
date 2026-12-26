@@ -29,14 +29,7 @@ import { BannerCarousel } from '@/components/BannerCarousel';
 import { courseColor } from '@/lib/courseColor';
 import { t } from '@/lib/i18n';
 import { toStudentClass } from '@/lib/revision';
-
-const EXAM_GOALS = [
-  { id: "NEET", title: "NEET UG", tagline: "Medical Entrance" },
-  { id: "IIT-JEE", title: "IIT JEE", tagline: "Engineering (Mains & Adv)" },
-  { id: "BOARDS-11-12", title: "Class 11 & 12", tagline: "Boards Prep" },
-  { id: "FOUNDATION-9-10", title: "Class 9 & 10", tagline: "Foundation & Olympiad" },
-  { id: "CUET-GOVT", title: "CUET & Govt", tagline: "Central Univ & Aptitude" }
-];
+import { EXAM_GOALS } from '@/lib/examGoals';
 
 const CLASSES = [
   { id: "Class 9", label: "Class 9" },
@@ -693,10 +686,10 @@ export default function StudentDashboard() {
                           }`}
                         >
                           <div className="flex items-center justify-between">
-                            <p className="font-bold text-xs text-[#025036]">{goal.title}</p>
+                            <p className="font-bold text-xs text-[#025036]">{t(goal.title)}</p>
                             {isSelected && <Check size={14} className="text-[#025036]" />}
                           </div>
-                          <p className="text-[10px] text-gray-500 truncate">{goal.tagline}</p>
+                          <p className="text-[10px] text-gray-500 truncate">{t(goal.tagline)}</p>
                         </button>
                       );
                     })}

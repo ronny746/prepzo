@@ -1,19 +1,46 @@
 /** Revision section: class and subject keys shared by the admin forms and the student page. */
+import { NURSING_GOAL } from './examGoals';
 
 export const REVISION_CLASS_OPTIONS = [
   { key: 'CLASS_10', label: 'admin.revision.class10' },
   { key: 'CLASS_11', label: 'admin.revision.class11' },
   { key: 'CLASS_12', label: 'admin.revision.class12' },
   { key: 'DROPPER', label: 'admin.revision.dropper' },
+  { key: NURSING_GOAL, label: 'admin.revision.nursing' },
 ];
 
-export const REVISION_SUBJECT_OPTIONS = [
+const SCHOOL_SUBJECT_OPTIONS = [
   { key: 'MATHS', label: 'admin.revision.subjects.maths' },
   { key: 'SCIENCE', label: 'admin.revision.subjects.science' },
   { key: 'PHYSICS', label: 'admin.revision.subjects.physics' },
   { key: 'CHEMISTRY', label: 'admin.revision.subjects.chemistry' },
   { key: 'BIOLOGY', label: 'admin.revision.subjects.biology' },
 ];
+
+const NURSING_SUBJECT_OPTIONS = [
+  { key: 'NURSING_FUNDAMENTALS', label: 'admin.revision.subjects.nursingFundamentals' },
+  { key: 'MEDICAL_SURGICAL', label: 'admin.revision.subjects.medicalSurgical' },
+  { key: 'CHILD_HEALTH', label: 'admin.revision.subjects.childHealth' },
+  { key: 'COMMUNITY_HEALTH', label: 'admin.revision.subjects.communityHealth' },
+  { key: 'OBSTETRICS_GYNAECOLOGY', label: 'admin.revision.subjects.obstetricsGynaecology' },
+  { key: 'PHARMACOLOGY', label: 'admin.revision.subjects.pharmacology' },
+  { key: 'MENTAL_HEALTH', label: 'admin.revision.subjects.mentalHealth' },
+  { key: 'ANATOMY_PHYSIOLOGY', label: 'admin.revision.subjects.anatomyPhysiology' },
+  { key: 'NURSING_RESEARCH', label: 'admin.revision.subjects.nursingResearch' },
+  { key: 'NURSING_MANAGEMENT', label: 'admin.revision.subjects.nursingManagement' },
+];
+
+export const REVISION_SUBJECT_OPTIONS = [...SCHOOL_SUBJECT_OPTIONS, ...NURSING_SUBJECT_OPTIONS];
+
+/** Subjects an admin can choose for one content key: nursing ones for nursing, school ones for a class. */
+export const subjectOptionsFor = (classKey?: string | null) => (
+  classKey === NURSING_GOAL ? NURSING_SUBJECT_OPTIONS : SCHOOL_SUBJECT_OPTIONS
+);
+
+/** The chosen subject if it still belongs to the new content key, else none. */
+export const keepSubject = (classKey: string, subject?: string | null) => (
+  subjectOptionsFor(classKey).some((o) => o.key === subject) ? subject || '' : ''
+);
 
 /** Classes a student can pick; `value` is what is saved in metadata.studentClass. */
 export const STUDENT_CLASS_OPTIONS = [

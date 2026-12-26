@@ -1,12 +1,21 @@
+/** Goal saved in users.metadata.targetExam by nursing students; also their content key. */
+const NURSING = 'NURSING';
+
 /**
- * Revision content is tagged with one class key; a student sees the items for
- * the class saved on their profile (users.metadata.studentClass, free text
- * such as "Class 11", "11", "12th", "Dropper").
+ * Revision content is tagged with one key; a student sees the items for the
+ * class saved on their profile (users.metadata.studentClass, free text such as
+ * "Class 11", "11", "12th", "Dropper"), or the nursing items when their goal
+ * is nursing (see contentKeyFor).
  */
-const REVISION_CLASSES = ['CLASS_10', 'CLASS_11', 'CLASS_12', 'DROPPER'];
+const REVISION_CLASSES = ['CLASS_10', 'CLASS_11', 'CLASS_12', 'DROPPER', NURSING];
 
 /** Subject tabs inside the Revision section; an item without one is shown under "Other". */
-const REVISION_SUBJECTS = ['MATHS', 'SCIENCE', 'PHYSICS', 'CHEMISTRY', 'BIOLOGY'];
+const REVISION_SUBJECTS = [
+  'MATHS', 'SCIENCE', 'PHYSICS', 'CHEMISTRY', 'BIOLOGY',
+  // Nursing subjects
+  'NURSING_FUNDAMENTALS', 'MEDICAL_SURGICAL', 'CHILD_HEALTH', 'COMMUNITY_HEALTH', 'OBSTETRICS_GYNAECOLOGY',
+  'PHARMACOLOGY', 'MENTAL_HEALTH', 'ANATOMY_PHYSIOLOGY', 'NURSING_RESEARCH', 'NURSING_MANAGEMENT',
+];
 
 /**
  * Accept only a known class key from admin input; anything else clears the tag.
@@ -39,10 +48,21 @@ const classKeyFor = (studentClass) => {
 };
 
 /**
+ * The one content key a student's Revision, self practice and notes access
+ * use. The nursing goal wins over the class, because a nursing student may
+ * also have "Class 12" saved; every other student is matched by class.
+ * @param {{targetExam?: string, studentClass?: string}|null} [metadata] users.metadata
+ * @returns {string|null}
+ */
+const contentKeyFor = (metadata) => (
+  metadata?.targetExam === NURSING ? NURSING : classKeyFor(metadata?.studentClass)
+);
+
+/**
  * Mongo filter for the revision tests a student sees: only those tagged for
- * the student's own class, free or paid.
+ * the student's own content key, free or paid.
  * @param {*} instituteId
- * @param {string} classKey from classKeyFor
+ * @param {string} classKey from contentKeyFor
  * @returns {object}
  */
 const revisionExamFilter = (instituteId, classKey) => (
@@ -50,5 +70,5 @@ const revisionExamFilter = (instituteId, classKey) => (
 );
 
 module.exports = {
-  REVISION_CLASSES, REVISION_SUBJECTS, toRevisionClass, toRevisionSubject, classKeyFor, revisionExamFilter,
+  REVISION_CLASSES, REVISION_SUBJECTS, toRevisionClass, toRevisionSubject, classKeyFor, contentKeyFor, revisionExamFilter,
 };

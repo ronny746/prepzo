@@ -8,11 +8,6 @@ import {
   ArrowLeft,
   Pencil,
   Sparkles,
-  Stethoscope,
-  Zap,
-  GraduationCap,
-  BookOpen,
-  Building2,
   Check,
   ShieldCheck,
   User,
@@ -24,6 +19,8 @@ import {
 import Image from "next/image";
 import toast from "react-hot-toast";
 import PrepzoLogo from "./PrepzoLogo";
+import { EXAM_GOALS } from "@/lib/examGoals";
+import { t } from "@/lib/i18n";
 
 interface LoginModalProps {
   isOpen: boolean;
@@ -47,44 +44,6 @@ export type PortalUser = {
   role?: string;
   metadata?: Record<string, unknown>;
 };
-
-const EXAM_GOALS = [
-  {
-    id: "NEET",
-    title: "NEET UG",
-    tagline: "Medical Entrance (MBBS / BDS)",
-    icon: Stethoscope,
-    color: "#059669"
-  },
-  {
-    id: "IIT-JEE",
-    title: "IIT JEE",
-    tagline: "Engineering (Main & Advanced)",
-    icon: Zap,
-    color: "#2563EB"
-  },
-  {
-    id: "BOARDS-11-12",
-    title: "Class 11 & 12",
-    tagline: "CBSE & State Board Prep",
-    icon: GraduationCap,
-    color: "#7C3AED"
-  },
-  {
-    id: "FOUNDATION-9-10",
-    title: "Class 9 & 10",
-    tagline: "Foundation & Olympiads",
-    icon: BookOpen,
-    color: "#D97706"
-  },
-  {
-    id: "CUET-GOVT",
-    title: "CUET & Govt Exams",
-    tagline: "Central Univ & Aptitude",
-    icon: Building2,
-    color: "#DC2626"
-  }
-];
 
 const CLASSES = [
   { id: "Class 9", label: "Class 9" },
@@ -1027,7 +986,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                                 <div className="min-w-0 flex-1">
                                   <div className="flex items-center justify-between">
                                     <p className={`font-black text-xs truncate ${isSelected ? "text-[#025036]" : "text-gray-800"}`}>
-                                      {goal.title}
+                                      {t(goal.title)}
                                     </p>
                                     {isSelected && (
                                       <div className="w-4 h-4 rounded-full bg-[#025036] text-white flex items-center justify-center flex-shrink-0">
@@ -1035,7 +994,7 @@ export function LoginModal({ isOpen, onClose, redirectOnSuccess = true, variant 
                                       </div>
                                     )}
                                   </div>
-                                  <p className="text-[10px] text-gray-500 truncate">{goal.tagline}</p>
+                                  <p className="text-[10px] text-gray-500 truncate">{t(goal.tagline)}</p>
                                 </div>
                               </button>
                             );

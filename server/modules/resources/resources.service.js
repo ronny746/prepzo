@@ -22,7 +22,7 @@ async function getTeacherCourseAndBatchIds(reqUser) {
   return { teacherCourseIds, teacherBatchIds, teacherBatches };
 }
 
-const { toRevisionClass, toRevisionSubject, classKeyFor } = require('../revision/revision.classes');
+const { toRevisionClass, toRevisionSubject, contentKeyFor } = require('../revision/revision.classes');
 
 exports.createResource = async (reqUser, payload) => {
   payload.revisionClass = toRevisionClass(payload.revisionClass);
@@ -485,7 +485,7 @@ async function isOwnRevisionMaterial(reqUser, resource) {
   if (String(reqUser.role).toLowerCase() !== 'student') return false;
   const UserModel = require('../users/users.model');
   const user = await UserModel.findById(reqUser.userId).select('metadata');
-  return classKeyFor(user?.metadata?.studentClass) === resource.revisionClass;
+  return contentKeyFor(user?.metadata) === resource.revisionClass;
 }
 exports.isOwnRevisionMaterial = isOwnRevisionMaterial;
 

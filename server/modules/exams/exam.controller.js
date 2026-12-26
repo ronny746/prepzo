@@ -4,7 +4,7 @@ const ExamService = require('./exam.service');
 const { getTopicFlag } = require('../prepzo-portal/portal.rules');
 const FlagService = require('../performance-flags/performance-flags.service');
 const { createRemedialSessions } = require('../prepzo-portal/remedial.service');
-const { gradeAnswer, findStudentAnswer, answerHasValue } = require('./answer-grading');
+const { gradeAnswer, findStudentAnswer, answerHasValue, addMarks } = require('./answer-grading');
 const { toRevisionClass, toRevisionSubject } = require('../revision/revision.classes');
 
 // questionImageUrl (set by the Prepzo paper import) was never shown by the app
@@ -134,33 +134,33 @@ const calculateAnalysisData = (submission, questions, averageTimeByQuestion = ne
 
       if (isCorrect) {
         subjectStats[subject].correct++;
-        subjectStats[subject].score += qMarks;
+        subjectStats[subject].score = addMarks(subjectStats[subject].score, qMarks);
 
         topicStats[topic].correct++;
-        topicStats[topic].score += qMarks;
+        topicStats[topic].score = addMarks(topicStats[topic].score, qMarks);
 
         difficultyStats[diff].correct++;
-        difficultyStats[diff].score += qMarks;
+        difficultyStats[diff].score = addMarks(difficultyStats[diff].score, qMarks);
         
         nestedStats[subject][topic][diff].correct++;
-        nestedStats[subject][topic][diff].score += qMarks;
+        nestedStats[subject][topic][diff].score = addMarks(nestedStats[subject][topic][diff].score, qMarks);
 
-        score += qMarks;
+        score = addMarks(score, qMarks);
         marksObtained = qMarks;
       } else if (gradable) {
         subjectStats[subject].wrong++;
-        subjectStats[subject].score -= qNegativeMarks;
+        subjectStats[subject].score = addMarks(subjectStats[subject].score, -qNegativeMarks);
 
         topicStats[topic].wrong++;
-        topicStats[topic].score -= qNegativeMarks;
+        topicStats[topic].score = addMarks(topicStats[topic].score, -qNegativeMarks);
 
         difficultyStats[diff].wrong++;
-        difficultyStats[diff].score -= qNegativeMarks;
+        difficultyStats[diff].score = addMarks(difficultyStats[diff].score, -qNegativeMarks);
         
         nestedStats[subject][topic][diff].wrong++;
-        nestedStats[subject][topic][diff].score -= qNegativeMarks;
+        nestedStats[subject][topic][diff].score = addMarks(nestedStats[subject][topic][diff].score, -qNegativeMarks);
 
-        score -= qNegativeMarks;
+        score = addMarks(score, -qNegativeMarks);
         marksObtained = -qNegativeMarks;
       }
     }
@@ -1188,7 +1188,7 @@ exports.submitExam = async (req, res) => {
       } else {
         if (graded.isCorrect) correct++;
         else wrong++;
-        score += graded.marksObtained;
+        score = addMarks(score, graded.marksObtained);
         studentAns.isCorrect = graded.isCorrect;
         studentAns.marksObtained = graded.marksObtained;
       }
@@ -1198,7 +1198,7 @@ exports.submitExam = async (req, res) => {
       const key = `${subjectName}::${topicName}`;
       const topicScore = topicScoresByKey.get(key) || { subjectName, topicName, score: 0, totalMarks: 0 };
       topicScore.totalMarks += qMarks;
-      topicScore.score += graded.marksObtained;
+      topicScore.score = addMarks(topicScore.score, graded.marksObtained);
       topicScoresByKey.set(key, topicScore);
     });
 
@@ -1296,7 +1296,7 @@ exports.exportExamSubmissions = async (req, res) => {
         if (!subjectMarks[subjectName]) {
           subjectMarks[subjectName] = 0;
         }
-        subjectMarks[subjectName] += ans.marksObtained;
+        subjectMarks[subjectName] = addMarks(subjectMarks[subjectName], ans.marksObtained);
       });
 
       return {

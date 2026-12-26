@@ -154,6 +154,15 @@ const matchesExpected = (studentVal, expected) => {
 };
 
 /**
+ * Adds marks and keeps two decimals: 0.33 negative marks added as plain
+ * floats give totals like 4.009999999999998.
+ * @param {number} total
+ * @param {number} marks
+ * @returns {number}
+ */
+const addMarks = (total, marks) => Math.round((Number(total) + Number(marks) + Number.EPSILON) * 100) / 100;
+
+/**
  * Grades one question. Returns { attempted, isCorrect, gradable, marksObtained }.
  * A question only marked for review (no value) is not attempted.
  */
@@ -228,4 +237,5 @@ module.exports = {
   expectedValues,
   matchesExpected,
   gradeAnswer,
+  addMarks,
 };

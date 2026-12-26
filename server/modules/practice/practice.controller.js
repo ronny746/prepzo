@@ -4,7 +4,7 @@ const UserModel = require('../users/users.model');
 const InstituteModel = require('../institutes/institutes.model');
 const mongoose = require('mongoose');
 const { COMMITTED_STATUSES, coerceAnswerInput, computeAnswerCounts, gradeStoredAnswer, isPractisable, toPracticeQuestion, pickPracticeQuestions } = require('./practice.helpers');
-const { gradeAnswer, isAttempted } = require('../exams/answer-grading');
+const { gradeAnswer, isAttempted, addMarks } = require('../exams/answer-grading');
 
 // Get available subjects, chapters, and topics for the student's institute
 exports.getFilters = async (req, res) => {
@@ -86,19 +86,24 @@ const findPracticeSources = async (user) => {
   const Exam = require('../exams/exam.model');
   const ExamSubmission = require('../exams/exam-submission.model');
   const { resultsLockedUntil } = require('../exams/exam.controller');
-  const { classKeyFor, revisionExamFilter } = require('../revision/revision.classes');
+  const { contentKeyFor, revisionExamFilter } = require('../revision/revision.classes');
+  const { getStudentAccess } = require('../../middlewares/contentAccess.middleware');
 
   const profile = await UserModel.findById(user.userId).select('metadata');
-  const classKey = classKeyFor(profile?.metadata?.studentClass);
+  const classKey = contentKeyFor(profile?.metadata);
   const submissions = await ExamSubmission.find({
     student: user.userId,
     status: { $in: ['SUBMITTED', 'AUTO_SUBMITTED'] },
   });
-  const fields = 'title settings status revisionSubject totalQuestions';
-  const [revision, submitted] = await Promise.all([
+  const fields = 'title settings status revisionSubject totalQuestions accessMode';
+  const [ownRevision, submitted, access] = await Promise.all([
     classKey ? Exam.find(revisionExamFilter(user.instituteId, classKey)).select(fields).sort({ createdAt: -1 }) : [],
     Exam.find({ _id: { $in: submissions.map((s) => s.exam) }, institute: user.instituteId }).select(fields).sort({ createdAt: -1 }),
+    getStudentAccess(user.userId),
   ]);
+  // Practice shows answers, so a paid test needs the same plan here as it does
+  // to be taken (checkExamAccess). A test already submitted stays open.
+  const revision = ownRevision.filter((exam) => exam.accessMode === 'FREE' || access.testSeries);
   const byId = new Map([...revision, ...submitted].map((exam) => [String(exam._id), exam]));
   return [...byId.values()]
     .filter((exam) => !resultsLockedUntil(exam))
@@ -108,6 +113,8 @@ const findPracticeSources = async (user) => {
       submission: submissions.find((s) => String(s.exam) === exam.id) || null,
     }));
 };
+
+exports._findPracticeSources = findPracticeSources;
 
 /** GET /practice/sources — what the student can practise on their own. */
 exports.getSelfPracticeSources = async (req, res) => {
@@ -807,7 +814,7 @@ exports.submitSession = async (req, res) => {
     session.answers.forEach(ans => {
       if (!COMMITTED_STATUSES.includes(ans.status)) return;
       const q = session.questions.find(q => q.questionId === ans.questionId);
-      score += gradeStoredAnswer(ans, q);
+      score = addMarks(score, gradeStoredAnswer(ans, q));
     });
 
     // Merge timeSpentPerQuestion if provided (an object map: { questionId: seconds })

@@ -37,6 +37,7 @@ import { toast } from 'react-hot-toast';
 import { motion, AnimatePresence } from 'framer-motion';
 import { LoginModal, type PortalUser } from '@/components/LoginModal';
 import { t } from '@/lib/i18n';
+import { NURSING_GOAL } from '@/lib/examGoals';
 
 const calculateDuration = (start: any, end: any, fallback: string) => {
   if (start && end) {
@@ -237,8 +238,9 @@ function isProfileIncomplete(u: any) {
   return bad(u?.firstName) || bad(u?.lastName) || !u?.phone || u?.metadata?.isProfileIncomplete === true;
 }
 
-// Target exam id used in the student profile (see LoginModal EXAM_GOALS).
+// Target exam id used in the student profile (see src/lib/examGoals.ts).
 function courseGoalId(course: any): string | undefined {
+  if (course?.targetExam === NURSING_GOAL) return NURSING_GOAL;
   const t = `${course?.targetExam || ''} ${course?.name || ''}`;
   if (/neet/i.test(t)) return 'NEET';
   if (/jee/i.test(t)) return 'IIT-JEE';

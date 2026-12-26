@@ -1,9 +1,10 @@
 const mongoose = require('mongoose');
-const { classKeyFor, revisionExamFilter } = require('./revision.classes');
+const { contentKeyFor, revisionExamFilter } = require('./revision.classes');
 
 /**
  * GET /revision — the signed-in student's Revision section: the tests and
- * materials of the class saved on the profile, nothing from other classes.
+ * materials of the class (or the nursing goal) saved on the profile, nothing
+ * from other classes.
  */
 exports.getMyRevision = async (req, res) => {
   try {
@@ -14,7 +15,7 @@ exports.getMyRevision = async (req, res) => {
 
     const user = await User.findById(req.user.userId).select('metadata');
     const studentClass = user?.metadata?.studentClass || '';
-    const classKey = classKeyFor(studentClass);
+    const classKey = contentKeyFor(user?.metadata);
     const instituteId = new mongoose.Types.ObjectId(String(req.user.instituteId));
 
     const [exams, materials, submissions] = await Promise.all([

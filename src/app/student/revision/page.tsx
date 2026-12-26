@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/Button.jsx';
 import ResourceViewerModal from '@/components/ui/ResourceViewerModal.jsx';
 import { studentAPI } from '@/api/index.js';
 import { t } from '@/lib/i18n';
+import { NURSING_GOAL } from '@/lib/examGoals';
 import { REVISION_CLASS_OPTIONS, REVISION_SUBJECT_OPTIONS, STUDENT_CLASS_OPTIONS, toStudentClass, splitTitle } from '@/lib/revision';
 
 type RevisionExam = {
@@ -98,7 +99,8 @@ export default function StudentRevisionPage() {
       <PageHeader
         title={t('student.revision.title')}
         subtitle={subtitle}
-        actions={data.classKey && !pickingClass ? <Button variant="outline" size="sm" onClick={() => setPickingClass(true)}>{t('student.revision.changeClass')}</Button> : undefined}
+        // Nursing content follows the goal, so changing the class would do nothing.
+        actions={data.classKey && data.classKey !== NURSING_GOAL && !pickingClass ? <Button variant="outline" size="sm" onClick={() => setPickingClass(true)}>{t('student.revision.changeClass')}</Button> : undefined}
       />
       {showPicker && (
         <div role="group" aria-label={t('student.profile.classLabel')} className="flex flex-wrap gap-2 rounded-2xl border border-gray-200 bg-white p-4">

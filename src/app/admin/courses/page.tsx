@@ -21,14 +21,12 @@ import { ActionMenu } from '@/components/ui/index.jsx';
 import toast from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
 import { courseColor } from '@/lib/courseColor';
+import { EXAM_GOALS } from '@/lib/examGoals';
+import { t } from '@/lib/i18n';
 
 const EXAM_TABS = [
   { id: 'ALL', label: 'All Courses' },
-  { id: 'NEET', label: 'NEET UG' },
-  { id: 'IIT-JEE', label: 'IIT JEE' },
-  { id: 'BOARDS-11-12', label: 'Class 11 & 12' },
-  { id: 'FOUNDATION-9-10', label: 'Class 9 & 10' },
-  { id: 'CUET-GOVT', label: 'CUET & Govt' }
+  ...EXAM_GOALS.map((g) => ({ id: g.id, label: t(g.title) }))
 ];
 
 const calculateDuration = (start: any, end: any, fallback: string) => {

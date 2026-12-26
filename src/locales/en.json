@@ -7,6 +7,14 @@
     },
     "errors": {
       "generic": "Something went wrong. Please try again."
+    },
+    "goals": {
+      "neet": { "title": "NEET UG", "tagline": "Medical Entrance (MBBS / BDS)" },
+      "jee": { "title": "IIT JEE", "tagline": "Engineering (Main & Advanced)" },
+      "nursing": { "title": "Nursing Officer (NORCET)", "tagline": "AIIMS, ESIC, RRB & DSSSB nursing jobs" },
+      "boards": { "title": "Class 11 & 12", "tagline": "CBSE & State Board Prep" },
+      "foundation": { "title": "Class 9 & 10", "tagline": "Foundation & Olympiads" },
+      "cuet": { "title": "CUET & Govt Exams", "tagline": "Central Univ & Aptitude" }
     }
   },
   "admin": {
@@ -106,6 +114,7 @@
       "dropper": "Dropper",
       "badge": "Revision",
       "class10": "Class 10",
+      "nursing": "Nursing",
       "subjectHeading": "Revision subject",
       "subjectNone": "No subject",
       "subjects": {
@@ -113,7 +122,17 @@
         "science": "Science",
         "physics": "Physics",
         "chemistry": "Chemistry",
-        "biology": "Biology"
+        "biology": "Biology",
+        "nursingFundamentals": "Fundamentals of Nursing",
+        "medicalSurgical": "Medical Surgical Nursing",
+        "childHealth": "Child Health Nursing",
+        "communityHealth": "Community Health Nursing",
+        "obstetricsGynaecology": "Obstetrics & Gynaecology",
+        "pharmacology": "Pharmacology",
+        "mentalHealth": "Mental Health Nursing",
+        "anatomyPhysiology": "Anatomy & Physiology",
+        "nursingResearch": "Research & Statistics",
+        "nursingManagement": "Nursing Management"
       }
     }
   },
