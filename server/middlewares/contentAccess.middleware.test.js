@@ -49,3 +49,27 @@ test('own-class revision notes need no plan; everything else still does', async 
   resource = null;
   assert.equal(await allowed(), false);
 });
+
+test('nursing notes open only with a Study Materials plan, and only for the nursing goal', async (t) => {
+  const Resource = require('../modules/resources/resources.model');
+  const UserModel = require('../modules/users/users.model');
+  const { isOwnRevisionMaterial } = require('../modules/resources/resources.service');
+  const user = { userId: 'u1', role: 'student', instituteId: 'i1' };
+  const resource = { revisionClass: 'NURSING' };
+  let metadata = { targetExam: 'NURSING' };
+  t.mock.method(Resource, 'findOne', () => ({ select: async () => resource }));
+  t.mock.method(UserModel, 'findById', () => ({ select: async () => ({ metadata }) }));
+  const status = async () => {
+    const res = { code: 200, status(c) { this.code = c; return this; }, json() { return this; } };
+    await checkResourceAccess({ user, params: { id: 'r1' } }, res, () => {});
+    return res.code;
+  };
+  mockBatches([{ courseId: { access: { testSeries: true, studyMaterials: false } } }]);
+  assert.equal(await status(), 403);
+  assert.equal(await isOwnRevisionMaterial(user, resource), false);
+  mockBatches([{ courseId: { access: { studyMaterials: true } } }]);
+  assert.equal(await status(), 200);
+  assert.equal(await isOwnRevisionMaterial(user, resource), true);
+  metadata = { targetExam: 'NEET', studentClass: 'Class 12' };
+  assert.equal(await isOwnRevisionMaterial(user, resource), false);
+});

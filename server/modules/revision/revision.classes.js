@@ -70,6 +70,15 @@ const revisionExamFilter = (instituteId, classKey) => (
   { institute: instituteId, status: 'PUBLISHED', revisionClass: classKey }
 );
 
+/**
+ * Whether materials with this content key need a plan with Study Materials.
+ * Nursing notes are for paid students; the school classes' notes are free.
+ * @param {string|null} [revisionClass]
+ * @returns {boolean}
+ */
+const isPaidMaterialKey = (revisionClass) => revisionClass === NURSING;
+
 module.exports = {
   REVISION_CLASSES, REVISION_SUBJECTS, toRevisionClass, toRevisionSubject, classKeyFor, contentKeyFor, revisionExamFilter,
+  isPaidMaterialKey,
 };

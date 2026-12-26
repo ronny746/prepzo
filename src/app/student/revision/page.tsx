@@ -104,12 +104,16 @@ export default function StudentRevisionPage() {
           <p>{t('student.revision.noClassContent', { className: t(classOption?.label || '') })}</p>
         </div>
       )}
+      {data.materials.some((m) => m.locked) && (
+        <p className="rounded-2xl border border-gray-200 bg-white p-4 text-sm text-gray-700">{t('student.revision.lockedNotes')}</p>
+      )}
       {data.classKey && items.length > 0 && (
         <RevisionChapters
           key={data.classKey}
           tests={data.exams}
           materials={data.materials}
-          onOpenMaterial={setViewing}
+          // A locked note needs a plan, so it leads to the courses instead.
+          onOpenMaterial={(m) => (m.locked ? router.push('/student/batches') : setViewing(m))}
           isDone={isSubmitted}
           testNote={(exam) => isSubmitted(exam) && exam.score != null && (
             <p className="text-sm font-semibold text-primary-800">{t('student.revision.score', { score: exam.score, total: exam.totalMarks || 0 })}</p>

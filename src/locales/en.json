@@ -210,6 +210,8 @@
       "video": "Video",
       "test": "Test",
       "open": "Open",
+      "unlock": "Unlock",
+      "lockedNotes": "Notes are for students with a course plan that includes study materials. Choose a course to unlock them.",
       "testMeta": "{questions} questions · {marks} marks · {minutes} min",
       "score": "Score: {score} / {total}",
       "viewResult": "View result",

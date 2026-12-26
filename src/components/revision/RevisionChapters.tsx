@@ -1,11 +1,11 @@
 "use client";
 
 import { useState, type ReactNode } from 'react';
-import { CheckCircle, ChevronDown, ClipboardList, FileText, PlayCircle } from 'lucide-react';
+import { CheckCircle, ChevronDown, ClipboardList, FileText, Lock, PlayCircle } from 'lucide-react';
 import { t } from '@/lib/i18n';
 import { groupByChapter, splitTitle, REVISION_SUBJECT_OPTIONS, type RevisionItem } from '@/lib/revision';
 
-export type ChapterMaterial = RevisionItem & { type: string; description?: string; fileUrl?: string };
+export type ChapterMaterial = RevisionItem & { type: string; description?: string; fileUrl?: string; locked?: boolean };
 export type ChapterTest = RevisionItem & {
   totalQuestions?: number; totalMarks?: number; settings?: { durationMinutes?: number };
 };
@@ -96,7 +96,10 @@ export default function RevisionChapters<E extends ChapterTest, M extends Chapte
                                 {chapter.materials.length > 1 && <span className="block break-words text-sm text-gray-600">{splitTitle(m.title).name}</span>}
                               </span>
                               {materialNote?.(m)}
-                              <span className="shrink-0 text-sm font-semibold text-primary-700">{t('student.revision.open')}</span>
+                              <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold text-primary-700">
+                                {m.locked && <Lock size={16} aria-hidden />}
+                                {t(m.locked ? 'student.revision.unlock' : 'student.revision.open')}
+                              </span>
                             </button>
                           </li>
                         ))}

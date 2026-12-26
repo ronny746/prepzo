@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { classKeyFor, contentKeyFor, REVISION_CLASSES, REVISION_SUBJECTS, toRevisionClass, toRevisionSubject, revisionExamFilter } = require('./revision.classes');
+const { classKeyFor, contentKeyFor, REVISION_CLASSES, REVISION_SUBJECTS, toRevisionClass, toRevisionSubject, revisionExamFilter, isPaidMaterialKey } = require('./revision.classes');
 
 test('student class text maps to a revision class', () => {
   assert.equal(classKeyFor('Class 11'), 'CLASS_11');
@@ -64,4 +64,9 @@ test('nursing content can be tagged, and tests, materials and the API accept the
     .map((d) => d.path[0]).filter((k) => String(k).startsWith('revision'));
   assert.deepEqual(keyErrors({ revisionClass: 'NURSING', revisionSubject: 'PHARMACOLOGY' }), []);
   assert.deepEqual(keyErrors({ revisionClass: 'NURSE', revisionSubject: 'X' }), ['revisionClass', 'revisionSubject']);
+});
+
+test('only nursing materials need a plan', () => {
+  assert.deepEqual(REVISION_CLASSES.filter(isPaidMaterialKey), ['NURSING']);
+  assert.equal(isPaidMaterialKey(null), false);
 });

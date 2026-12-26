@@ -22,7 +22,7 @@ async function getTeacherCourseAndBatchIds(reqUser) {
   return { teacherCourseIds, teacherBatchIds, teacherBatches };
 }
 
-const { toRevisionClass, toRevisionSubject, contentKeyFor } = require('../revision/revision.classes');
+const { toRevisionClass, toRevisionSubject, contentKeyFor, isPaidMaterialKey } = require('../revision/revision.classes');
 
 exports.createResource = async (reqUser, payload) => {
   payload.revisionClass = toRevisionClass(payload.revisionClass);
@@ -474,8 +474,9 @@ const STREAM_STAFF_ROLES = new Set([ROLES.ADMIN, ROLES.TEACHER]);
 const httpError = (message, statusCode) => Object.assign(new Error(message), { statusCode });
 
 /**
- * Whether this is an active revision material of the student's own class
- * (listed by GET /revision). Those are free: no plan or batch is needed.
+ * Whether the student may open this as an active revision material of their
+ * own class or goal (listed by GET /revision). No batch is needed, and no plan
+ * either, except for paid keys (nursing), which need Study Materials.
  * @param {{userId: string, role: string}} reqUser
  * @param {object|null} resource
  * @returns {Promise<boolean>}
@@ -485,7 +486,11 @@ async function isOwnRevisionMaterial(reqUser, resource) {
   if (String(reqUser.role).toLowerCase() !== 'student') return false;
   const UserModel = require('../users/users.model');
   const user = await UserModel.findById(reqUser.userId).select('metadata');
-  return contentKeyFor(user?.metadata) === resource.revisionClass;
+  if (contentKeyFor(user?.metadata) !== resource.revisionClass) return false;
+  if (!isPaidMaterialKey(resource.revisionClass)) return true;
+  // Loaded here because the middleware also loads this service.
+  const { getStudentAccess } = require('../../middlewares/contentAccess.middleware');
+  return (await getStudentAccess(reqUser.userId)).studyMaterials;
 }
 exports.isOwnRevisionMaterial = isOwnRevisionMaterial;
 

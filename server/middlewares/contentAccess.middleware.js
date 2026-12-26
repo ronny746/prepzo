@@ -86,8 +86,8 @@ const checkExamAccess = async (req, res, next) => {
   }
 };
 
-// Revision notes of the student's own class are free; every other material
-// keeps the Study Materials plan check.
+// Revision notes of the student's own school class are free; nursing notes and
+// every other material keep the Study Materials plan check.
 const checkResourceAccess = async (req, res, next) => {
   try {
     const Resource = require('../modules/resources/resources.model');

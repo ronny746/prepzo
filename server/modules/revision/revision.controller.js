@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const { contentKeyFor, revisionExamFilter } = require('./revision.classes');
+const { contentKeyFor, revisionExamFilter, isPaidMaterialKey } = require('./revision.classes');
 
 /**
  * GET /revision — the signed-in student's Revision section: the tests and
@@ -32,6 +32,10 @@ exports.getMyRevision = async (req, res) => {
       ExamSubmission.find({ student: req.user.userId }).select('exam status score'),
     ]);
 
+    // Paid notes are still listed, so the student sees what a plan includes.
+    const { getStudentAccess } = require('../../middlewares/contentAccess.middleware');
+    const locked = isPaidMaterialKey(classKey) && !(await getStudentAccess(req.user.userId)).studyMaterials;
+
     const data = {
       classKey,
       studentClass,
@@ -44,6 +48,9 @@ exports.getMyRevision = async (req, res) => {
       materials: materials.map((m) => {
         const doc = m.toObject();
         if (doc.type !== 'VIDEO') doc.fileUrl = `/api/v1/resources/stream/${doc._id}`;
+        // The stream endpoint refuses a locked file, but a video URL opens for anyone.
+        else if (locked) doc.fileUrl = '';
+        doc.locked = locked;
         return doc;
       }),
     };
